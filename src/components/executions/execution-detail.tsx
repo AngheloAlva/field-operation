@@ -8,6 +8,7 @@ import { ElevationProfile, type ProfileMark } from "@/components/elevation-profi
 import { PlaceholderPage } from "@/components/placeholder-page"
 import { Badge } from "@/components/ui/badge"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { DuplicatePhotoEvidence } from "@/components/executions/duplicate-photo-evidence"
 import { ExecutionTimeline } from "@/components/executions/execution-timeline"
 import { ExecutionTraceMap } from "@/components/executions/execution-trace-map"
 import { ConvertFindingDialog } from "@/components/work-requests/convert-finding-dialog"
@@ -28,6 +29,7 @@ import {
 } from "@/lib/labels"
 import { useAppStore } from "@/lib/store"
 import {
+	selectDuplicatePhotoEvidence,
 	selectExecutionDetail,
 	selectExecutionTrace,
 	selectRouteStopsWithCheckpoints,
@@ -75,6 +77,7 @@ export function ExecutionDetail({ executionId }: { executionId: string }) {
 	const trace = useAppStore((s) => selectExecutionTrace(s, executionId))
 	const workRequests = useAppStore((s) => s.workRequests)
 	const stopsByRoute = useAppStore(selectRouteStopsWithCheckpoints)
+	const duplicatePhotos = useAppStore((s) => selectDuplicatePhotoEvidence(s, executionId))
 
 	/**
 	 * Route stretch and marks for the elevation profile (§8.4): every planned
@@ -227,6 +230,10 @@ export function ExecutionDetail({ executionId }: { executionId: string }) {
 											</h3>
 											<p className="mt-0.5 text-sm">{explanation}</p>
 											<p className="text-muted-foreground mt-1 text-xs">Evidencia: {evidence}</p>
+											{flag.type === "DUPLICATE_PHOTO" &&
+												duplicatePhotos.map((pair) => (
+													<DuplicatePhotoEvidence key={pair.hash} pair={pair} />
+												))}
 										</article>
 									)
 								})}

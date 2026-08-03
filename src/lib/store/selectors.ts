@@ -358,6 +358,80 @@ const executionDetailOf = memo((s: SeedData, executionId: string): ExecutionDeta
 export const selectExecutionDetail = (s: SeedData, executionId: string) =>
 	executionDetailOf(s, executionId)
 
+export interface DuplicatePhotoUse {
+	executionId: string
+	routeName: string
+	personName: string
+	checkpointLabel: string
+	scannedAt: string
+	url: string
+}
+
+export interface DuplicatePhotoEvidencePair {
+	hash: string
+	/** The reused photo as registered in the inspected execution. */
+	current: DuplicatePhotoUse
+	/** The earliest registration of the same hash, in another execution. */
+	original: DuplicatePhotoUse
+}
+
+const duplicatePhotoEvidenceOf = memo(
+	(s: SeedData, executionId: string): DuplicatePhotoEvidencePair[] => {
+		const ownCheckIns = checkInsByExecutionOf(s.checkIns).get(executionId) ?? []
+		const ownCheckInIds = new Set(ownCheckIns.map((c) => c.id))
+		const targetHashes = new Set<string>()
+		for (const response of s.responses) {
+			if (response.photoHash && ownCheckInIds.has(response.checkInId)) {
+				targetHashes.add(response.photoHash)
+			}
+		}
+		if (targetHashes.size === 0) return []
+
+		const checkInById = new Map(s.checkIns.map((c) => [c.id, c]))
+		const executionById = executionByIdOf(s.executions)
+		const routeById = routeByIdOf(s.routes)
+		const personById = personByIdOf(s.personnel)
+		const routeStopById = routeStopByIdOf(s.routeStops)
+		const checkpointById = checkpointByIdOf(s.checkpoints)
+
+		const usesByHash = new Map<string, DuplicatePhotoUse[]>()
+		for (const response of s.responses) {
+			if (!response.photoHash || !targetHashes.has(response.photoHash)) continue
+			const checkIn = checkInById.get(response.checkInId)
+			if (!checkIn) continue
+			const execution = executionById.get(checkIn.executionId)
+			const stop = routeStopById.get(checkIn.routeStopId)
+			const use: DuplicatePhotoUse = {
+				executionId: checkIn.executionId,
+				routeName: execution ? (routeById.get(execution.routeId)?.name ?? "—") : "—",
+				personName: execution ? (personById.get(execution.assigneeId)?.name ?? "—") : "—",
+				checkpointLabel: stop ? (checkpointById.get(stop.checkpointId)?.label ?? "—") : "—",
+				scannedAt: checkIn.scannedAt,
+				url: response.photoUrls[0] ?? `photo://${response.photoHash}`,
+			}
+			const list = usesByHash.get(response.photoHash)
+			if (list) list.push(use)
+			else usesByHash.set(response.photoHash, [use])
+		}
+
+		const pairs: DuplicatePhotoEvidencePair[] = []
+		for (const [hash, uses] of usesByHash) {
+			const ordered = [...uses].sort((a, b) => a.scannedAt.localeCompare(b.scannedAt))
+			const original = ordered[0]
+			const current = ordered.find(
+				(u) => u.executionId === executionId && u.executionId !== original.executionId
+			)
+			if (!current) continue
+			pairs.push({ hash, current, original })
+		}
+		return pairs
+	}
+)
+
+/** Photo-hash reuse pairs incriminating this execution (§8.3 b), if any. */
+export const selectDuplicatePhotoEvidence = (s: SeedData, executionId: string) =>
+	duplicatePhotoEvidenceOf(s, executionId)
+
 // ─── Geometry: checkpoints, polylines, traces ────────────────────────────────
 
 export type CheckpointKind = CorridorKind | "FAJA" | "ASSET"
