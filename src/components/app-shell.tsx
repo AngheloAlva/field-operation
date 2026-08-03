@@ -67,7 +67,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 			<Sidebar collapsible="icon">
 				<SidebarHeader>
 					<div className="flex items-center gap-2 px-2 py-1.5 group-data-[collapsible=icon]:px-0 group-data-[collapsible=icon]:justify-center">
-						<div className="bg-primary text-primary-foreground flex size-7 shrink-0 items-center justify-center rounded-md text-[11px] font-semibold">
+						<div className="bg-primary text-primary-foreground flex size-8 shrink-0 items-center justify-center rounded-lg text-[11px] font-semibold">
 							OT
 						</div>
 						<div className="grid leading-tight group-data-[collapsible=icon]:hidden">
@@ -87,6 +87,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 											<SidebarMenuButton
 												isActive={isActivePath(pathname, item.href)}
 												tooltip={item.title}
+												className="text-sidebar-foreground/70 font-medium [&_svg]:text-sidebar-foreground/60 hover:text-sidebar-foreground hover:[&_svg]:text-sidebar-foreground data-active:bg-primary/10 data-active:text-primary data-active:[&_svg]:text-primary"
 												render={
 													<Link href={item.href}>
 														<HugeiconsIcon icon={item.icon} strokeWidth={1.8} />

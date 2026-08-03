@@ -142,7 +142,7 @@ export function RoutesAdmin() {
 									latitude={checkpoint.latitude}
 								>
 									<MarkerContent>
-										<span className="bg-background text-foreground flex size-4.5 items-center justify-center rounded-full border text-[9px] font-semibold tabular-nums shadow-sm">
+										<span className="bg-background text-foreground flex size-4.5 items-center justify-center rounded-full border text-[9px] font-semibold tabular-nums">
 											{stop.order}
 										</span>
 									</MarkerContent>

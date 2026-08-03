@@ -173,8 +173,8 @@ type MapProps = {
   /** Additional CSS classes for the map container */
   className?: string;
   /**
-   * Theme for the map. If not provided, automatically detects system preference.
-   * Pass your theme value here.
+   * Theme for the map. Defaults to "light": the app has no dark mode, so the
+   * basemap must never follow the OS preference.
    */
   theme?: Theme;
   /** Custom map styles for light and dark themes. Overrides the default Carto styles. */
@@ -233,7 +233,7 @@ const Map = forwardRef<MapRef, MapProps>(function Map(
   {
     children,
     className,
-    theme: themeProp,
+    theme: themeProp = "light",
     styles,
     blank = false,
     projection,
