@@ -1,6 +1,7 @@
 "use client"
 
 import { useRouter } from "next/navigation"
+import { useMemo } from "react"
 
 import { Badge } from "@/components/ui/badge"
 import {
@@ -23,6 +24,7 @@ import type { ExecutionStatus } from "@/lib/domain/types"
 import { EXECUTION_STATUS_LABEL, formatDayTime } from "@/lib/labels"
 import { useAppStore } from "@/lib/store"
 import { selectRecentExecutions } from "@/lib/store/selectors"
+import { liveCompletionsUpTo, useTowerLiveStore } from "@/lib/store/tower-live"
 
 const STATUS_VARIANT: Record<ExecutionStatus, "default" | "secondary" | "destructive" | "outline"> =
 	{
@@ -42,7 +44,27 @@ function scoreClassName(score: number | null): string {
 /** Last executions with status and integrity; a row opens its detail. */
 export function RecentExecutions({ className }: { className?: string }) {
 	const router = useRouter()
-	const rows = useAppStore(selectRecentExecutions)
+	const seededRows = useAppStore(selectRecentExecutions)
+	const applied = useTowerLiveStore((s) => s.applied)
+
+	// Live feed overlay: rounds completed during the session settle in place.
+	const rows = useMemo(() => {
+		const completions = liveCompletionsUpTo(applied)
+		if (completions.size === 0) return seededRows
+		return seededRows.map((row) => {
+			const done = completions.get(row.execution.id)
+			if (!done) return row
+			return {
+				...row,
+				execution: {
+					...row.execution,
+					status: "COMPLETED" as const,
+					finishedAt: done.finishedAt,
+					integrityScore: done.integrityScore,
+				},
+			}
+		})
+	}, [seededRows, applied])
 
 	return (
 		<Card className={cn("gap-0 overflow-hidden py-0", className)}>

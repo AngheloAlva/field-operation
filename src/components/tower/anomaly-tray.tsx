@@ -1,6 +1,7 @@
 "use client"
 
 import Link from "next/link"
+import { useMemo } from "react"
 
 import {
 	Card,
@@ -13,11 +14,37 @@ import { cn } from "@/lib/utils"
 import { isSevereFlag } from "@/lib/domain/stats"
 import { FLAG_TYPE_LABEL, formatDayTime } from "@/lib/labels"
 import { useAppStore } from "@/lib/store"
-import { selectRecentAnomalies } from "@/lib/store/selectors"
+import { selectRecentAnomalies, type AnomalyRow } from "@/lib/store/selectors"
+import { liveFlagsUpTo, useTowerLiveStore } from "@/lib/store/tower-live"
 
 /** «Anomalías del día» tray (§6.1): recent integrity flags in plain Spanish. */
 export function AnomalyTray({ className }: { className?: string }) {
-	const anomalies = useAppStore(selectRecentAnomalies)
+	const seededAnomalies = useAppStore(selectRecentAnomalies)
+	const executions = useAppStore((s) => s.executions)
+	const routes = useAppStore((s) => s.routes)
+	const personnel = useAppStore((s) => s.personnel)
+	const applied = useTowerLiveStore((s) => s.applied)
+
+	// Live feed overlay: flags raised during the session slide in on top.
+	const { anomalies, liveIds } = useMemo(() => {
+		const liveFlags = liveFlagsUpTo(applied)
+		if (liveFlags.length === 0) {
+			return { anomalies: seededAnomalies, liveIds: new Set<string>() }
+		}
+		const liveRows: AnomalyRow[] = liveFlags.map((flag) => {
+			const execution = executions.find((e) => e.id === flag.executionId) ?? null
+			return {
+				flag,
+				execution,
+				route: execution ? (routes.find((r) => r.id === execution.routeId) ?? null) : null,
+				person: execution ? (personnel.find((p) => p.id === execution.assigneeId) ?? null) : null,
+			}
+		})
+		return {
+			anomalies: [...liveRows, ...seededAnomalies],
+			liveIds: new Set(liveFlags.map((f) => f.id)),
+		}
+	}, [seededAnomalies, applied, executions, routes, personnel])
 
 	return (
 		<Card className={cn("flex flex-col gap-0 overflow-hidden py-0", className)}>
@@ -35,7 +62,13 @@ export function AnomalyTray({ className }: { className?: string }) {
 				) : (
 					<ul className="divide-y">
 						{anomalies.map(({ flag, route, person }) => (
-							<li key={flag.id}>
+							<li
+								key={flag.id}
+								className={cn(
+									liveIds.has(flag.id) &&
+										"motion-safe:animate-in motion-safe:duration-300 motion-safe:fade-in motion-safe:slide-in-from-top-2"
+								)}
+							>
 								<Link
 									href={`/ejecuciones/${flag.executionId}`}
 									className="hover:bg-muted/50 focus-visible:bg-muted/50 block px-4 py-3 outline-none"

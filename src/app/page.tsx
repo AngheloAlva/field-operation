@@ -2,12 +2,14 @@ import { AnomalyTray } from "@/components/tower/anomaly-tray"
 import { ControlMap } from "@/components/tower/control-map"
 import { KpiRow } from "@/components/tower/kpi-row"
 import { RecentExecutions } from "@/components/tower/recent-executions"
+import { TowerLiveDriver } from "@/components/tower/tower-live-driver"
 
 export const metadata = { title: "Torre de control — Operación en Terreno" }
 
 export default function TorreDeControlPage() {
 	return (
 		<div className="flex flex-1 flex-col gap-4 p-4">
+			<TowerLiveDriver />
 			<header className="px-1">
 				<h1 className="text-base font-semibold">Torre de control</h1>
 				<p className="text-muted-foreground text-xs">

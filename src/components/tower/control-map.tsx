@@ -24,6 +24,7 @@ import {
 	selectTowerTraces,
 	type CheckpointKind,
 } from "@/lib/store/selectors"
+import { liveCheckInsUpTo, liveCompletionsUpTo, useTowerLiveStore } from "@/lib/store/tower-live"
 
 const CORRIDOR_COLOR = "#78716c" // stone-500 — the pipeline itself, quiet underlay
 
@@ -90,7 +91,44 @@ export function ControlMap({ className }: { className?: string }) {
 	const markers = useAppStore(selectCheckpointMarkers)
 	const bounds = useAppStore(selectCorridorBounds)
 	const corridorLine = useAppStore(selectCorridorLine)
-	const traces = useAppStore(selectTowerTraces)
+	const seededTraces = useAppStore(selectTowerTraces)
+	const applied = useTowerLiveStore((s) => s.applied)
+
+	// Live feed overlay: extend today's in-progress traces with the check-ins
+	// that arrived during the session, and settle completed rounds.
+	const traces = useMemo(() => {
+		if (applied === 0) return seededTraces
+		const liveByExecution = liveCheckInsUpTo(applied)
+		const completions = liveCompletionsUpTo(applied)
+		return seededTraces.map((trace) => {
+			const extra = liveByExecution.get(trace.executionId)
+			const status = completions.has(trace.executionId) ? ("COMPLETED" as const) : trace.status
+			if (!extra || extra.length === 0) {
+				return status === trace.status ? trace : { ...trace, status }
+			}
+			const points = [...trace.points]
+			const segments = [...trace.segments]
+			for (const checkIn of extra) {
+				if (checkIn.deviceLat === null || checkIn.deviceLng === null) continue
+				const point = {
+					checkInId: checkIn.id,
+					lng: checkIn.deviceLng,
+					lat: checkIn.deviceLat,
+					verdict: checkIn.verdict,
+				}
+				const previous = points.at(-1)
+				if (previous) {
+					segments.push({
+						from: [previous.lng, previous.lat],
+						to: [point.lng, point.lat],
+						verdict: point.verdict,
+					})
+				}
+				points.push(point)
+			}
+			return { ...trace, status, points, segments }
+		})
+	}, [seededTraces, applied])
 
 	const traceData = useMemo<
 		FeatureCollection<LineString, { color: string; executionId: string }>
@@ -126,6 +164,7 @@ export function ControlMap({ className }: { className?: string }) {
 
 	return (
 		<div className={cn("relative overflow-hidden rounded-xl border", className)}>
+			{/* The app ships light-only; pin the basemap so OS dark mode can't flip it. */}
 			<MapCanvas bounds={bounds} fitBoundsOptions={{ padding: 56 }}>
 				{/* The pipeline itself, quiet underlay beneath the traces. */}
 				<MapRoute
