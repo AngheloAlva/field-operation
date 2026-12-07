@@ -7,7 +7,7 @@
  */
 
 import { describe, it, expect, afterEach } from "vitest"
-import { render, cleanup } from "@testing-library/react"
+import { render, cleanup, screen } from "@testing-library/react"
 import { EntityType } from "@/ops/store/selectionStore"
 import type { ResolvedEntity } from "@/ops/lib/domain/resolveEntity"
 import { AVAILABLE_MODULES, CrossNavLinks } from "./CrossNavLinks"
@@ -83,7 +83,7 @@ describe("CrossNavLinks — EQUIPMENT entity", () => {
 		// Maintenance: equipment id focus (maintenance natively selects equipment)
 		expect(hrefs).toContain("/mantenimiento?focus=EQP-0012")
 		// Integrity: stationId focus
-		expect(hrefs).toContain("/integrity?focus=STA-0005")
+		expect(hrefs).toContain("/proteccion-catodica?focus=STA-0005")
 	})
 
 	it("excludes equipment hub link when 'equipment' is in exclude", () => {
@@ -96,7 +96,7 @@ describe("CrossNavLinks — EQUIPMENT entity", () => {
 		// Other module links still present
 		expect(hrefs).toContain("/sala-de-control?focus=STA-0005")
 		expect(hrefs).toContain("/mantenimiento?focus=EQP-0012")
-		expect(hrefs).toContain("/integrity?focus=STA-0005")
+		expect(hrefs).toContain("/proteccion-catodica?focus=STA-0005")
 	})
 
 	it("excludes 'maintenance' link when maintenance is in exclude", () => {
@@ -108,7 +108,7 @@ describe("CrossNavLinks — EQUIPMENT entity", () => {
 		expect(hrefs).not.toContain("/mantenimiento?focus=EQP-0012")
 		expect(hrefs).toContain("/equipment/EQP-0012")
 		expect(hrefs).toContain("/sala-de-control?focus=STA-0005")
-		expect(hrefs).toContain("/integrity?focus=STA-0005")
+		expect(hrefs).toContain("/proteccion-catodica?focus=STA-0005")
 	})
 })
 
@@ -129,7 +129,7 @@ describe("CrossNavLinks — STATION entity", () => {
 		expect(hrefs.some((h) => h.startsWith("/sala-de-control"))).toBe(false)
 		// Maintenance and integrity use stationId (which IS entity.id for a station)
 		expect(hrefs).toContain("/mantenimiento?focus=STA-0001")
-		expect(hrefs).toContain("/integrity?focus=STA-0001")
+		expect(hrefs).toContain("/proteccion-catodica?focus=STA-0001")
 	})
 
 	it("shows control room link when not excluded (uses entity.id)", () => {
@@ -155,7 +155,7 @@ describe("CrossNavLinks — TANK entity", () => {
 		// Maintenance → stationId
 		expect(hrefs).toContain("/mantenimiento?focus=STA-0001")
 		// Integrity → stationId
-		expect(hrefs).toContain("/integrity?focus=STA-0001")
+		expect(hrefs).toContain("/proteccion-catodica?focus=STA-0001")
 		// ControlRoom excluded
 		expect(hrefs.some((h) => h.startsWith("/sala-de-control"))).toBe(false)
 	})
@@ -182,7 +182,7 @@ describe("CrossNavLinks — CATHODIC_POINT with stationId", () => {
 		expect(hrefs).toContain("/sala-de-control?focus=STA-0007")
 		expect(hrefs).toContain("/mantenimiento?focus=STA-0007")
 		// Integrity excluded
-		expect(hrefs.some((h) => h.startsWith("/integrity"))).toBe(false)
+		expect(hrefs.some((h) => h.startsWith("/proteccion-catodica"))).toBe(false)
 	})
 })
 
@@ -226,9 +226,18 @@ describe("CrossNavLinks — modules not ported yet", () => {
 	it("hides links to modules that are not available (no 404s)", () => {
 		const { container } = render(<CrossNavLinks entity={EQUIPMENT_ENTITY} />)
 		const hrefs = getAllHrefs(container)
-		expect(AVAILABLE_MODULES).toEqual(["controlRoom", "maintenance"])
-		expect(hrefs).toEqual(["/sala-de-control?focus=STA-0005", "/mantenimiento?focus=EQP-0012"])
-		// integrity and the equipment detail stay hidden until their pages exist
-		expect(hrefs.some((h) => h.startsWith("/integrity") || h.startsWith("/equipment"))).toBe(false)
+		expect(AVAILABLE_MODULES).toEqual(["controlRoom", "maintenance", "integrity"])
+		expect(hrefs).toEqual([
+			"/sala-de-control?focus=STA-0005",
+			"/mantenimiento?focus=EQP-0012",
+			"/proteccion-catodica?focus=STA-0005",
+		])
+		// the equipment detail stays hidden until its page exists
+		expect(hrefs.some((h) => h.startsWith("/equipment"))).toBe(false)
+	})
+
+	it("labels the cathodic link in Spanish", () => {
+		render(<CrossNavLinks entity={EQUIPMENT_ENTITY} />)
+		expect(screen.getByRole("link", { name: "Ver en Protección catódica" })).toBeTruthy()
 	})
 })

@@ -1,0 +1,16 @@
+/**
+ * CathodicSkeleton — structural placeholder while the page suspends
+ * (useSearchParams needs a Suspense boundary).
+ */
+
+import { Skeleton } from "@/components/ui/skeleton"
+
+export function CathodicSkeleton() {
+	return (
+		<div className="flex flex-col gap-4" aria-hidden="true">
+			<Skeleton className="h-10 w-64" />
+			<Skeleton className="h-28 w-full rounded-xl" />
+			<Skeleton className="h-80 w-full rounded-xl" />
+		</div>
+	)
+}
