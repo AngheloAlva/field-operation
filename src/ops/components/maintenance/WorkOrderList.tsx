@@ -12,6 +12,7 @@
  *   CANCELLED; within each group by priority (URGENT > HIGH > MEDIUM > LOW).
  */
 
+import Link from "next/link"
 import { useCallback, useMemo, useState } from "react"
 import type { PipelineWorld, WorkOrder } from "@/ops/lib/domain"
 import { WorkOrderStatus, WorkOrderPriority, MaintenanceType } from "@/ops/lib/domain"
@@ -213,6 +214,24 @@ export function WorkOrderList({ world }: WorkOrderListProps) {
 												/>
 											)}
 										</span>
+										{wo.origin && (
+											<span className="text-muted-foreground text-[13px]">
+												Origen: hallazgo de ronda{" "}
+												<Link
+													href={`/ejecuciones/${wo.origin.executionId}`}
+													className="hover:text-foreground underline underline-offset-4"
+												>
+													{wo.origin.executionId}
+												</Link>{" "}
+												·{" "}
+												<Link
+													href="/solicitudes"
+													className="hover:text-foreground font-mono underline underline-offset-4"
+												>
+													{wo.origin.workRequestCode}
+												</Link>
+											</span>
+										)}
 									</div>
 									<div className="flex flex-wrap items-center gap-2">
 										<StatusBadge

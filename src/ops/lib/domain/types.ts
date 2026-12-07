@@ -334,6 +334,17 @@ export interface WorkOrder {
 	estimatedHours: number
 	startedAt?: string
 	endedAt?: string
+	/** Where the order came from, when it was raised outside the plan (e.g. a patrol finding). */
+	origin?: WorkOrderOrigin
+}
+
+/** A work order raised from a patrol finding → work request (demo link between both halves). */
+export interface WorkOrderOrigin {
+	kind: "PATROL_FINDING"
+	findingId: string
+	executionId: string
+	workRequestId: string
+	workRequestCode: string
 }
 
 // ============================================================================

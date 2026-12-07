@@ -1,6 +1,6 @@
 import { create } from "zustand"
 import seedData from "@/ops/lib/data/seed.json"
-import type { PipelineWorld } from "@/ops/lib/domain"
+import type { PipelineWorld, WorkOrder } from "@/ops/lib/domain"
 
 // ---------------------------------------------------------------------------
 // State shape
@@ -14,6 +14,8 @@ interface WorldState {
 interface WorldActions {
 	loadWorld: (world: PipelineWorld) => void
 	hydrate: (world: PipelineWorld) => void
+	/** Appends a work order raised outside the generator (session only); duplicate ids are ignored. */
+	addWorkOrder: (order: WorkOrder) => void
 }
 
 type WorldStore = WorldState & WorldActions
@@ -34,6 +36,12 @@ export const useOpsStore = create<WorldStore>((set) => ({
 
 	loadWorld: (world) => set({ world, loaded: true }),
 	hydrate: (world) => set({ world, loaded: true }),
+	addWorkOrder: (order) =>
+		set((state) => {
+			const { world } = state
+			if (!world || world.workOrders.some((o) => o.id === order.id)) return state
+			return { world: { ...world, workOrders: [...world.workOrders, order] } }
+		}),
 }))
 
 // ---------------------------------------------------------------------------

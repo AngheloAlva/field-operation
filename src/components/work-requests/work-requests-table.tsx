@@ -13,14 +13,14 @@ import {
 	TableHeader,
 	TableRow,
 } from "@/components/ui/table"
+import { CreateWorkOrderDialog } from "@/components/work-requests/create-work-order-dialog"
+import { WorkOrderLink } from "@/components/work-requests/work-order-link"
+import { useOpsStore } from "@/ops/store/worldStore"
+import { workOrderForRequest } from "@/integration/work-orders"
 import { cn } from "@/lib/utils"
 import { nextWorkRequestStatus } from "@/lib/domain/work-requests"
 import type { WorkRequestPriority, WorkRequestStatus } from "@/lib/domain/types"
-import {
-	formatDayTime,
-	WORK_REQUEST_PRIORITY_LABEL,
-	WORK_REQUEST_STATUS_LABEL,
-} from "@/lib/labels"
+import { formatDayTime, WORK_REQUEST_PRIORITY_LABEL, WORK_REQUEST_STATUS_LABEL } from "@/lib/labels"
 import { useAppStore } from "@/lib/store"
 import { selectWorkRequestRows } from "@/lib/store/selectors"
 
@@ -62,6 +62,7 @@ export function WorkRequestStatusBadge({
 export function WorkRequestsTable() {
 	const rows = useAppStore(selectWorkRequestRows)
 	const advanceWorkRequest = useAppStore((s) => s.advanceWorkRequest)
+	const world = useOpsStore((s) => s.world)
 
 	return (
 		<Card className="gap-0 overflow-hidden py-0">
@@ -75,6 +76,11 @@ export function WorkRequestsTable() {
 							<TableHead>Estado</TableHead>
 							<TableHead>Responsable</TableHead>
 							<TableHead>Origen</TableHead>
+							<TableHead>
+								<abbr title="Orden de trabajo" className="no-underline">
+									OT
+								</abbr>
+							</TableHead>
 							<TableHead>Creada</TableHead>
 							<TableHead className="pr-4 text-right">Avanzar</TableHead>
 						</TableRow>
@@ -82,19 +88,19 @@ export function WorkRequestsTable() {
 					<TableBody>
 						{rows.length === 0 ? (
 							<TableRow>
-								<TableCell colSpan={8} className="text-muted-foreground py-10 text-center">
+								<TableCell colSpan={9} className="text-muted-foreground py-10 text-center">
 									No hay solicitudes de trabajo registradas.
 								</TableCell>
 							</TableRow>
 						) : (
-							rows.map(({ workRequest, execution, assignee }) => {
+							rows.map(({ workRequest, finding, execution, assignee }) => {
 								const next = nextWorkRequestStatus(workRequest.status)
 								return (
 									<TableRow key={workRequest.id}>
 										<TableCell className="text-muted-foreground pl-4 font-mono text-xs">
 											{workRequest.code}
 										</TableCell>
-										<TableCell className="max-w-[320px]">
+										<TableCell className="max-w-[236px]">
 											<p className="truncate font-medium">{workRequest.title}</p>
 											<p className="text-muted-foreground truncate text-xs">
 												{workRequest.description}
@@ -117,6 +123,18 @@ export function WorkRequestsTable() {
 												>
 													Hallazgo en {execution.id}
 												</Link>
+											) : (
+												<span className="text-muted-foreground text-xs">—</span>
+											)}
+										</TableCell>
+										<TableCell>
+											{world && workOrderForRequest(world, workRequest.id) ? (
+												<WorkOrderLink
+													workRequestId={workRequest.id}
+													className="inline-flex min-h-11 items-center sm:min-h-0"
+												/>
+											) : finding ? (
+												<CreateWorkOrderDialog request={workRequest} finding={finding} />
 											) : (
 												<span className="text-muted-foreground text-xs">—</span>
 											)}

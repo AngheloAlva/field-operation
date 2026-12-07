@@ -12,6 +12,7 @@ import { DuplicatePhotoEvidence } from "@/components/executions/duplicate-photo-
 import { ExecutionTimeline } from "@/components/executions/execution-timeline"
 import { ExecutionTraceMap } from "@/components/executions/execution-trace-map"
 import { ConvertFindingDialog } from "@/components/work-requests/convert-finding-dialog"
+import { WorkOrderLink } from "@/components/work-requests/work-order-link"
 import { WorkRequestStatusBadge } from "@/components/work-requests/work-requests-table"
 import { cn } from "@/lib/utils"
 import { explainFlag } from "@/lib/domain/explain"
@@ -279,16 +280,19 @@ export function ExecutionDetail({ executionId }: { executionId: string }) {
 													{finding.status === "OPEN" ? (
 														<ConvertFindingDialog finding={finding} />
 													) : workRequest ? (
-														<Link
-															href="/solicitudes"
-															className="flex flex-col items-end gap-1"
-															aria-label={`Ver solicitud ${workRequest.code}`}
-														>
-															<WorkRequestStatusBadge status={workRequest.status} />
-															<span className="text-muted-foreground font-mono text-xs underline underline-offset-4">
-																{workRequest.code}
-															</span>
-														</Link>
+														<div className="flex flex-col items-end gap-1">
+															<Link
+																href="/solicitudes"
+																className="flex flex-col items-end gap-1"
+																aria-label={`Ver solicitud ${workRequest.code}`}
+															>
+																<WorkRequestStatusBadge status={workRequest.status} />
+																<span className="text-muted-foreground font-mono text-xs underline underline-offset-4">
+																	{workRequest.code}
+																</span>
+															</Link>
+															<WorkOrderLink workRequestId={workRequest.id} />
+														</div>
 													) : (
 														<Badge variant="outline">{FINDING_STATUS_LABEL[finding.status]}</Badge>
 													)}
