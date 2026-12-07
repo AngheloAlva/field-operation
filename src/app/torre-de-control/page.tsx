@@ -21,8 +21,10 @@ export default function TorreDeControlPage() {
 			<KpiRow />
 
 			<div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_340px]">
-				<ControlMap className="h-[420px] lg:h-[520px]" />
-				<AnomalyTray className="h-[420px] lg:h-[520px]" />
+				{/* Stacked (below lg) the anomaly tray, where the tour starts, comes before the map;
+				    on phones the map is shorter so the tray and KPIs are not pushed off screen. */}
+				<ControlMap className="h-[320px] sm:h-[420px] lg:h-[520px]" />
+				<AnomalyTray className="h-[420px] max-lg:order-first lg:h-[520px]" />
 			</div>
 
 			<RecentExecutions />
