@@ -66,6 +66,13 @@ function formatSimTime(epochMs: number): string {
 	return `${dd} ${mmm} ${yyyy} · ${hh}:${mm}:${ss}`
 }
 
+function formatNumber(value: number, fractionDigits: number): string {
+	return value.toLocaleString("es-CL", {
+		minimumFractionDigits: fractionDigits,
+		maximumFractionDigits: fractionDigits,
+	})
+}
+
 function formatKiloM3(m3: number): string {
 	return `${(m3 / 1000).toLocaleString("es-CL", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}k`
 }
@@ -284,7 +291,7 @@ function GlobalReadouts({ world }: GlobalReadoutsProps) {
 		[activeFlows]
 	)
 
-	const complianceValue = compliance ? `${compliance.cumplimientoPrograma.toFixed(1)}%` : "—"
+	const complianceValue = compliance ? `${formatNumber(compliance.cumplimientoPrograma, 1)}%` : "—"
 
 	// Use the canonical compliance band (accounts for both programa and
 	// presupuesto, same as WaterfallChart). No data → no lamp.
@@ -294,7 +301,7 @@ function GlobalReadouts({ world }: GlobalReadoutsProps) {
 
 	return (
 		<div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-			<ReadoutStat label="Caudal total" value={totalFlowRate.toFixed(0)} unit="m³/h" />
+			<ReadoutStat label="Caudal total" value={formatNumber(totalFlowRate, 0)} unit="m³/h" />
 			<Divider className="hidden h-8 sm:block" />
 			<ReadoutStat label="Recibido" value={formatKiloM3(totalRecibido)} unit="m³" />
 			<Divider className="hidden h-8 sm:block" />
@@ -304,7 +311,7 @@ function GlobalReadouts({ world }: GlobalReadoutsProps) {
 			<Divider className="hidden h-8 sm:block" />
 			<ReadoutStat
 				label="Balance"
-				value={`${balancePct.toFixed(1)} %`}
+				value={`${formatNumber(balancePct, 1)} %`}
 				secondary="Discrepancia volumétrica"
 				status={balanceLevel(balancePct)}
 			/>
