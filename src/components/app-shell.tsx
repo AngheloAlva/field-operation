@@ -21,6 +21,7 @@ import { usePathname } from "next/navigation"
 import type { ReactNode } from "react"
 
 import { Separator } from "@/components/ui/separator"
+import { GuidedTour, TourButton } from "@/components/tour/guided-tour"
 import {
 	Sidebar,
 	SidebarContent,
@@ -61,7 +62,7 @@ const NAV_SECTIONS = [
 	{
 		label: "Patrullaje",
 		items: [
-			{ title: "Torre de control", href: "/", icon: DashboardSpeed02Icon },
+			{ title: "Torre de control", href: "/torre-de-control", icon: DashboardSpeed02Icon },
 			{ title: "Ejecuciones", href: "/ejecuciones", icon: Route01Icon },
 			{ title: "Integridad de rondas", href: "/integridad", icon: ShieldEnergyIcon },
 			{ title: "Solicitudes", href: "/solicitudes", icon: Wrench01Icon },
@@ -168,9 +169,9 @@ export function AppShell({ children }: { children: ReactNode }) {
 				</SidebarFooter>
 			</Sidebar>
 			<SidebarInset className="min-w-0">
-				<header className="bg-background/95 sticky top-0 z-20 flex h-14 shrink-0 items-center gap-3 border-b px-4 backdrop-blur">
+				<header className="bg-background/95 sticky top-0 z-20 flex h-14 shrink-0 items-center gap-2 border-b px-3 backdrop-blur sm:gap-3 sm:px-4">
 					<SidebarTrigger className="-ml-1" />
-					<Separator orientation="vertical" className="h-5!" />
+					<Separator orientation="vertical" className="h-5! max-sm:hidden" />
 					<div className="sm:hidden" title={OPERATOR.name}>
 						<OperatorMark />
 						<span className="sr-only">{OPERATOR.name}</span>
@@ -181,14 +182,16 @@ export function AppShell({ children }: { children: ReactNode }) {
 							<span className="max-md:hidden"> — {OPERATOR.line}</span>
 						</p>
 					</div>
-					<div className="ml-auto flex shrink-0 items-center gap-3">
+					<div className="ml-auto flex shrink-0 items-center gap-1 sm:gap-3">
 						<p className="text-muted-foreground hidden text-xs tabular-nums lg:block">
 							{formatLongDate(DEMO_TODAY)}
 						</p>
 						<DemoNotice />
+						<TourButton />
 					</div>
 				</header>
 				<div className="flex flex-1 flex-col">{children}</div>
+				<GuidedTour />
 			</SidebarInset>
 		</SidebarProvider>
 	)

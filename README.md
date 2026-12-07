@@ -31,23 +31,35 @@ que aparecen como resultado son **resultado simulado**.
 
 | Pantalla | Ruta | Qué muestra |
 |---|---|---|
-| Torre de control | `/` | Mapa del corredor en vivo, rondas del día y bandeja de anomalías |
+| Vista de la línea | `/linea` (inicio) | Los 204 km de un vistazo: estaciones, stock, equipos y órdenes de trabajo |
+| Sala de control | `/sala-de-control` | Existencias, flujos y bombas de la línea, con captura de datos del turno |
+| Mantenimiento | `/mantenimiento` | Planes preventivos, calendario y órdenes de trabajo de los equipos |
+| Protección catódica | `/proteccion-catodica` | Potenciales a lo largo del ducto y puntos de atención para las rondas |
+| Reportes | `/reportes` | Asignación por cargador, presupuesto, diferencias y detenciones |
+| Torre de control | `/torre-de-control` | Mapa del corredor en vivo, rondas del día y bandeja de anomalías |
 | Ejecuciones | `/ejecuciones` | Cada ronda con su veredicto, recorrido, perfil de elevación y evidencia |
 | Integridad | `/integridad` | Índice de integridad del contratista, banderas y casos para investigar |
 | Solicitudes | `/solicitudes` | Hallazgos convertidos en solicitudes de trabajo |
 | Terreno | `/terreno` | La app del patrullero, simulada en el navegador, con cola sin conexión |
 | Formularios | `/formularios` | Constructor de checklists |
 | Puntos y rutas | `/admin` | Puntos de control y rutas sobre el mapa |
+| Glosario | `/glosario` | Los términos del ducto y del patrullaje, en lenguaje simple |
 
-### Recorrido sugerido
+### Recorrido guiado
 
-1. En la **Torre de control**, abrir la anomalía «Velocidad imposible».
-2. En `/ejecuciones/exe-0278`, ver la evidencia: 52 km en 12 minutos por camino
-   de montaña, marcada en el mapa y en el perfil de elevación.
-3. En `/integridad` → «Casos para investigar», abrir la fotografía
-   reutilizada (`exe-0282`) y compararla lado a lado con la original.
-4. En `/ejecuciones/exe-0293`, convertir el hallazgo crítico en una solicitud
-   de trabajo y verla en `/solicitudes`.
+La demo abre con un recorrido guiado de 7 pasos (se reabre con el botón «?»
+de la cabecera). Sigue un hallazgo desde el campo hasta una orden de trabajo:
+
+1. **Vista de la línea** (`/linea`): el ducto completo.
+2. En la **Torre de control**, la anomalía «Velocidad imposible», marcada con
+   «Empieza aquí».
+3. En `/ejecuciones/exe-0278`, la evidencia: 52 km en 12 minutos por camino de
+   montaña, marcada en el mapa y en el perfil de elevación.
+4. En `/integridad` → «Casos para investigar», la fotografía reutilizada
+   (`exe-0282`) lado a lado con la original.
+5. En `/ejecuciones/exe-0293`, el hallazgo crítico pasa a solicitud de trabajo.
+6. En `/solicitudes`, «Crear OT» lleva la solicitud a Mantenimiento.
+7. En `/mantenimiento?tab=ordenes`, la orden muestra su origen en terreno.
 
 Los identificadores son estables: el dataset sale de una semilla determinista.
 
