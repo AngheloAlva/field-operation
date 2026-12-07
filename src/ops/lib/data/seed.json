@@ -284,7 +284,7 @@
     {
       "id": "EQP-0023",
       "tag": "MOV-PASOALTO-01",
-      "name": "Motor Eléctrico Estación Cabecera Paso Alto",
+      "name": "Válvula de Bloqueo Paso Alto",
       "type": "VALVE",
       "criticality": "MEDIUM",
       "isOperational": true,
@@ -294,7 +294,7 @@
     {
       "id": "EQP-0024",
       "tag": "MOV-PASOALTO-02",
-      "name": "Bomba Principal Estación Cabecera Paso Alto",
+      "name": "Válvula de Control Paso Alto",
       "type": "VALVE",
       "criticality": "LOW",
       "isOperational": true,
@@ -304,7 +304,7 @@
     {
       "id": "EQP-0025",
       "tag": "AG-PASOALTO-03",
-      "name": "Válvula de Control Estación Cabecera Paso Alto",
+      "name": "Agitador de Tanque Paso Alto",
       "type": "AGITATOR",
       "criticality": "MEDIUM",
       "isOperational": true,
@@ -314,7 +314,7 @@
     {
       "id": "EQP-0026",
       "tag": "AG-PASOALTO-04",
-      "name": "Válvula de Bloqueo Estación Cabecera Paso Alto",
+      "name": "Agitador de Tanque Paso Alto",
       "type": "AGITATOR",
       "criticality": "MEDIUM",
       "isOperational": true,
@@ -324,7 +324,7 @@
     {
       "id": "EQP-0027",
       "tag": "MOV-PASOALTO-05",
-      "name": "Actuador Neumático Estación Cabecera Paso Alto",
+      "name": "Válvula Motorizada Paso Alto",
       "type": "VALVE",
       "criticality": "MEDIUM",
       "isOperational": true,
@@ -334,7 +334,7 @@
     {
       "id": "EQP-0028",
       "tag": "MOV-PASOALTO-06",
-      "name": "Bomba Principal Estación Cabecera Paso Alto",
+      "name": "Válvula de Control Paso Alto",
       "type": "VALVE",
       "criticality": "MEDIUM",
       "isOperational": true,
@@ -344,7 +344,7 @@
     {
       "id": "EQP-0029",
       "tag": "J-PASOALTO-07",
-      "name": "Compresor Estación Cabecera Paso Alto",
+      "name": "Bomba Booster Paso Alto",
       "type": "PUMP",
       "criticality": "HIGH",
       "isOperational": true,
@@ -354,7 +354,7 @@
     {
       "id": "EQP-0030",
       "tag": "J-PASOALTO-08",
-      "name": "Bomba Principal Estación Cabecera Paso Alto",
+      "name": "Bomba Principal Paso Alto",
       "type": "PUMP",
       "criticality": "CRITICAL",
       "isOperational": true,
@@ -364,7 +364,7 @@
     {
       "id": "EQP-0031",
       "tag": "AG-PASOALTO-09",
-      "name": "Actuador Neumático Estación Cabecera Paso Alto",
+      "name": "Agitador Lateral Paso Alto",
       "type": "AGITATOR",
       "criticality": "MEDIUM",
       "isOperational": true,
@@ -374,7 +374,7 @@
     {
       "id": "EQP-0032",
       "tag": "MOT-PORTEZUELO-01",
-      "name": "Sensor de Presión Estación de Bombeo Portezuelo",
+      "name": "Motor de Bomba Portezuelo",
       "type": "MOTOR",
       "criticality": "HIGH",
       "isOperational": true,
@@ -384,7 +384,7 @@
     {
       "id": "EQP-0033",
       "tag": "MOT-PORTEZUELO-02",
-      "name": "Válvula de Control Estación de Bombeo Portezuelo",
+      "name": "Motor Eléctrico Portezuelo",
       "type": "MOTOR",
       "criticality": "MEDIUM",
       "isOperational": true,
@@ -394,7 +394,7 @@
     {
       "id": "EQP-0034",
       "tag": "J-PORTEZUELO-03",
-      "name": "Medidor de Flujo Estación de Bombeo Portezuelo",
+      "name": "Bomba Booster Portezuelo",
       "type": "PUMP",
       "criticality": "LOW",
       "isOperational": true,
@@ -404,7 +404,7 @@
     {
       "id": "EQP-0035",
       "tag": "J-PORTEZUELO-04",
-      "name": "Agitador de Tanque Estación de Bombeo Portezuelo",
+      "name": "Bomba Principal Portezuelo",
       "type": "PUMP",
       "criticality": "MEDIUM",
       "isOperational": true,
@@ -414,7 +414,7 @@
     {
       "id": "EQP-0036",
       "tag": "REC-PORTEZUELO-05",
-      "name": "Bomba de Reserva Estación de Bombeo Portezuelo",
+      "name": "Rectificador Catódico Portezuelo",
       "type": "RECTIFIER",
       "criticality": "MEDIUM",
       "isOperational": true,
@@ -424,7 +424,7 @@
     {
       "id": "EQP-0037",
       "tag": "MOT-PORTEZUELO-06",
-      "name": "Medidor de Flujo Estación de Bombeo Portezuelo",
+      "name": "Motor de Bomba Portezuelo",
       "type": "MOTOR",
       "criticality": "HIGH",
       "isOperational": true,
@@ -434,7 +434,7 @@
     {
       "id": "EQP-0038",
       "tag": "MOV-PORTEZUELO-07",
-      "name": "Agitador de Tanque Estación de Bombeo Portezuelo",
+      "name": "Válvula de Control Portezuelo",
       "type": "VALVE",
       "criticality": "MEDIUM",
       "isOperational": true,
@@ -444,7 +444,7 @@
     {
       "id": "EQP-0039",
       "tag": "MOV-PORTEZUELO-08",
-      "name": "Rectificador Catódico Estación de Bombeo Portezuelo",
+      "name": "Válvula de Bloqueo Portezuelo",
       "type": "VALVE",
       "criticality": "LOW",
       "isOperational": true,
@@ -454,7 +454,7 @@
     {
       "id": "EQP-0040",
       "tag": "J-PORTEZUELO-09",
-      "name": "Sensor de Presión Estación de Bombeo Portezuelo",
+      "name": "Bomba Booster Portezuelo",
       "type": "PUMP",
       "criticality": "CRITICAL",
       "isOperational": true,
@@ -464,7 +464,7 @@
     {
       "id": "EQP-0041",
       "tag": "REC-PORTEZUELO-10",
-      "name": "Agitador de Tanque Estación de Bombeo Portezuelo",
+      "name": "Rectificador Catódico Portezuelo",
       "type": "RECTIFIER",
       "criticality": "LOW",
       "isOperational": true,
@@ -474,7 +474,7 @@
     {
       "id": "EQP-0042",
       "tag": "MOV-VEGACENTRAL-01",
-      "name": "Medidor de Flujo Estación de Bombeo Vega Central",
+      "name": "Válvula Motorizada Vega Central",
       "type": "VALVE",
       "criticality": "MEDIUM",
       "isOperational": true,
@@ -484,7 +484,7 @@
     {
       "id": "EQP-0043",
       "tag": "MOT-VEGACENTRAL-02",
-      "name": "Transformador Estación de Bombeo Vega Central",
+      "name": "Motor de Bomba Vega Central",
       "type": "MOTOR",
       "criticality": "MEDIUM",
       "isOperational": true,
@@ -494,7 +494,7 @@
     {
       "id": "EQP-0044",
       "tag": "J-VEGACENTRAL-03",
-      "name": "Bomba de Reserva Estación de Bombeo Vega Central",
+      "name": "Bomba Principal Vega Central",
       "type": "PUMP",
       "criticality": "HIGH",
       "isOperational": true,
@@ -504,7 +504,7 @@
     {
       "id": "EQP-0045",
       "tag": "J-VEGACENTRAL-04",
-      "name": "Medidor de Flujo Estación de Bombeo Vega Central",
+      "name": "Bomba Booster Vega Central",
       "type": "PUMP",
       "criticality": "CRITICAL",
       "isOperational": true,
@@ -514,7 +514,7 @@
     {
       "id": "EQP-0046",
       "tag": "REC-VEGACENTRAL-05",
-      "name": "Motor Eléctrico Estación de Bombeo Vega Central",
+      "name": "Rectificador Catódico Vega Central",
       "type": "RECTIFIER",
       "criticality": "CRITICAL",
       "isOperational": true,
@@ -524,7 +524,7 @@
     {
       "id": "EQP-0047",
       "tag": "MOT-VEGACENTRAL-06",
-      "name": "Agitador de Tanque Estación de Bombeo Vega Central",
+      "name": "Motor Eléctrico Vega Central",
       "type": "MOTOR",
       "criticality": "HIGH",
       "isOperational": true,
@@ -534,7 +534,7 @@
     {
       "id": "EQP-0048",
       "tag": "MOV-RIOCLARO-01",
-      "name": "Actuador Neumático Estación de Bombeo Río Claro",
+      "name": "Válvula Motorizada Río Claro",
       "type": "VALVE",
       "criticality": "CRITICAL",
       "isOperational": true,
@@ -544,7 +544,7 @@
     {
       "id": "EQP-0049",
       "tag": "MOV-RIOCLARO-02",
-      "name": "Compresor Estación de Bombeo Río Claro",
+      "name": "Válvula Motorizada Río Claro",
       "type": "VALVE",
       "criticality": "MEDIUM",
       "isOperational": true,
@@ -554,7 +554,7 @@
     {
       "id": "EQP-0050",
       "tag": "MOT-RIOCLARO-03",
-      "name": "Sensor de Presión Estación de Bombeo Río Claro",
+      "name": "Motor de Bomba Río Claro",
       "type": "MOTOR",
       "criticality": "LOW",
       "isOperational": true,
@@ -564,7 +564,7 @@
     {
       "id": "EQP-0051",
       "tag": "MOV-RIOCLARO-04",
-      "name": "Sensor de Presión Estación de Bombeo Río Claro",
+      "name": "Válvula Motorizada Río Claro",
       "type": "VALVE",
       "criticality": "HIGH",
       "isOperational": true,
@@ -574,7 +574,7 @@
     {
       "id": "EQP-0052",
       "tag": "MOT-RIOCLARO-05",
-      "name": "Bomba Principal Estación de Bombeo Río Claro",
+      "name": "Motor Eléctrico Río Claro",
       "type": "MOTOR",
       "criticality": "HIGH",
       "isOperational": true,
@@ -584,7 +584,7 @@
     {
       "id": "EQP-0053",
       "tag": "MOT-RIOCLARO-06",
-      "name": "Bomba de Reserva Estación de Bombeo Río Claro",
+      "name": "Motor Eléctrico Río Claro",
       "type": "MOTOR",
       "criticality": "CRITICAL",
       "isOperational": true,
@@ -594,7 +594,7 @@
     {
       "id": "EQP-0054",
       "tag": "REC-RIOCLARO-07",
-      "name": "Válvula de Bloqueo Estación de Bombeo Río Claro",
+      "name": "Rectificador Catódico Río Claro",
       "type": "RECTIFIER",
       "criticality": "HIGH",
       "isOperational": true,
@@ -604,7 +604,7 @@
     {
       "id": "EQP-0055",
       "tag": "REC-RIOCLARO-08",
-      "name": "Motor Eléctrico Estación de Bombeo Río Claro",
+      "name": "Rectificador Catódico Río Claro",
       "type": "RECTIFIER",
       "criticality": "HIGH",
       "isOperational": true,
@@ -614,7 +614,7 @@
     {
       "id": "EQP-0056",
       "tag": "J-TERMCOSTA-01",
-      "name": "Transformador Terminal Costa",
+      "name": "Bomba de Reserva Terminal Costa",
       "type": "PUMP",
       "criticality": "LOW",
       "isOperational": false,
@@ -624,7 +624,7 @@
     {
       "id": "EQP-0057",
       "tag": "TRF-TERMCOSTA-02",
-      "name": "Agitador de Tanque Terminal Costa",
+      "name": "Transformador Terminal Costa",
       "type": "TRANSFORMER",
       "criticality": "HIGH",
       "isOperational": true,
@@ -634,7 +634,7 @@
     {
       "id": "EQP-0058",
       "tag": "TRF-TERMCOSTA-03",
-      "name": "Transformador Terminal Costa",
+      "name": "Transformador de Servicios Terminal Costa",
       "type": "TRANSFORMER",
       "criticality": "LOW",
       "isOperational": true,
@@ -644,7 +644,7 @@
     {
       "id": "EQP-0059",
       "tag": "AG-TERMCOSTA-04",
-      "name": "Transformador Terminal Costa",
+      "name": "Agitador Lateral Terminal Costa",
       "type": "AGITATOR",
       "criticality": "HIGH",
       "isOperational": true,
@@ -654,7 +654,7 @@
     {
       "id": "EQP-0060",
       "tag": "AG-TERMCOSTA-05",
-      "name": "Rectificador Catódico Terminal Costa",
+      "name": "Agitador de Tanque Terminal Costa",
       "type": "AGITATOR",
       "criticality": "LOW",
       "isOperational": true,
@@ -664,7 +664,7 @@
     {
       "id": "EQP-0061",
       "tag": "TRF-TERMCOSTA-06",
-      "name": "Compresor Terminal Costa",
+      "name": "Transformador de Servicios Terminal Costa",
       "type": "TRANSFORMER",
       "criticality": "MEDIUM",
       "isOperational": false,
@@ -674,7 +674,7 @@
     {
       "id": "EQP-0062",
       "tag": "AG-TERMCOSTA-07",
-      "name": "Válvula de Bloqueo Terminal Costa",
+      "name": "Agitador de Tanque Terminal Costa",
       "type": "AGITATOR",
       "criticality": "HIGH",
       "isOperational": true,
@@ -684,7 +684,7 @@
     {
       "id": "EQP-0063",
       "tag": "TRF-TERMCOSTA-08",
-      "name": "Compresor Terminal Costa",
+      "name": "Transformador de Servicios Terminal Costa",
       "type": "TRANSFORMER",
       "criticality": "HIGH",
       "isOperational": true,
@@ -694,7 +694,7 @@
     {
       "id": "EQP-0064",
       "tag": "AG-TERMCOSTA-09",
-      "name": "Compresor Terminal Costa",
+      "name": "Agitador Lateral Terminal Costa",
       "type": "AGITATOR",
       "criticality": "MEDIUM",
       "isOperational": true,
@@ -704,7 +704,7 @@
     {
       "id": "EQP-0065",
       "tag": "TRF-TERMCOSTA-10",
-      "name": "Bomba Principal Terminal Costa",
+      "name": "Transformador Terminal Costa",
       "type": "TRANSFORMER",
       "criticality": "MEDIUM",
       "isOperational": true,
@@ -2800,7 +2800,7 @@
   "maintenancePlans": [
     {
       "id": "PLN-0273",
-      "name": "Plan Preventivo — Válvula de Control Estación Cabecera Paso Alto",
+      "name": "Plan Preventivo — Agitador de Tanque Paso Alto",
       "description": "Plan de mantenimiento preventivo para AG-PASOALTO-03",
       "isActive": true,
       "equipmentId": "EQP-0025",
@@ -2808,7 +2808,7 @@
         {
           "id": "TSK-0274",
           "planId": "PLN-0273",
-          "name": "Válvula de Control Estación Cabecera Paso Alto — Mantenimiento 1",
+          "name": "Agitador de Tanque Paso Alto — Mantenimiento 1",
           "type": "PREVENTIVE",
           "frequency": "BY_HOURS",
           "intervalHours": 1500,
@@ -2818,7 +2818,7 @@
         {
           "id": "TSK-0275",
           "planId": "PLN-0273",
-          "name": "Válvula de Control Estación Cabecera Paso Alto — Mantenimiento 2",
+          "name": "Agitador de Tanque Paso Alto — Mantenimiento 2",
           "type": "PREVENTIVE",
           "frequency": "MONTHLY",
           "nextDueDate": "2026-08-17"
@@ -2827,7 +2827,7 @@
     },
     {
       "id": "PLN-0276",
-      "name": "Plan Preventivo — Válvula de Bloqueo Estación Cabecera Paso Alto",
+      "name": "Plan Preventivo — Agitador de Tanque Paso Alto",
       "description": "Plan de mantenimiento preventivo para AG-PASOALTO-04",
       "isActive": true,
       "equipmentId": "EQP-0026",
@@ -2835,7 +2835,7 @@
         {
           "id": "TSK-0277",
           "planId": "PLN-0276",
-          "name": "Válvula de Bloqueo Estación Cabecera Paso Alto — Mantenimiento 1",
+          "name": "Agitador de Tanque Paso Alto — Mantenimiento 1",
           "type": "PREVENTIVE",
           "frequency": "QUARTERLY",
           "nextDueDate": "2026-10-23"
@@ -2843,7 +2843,7 @@
         {
           "id": "TSK-0278",
           "planId": "PLN-0276",
-          "name": "Válvula de Bloqueo Estación Cabecera Paso Alto — Mantenimiento 2",
+          "name": "Agitador de Tanque Paso Alto — Mantenimiento 2",
           "type": "PREVENTIVE",
           "frequency": "BY_HOURS",
           "intervalHours": 1500,
@@ -2854,7 +2854,7 @@
     },
     {
       "id": "PLN-0279",
-      "name": "Plan Preventivo — Compresor Estación Cabecera Paso Alto",
+      "name": "Plan Preventivo — Bomba Booster Paso Alto",
       "description": "Plan de mantenimiento preventivo para J-PASOALTO-07",
       "isActive": true,
       "equipmentId": "EQP-0029",
@@ -2862,16 +2862,16 @@
         {
           "id": "TSK-0280",
           "planId": "PLN-0279",
-          "name": "Compresor Estación Cabecera Paso Alto — Mantenimiento 1",
+          "name": "Bomba Booster Paso Alto — Mantenimiento 1",
           "type": "PREVENTIVE",
           "frequency": "ANNUAL",
-          "nextDueDate": "2027-04-12"
+          "nextDueDate": "2026-07-09"
         }
       ]
     },
     {
       "id": "PLN-0281",
-      "name": "Plan Preventivo — Actuador Neumático Estación Cabecera Paso Alto",
+      "name": "Plan Preventivo — Agitador Lateral Paso Alto",
       "description": "Plan de mantenimiento preventivo para AG-PASOALTO-09",
       "isActive": true,
       "equipmentId": "EQP-0031",
@@ -2879,7 +2879,7 @@
         {
           "id": "TSK-0282",
           "planId": "PLN-0281",
-          "name": "Actuador Neumático Estación Cabecera Paso Alto — Mantenimiento 1",
+          "name": "Agitador Lateral Paso Alto — Mantenimiento 1",
           "type": "PREVENTIVE",
           "frequency": "MONTHLY",
           "nextDueDate": "2026-08-25"
@@ -2888,7 +2888,7 @@
     },
     {
       "id": "PLN-0283",
-      "name": "Plan Preventivo — Sensor de Presión Estación de Bombeo Portezuelo",
+      "name": "Plan Preventivo — Motor de Bomba Portezuelo",
       "description": "Plan de mantenimiento preventivo para MOT-PORTEZUELO-01",
       "isActive": true,
       "equipmentId": "EQP-0032",
@@ -2896,15 +2896,15 @@
         {
           "id": "TSK-0284",
           "planId": "PLN-0283",
-          "name": "Sensor de Presión Estación de Bombeo Portezuelo — Mantenimiento 1",
+          "name": "Motor de Bomba Portezuelo — Mantenimiento 1",
           "type": "PREVENTIVE",
           "frequency": "BIANNUAL",
-          "nextDueDate": "2026-10-18"
+          "nextDueDate": "2026-07-10"
         },
         {
           "id": "TSK-0285",
           "planId": "PLN-0283",
-          "name": "Sensor de Presión Estación de Bombeo Portezuelo — Mantenimiento 2",
+          "name": "Motor de Bomba Portezuelo — Mantenimiento 2",
           "type": "PREVENTIVE",
           "frequency": "BIANNUAL",
           "nextDueDate": "2027-01-20"
@@ -2913,7 +2913,7 @@
     },
     {
       "id": "PLN-0286",
-      "name": "Plan Preventivo — Válvula de Control Estación de Bombeo Portezuelo",
+      "name": "Plan Preventivo — Motor Eléctrico Portezuelo",
       "description": "Plan de mantenimiento preventivo para MOT-PORTEZUELO-02",
       "isActive": true,
       "equipmentId": "EQP-0033",
@@ -2921,7 +2921,7 @@
         {
           "id": "TSK-0287",
           "planId": "PLN-0286",
-          "name": "Válvula de Control Estación de Bombeo Portezuelo — Mantenimiento 1",
+          "name": "Motor Eléctrico Portezuelo — Mantenimiento 1",
           "type": "PREVENTIVE",
           "frequency": "BIANNUAL",
           "nextDueDate": "2027-01-11"
@@ -2929,7 +2929,7 @@
         {
           "id": "TSK-0288",
           "planId": "PLN-0286",
-          "name": "Válvula de Control Estación de Bombeo Portezuelo — Mantenimiento 2",
+          "name": "Motor Eléctrico Portezuelo — Mantenimiento 2",
           "type": "PREVENTIVE",
           "frequency": "BIANNUAL",
           "nextDueDate": "2027-01-28"
@@ -2937,7 +2937,7 @@
         {
           "id": "TSK-0289",
           "planId": "PLN-0286",
-          "name": "Válvula de Control Estación de Bombeo Portezuelo — Mantenimiento 3",
+          "name": "Motor Eléctrico Portezuelo — Mantenimiento 3",
           "type": "PREVENTIVE",
           "frequency": "ANNUAL",
           "nextDueDate": "2027-07-28"
@@ -2946,7 +2946,7 @@
     },
     {
       "id": "PLN-0290",
-      "name": "Plan Preventivo — Medidor de Flujo Estación de Bombeo Portezuelo",
+      "name": "Plan Preventivo — Bomba Booster Portezuelo",
       "description": "Plan de mantenimiento preventivo para J-PORTEZUELO-03",
       "isActive": true,
       "equipmentId": "EQP-0034",
@@ -2954,7 +2954,7 @@
         {
           "id": "TSK-0291",
           "planId": "PLN-0290",
-          "name": "Medidor de Flujo Estación de Bombeo Portezuelo — Mantenimiento 1",
+          "name": "Bomba Booster Portezuelo — Mantenimiento 1",
           "type": "PREVENTIVE",
           "frequency": "QUARTERLY",
           "nextDueDate": "2026-10-30"
@@ -2962,7 +2962,7 @@
         {
           "id": "TSK-0292",
           "planId": "PLN-0290",
-          "name": "Medidor de Flujo Estación de Bombeo Portezuelo — Mantenimiento 2",
+          "name": "Bomba Booster Portezuelo — Mantenimiento 2",
           "type": "PREVENTIVE",
           "frequency": "QUARTERLY",
           "nextDueDate": "2026-10-17"
@@ -2971,7 +2971,7 @@
     },
     {
       "id": "PLN-0293",
-      "name": "Plan Preventivo — Agitador de Tanque Estación de Bombeo Portezuelo",
+      "name": "Plan Preventivo — Bomba Principal Portezuelo",
       "description": "Plan de mantenimiento preventivo para J-PORTEZUELO-04",
       "isActive": true,
       "equipmentId": "EQP-0035",
@@ -2979,7 +2979,7 @@
         {
           "id": "TSK-0294",
           "planId": "PLN-0293",
-          "name": "Agitador de Tanque Estación de Bombeo Portezuelo — Mantenimiento 1",
+          "name": "Bomba Principal Portezuelo — Mantenimiento 1",
           "type": "PREVENTIVE",
           "frequency": "BY_HOURS",
           "intervalHours": 2000,
@@ -2990,7 +2990,7 @@
     },
     {
       "id": "PLN-0295",
-      "name": "Plan Preventivo — Medidor de Flujo Estación de Bombeo Portezuelo",
+      "name": "Plan Preventivo — Motor de Bomba Portezuelo",
       "description": "Plan de mantenimiento preventivo para MOT-PORTEZUELO-06",
       "isActive": true,
       "equipmentId": "EQP-0037",
@@ -2998,7 +2998,7 @@
         {
           "id": "TSK-0296",
           "planId": "PLN-0295",
-          "name": "Medidor de Flujo Estación de Bombeo Portezuelo — Mantenimiento 1",
+          "name": "Motor de Bomba Portezuelo — Mantenimiento 1",
           "type": "PREVENTIVE",
           "frequency": "MONTHLY",
           "nextDueDate": "2026-08-24"
@@ -3006,7 +3006,7 @@
         {
           "id": "TSK-0297",
           "planId": "PLN-0295",
-          "name": "Medidor de Flujo Estación de Bombeo Portezuelo — Mantenimiento 2",
+          "name": "Motor de Bomba Portezuelo — Mantenimiento 2",
           "type": "PREVENTIVE",
           "frequency": "BY_HOURS",
           "intervalHours": 1500,
@@ -3017,7 +3017,7 @@
     },
     {
       "id": "PLN-0298",
-      "name": "Plan Preventivo — Sensor de Presión Estación de Bombeo Portezuelo",
+      "name": "Plan Preventivo — Bomba Booster Portezuelo",
       "description": "Plan de mantenimiento preventivo para J-PORTEZUELO-09",
       "isActive": true,
       "equipmentId": "EQP-0040",
@@ -3025,7 +3025,7 @@
         {
           "id": "TSK-0299",
           "planId": "PLN-0298",
-          "name": "Sensor de Presión Estación de Bombeo Portezuelo — Mantenimiento 1",
+          "name": "Bomba Booster Portezuelo — Mantenimiento 1",
           "type": "PREVENTIVE",
           "frequency": "BY_HOURS",
           "intervalHours": 2000,
@@ -3035,7 +3035,7 @@
         {
           "id": "TSK-0300",
           "planId": "PLN-0298",
-          "name": "Sensor de Presión Estación de Bombeo Portezuelo — Mantenimiento 2",
+          "name": "Bomba Booster Portezuelo — Mantenimiento 2",
           "type": "PREVENTIVE",
           "frequency": "BY_HOURS",
           "intervalHours": 2000,
@@ -3046,7 +3046,7 @@
     },
     {
       "id": "PLN-0301",
-      "name": "Plan Preventivo — Transformador Estación de Bombeo Vega Central",
+      "name": "Plan Preventivo — Motor de Bomba Vega Central",
       "description": "Plan de mantenimiento preventivo para MOT-VEGACENTRAL-02",
       "isActive": true,
       "equipmentId": "EQP-0043",
@@ -3054,7 +3054,7 @@
         {
           "id": "TSK-0302",
           "planId": "PLN-0301",
-          "name": "Transformador Estación de Bombeo Vega Central — Mantenimiento 1",
+          "name": "Motor de Bomba Vega Central — Mantenimiento 1",
           "type": "PREVENTIVE",
           "frequency": "BY_HOURS",
           "intervalHours": 1500,
@@ -3065,7 +3065,7 @@
     },
     {
       "id": "PLN-0303",
-      "name": "Plan Preventivo — Bomba de Reserva Estación de Bombeo Vega Central",
+      "name": "Plan Preventivo — Bomba Principal Vega Central",
       "description": "Plan de mantenimiento preventivo para J-VEGACENTRAL-03",
       "isActive": true,
       "equipmentId": "EQP-0044",
@@ -3073,7 +3073,7 @@
         {
           "id": "TSK-0304",
           "planId": "PLN-0303",
-          "name": "Bomba de Reserva Estación de Bombeo Vega Central — Mantenimiento 1",
+          "name": "Bomba Principal Vega Central — Mantenimiento 1",
           "type": "PREVENTIVE",
           "frequency": "BY_HOURS",
           "intervalHours": 2000,
@@ -3083,7 +3083,7 @@
         {
           "id": "TSK-0305",
           "planId": "PLN-0303",
-          "name": "Bomba de Reserva Estación de Bombeo Vega Central — Mantenimiento 2",
+          "name": "Bomba Principal Vega Central — Mantenimiento 2",
           "type": "PREVENTIVE",
           "frequency": "BY_HOURS",
           "intervalHours": 2000,
@@ -3093,7 +3093,7 @@
         {
           "id": "TSK-0306",
           "planId": "PLN-0303",
-          "name": "Bomba de Reserva Estación de Bombeo Vega Central — Mantenimiento 3",
+          "name": "Bomba Principal Vega Central — Mantenimiento 3",
           "type": "PREVENTIVE",
           "frequency": "BY_HOURS",
           "intervalHours": 2000,
@@ -3104,7 +3104,7 @@
     },
     {
       "id": "PLN-0307",
-      "name": "Plan Preventivo — Medidor de Flujo Estación de Bombeo Vega Central",
+      "name": "Plan Preventivo — Bomba Booster Vega Central",
       "description": "Plan de mantenimiento preventivo para J-VEGACENTRAL-04",
       "isActive": true,
       "equipmentId": "EQP-0045",
@@ -3112,7 +3112,7 @@
         {
           "id": "TSK-0308",
           "planId": "PLN-0307",
-          "name": "Medidor de Flujo Estación de Bombeo Vega Central — Mantenimiento 1",
+          "name": "Bomba Booster Vega Central — Mantenimiento 1",
           "type": "PREVENTIVE",
           "frequency": "BY_HOURS",
           "intervalHours": 2000,
@@ -3123,7 +3123,7 @@
     },
     {
       "id": "PLN-0309",
-      "name": "Plan Preventivo — Agitador de Tanque Estación de Bombeo Vega Central",
+      "name": "Plan Preventivo — Motor Eléctrico Vega Central",
       "description": "Plan de mantenimiento preventivo para MOT-VEGACENTRAL-06",
       "isActive": true,
       "equipmentId": "EQP-0047",
@@ -3131,7 +3131,7 @@
         {
           "id": "TSK-0310",
           "planId": "PLN-0309",
-          "name": "Agitador de Tanque Estación de Bombeo Vega Central — Mantenimiento 1",
+          "name": "Motor Eléctrico Vega Central — Mantenimiento 1",
           "type": "PREVENTIVE",
           "frequency": "BY_HOURS",
           "intervalHours": 1500,
@@ -3142,7 +3142,7 @@
     },
     {
       "id": "PLN-0311",
-      "name": "Plan Preventivo — Sensor de Presión Estación de Bombeo Río Claro",
+      "name": "Plan Preventivo — Motor de Bomba Río Claro",
       "description": "Plan de mantenimiento preventivo para MOT-RIOCLARO-03",
       "isActive": true,
       "equipmentId": "EQP-0050",
@@ -3150,16 +3150,16 @@
         {
           "id": "TSK-0312",
           "planId": "PLN-0311",
-          "name": "Sensor de Presión Estación de Bombeo Río Claro — Mantenimiento 1",
+          "name": "Motor de Bomba Río Claro — Mantenimiento 1",
           "type": "PREVENTIVE",
           "frequency": "ANNUAL",
-          "nextDueDate": "2027-06-26"
+          "nextDueDate": "2026-08-01"
         }
       ]
     },
     {
       "id": "PLN-0313",
-      "name": "Plan Preventivo — Bomba de Reserva Estación de Bombeo Río Claro",
+      "name": "Plan Preventivo — Motor Eléctrico Río Claro",
       "description": "Plan de mantenimiento preventivo para MOT-RIOCLARO-06",
       "isActive": true,
       "equipmentId": "EQP-0053",
@@ -3167,7 +3167,7 @@
         {
           "id": "TSK-0314",
           "planId": "PLN-0313",
-          "name": "Bomba de Reserva Estación de Bombeo Río Claro — Mantenimiento 1",
+          "name": "Motor Eléctrico Río Claro — Mantenimiento 1",
           "type": "PREVENTIVE",
           "frequency": "BY_HOURS",
           "intervalHours": 1500,
@@ -3178,7 +3178,7 @@
     },
     {
       "id": "PLN-0315",
-      "name": "Plan Preventivo — Transformador Terminal Costa",
+      "name": "Plan Preventivo — Agitador Lateral Terminal Costa",
       "description": "Plan de mantenimiento preventivo para AG-TERMCOSTA-04",
       "isActive": true,
       "equipmentId": "EQP-0059",
@@ -3186,7 +3186,7 @@
         {
           "id": "TSK-0316",
           "planId": "PLN-0315",
-          "name": "Transformador Terminal Costa — Mantenimiento 1",
+          "name": "Agitador Lateral Terminal Costa — Mantenimiento 1",
           "type": "PREVENTIVE",
           "frequency": "ANNUAL",
           "nextDueDate": "2027-07-16"
@@ -3195,7 +3195,7 @@
     },
     {
       "id": "PLN-0317",
-      "name": "Plan Preventivo — Rectificador Catódico Terminal Costa",
+      "name": "Plan Preventivo — Agitador de Tanque Terminal Costa",
       "description": "Plan de mantenimiento preventivo para AG-TERMCOSTA-05",
       "isActive": true,
       "equipmentId": "EQP-0060",
@@ -3203,15 +3203,15 @@
         {
           "id": "TSK-0318",
           "planId": "PLN-0317",
-          "name": "Rectificador Catódico Terminal Costa — Mantenimiento 1",
+          "name": "Agitador de Tanque Terminal Costa — Mantenimiento 1",
           "type": "PREVENTIVE",
           "frequency": "QUARTERLY",
-          "nextDueDate": "2026-09-19"
+          "nextDueDate": "2026-08-07"
         },
         {
           "id": "TSK-0319",
           "planId": "PLN-0317",
-          "name": "Rectificador Catódico Terminal Costa — Mantenimiento 2",
+          "name": "Agitador de Tanque Terminal Costa — Mantenimiento 2",
           "type": "PREVENTIVE",
           "frequency": "BY_HOURS",
           "intervalHours": 1500,
@@ -3221,7 +3221,7 @@
         {
           "id": "TSK-0320",
           "planId": "PLN-0317",
-          "name": "Rectificador Catódico Terminal Costa — Mantenimiento 3",
+          "name": "Agitador de Tanque Terminal Costa — Mantenimiento 3",
           "type": "PREVENTIVE",
           "frequency": "ANNUAL",
           "nextDueDate": "2027-07-20"
@@ -3230,7 +3230,7 @@
     },
     {
       "id": "PLN-0321",
-      "name": "Plan Preventivo — Compresor Terminal Costa",
+      "name": "Plan Preventivo — Agitador Lateral Terminal Costa",
       "description": "Plan de mantenimiento preventivo para AG-TERMCOSTA-09",
       "isActive": true,
       "equipmentId": "EQP-0064",
@@ -3238,7 +3238,7 @@
         {
           "id": "TSK-0322",
           "planId": "PLN-0321",
-          "name": "Compresor Terminal Costa — Mantenimiento 1",
+          "name": "Agitador Lateral Terminal Costa — Mantenimiento 1",
           "type": "PREVENTIVE",
           "frequency": "ANNUAL",
           "nextDueDate": "2027-07-22"
@@ -3246,7 +3246,7 @@
         {
           "id": "TSK-0323",
           "planId": "PLN-0321",
-          "name": "Compresor Terminal Costa — Mantenimiento 2",
+          "name": "Agitador Lateral Terminal Costa — Mantenimiento 2",
           "type": "PREVENTIVE",
           "frequency": "ANNUAL",
           "nextDueDate": "2027-07-18"
@@ -3266,7 +3266,7 @@
           "name": "Bomba de despacho Terminal Costa — Mantenimiento 1",
           "type": "PREVENTIVE",
           "frequency": "QUARTERLY",
-          "nextDueDate": "2026-09-21"
+          "nextDueDate": "2026-07-29"
         }
       ]
     }
@@ -3279,7 +3279,7 @@
       "status": "IN_PROGRESS",
       "priority": "URGENT",
       "progress": 48,
-      "description": "Mantenimiento preventivo — Válvula de Control Estación Cabecera Paso Alto — Mantenimiento 1",
+      "description": "Mantenimiento preventivo — Agitador de Tanque Paso Alto — Mantenimiento 1",
       "equipmentId": "EQP-0025",
       "stationId": "STA-0006",
       "taskId": "TSK-0274",
@@ -3294,7 +3294,7 @@
       "status": "ON_HOLD",
       "priority": "MEDIUM",
       "progress": 3,
-      "description": "Mantenimiento preventivo — Válvula de Bloqueo Estación Cabecera Paso Alto — Mantenimiento 1",
+      "description": "Mantenimiento preventivo — Agitador de Tanque Paso Alto — Mantenimiento 1",
       "equipmentId": "EQP-0026",
       "stationId": "STA-0006",
       "taskId": "TSK-0277",
@@ -3309,7 +3309,7 @@
       "status": "COMPLETED",
       "priority": "URGENT",
       "progress": 100,
-      "description": "Mantenimiento preventivo — Sensor de Presión Estación de Bombeo Portezuelo — Mantenimiento 2",
+      "description": "Mantenimiento preventivo — Motor de Bomba Portezuelo — Mantenimiento 2",
       "equipmentId": "EQP-0032",
       "stationId": "STA-0007",
       "taskId": "TSK-0285",
@@ -3325,7 +3325,7 @@
       "status": "COMPLETED",
       "priority": "MEDIUM",
       "progress": 100,
-      "description": "Mantenimiento preventivo — Agitador de Tanque Estación de Bombeo Portezuelo — Mantenimiento 1",
+      "description": "Mantenimiento preventivo — Bomba Principal Portezuelo — Mantenimiento 1",
       "equipmentId": "EQP-0035",
       "stationId": "STA-0007",
       "taskId": "TSK-0294",
@@ -3341,7 +3341,7 @@
       "status": "PLANNED",
       "priority": "URGENT",
       "progress": 0,
-      "description": "Mantenimiento preventivo — Sensor de Presión Estación de Bombeo Portezuelo — Mantenimiento 1",
+      "description": "Mantenimiento preventivo — Bomba Booster Portezuelo — Mantenimiento 1",
       "equipmentId": "EQP-0040",
       "stationId": "STA-0007",
       "taskId": "TSK-0299",
@@ -3355,7 +3355,7 @@
       "status": "COMPLETED",
       "priority": "MEDIUM",
       "progress": 100,
-      "description": "Mantenimiento preventivo — Sensor de Presión Estación de Bombeo Portezuelo — Mantenimiento 2",
+      "description": "Mantenimiento preventivo — Bomba Booster Portezuelo — Mantenimiento 2",
       "equipmentId": "EQP-0040",
       "stationId": "STA-0007",
       "taskId": "TSK-0300",
@@ -3371,7 +3371,7 @@
       "status": "IN_PROGRESS",
       "priority": "MEDIUM",
       "progress": 55,
-      "description": "Mantenimiento preventivo — Bomba de Reserva Estación de Bombeo Vega Central — Mantenimiento 2",
+      "description": "Mantenimiento preventivo — Bomba Principal Vega Central — Mantenimiento 2",
       "equipmentId": "EQP-0044",
       "stationId": "STA-0008",
       "taskId": "TSK-0305",
@@ -3386,7 +3386,7 @@
       "status": "IN_PROGRESS",
       "priority": "URGENT",
       "progress": 20,
-      "description": "Mantenimiento preventivo — Bomba de Reserva Estación de Bombeo Vega Central — Mantenimiento 3",
+      "description": "Mantenimiento preventivo — Bomba Principal Vega Central — Mantenimiento 3",
       "equipmentId": "EQP-0044",
       "stationId": "STA-0008",
       "taskId": "TSK-0306",
@@ -3401,7 +3401,7 @@
       "status": "IN_PROGRESS",
       "priority": "MEDIUM",
       "progress": 39,
-      "description": "Mantenimiento preventivo — Medidor de Flujo Estación de Bombeo Vega Central — Mantenimiento 1",
+      "description": "Mantenimiento preventivo — Bomba Booster Vega Central — Mantenimiento 1",
       "equipmentId": "EQP-0045",
       "stationId": "STA-0008",
       "taskId": "TSK-0308",
@@ -3416,7 +3416,7 @@
       "status": "IN_PROGRESS",
       "priority": "LOW",
       "progress": 48,
-      "description": "Mantenimiento preventivo — Agitador de Tanque Estación de Bombeo Vega Central — Mantenimiento 1",
+      "description": "Mantenimiento preventivo — Motor Eléctrico Vega Central — Mantenimiento 1",
       "equipmentId": "EQP-0047",
       "stationId": "STA-0008",
       "taskId": "TSK-0310",
@@ -3431,7 +3431,7 @@
       "status": "ON_HOLD",
       "priority": "MEDIUM",
       "progress": 18,
-      "description": "Mantenimiento preventivo — Sensor de Presión Estación de Bombeo Río Claro — Mantenimiento 1",
+      "description": "Mantenimiento preventivo — Motor de Bomba Río Claro — Mantenimiento 1",
       "equipmentId": "EQP-0050",
       "stationId": "STA-0009",
       "taskId": "TSK-0312",
@@ -3446,7 +3446,7 @@
       "status": "ON_HOLD",
       "priority": "URGENT",
       "progress": 36,
-      "description": "Mantenimiento preventivo — Bomba de Reserva Estación de Bombeo Río Claro — Mantenimiento 1",
+      "description": "Mantenimiento preventivo — Motor Eléctrico Río Claro — Mantenimiento 1",
       "equipmentId": "EQP-0053",
       "stationId": "STA-0009",
       "taskId": "TSK-0314",
@@ -3461,7 +3461,7 @@
       "status": "PLANNED",
       "priority": "LOW",
       "progress": 0,
-      "description": "Mantenimiento preventivo — Transformador Terminal Costa — Mantenimiento 1",
+      "description": "Mantenimiento preventivo — Agitador Lateral Terminal Costa — Mantenimiento 1",
       "equipmentId": "EQP-0059",
       "stationId": "STA-0010",
       "taskId": "TSK-0316",
@@ -3475,7 +3475,7 @@
       "status": "PLANNED",
       "priority": "MEDIUM",
       "progress": 0,
-      "description": "Mantenimiento preventivo — Rectificador Catódico Terminal Costa — Mantenimiento 3",
+      "description": "Mantenimiento preventivo — Agitador de Tanque Terminal Costa — Mantenimiento 3",
       "equipmentId": "EQP-0060",
       "stationId": "STA-0010",
       "taskId": "TSK-0320",
@@ -3504,7 +3504,7 @@
       "status": "IN_PROGRESS",
       "priority": "URGENT",
       "progress": 59,
-      "description": "Reparación correctiva — Transformador Terminal Costa",
+      "description": "Reparación correctiva — Bomba de Reserva Terminal Costa",
       "equipmentId": "EQP-0056",
       "stationId": "STA-0010",
       "programDate": "2026-07-26",
@@ -3518,7 +3518,7 @@
       "status": "IN_PROGRESS",
       "priority": "URGENT",
       "progress": 70,
-      "description": "Reparación correctiva — Compresor Terminal Costa",
+      "description": "Reparación correctiva — Transformador de Servicios Terminal Costa",
       "equipmentId": "EQP-0061",
       "stationId": "STA-0010",
       "programDate": "2026-07-21",

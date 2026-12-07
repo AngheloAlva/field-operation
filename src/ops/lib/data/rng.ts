@@ -119,6 +119,21 @@ export const PRODUCT_NAMES = [
 	"Condensado Paso Alto",
 ] as const
 
+/**
+ * Equipment display names by type, so a tag, its type and its name agree
+ * (e.g. a VALVE is always some "Válvula …"). Each list is drawn with one
+ * pickOne, the same single draw the flat prefix pool used.
+ */
+export const EQUIPMENT_NAMES_BY_TYPE = {
+	PUMP: ["Bomba Principal", "Bomba de Reserva", "Bomba Booster"],
+	AGITATOR: ["Agitador de Tanque", "Agitador Lateral"],
+	VALVE: ["Válvula de Control", "Válvula de Bloqueo", "Válvula Motorizada"],
+	RECTIFIER: ["Rectificador Catódico"],
+	MOTOR: ["Motor Eléctrico", "Motor de Bomba"],
+	TRANSFORMER: ["Transformador", "Transformador de Servicios"],
+	OTHER: ["Medidor de Flujo", "Sensor de Presión", "Actuador Neumático", "Compresor"],
+} as const
+
 /** Equipment name prefixes by context (tag-prefixes for various equipment types). */
 export const EQUIPMENT_NAME_PREFIXES = [
 	"Bomba Principal",

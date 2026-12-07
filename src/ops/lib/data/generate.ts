@@ -77,7 +77,7 @@ import {
 	pickOne,
 	SHIPPER_NAMES,
 	PRODUCT_NAMES,
-	EQUIPMENT_NAME_PREFIXES,
+	EQUIPMENT_NAMES_BY_TYPE,
 } from "./rng"
 import type { Rng } from "./rng"
 
@@ -287,6 +287,11 @@ const ALL_CRITICALITIES: Criticality[] = [
 	Criticality.CRITICAL,
 ]
 
+/** Corridor place of a station ("Estación de Bombeo Portezuelo" → "Portezuelo"). */
+function stationPlaceName(station: Station): string {
+	return station.name.replace(/^Estación (Cabecera|de Bombeo) /, "")
+}
+
 function generateEquipment(stations: Station[], cfg: GeneratorConfig, rng: Rng): Equipment[] {
 	const equipment: Equipment[] = []
 
@@ -300,11 +305,11 @@ function generateEquipment(stations: Station[], cfg: GeneratorConfig, rng: Rng):
 		for (let i = 0; i < count; i++) {
 			const type = pickOne(rng, typePool)
 			const prefix = TYPE_TAG_PREFIX[type] ?? "EQ"
-			const namePrefix = pickOne(rng, EQUIPMENT_NAME_PREFIXES)
+			const namePrefix = pickOne(rng, EQUIPMENT_NAMES_BY_TYPE[type] ?? EQUIPMENT_NAMES_BY_TYPE.OTHER)
 			equipment.push({
 				id: nextId("EQP"),
 				tag: `${prefix}-${code}-${String(i + 1).padStart(2, "0")}`,
-				name: `${namePrefix} ${station.name}`,
+				name: `${namePrefix} ${stationPlaceName(station)}`,
 				type,
 				criticality: pickOne(rng, ALL_CRITICALITIES),
 				isOperational: rng() > 0.15, // ~85% operational
@@ -679,21 +684,20 @@ function generateMaintenancePlans(
 				nextDueDate = offsetDate(today, daysOffset)
 			} else {
 				frequency = pickOne(rng, CALENDAR_FREQUENCIES)
-				// Last executed: 60% OK (due in future), 25% UPCOMING (≤7 days), 15% OVERDUE
+				// Target status mix: 15% OVERDUE, 25% UPCOMING (≤7 days), 60% OK.
+				// The due date is drawn directly for the bucket; deriving it from a
+				// "last executed" offset made every quarterly/annual task land in the
+				// future, so the demo never showed overdue work.
 				const roll = rng()
-				let lastExecutedOffset: number
 				if (roll < 0.15) {
-					// OVERDUE: last executed > interval ago
-					lastExecutedOffset = -pickInt(rng, 40, 120)
+					nextDueDate = offsetDate(today, -pickInt(rng, 2, 25)) // OVERDUE, inside July 2026
 				} else if (roll < 0.4) {
-					// UPCOMING: due in 1–7 days → last executed just past interval - 7
-					lastExecutedOffset = -pickInt(rng, 35, 42)
+					nextDueDate = offsetDate(today, pickInt(rng, 1, 7)) // UPCOMING
 				} else {
-					// OK: due in >7 days
-					lastExecutedOffset = -pickInt(rng, 1, 20)
+					// OK: next cycle after a recent execution
+					const lastExecuted = offsetDate(today, -pickInt(rng, 1, 20))
+					nextDueDate = nextDueDateByCalendar(lastExecuted, frequency)
 				}
-				const lastExecuted = offsetDate(today, lastExecutedOffset)
-				nextDueDate = nextDueDateByCalendar(lastExecuted, frequency)
 			}
 
 			const task: MaintenanceTask = {

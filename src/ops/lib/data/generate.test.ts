@@ -652,3 +652,34 @@ describe("generateWorld — seed.json staleness guard", () => {
 		expect(JSON.stringify(generated)).toBe(JSON.stringify(seedJson))
 	})
 })
+
+describe("generateWorld — maintenance story around DEMO_TODAY", () => {
+	const world = seedJson as unknown as ReturnType<typeof generateWorld>
+
+	it("names generated equipment after its type and the station's place name", () => {
+		const nameByType: Record<string, RegExp> = {
+			PUMP: /^Bomba/,
+			AGITATOR: /^Agitador/,
+			VALVE: /^Válvula/,
+			RECTIFIER: /^Rectificador/,
+			MOTOR: /^Motor/,
+			TRANSFORMER: /^Transformador/,
+		}
+		const generated = world.equipment.filter((e) => /^[A-Z]+-[A-Z]+-\d{2}$/.test(e.tag))
+		expect(generated.length).toBeGreaterThan(0)
+		for (const e of generated) {
+			const rule = nameByType[e.type]
+			if (rule) expect(e.name, `${e.tag} (${e.type})`).toMatch(rule)
+			expect(e.name, e.tag).not.toMatch(/Estación/)
+		}
+	})
+
+	it("has overdue preventive tasks in July 2026 and tasks due within a week", () => {
+		const tasks = world.maintenancePlans.flatMap((p) => p.tasks)
+		const overdue = tasks.filter((t) => t.nextDueDate < DEMO_TODAY)
+		const julyOverdue = overdue.filter((t) => t.nextDueDate.startsWith("2026-07"))
+		const upcoming = tasks.filter((t) => t.nextDueDate >= DEMO_TODAY && t.nextDueDate <= "2026-08-07")
+		expect(julyOverdue.length).toBeGreaterThan(0)
+		expect(upcoming.length).toBeGreaterThan(0)
+	})
+})
