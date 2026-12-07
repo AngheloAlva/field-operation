@@ -1,0 +1,46 @@
+/**
+ * InstrumentBezel — bordered instrument panel with a header strip.
+ * Pure presentational. No hooks. Light surface, borders-only depth.
+ */
+
+import type { ReactNode } from "react"
+import type { AlertLevel } from "@/ops/lib/domain"
+import { cn } from "@/ops/lib/cn"
+import { StatusLamp } from "./StatusLamp"
+
+interface InstrumentBezelProps {
+	label: string
+	sublabel?: string
+	status?: AlertLevel
+	children: ReactNode
+	className?: string
+}
+
+/**
+ * InstrumentBezel renders the panel frame: a header strip (label + optional
+ * sublabel + status lamp) and the body slot.
+ */
+export function InstrumentBezel({
+	label,
+	sublabel,
+	status,
+	children,
+	className,
+}: InstrumentBezelProps) {
+	return (
+		<div className={cn("bg-card relative overflow-hidden rounded-xl border", className)}>
+			<div className="bg-muted/40 text-muted-foreground flex items-center justify-between gap-3 border-b px-4 py-2 font-mono text-[11px] font-medium tracking-wide uppercase">
+				<span>{label}</span>
+				{(sublabel ?? status) && (
+					<span className="flex items-center gap-2">
+						{sublabel && (
+							<span className="tracking-normal normal-case tabular-nums">{sublabel}</span>
+						)}
+						{status && <StatusLamp status={status} />}
+					</span>
+				)}
+			</div>
+			<div className="relative">{children}</div>
+		</div>
+	)
+}

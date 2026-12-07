@@ -16,7 +16,7 @@ type FrameCallback = (timestamp: number) => void
 function createRafMock() {
 	const queue: Array<{ id: number; cb: FrameCallback }> = []
 	let nextId = 1
-	let cancelled = new Set<number>()
+	const cancelled = new Set<number>()
 
 	const scheduler = vi.fn((cb: FrameCallback) => {
 		const id = nextId++

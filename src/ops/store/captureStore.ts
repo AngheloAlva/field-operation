@@ -63,6 +63,7 @@ import {
 import { toGsv, toVolume15C, toVolume60F } from "@/ops/lib/volumetrics/conversions"
 import { useOpsStore } from "./worldStore"
 import { useSimulationStore } from "./simulationStore"
+import { DEMO_TODAY } from "@/lib/seed/random"
 
 // ---------------------------------------------------------------------------
 // Const objects + derived types (ADR-3)
@@ -331,6 +332,17 @@ function buildShiftLogEntry(
 	}
 }
 
+/**
+ * Timestamp stamped on captures made in the demo. The demo has a fixed "today"
+ * (DEMO_TODAY), so the visitor never sees a real-clock date: the time of day
+ * follows the simulation clock when it is running, otherwise the wall clock.
+ */
+export function captureTimestamp(): string {
+	const simulated = useSimulationStore.getState().simulatedTime
+	const source = simulated > 0 ? new Date(simulated) : new Date()
+	return `${DEMO_TODAY}T${source.toISOString().slice(11)}`
+}
+
 /** Push the next world + the touched live tank levels to the world stores. */
 function propagate(nextWorld: PipelineWorld, touchedTankIds: string[]): void {
 	useOpsStore.getState().loadWorld(nextWorld)
@@ -450,7 +462,7 @@ export const useCaptureStore = create<CaptureStore>((set, get) => {
 		}
 
 		// CaptureMeta stamp: actor + workstation + timestamp
-		const enteredAt = opts?.enteredAt ?? new Date().toISOString()
+		const enteredAt = opts?.enteredAt ?? captureTimestamp()
 		const recordId = `CAP-${padSeq(get()._recordSeq)}`
 
 		let record: CaptureRecord
@@ -610,7 +622,7 @@ export const useCaptureStore = create<CaptureStore>((set, get) => {
 				id: `ROS-CAP-${padSeq(get()._rosterSeq)}`,
 				workstationId: input.workstationId,
 				operatorIds: [...input.operatorIds],
-				startedAt: input.startedAt ?? new Date().toISOString(),
+				startedAt: input.startedAt ?? captureTimestamp(),
 			}
 
 			// Publish into the world so identity resolution (MV-7) sees this roster

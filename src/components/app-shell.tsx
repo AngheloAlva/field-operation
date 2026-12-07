@@ -4,6 +4,7 @@ import { HugeiconsIcon } from "@hugeicons/react"
 import {
 	ClipboardIcon,
 	DashboardSpeed02Icon,
+	DashboardSquare02Icon,
 	MapPinIcon,
 	Route01Icon,
 	ShieldEnergyIcon,
@@ -30,18 +31,28 @@ import {
 	SidebarProvider,
 	SidebarTrigger,
 } from "@/components/ui/sidebar"
-import { DEMO_NOTICE, OPERATOR_MONOGRAM, PRODUCT_NAME, STUDIO_CREDIT, STUDIO_URL } from "@/lib/brand"
+import {
+	DEMO_NOTICE,
+	OPERATOR_MONOGRAM,
+	PRODUCT_NAME,
+	STUDIO_CREDIT,
+	STUDIO_URL,
+} from "@/lib/brand"
 import { formatLongDate } from "@/lib/labels"
 import { OPERATOR } from "@/lib/seed/corridor"
 import { DEMO_TODAY } from "@/lib/seed/random"
 
 const NAV_SECTIONS = [
 	{
-		label: "Operación",
+		label: "Operación del ducto",
+		items: [{ title: "Sala de control", href: "/sala-de-control", icon: DashboardSquare02Icon }],
+	},
+	{
+		label: "Patrullaje",
 		items: [
 			{ title: "Torre de control", href: "/", icon: DashboardSpeed02Icon },
 			{ title: "Ejecuciones", href: "/ejecuciones", icon: Route01Icon },
-			{ title: "Integridad", href: "/integridad", icon: ShieldEnergyIcon },
+			{ title: "Integridad de rondas", href: "/integridad", icon: ShieldEnergyIcon },
 			{ title: "Solicitudes", href: "/solicitudes", icon: Wrench01Icon },
 			{ title: "Terreno", href: "/terreno", icon: SmartPhone01Icon },
 		],
@@ -96,7 +107,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 		<SidebarProvider>
 			<Sidebar collapsible="icon">
 				<SidebarHeader>
-					<div className="flex items-center gap-2 px-2 py-1.5 group-data-[collapsible=icon]:px-0 group-data-[collapsible=icon]:justify-center">
+					<div className="flex items-center gap-2 px-2 py-1.5 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0">
 						<OperatorMark />
 						<div className="grid leading-tight group-data-[collapsible=icon]:hidden">
 							<span className="text-sm font-semibold">{PRODUCT_NAME}</span>
@@ -115,7 +126,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 											<SidebarMenuButton
 												isActive={isActivePath(pathname, item.href)}
 												tooltip={item.title}
-												className="text-sidebar-foreground/70 font-medium [&_svg]:text-sidebar-foreground/60 hover:text-sidebar-foreground hover:[&_svg]:text-sidebar-foreground data-active:bg-primary/10 data-active:text-primary data-active:[&_svg]:text-primary"
+												className="text-sidebar-foreground/70 [&_svg]:text-sidebar-foreground/60 hover:text-sidebar-foreground hover:[&_svg]:text-sidebar-foreground data-active:bg-primary/10 data-active:text-primary data-active:[&_svg]:text-primary font-medium"
 												render={
 													<Link href={item.href}>
 														<HugeiconsIcon icon={item.icon} strokeWidth={1.8} />

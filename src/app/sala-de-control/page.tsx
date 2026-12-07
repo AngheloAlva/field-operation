@@ -1,0 +1,194 @@
+"use client"
+
+/**
+ * Sala de control page.
+ * Composition: header + capture entry point → status rail (clock + transport) →
+ * hero (CrudeMovementDiagram) → annunciator → technical schematic + detail →
+ * analytics → custody reconciliation.
+ *
+ * Data wiring:
+ *   - useSimulationLoop mounted once here.
+ *   - useFocusSync syncs ?focus= ↔ selectionStore — requires Suspense because it
+ *     uses useSearchParams (CSR bailout without a boundary).
+ *   - store.init(world) once world is ready. init soft-syncs worlds derived from
+ *     the same seed (capture commits), so re-renders never wipe captured levels.
+ * Route metadata lives in layout.tsx because this page is a client component.
+ */
+
+import { selectCurrentPeriodTargets } from "@/ops/components/control-room/currentTargets"
+import { Suspense, useEffect, useMemo, useState } from "react"
+import { useWorldData } from "@/ops/hooks/useWorldData"
+import { useSimulationStore } from "@/ops/store/simulationStore"
+import { useSimulationLoop } from "@/ops/hooks/useSimulationLoop"
+import { useSelectionStore } from "@/ops/store/selectionStore"
+import { useFocusSync } from "@/ops/hooks/useFocusSync"
+import { ControlRoomSkeleton } from "@/ops/components/control-room/ControlRoomSkeleton"
+
+import { CommandRail } from "@/ops/components/control-room/CommandRail"
+import { AnnunciatorPanel } from "@/ops/components/control-room/AnnunciatorPanel"
+import { InstrumentBezel } from "@/ops/components/shared/InstrumentBezel"
+
+import { PkRuler } from "@/ops/components/ui/PkRuler"
+import { FlowDiagram } from "@/ops/components/control-room/FlowDiagram"
+import { CrudeMovementDiagram } from "@/ops/components/control-room/CrudeMovementDiagram"
+import { CaptureDrawer } from "@/ops/components/capture/CaptureDrawer"
+import { BalancePanel } from "@/ops/components/control-room/BalancePanel"
+import { ContextPanel } from "@/ops/components/control-room/ContextPanel"
+import { WaterfallChart } from "@/ops/components/control-room/WaterfallChart"
+import {
+	CustodyDiffPanel,
+	CUSTODY_DIFF_ANCHOR,
+} from "@/ops/components/control-room/CustodyDiffPanel"
+import { ConversionWidget } from "@/ops/components/control-room/ConversionWidget"
+import { ConceptHintBadge } from "@/ops/components/shared/ConceptHintBadge"
+
+// ============================================================================
+// PAGE BODY (inside Suspense — useFocusSync uses useSearchParams)
+// ============================================================================
+
+/**
+ * ControlRoomPageBody — inner body requiring Suspense for useSearchParams.
+ * Mounts the simulation loop and the ?focus= ↔ selectionStore sync, then renders
+ * the command-deck composition wrapped in the `.mc-deck` chrome.
+ */
+function ControlRoomPageBody() {
+	const { world } = useWorldData()
+	const init = useSimulationStore((state) => state.init)
+	const selectedEntityId = useSelectionStore((state) => state.selectedEntityId)
+
+	// MV-14 — capture drawer visibility (Frente B entry point)
+	const [captureOpen, setCaptureOpen] = useState(false)
+
+	// F4-1: bidirectional ?focus= ↔ selectionStore sync — ADR-1
+	useFocusSync()
+
+	// Mount rAF simulation loop once at page level — SR-004
+	useSimulationLoop()
+
+	// Initialize store from world seed once world is ready — SR-003.
+	// Capture commits republish the world (new reference) and re-fire this
+	// effect; init() itself soft-syncs same-seed worlds so live session state
+	// (captured levels, transport, sim clock) is never wiped — MV-14 guard.
+	useEffect(() => {
+		if (world) init(world)
+	}, [world, init])
+
+	// Derive WaterfallChart inputs from volumeTargets + shippers
+	const waterfallInputs = useMemo(() => {
+		if (!world) return []
+		const currentTargets = selectCurrentPeriodTargets(world.volumeTargets)
+		return world.shippers.map((shipper) => {
+			const targets = currentTargets.filter((vt) => vt.shipperId === shipper.id)
+			const real = targets.reduce((sum, t) => sum + (t.realM3 ?? 0), 0)
+			const programa = targets.reduce((sum, t) => sum + t.programM3, 0)
+			const presupuesto = targets.reduce((sum, t) => sum + t.budgetM3, 0)
+			return { shipperId: shipper.id, name: shipper.name, real, programa, presupuesto }
+		})
+	}, [world])
+
+	// Loading state — world is always ready (bundled seed), but guard for type safety
+	if (!world) {
+		return (
+			<div className="flex flex-1 items-center justify-center p-6">
+				<span className="text-muted-foreground font-mono text-[13px]">
+					Cargando datos del oleoducto…
+				</span>
+			</div>
+		)
+	}
+
+	return (
+		<div className="flex flex-1 flex-col gap-4 p-4">
+			<header className="flex flex-wrap items-center justify-between gap-3 px-1">
+				<div>
+					<h1 className="text-base font-semibold">Sala de control</h1>
+					<p className="text-muted-foreground text-xs">
+						Existencias, flujos y bombas de la línea, con captura de datos del turno
+					</p>
+				</div>
+				<div className="flex flex-wrap items-center gap-3">
+					<ConceptHintBadge />
+					<button
+						type="button"
+						onClick={() => setCaptureOpen(true)}
+						className="border-primary bg-primary/10 text-primary hover:bg-primary hover:text-primary-foreground focus-visible:outline-primary inline-flex min-h-11 items-center rounded-lg border px-4 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+					>
+						+ Captura de datos
+					</button>
+				</div>
+			</header>
+
+			<CommandRail world={world} />
+
+			<CrudeMovementDiagram world={world} />
+
+			<AnnunciatorPanel world={world} />
+
+			<div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1fr)_336px]">
+				<InstrumentBezel
+					label="Esquemático técnico por km"
+					sublabel="Progresiva · PK 0 → Terminal Costa"
+				>
+					<div className="space-y-2 p-3">
+						<PkRuler
+							pipeline={world.pipeline}
+							stations={world.stations.filter((station) => !station.parentId)}
+							stationLabelLayout="collision-free"
+						/>
+						<FlowDiagram world={world} />
+					</div>
+				</InstrumentBezel>
+
+				<div className="flex flex-col gap-4">
+					<InstrumentBezel label="Detalle">
+						<ContextPanel world={world} />
+					</InstrumentBezel>
+					<InstrumentBezel label="Conversión">
+						<ConversionWidget key={selectedEntityId ?? "none"} selectedNodeId={selectedEntityId} />
+					</InstrumentBezel>
+				</div>
+			</div>
+
+			<div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+				<InstrumentBezel label="Balance horario">
+					<BalancePanel movements={world.movements} />
+				</InstrumentBezel>
+				<InstrumentBezel label="Cumplimiento por cargador">
+					<WaterfallChart inputs={waterfallInputs} />
+				</InstrumentBezel>
+			</div>
+
+			{/* Custody reconciliation. The id is the anchor the hero custody chip
+          navigates to. */}
+			<div id={CUSTODY_DIFF_ANCHOR} className="scroll-mt-20">
+				<InstrumentBezel
+					label="Diferencia de custodia Recepción ↔ Entrega"
+					sublabel="Transferencia de custodia · por cargador"
+				>
+					<CustodyDiffPanel
+						custodyDifferences={world.custodyDifferences}
+						shippers={world.shippers}
+					/>
+				</InstrumentBezel>
+			</div>
+
+			{/* Capture drawer — the hero stays visible while capturing */}
+			<CaptureDrawer open={captureOpen} onClose={() => setCaptureOpen(false)} />
+		</div>
+	)
+}
+
+// ============================================================================
+// PAGE EXPORT (thin Suspense shell — F4-1-R5, ADR-1)
+// ============================================================================
+
+/**
+ * ControlRoomPage — Suspense shell required for useSearchParams in useFocusSync.
+ */
+export default function ControlRoomPage() {
+	return (
+		<Suspense fallback={<ControlRoomSkeleton />}>
+			<ControlRoomPageBody />
+		</Suspense>
+	)
+}

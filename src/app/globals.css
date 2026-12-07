@@ -149,3 +149,96 @@
     @apply bg-transparent! dark:invert;
   }
 }
+/* ==========================================================================
+ * OPS MODULES (src/ops/**) — colors, keyframes and motion rules.
+ *
+ * Everything here is prefixed `ops-` so it never collides with the app's
+ * shadcn tokens (accent, border, primary, ...). Light theme only. Colors mean
+ * state: ok = emerald, warning = amber, critical = red, flow = the teal primary.
+ * ========================================================================== */
+:root {
+	--ops-ok: oklch(0.596 0.145 163.2);
+	--ops-ok-bg: oklch(0.596 0.145 163.2 / 10%);
+	--ops-warning: oklch(0.666 0.179 58.3);
+	--ops-warning-bg: oklch(0.666 0.179 58.3 / 12%);
+	--ops-critical: oklch(0.577 0.245 27.3);
+	--ops-critical-bg: oklch(0.577 0.245 27.3 / 10%);
+	--ops-flow: var(--primary);
+	--ops-ink-primary: var(--foreground);
+	--ops-ink-secondary: oklch(0.37 0.008 55);
+	--ops-ink-tertiary: oklch(0.5 0.013 58);
+	--ops-ink-muted: oklch(0.65 0.01 56);
+	--ops-border-mid: var(--border);
+	--ops-border-strong: oklch(0.74 0.008 56);
+	--ops-surface-raised: var(--card);
+	--ops-surface-overlay: oklch(0.955 0.002 90);
+	--ops-surface-base: var(--background);
+}
+
+@theme inline {
+	--color-ops-ok: var(--ops-ok);
+	--color-ops-ok-bg: var(--ops-ok-bg);
+	--color-ops-warning: var(--ops-warning);
+	--color-ops-warning-bg: var(--ops-warning-bg);
+	--color-ops-critical: var(--ops-critical);
+	--color-ops-critical-bg: var(--ops-critical-bg);
+	--color-ops-flow: var(--ops-flow);
+}
+
+@keyframes flow-dash {
+	to {
+		stroke-dashoffset: -100;
+	}
+}
+
+@keyframes pulse-border {
+	0%,
+	100% {
+		opacity: 1;
+	}
+	50% {
+		opacity: 0.45;
+	}
+}
+
+@keyframes capture-highlight {
+	0% {
+		box-shadow: 0 0 0 1px var(--primary);
+		background-color: color-mix(in oklab, var(--primary) 12%, transparent);
+	}
+	100% {
+		box-shadow: 0 0 0 1px transparent;
+		background-color: transparent;
+	}
+}
+
+.capture-propagation-highlight {
+	animation: capture-highlight 1.2s cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	/* Keep capture propagation visible without flashing away. */
+	.capture-propagation-highlight {
+		animation: none;
+		outline: 1px solid var(--primary);
+		background-color: color-mix(in oklab, var(--primary) 12%, transparent);
+	}
+
+	/* Flow, status rings and tank fills stay informative but still. */
+	.hero-flow-motion,
+	.hero-status-ring,
+	.tank-gauge-alarm-pulse,
+	.hero-tank-motion * {
+		animation: none !important;
+		transition: none !important;
+	}
+
+	.hero-flow-smil {
+		display: none;
+	}
+
+	.tank-gauge-fill-motion {
+		transition: none !important;
+	}
+}
+/* ======================= END OPS MODULES ================================= */
