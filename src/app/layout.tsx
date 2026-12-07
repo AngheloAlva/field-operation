@@ -1,42 +1,56 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import "./globals.css";
+import type { Metadata } from "next"
+import { Geist, Geist_Mono } from "next/font/google"
+import "./globals.css"
 
-import { AppShell } from "@/components/app-shell";
-import { PRODUCT_DESCRIPTION, PRODUCT_NAME, TITLE_TEMPLATE } from "@/lib/brand";
-import { OPERATOR } from "@/lib/seed/corridor";
+import { AppShell } from "@/components/app-shell"
+import { PRODUCT_DESCRIPTION, PRODUCT_NAME, SITE_URL, TITLE_TEMPLATE } from "@/lib/brand"
+import { OPERATOR } from "@/lib/seed/corridor"
 
 const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
+	variable: "--font-geist-sans",
+	subsets: ["latin"],
+})
 
 const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+	variable: "--font-geist-mono",
+	subsets: ["latin"],
+})
+
+const SHARE_TITLE = `${PRODUCT_NAME} — ${OPERATOR.name}`
 
 export const metadata: Metadata = {
-  title: {
-    default: `${PRODUCT_NAME} — ${OPERATOR.name}`,
-    template: TITLE_TEMPLATE,
-  },
-  description: PRODUCT_DESCRIPTION,
-};
+	metadataBase: new URL(SITE_URL),
+	title: {
+		default: SHARE_TITLE,
+		template: TITLE_TEMPLATE,
+	},
+	description: PRODUCT_DESCRIPTION,
+	// The shared image is the torre de control: app/opengraph-image.png and
+	// app/twitter-image.png (file conventions, inherited by every route).
+	openGraph: {
+		type: "website",
+		locale: "es_CL",
+		siteName: PRODUCT_NAME,
+		title: SHARE_TITLE,
+		description: PRODUCT_DESCRIPTION,
+	},
+	twitter: {
+		card: "summary_large_image",
+		title: SHARE_TITLE,
+		description: PRODUCT_DESCRIPTION,
+	},
+}
 
 export default function RootLayout({
-  children,
+	children,
 }: Readonly<{
-  children: React.ReactNode;
+	children: React.ReactNode
 }>) {
-  return (
-    <html
-      lang="es-CL"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full">
-        <AppShell>{children}</AppShell>
-      </body>
-    </html>
-  );
+	return (
+		<html lang="es-CL" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
+			<body className="min-h-full">
+				<AppShell>{children}</AppShell>
+			</body>
+		</html>
+	)
 }

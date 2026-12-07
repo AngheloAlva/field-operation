@@ -12,7 +12,10 @@ export const PRODUCT_NAME = "Operación en terreno"
 /** Monogram of the fictional operator, used in the sidebar mark and favicon. */
 export const OPERATOR_MONOGRAM = "DA"
 
-export const PRODUCT_DESCRIPTION = `${OPERATOR.name} verifica las rondas de patrullaje de ${OPERATOR.contractor} en la ${OPERATOR.line}: presencia comprobada, evidencia en terreno y hallazgos que se convierten en trabajo.`
+export const PRODUCT_DESCRIPTION = `${OPERATOR.name} opera la ${OPERATOR.line} y verifica las rondas de patrullaje de ${OPERATOR.contractor}: presencia comprobada, evidencia en terreno y hallazgos que llegan a mantenimiento como órdenes de trabajo.`
+
+/** Public address of the demo; link previews resolve their image against it. */
+export const SITE_URL = "https://field-operation.vercel.app"
 
 /** `<title>` pattern for every page; `%s` is the page name. */
 export const TITLE_TEMPLATE = `%s — ${PRODUCT_NAME} · ${OPERATOR.name}`
