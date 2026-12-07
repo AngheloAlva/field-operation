@@ -142,6 +142,10 @@ function EditCheckpointDialog({
 					</label>
 				</div>
 
+				<p className="text-muted-foreground text-xs">
+					Los cambios no se guardan entre visitas: esta demo vuelve a sus datos al recargar.
+				</p>
+
 				<DialogFooter>
 					<Button variant="outline" onClick={onClose}>
 						Cancelar

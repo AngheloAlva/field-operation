@@ -1,3 +1,4 @@
+import { DemoEditsNotice } from "@/components/demo-edits-notice"
 import { FormsBuilder } from "@/components/forms/forms-builder"
 
 export const metadata = { title: "Formularios" }
@@ -11,6 +12,8 @@ export default function FormulariosPage() {
 					Definición de formularios sin escribir código: ítems, tipo, obligatoriedad y criticidad
 				</p>
 			</header>
+
+			<DemoEditsNotice />
 
 			<FormsBuilder />
 		</div>

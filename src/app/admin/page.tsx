@@ -1,3 +1,4 @@
+import { DemoEditsNotice } from "@/components/demo-edits-notice"
 import { CheckpointsAdmin } from "@/components/admin/checkpoints-admin"
 import { RoutesAdmin } from "@/components/admin/routes-admin"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
@@ -10,10 +11,12 @@ export default function AdminPage() {
 			<header className="px-1">
 				<h1 className="text-base font-semibold">Puntos y rutas</h1>
 				<p className="text-muted-foreground text-xs">
-					Alta y edición de puntos de control con coordenada y radio, y armado del recorrido de
-					cada ruta
+					Alta y edición de puntos de control con coordenada y radio, y armado del recorrido de cada
+					ruta
 				</p>
 			</header>
+
+			<DemoEditsNotice />
 
 			<Tabs defaultValue="checkpoints">
 				<TabsList>
