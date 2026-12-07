@@ -1,0 +1,43 @@
+/**
+ * Report catalog — the single ordered source of truth for the report pages.
+ * The /reportes index and the ReportNav stepper both read this list so their
+ * order and metadata never drift apart. Only built pages are listed.
+ */
+
+export interface ReportCard {
+	href: string
+	title: string
+	description: string
+	scope: string
+}
+
+export const REPORT_CARDS: ReportCard[] = [
+	{
+		href: "/reportes/asignacion",
+		title: "Asignación",
+		description:
+			"Volúmenes recibidos en Recepción y entregados en Entrega por cargador, con participación sobre el total y diferencia en tránsito.",
+		scope: "Mensual · por cargador",
+	},
+	{
+		href: "/reportes/presupuesto",
+		title: "Presupuesto vs real",
+		description:
+			"Serie mensual de presupuesto, programa y volumen real con cumplimiento y desviación por mes.",
+		scope: "Serie 12 meses",
+	},
+	{
+		href: "/reportes/diferencias",
+		title: "Diferencias de custodia",
+		description:
+			"Diferencias entre Recepción y Entrega por cargador: volumen en origen y destino, diferencia en m³ y %, con vista mensual y acumulado del año.",
+		scope: "Mensual · acumulado del año",
+	},
+	{
+		href: "/reportes/detenciones",
+		title: "Detenciones de línea",
+		description:
+			"Eventos de detención del ducto con horas detenidas por mes y desglose por responsable (operador, cargador o compartida).",
+		scope: "Eventos · por mes",
+	},
+]

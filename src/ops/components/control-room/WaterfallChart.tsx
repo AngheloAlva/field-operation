@@ -219,7 +219,7 @@ export function WaterfallChart({
 			</header>
 
 			{/* Chart */}
-			<div className="h-56 w-full">
+			<div className="h-64 w-full">
 				{isEmpty ? (
 					<div className="flex h-full items-center justify-center">
 						<p
@@ -236,7 +236,7 @@ export function WaterfallChart({
 							<XAxis
 								dataKey="label"
 								interval={0}
-								height={64}
+								height={84}
 								tick={<AngledTick />}
 								axisLine={{ stroke: COLORS.grid }}
 								tickLine={false}

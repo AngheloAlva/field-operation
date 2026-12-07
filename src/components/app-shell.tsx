@@ -5,6 +5,7 @@ import {
 	ClipboardIcon,
 	DashboardSpeed02Icon,
 	DashboardSquare02Icon,
+	FileChartColumnIcon,
 	FlashIcon,
 	MapPinIcon,
 	PipelineIcon,
@@ -53,6 +54,7 @@ const NAV_SECTIONS = [
 			{ title: "Sala de control", href: "/sala-de-control", icon: DashboardSquare02Icon },
 			{ title: "Mantenimiento", href: "/mantenimiento", icon: RepairIcon },
 			{ title: "Protección catódica", href: "/proteccion-catodica", icon: FlashIcon },
+			{ title: "Reportes", href: "/reportes", icon: FileChartColumnIcon },
 		],
 	},
 	{
