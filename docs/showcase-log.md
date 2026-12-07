@@ -12,7 +12,7 @@ Searched before committing the name, as `00-universe.md` requires.
 
 | Source | Query | Result |
 |---|---|---|
-| Web (Google-equivalent search) | `"Ducto Andino" empresa Chile` | No company with that name. Nearest hits are different, real pipeline companies (Gasoducto NorAndino S.A., Gasoducto GasAndes S.A., Oleoducto Trasandino Chile S.A.) and an unrelated "Ductos Chile SpA". |
+| Web (Google-equivalent search) | `"Ducto Andino" empresa Chile` | No company with that name. Nearest hits are different, real pipeline companies (two gas pipeline operators and one oil pipeline operator, none called "Ducto Andino") and an unrelated "Ductos Chile SpA". |
 | Web | `"Ducto Andino S.A." oleoducto` | No match. Results only cover other pipelines with similar words in their names. |
 | Web, scoped to registry/trademark pages (INAPI, portalchile.org SII mirror, Diario Oficial via vLex) | `"Ducto Andino" SpA OR "S.A." registro empresas OR INAPI OR marca` | No company or trademark named "Ducto Andino". Nearest: "DUCTO PROYECTOS Y ASESORÍAS SpA" (RUT 76.427.499-7, engineering advisory), a different name and not a pipeline operator. |
 
@@ -36,7 +36,7 @@ part of this check.
   `--primary`) with a small line that hints at the pipeline descending.
   Same mark in the sidebar, the phone header and `src/app/icon.svg`.
 - **Corridor:** `CORRIDOR_ANCHOR` moved from (-34.1815, -69.8974), which sat on
-  the Argentine side, to (-34.56, -70.42). Bearing, KPs and elevations are
+  the far side of the border range, to (-34.56, -70.42). Bearing, KPs and elevations are
   unchanged, so the planted cases and the elevation profile keep working.
   The trace now runs from the O'Higgins Andes (east of San Fernando) to just
   inland of Constitución on the Maule coast. Checked on the map at 1440 px
