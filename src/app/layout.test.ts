@@ -25,4 +25,8 @@ describe("root metadata for link previews", () => {
 	it("asks for a large image card on X/Twitter", () => {
 		expect(metadata.twitter).toMatchObject({ card: "summary_large_image" })
 	})
+
+	it("keeps the demo out of search indexes", () => {
+		expect(metadata.robots).toMatchObject({ index: false, follow: false })
+	})
 })

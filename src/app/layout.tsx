@@ -20,6 +20,8 @@ const SHARE_TITLE = `${PRODUCT_NAME} — ${OPERATOR.name}`
 
 export const metadata: Metadata = {
 	metadataBase: new URL(SITE_URL),
+	// Showcase demos stay out of search results; the studio site is what gets indexed.
+	robots: { index: false, follow: false },
 	title: {
 		default: SHARE_TITLE,
 		template: TITLE_TEMPLATE,
