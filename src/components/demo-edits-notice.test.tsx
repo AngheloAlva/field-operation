@@ -16,6 +16,9 @@ vi.mock("@/components/ui/map", () => {
 	}
 })
 
+const resetDemo = vi.fn()
+vi.mock("@/lib/reset-demo", () => ({ resetDemo: () => resetDemo() }))
+
 import AdminPage from "@/app/admin/page"
 import FormulariosPage from "@/app/formularios/page"
 import { useAppStore } from "@/lib/store"
@@ -40,5 +43,13 @@ describe("changes are not kept in this demo", () => {
 		fireEvent.click(screen.getByRole("button", { name: `Editar ${first.label}` }))
 		const dialog = screen.getByRole("dialog")
 		expect(within(dialog).getByText(/no se guardan/)).toBeTruthy()
+	})
+
+	it("offers «Reiniciar demo», which restores the initial data", () => {
+		render(<FormulariosPage />)
+		fireEvent.click(
+			within(screen.getByRole("note")).getByRole("button", { name: "Reiniciar demo" })
+		)
+		expect(resetDemo).toHaveBeenCalledTimes(1)
 	})
 })

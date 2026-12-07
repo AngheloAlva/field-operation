@@ -10,6 +10,7 @@ import {
 	FlashIcon,
 	MapPinIcon,
 	PipelineIcon,
+	Refresh01Icon,
 	RepairIcon,
 	Route01Icon,
 	ShieldEnergyIcon,
@@ -21,6 +22,7 @@ import { usePathname } from "next/navigation"
 import type { ReactNode } from "react"
 
 import { Separator } from "@/components/ui/separator"
+import { RESET_DEMO_LABEL } from "@/components/reset-demo-button"
 import { GuidedTour, TourButton } from "@/components/tour/guided-tour"
 import {
 	Sidebar,
@@ -46,6 +48,7 @@ import {
 } from "@/lib/brand"
 import { formatLongDate } from "@/lib/labels"
 import { OPERATOR } from "@/lib/seed/corridor"
+import { resetDemo } from "@/lib/reset-demo"
 import { DEMO_TODAY } from "@/lib/seed/random"
 
 const NAV_SECTIONS = [
@@ -155,6 +158,18 @@ export function AppShell({ children }: { children: ReactNode }) {
 					))}
 				</SidebarContent>
 				<SidebarFooter>
+					<SidebarMenu>
+						<SidebarMenuItem>
+							<SidebarMenuButton
+								tooltip={RESET_DEMO_LABEL}
+								className="text-sidebar-foreground/70 [&_svg]:text-sidebar-foreground/60 hover:text-sidebar-foreground font-medium"
+								onClick={() => resetDemo()}
+							>
+								<HugeiconsIcon icon={Refresh01Icon} strokeWidth={1.8} />
+								<span>{RESET_DEMO_LABEL}</span>
+							</SidebarMenuButton>
+						</SidebarMenuItem>
+					</SidebarMenu>
 					<div className="grid gap-1 px-2 pb-1 text-[11px] leading-snug group-data-[collapsible=icon]:hidden">
 						<p className="text-muted-foreground">Rondas contratadas a {OPERATOR.contractor}</p>
 						<a
