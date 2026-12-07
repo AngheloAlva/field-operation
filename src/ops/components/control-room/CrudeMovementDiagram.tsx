@@ -80,7 +80,7 @@ const MONO_STYLE = { fontFamily: "var(--font-geist-mono), monospace" } as const
 const STATUS_STYLE: Record<NodeStatus, { ring: string | null; label: string | null }> = {
 	[NodeStatus.OK]: { ring: null, label: null },
 	[NodeStatus.PERMIT]: { ring: "var(--ops-warning)", label: "PERMISO" },
-	[NodeStatus.LOTO]: { ring: "var(--ops-critical)", label: "LOTO" },
+	[NodeStatus.LOTO]: { ring: "var(--ops-critical)", label: "BLOQUEADO" },
 	[NodeStatus.ALERT]: { ring: "var(--ops-flow)", label: "ALERTA" },
 }
 

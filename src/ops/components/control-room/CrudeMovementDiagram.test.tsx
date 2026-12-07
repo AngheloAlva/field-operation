@@ -189,7 +189,9 @@ describe("node status", () => {
 		render(<CrudeMovementDiagram world={seedWorld} />)
 		const node = screen.getByRole("button", { name: /Terminal Costa/ })
 		expect(node.getAttribute("data-status")).toBe("LOTO")
-		expect(node.textContent).toContain("LOTO")
+		// Visible badge is Spanish; the acronym stays in the accessible name only.
+		expect(node.textContent).toContain("BLOQUEADO")
+		expect(node.textContent).not.toMatch(/\bLOTO\b/)
 		// Status ring uses the critical semantic token
 		const ring = node.querySelector("[data-status-ring]")
 		expect(ring?.getAttribute("stroke")).toBe("var(--ops-critical)")
