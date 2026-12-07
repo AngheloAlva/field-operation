@@ -527,6 +527,9 @@ function generateMovements(
 // STEP 7 — Volume Targets
 // ============================================================================
 
+/** Offset for the closed-months rng stream (keeps the main stream unchanged). */
+const CLOSED_MONTHS_SEED_OFFSET = 0x5eed
+
 function generateVolumeTargets(
 	movements: Movement[],
 	shippers: Shipper[],
@@ -537,14 +540,45 @@ function generateVolumeTargets(
 	// Monthly periods: at least the historyDays range, extended to the full
 	// report window so the report pages get 12 months of series (MV-4)
 	const monthsBack = Math.max(cfg.reportMonths, Math.ceil(cfg.historyDays / 30))
+	// Closed months before the movement history have no movements to sum, so
+	// their actual volume is drawn on the reference month's scale. Those draws
+	// use a separate stream so the main rng sequence (and every entity
+	// generated after this step) stays exactly as before.
+	const closedRng = createRng((cfg.seed ?? 0) + CLOSED_MONTHS_SEED_OFFSET)
+	let referenceReal = 0
+	const referenceShare = new Map<string, number>()
+
 	for (let m = 0; m < monthsBack; m++) {
 		const period = periodBack(m)
 
 		// Total target
 		const realMovements = movements.filter((mv) => mv.startedAt.startsWith(period))
-		const realM3 = realMovements.reduce((sum, mv) => sum + mv.volumeGsvM3, 0)
-		const programM3 =
-			realM3 > 0 ? realM3 * pickFloat(rng, 0.95, 1.05) : pickFloat(rng, 50000, 150000)
+		const movementReal = realMovements.reduce((sum, mv) => sum + mv.volumeGsvM3, 0)
+		const shipperMovementReal = new Map(
+			shippers.map((shipper) => [
+				shipper.id,
+				realMovements
+					.filter((mv) => mv.shipperId === shipper.id)
+					.reduce((sum, mv) => sum + mv.volumeGsvM3, 0),
+			])
+		)
+		if (m === 0 && movementReal > 0) {
+			referenceReal = movementReal
+			for (const [shipperId, volume] of shipperMovementReal) {
+				referenceShare.set(shipperId, volume / movementReal)
+			}
+		}
+
+		let realM3 = movementReal
+		let programM3: number
+		if (movementReal > 0) {
+			programM3 = movementReal * pickFloat(rng, 0.95, 1.05)
+		} else if (referenceReal > 0) {
+			programM3 = referenceReal * pickFloat(rng, 0.9, 1.1)
+			realM3 = programM3 * pickFloat(closedRng, 0.94, 1.04)
+		} else {
+			programM3 = pickFloat(rng, 50000, 150000)
+		}
 		const budgetM3 = programM3 * pickFloat(rng, 0.9, 1.1)
 
 		targets.push({
@@ -555,11 +589,21 @@ function generateVolumeTargets(
 			realM3: realM3 > 0 ? Math.round(realM3) : undefined,
 		})
 
+		// Closed months without movements split the total by the reference
+		// month's shipper shares (with a little noise), normalized to the total.
+		const syntheticSplit = movementReal === 0 && realM3 > 0
+		const weights = shippers.map(
+			(shipper) => (referenceShare.get(shipper.id) ?? 0) * pickFloat(closedRng, 0.9, 1.1)
+		)
+		const weightSum = weights.reduce((sum, w) => sum + w, 0)
+
 		// Per-shipper targets
-		for (const shipper of shippers) {
-			const shipperReal = realMovements
-				.filter((mv) => mv.shipperId === shipper.id)
-				.reduce((sum, mv) => sum + mv.volumeGsvM3, 0)
+		shippers.forEach((shipper, index) => {
+			const shipperReal = syntheticSplit
+				? weightSum > 0
+					? (realM3 * weights[index]) / weightSum
+					: 0
+				: (shipperMovementReal.get(shipper.id) ?? 0)
 			const shipperProgram =
 				shipperReal > 0 ? shipperReal * pickFloat(rng, 0.95, 1.05) : pickFloat(rng, 10000, 40000)
 			targets.push({
@@ -570,7 +614,7 @@ function generateVolumeTargets(
 				programM3: Math.round(shipperProgram),
 				realM3: shipperReal > 0 ? Math.round(shipperReal) : undefined,
 			})
-		}
+		})
 	}
 
 	return targets

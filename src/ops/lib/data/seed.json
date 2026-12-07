@@ -1991,376 +1991,431 @@
     {
       "id": "VTG-0170",
       "period": "2026-06",
-      "budgetM3": 141608,
-      "programM3": 134559
+      "budgetM3": 430008,
+      "programM3": 408602,
+      "realM3": 415647
     },
     {
       "id": "VTG-0171",
       "period": "2026-06",
       "shipperId": "SHP-0073",
-      "budgetM3": 22686,
-      "programM3": 21948
+      "budgetM3": 142233,
+      "programM3": 137607,
+      "realM3": 139022
     },
     {
       "id": "VTG-0172",
       "period": "2026-06",
       "shipperId": "SHP-0074",
-      "budgetM3": 24988,
-      "programM3": 24676
+      "budgetM3": 58945,
+      "programM3": 58209,
+      "realM3": 58272
     },
     {
       "id": "VTG-0173",
       "period": "2026-06",
       "shipperId": "SHP-0075",
-      "budgetM3": 18856,
-      "programM3": 19500
+      "budgetM3": 101415,
+      "programM3": 104878,
+      "realM3": 106836
     },
     {
       "id": "VTG-0174",
       "period": "2026-06",
       "shipperId": "SHP-0076",
-      "budgetM3": 31469,
-      "programM3": 33672
+      "budgetM3": 107233,
+      "programM3": 114740,
+      "realM3": 111516
     },
     {
       "id": "VTG-0175",
       "period": "2026-05",
-      "budgetM3": 154430,
-      "programM3": 143587
+      "budgetM3": 446881,
+      "programM3": 415503,
+      "realM3": 391776
     },
     {
       "id": "VTG-0176",
       "period": "2026-05",
       "shipperId": "SHP-0073",
-      "budgetM3": 25252,
-      "programM3": 25128
+      "budgetM3": 144777,
+      "programM3": 144066,
+      "realM3": 144004
     },
     {
       "id": "VTG-0177",
       "period": "2026-05",
       "shipperId": "SHP-0074",
-      "budgetM3": 25518,
-      "programM3": 24932
+      "budgetM3": 53827,
+      "programM3": 52592,
+      "realM3": 52604
     },
     {
       "id": "VTG-0178",
       "period": "2026-05",
       "shipperId": "SHP-0075",
-      "budgetM3": 12871,
-      "programM3": 14186
+      "budgetM3": 77185,
+      "programM3": 85070,
+      "realM3": 88251
     },
     {
       "id": "VTG-0179",
       "period": "2026-05",
       "shipperId": "SHP-0076",
-      "budgetM3": 9907,
-      "programM3": 10736
+      "budgetM3": 93972,
+      "programM3": 101833,
+      "realM3": 106917
     },
     {
       "id": "VTG-0180",
       "period": "2026-04",
-      "budgetM3": 67750,
-      "programM3": 74157
+      "budgetM3": 331119,
+      "programM3": 362432,
+      "realM3": 370087
     },
     {
       "id": "VTG-0181",
       "period": "2026-04",
       "shipperId": "SHP-0073",
-      "budgetM3": 23877,
-      "programM3": 26384
+      "budgetM3": 119590,
+      "programM3": 132149,
+      "realM3": 131542
     },
     {
       "id": "VTG-0182",
       "period": "2026-04",
       "shipperId": "SHP-0074",
-      "budgetM3": 18832,
-      "programM3": 19696
+      "budgetM3": 49988,
+      "programM3": 52281,
+      "realM3": 53222
     },
     {
       "id": "VTG-0183",
       "period": "2026-04",
       "shipperId": "SHP-0075",
-      "budgetM3": 34876,
-      "programM3": 38730
+      "budgetM3": 86626,
+      "programM3": 96199,
+      "realM3": 91989
     },
     {
       "id": "VTG-0184",
       "period": "2026-04",
       "shipperId": "SHP-0076",
-      "budgetM3": 35193,
-      "programM3": 33741
+      "budgetM3": 100186,
+      "programM3": 96053,
+      "realM3": 93334
     },
     {
       "id": "VTG-0185",
       "period": "2026-03",
-      "budgetM3": 78399,
-      "programM3": 71453
+      "budgetM3": 395397,
+      "programM3": 360366,
+      "realM3": 354272
     },
     {
       "id": "VTG-0186",
       "period": "2026-03",
       "shipperId": "SHP-0073",
-      "budgetM3": 23369,
-      "programM3": 21999
+      "budgetM3": 136699,
+      "programM3": 128684,
+      "realM3": 129985
     },
     {
       "id": "VTG-0187",
       "period": "2026-03",
       "shipperId": "SHP-0074",
-      "budgetM3": 33868,
-      "programM3": 31022
+      "budgetM3": 50851,
+      "programM3": 46578,
+      "realM3": 45661
     },
     {
       "id": "VTG-0188",
       "period": "2026-03",
       "shipperId": "SHP-0075",
-      "budgetM3": 16439,
-      "programM3": 16140
+      "budgetM3": 92068,
+      "programM3": 90394,
+      "realM3": 93145
     },
     {
       "id": "VTG-0189",
       "period": "2026-03",
       "shipperId": "SHP-0076",
-      "budgetM3": 18446,
-      "programM3": 17298
+      "budgetM3": 88815,
+      "programM3": 83287,
+      "realM3": 85481
     },
     {
       "id": "VTG-0190",
       "period": "2026-02",
-      "budgetM3": 130807,
-      "programM3": 130993
+      "budgetM3": 405299,
+      "programM3": 405876,
+      "realM3": 399508
     },
     {
       "id": "VTG-0191",
       "period": "2026-02",
       "shipperId": "SHP-0073",
-      "budgetM3": 31880,
-      "programM3": 33649
+      "budgetM3": 137410,
+      "programM3": 145033,
+      "realM3": 140969
     },
     {
       "id": "VTG-0192",
       "period": "2026-02",
       "shipperId": "SHP-0074",
-      "budgetM3": 22289,
-      "programM3": 20763
+      "budgetM3": 59149,
+      "programM3": 55099,
+      "realM3": 55888
     },
     {
       "id": "VTG-0193",
       "period": "2026-02",
       "shipperId": "SHP-0075",
-      "budgetM3": 35828,
-      "programM3": 38558
+      "budgetM3": 101312,
+      "programM3": 109030,
+      "realM3": 104316
     },
     {
       "id": "VTG-0194",
       "period": "2026-02",
       "shipperId": "SHP-0076",
-      "budgetM3": 18013,
-      "programM3": 16795
+      "budgetM3": 102585,
+      "programM3": 95646,
+      "realM3": 98335
     },
     {
       "id": "VTG-0195",
       "period": "2026-01",
-      "budgetM3": 69219,
-      "programM3": 66395
+      "budgetM3": 371663,
+      "programM3": 356499,
+      "realM3": 369648
     },
     {
       "id": "VTG-0196",
       "period": "2026-01",
       "shipperId": "SHP-0073",
-      "budgetM3": 25044,
-      "programM3": 27738
+      "budgetM3": 125504,
+      "programM3": 139004,
+      "realM3": 137747
     },
     {
       "id": "VTG-0197",
       "period": "2026-01",
       "shipperId": "SHP-0074",
-      "budgetM3": 13790,
-      "programM3": 15248
+      "budgetM3": 47288,
+      "programM3": 52289,
+      "realM3": 54046
     },
     {
       "id": "VTG-0198",
       "period": "2026-01",
       "shipperId": "SHP-0075",
-      "budgetM3": 24838,
-      "programM3": 23570
+      "budgetM3": 87274,
+      "programM3": 82818,
+      "realM3": 83215
     },
     {
       "id": "VTG-0199",
       "period": "2026-01",
       "shipperId": "SHP-0076",
-      "budgetM3": 26301,
-      "programM3": 27737
+      "budgetM3": 90561,
+      "programM3": 95503,
+      "realM3": 94640
     },
     {
       "id": "VTG-0200",
       "period": "2025-12",
-      "budgetM3": 148224,
-      "programM3": 137749
+      "budgetM3": 442295,
+      "programM3": 411041,
+      "realM3": 404545
     },
     {
       "id": "VTG-0201",
       "period": "2025-12",
       "shipperId": "SHP-0073",
-      "budgetM3": 34995,
-      "programM3": 32513
+      "budgetM3": 158833,
+      "programM3": 147565,
+      "realM3": 143960
     },
     {
       "id": "VTG-0202",
       "period": "2025-12",
       "shipperId": "SHP-0074",
-      "budgetM3": 25984,
-      "programM3": 24252
+      "budgetM3": 62789,
+      "programM3": 58603,
+      "realM3": 58750
     },
     {
       "id": "VTG-0203",
       "period": "2025-12",
       "shipperId": "SHP-0075",
-      "budgetM3": 20482,
-      "programM3": 20285
+      "budgetM3": 100240,
+      "programM3": 99276,
+      "realM3": 100861
     },
     {
       "id": "VTG-0204",
       "period": "2025-12",
       "shipperId": "SHP-0076",
-      "budgetM3": 15219,
-      "programM3": 16818
+      "budgetM3": 88883,
+      "programM3": 98220,
+      "realM3": 100974
     },
     {
       "id": "VTG-0205",
       "period": "2025-11",
-      "budgetM3": 150935,
-      "programM3": 137402
+      "budgetM3": 451234,
+      "programM3": 410775,
+      "realM3": 395641
     },
     {
       "id": "VTG-0206",
       "period": "2025-11",
       "shipperId": "SHP-0073",
-      "budgetM3": 24292,
-      "programM3": 24787
+      "budgetM3": 143724,
+      "programM3": 146651,
+      "realM3": 146755
     },
     {
       "id": "VTG-0207",
       "period": "2025-11",
       "shipperId": "SHP-0074",
-      "budgetM3": 14826,
-      "programM3": 15815
+      "budgetM3": 54010,
+      "programM3": 57613,
+      "realM3": 59432
     },
     {
       "id": "VTG-0208",
       "period": "2025-11",
       "shipperId": "SHP-0075",
-      "budgetM3": 29881,
-      "programM3": 31229
+      "budgetM3": 97477,
+      "programM3": 101875,
+      "realM3": 99803
     },
     {
       "id": "VTG-0209",
       "period": "2025-11",
       "shipperId": "SHP-0076",
-      "budgetM3": 34465,
-      "programM3": 36663
+      "budgetM3": 87553,
+      "programM3": 93136,
+      "realM3": 89651
     },
     {
       "id": "VTG-0210",
       "period": "2025-10",
-      "budgetM3": 90791,
-      "programM3": 82810
+      "budgetM3": 404612,
+      "programM3": 369047,
+      "realM3": 368090
     },
     {
       "id": "VTG-0211",
       "period": "2025-10",
       "shipperId": "SHP-0073",
-      "budgetM3": 20916,
-      "programM3": 20873
+      "budgetM3": 119404,
+      "programM3": 119160,
+      "realM3": 120822
     },
     {
       "id": "VTG-0212",
       "period": "2025-10",
       "shipperId": "SHP-0074",
-      "budgetM3": 15363,
-      "programM3": 15913
+      "budgetM3": 53674,
+      "programM3": 55596,
+      "realM3": 57332
     },
     {
       "id": "VTG-0213",
       "period": "2025-10",
       "shipperId": "SHP-0075",
-      "budgetM3": 29257,
-      "programM3": 27495
+      "budgetM3": 103119,
+      "programM3": 96906,
+      "realM3": 96107
     },
     {
       "id": "VTG-0214",
       "period": "2025-10",
       "shipperId": "SHP-0076",
-      "budgetM3": 22927,
-      "programM3": 24183
+      "budgetM3": 88715,
+      "programM3": 93573,
+      "realM3": 93828
     },
     {
       "id": "VTG-0215",
       "period": "2025-09",
-      "budgetM3": 61615,
-      "programM3": 60296
+      "budgetM3": 359532,
+      "programM3": 351837,
+      "realM3": 358201
     },
     {
       "id": "VTG-0216",
       "period": "2025-09",
       "shipperId": "SHP-0073",
-      "budgetM3": 33652,
-      "programM3": 33735
+      "budgetM3": 123137,
+      "programM3": 123438,
+      "realM3": 119946
     },
     {
       "id": "VTG-0217",
       "period": "2025-09",
       "shipperId": "SHP-0074",
-      "budgetM3": 17035,
-      "programM3": 16595
+      "budgetM3": 54200,
+      "programM3": 52802,
+      "realM3": 54324
     },
     {
       "id": "VTG-0218",
       "period": "2025-09",
       "shipperId": "SHP-0075",
-      "budgetM3": 11672,
-      "programM3": 11222
+      "budgetM3": 89732,
+      "programM3": 86269,
+      "realM3": 90422
     },
     {
       "id": "VTG-0219",
       "period": "2025-09",
       "shipperId": "SHP-0076",
-      "budgetM3": 23876,
-      "programM3": 24423
+      "budgetM3": 91238,
+      "programM3": 93330,
+      "realM3": 93509
     },
     {
       "id": "VTG-0220",
       "period": "2025-08",
-      "budgetM3": 61211,
-      "programM3": 63100
+      "budgetM3": 343383,
+      "programM3": 353981,
+      "realM3": 357088
     },
     {
       "id": "VTG-0221",
       "period": "2025-08",
       "shipperId": "SHP-0073",
-      "budgetM3": 22486,
-      "programM3": 21078
+      "budgetM3": 134701,
+      "programM3": 126269,
+      "realM3": 127941
     },
     {
       "id": "VTG-0222",
       "period": "2025-08",
       "shipperId": "SHP-0074",
-      "budgetM3": 23255,
-      "programM3": 22999
+      "budgetM3": 49264,
+      "programM3": 48723,
+      "realM3": 49050
     },
     {
       "id": "VTG-0223",
       "period": "2025-08",
       "shipperId": "SHP-0075",
-      "budgetM3": 40781,
-      "programM3": 38854
+      "budgetM3": 96178,
+      "programM3": 91635,
+      "realM3": 87590
     },
     {
       "id": "VTG-0224",
       "period": "2025-08",
       "shipperId": "SHP-0076",
-      "budgetM3": 33955,
-      "programM3": 33784
+      "budgetM3": 95698,
+      "programM3": 95216,
+      "realM3": 92507
     }
   ],
   "custodyDifferences": [

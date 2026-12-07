@@ -427,6 +427,29 @@ describe("generateWorld — report series (MV-4)", () => {
 		expect(periods.size).toBeGreaterThanOrEqual(12)
 	})
 
+	it("every closed month has an actual volume on the reference month's scale", () => {
+		const totals = world.volumeTargets.filter((t) => t.shipperId === undefined)
+		const reference = totals.reduce((latest, t) => (t.period > latest.period ? t : latest))
+		expect(reference.realM3).toBeGreaterThan(0)
+		for (const target of world.volumeTargets) {
+			expect(target.realM3, `${target.period} ${target.shipperId ?? "total"}`).toBeGreaterThan(0)
+		}
+		for (const total of totals) {
+			const ratio = total.realM3! / reference.realM3!
+			expect(ratio, total.period).toBeGreaterThan(0.8)
+			expect(ratio, total.period).toBeLessThan(1.2)
+			// The reference month sums real movements (some carry no shipper);
+			// the drawn closed months split their total across the shippers.
+			if (total.period === reference.period) continue
+			const shipperSum = world.volumeTargets
+				.filter((t) => t.period === total.period && t.shipperId !== undefined)
+				.reduce((sum, t) => sum + t.realM3!, 0)
+			expect(Math.abs(shipperSum - total.realM3!), total.period).toBeLessThanOrEqual(
+				world.shippers.length
+			)
+		}
+	})
+
 	it("custody differences cover 12 months for every shipper", () => {
 		const periods = new Set(world.custodyDifferences.map((c) => c.period))
 		expect(periods.size).toBe(12)
