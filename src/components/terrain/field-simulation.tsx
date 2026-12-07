@@ -472,7 +472,7 @@ function PresenterPanel() {
 		phase === "briefing" || !online ? "Avanzar hasta recuperar señal" : "Completar la ronda"
 
 	return (
-		<div className="flex w-full max-w-sm flex-col gap-4">
+		<div className="flex w-full max-w-sm flex-col gap-4 max-sm:order-last">
 			<Card className="gap-0 py-0">
 				<CardHeader className="border-b py-4 [.border-b]:pb-4">
 					<CardTitle className="text-sm">Guion de la demostración</CardTitle>
@@ -540,6 +540,7 @@ export function FieldSimulation() {
 			</header>
 
 			<div className="flex flex-1 flex-wrap items-start justify-center gap-6 lg:gap-10">
+				{/* Below sm the app comes first (full width) and the script panel follows. */}
 				<PresenterPanel />
 
 				<PhoneFrame time={formatTime(simMinutesToIso(clockMinutes))} online={online}>
