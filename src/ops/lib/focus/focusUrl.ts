@@ -13,7 +13,7 @@ import type { ResolvedEntity } from "@/ops/lib/domain/resolveEntity"
 
 export const MODULE_PATH = {
 	controlRoom: "/sala-de-control",
-	maintenance: "/maintenance",
+	maintenance: "/mantenimiento",
 	integrity: "/integrity",
 	equipment: "/equipment",
 } as const

@@ -1,0 +1,37 @@
+import type { Metadata } from "next"
+import type { ReactNode } from "react"
+import { EquipmentTree } from "@/ops/components/maintenance/EquipmentTree"
+import { EquipmentTreeDrawer } from "@/ops/components/maintenance/EquipmentTreeDrawer"
+
+// The page is a client component, so the route metadata lives here.
+export const metadata: Metadata = {
+	title: "Mantenimiento",
+	description:
+		"Planes preventivos, órdenes de trabajo y programación de mantenimiento del oleoducto.",
+}
+
+/**
+ * Equipment tree rail on the left (md and up) + page content on the right.
+ * The rail persists across tab switches. Below md the tree opens from a button
+ * in a drawer instead.
+ */
+export default function MantenimientoLayout({ children }: { children: ReactNode }) {
+	return (
+		<div className="flex flex-1 flex-col gap-4 p-4 md:flex-row md:items-start">
+			<aside
+				aria-label="Panel de equipos"
+				className="bg-card hidden shrink-0 overflow-hidden rounded-xl border md:block md:w-72"
+			>
+				<div className="bg-muted/40 text-muted-foreground border-b px-4 py-2 font-mono text-[11px] font-medium tracking-wide uppercase">
+					Equipos · Estaciones
+				</div>
+				<EquipmentTree />
+			</aside>
+
+			<div className="flex min-w-0 flex-1 flex-col gap-4">
+				<EquipmentTreeDrawer />
+				{children}
+			</div>
+		</div>
+	)
+}

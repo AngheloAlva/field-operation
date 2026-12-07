@@ -79,8 +79,8 @@ describe("buildFocusHref — EQUIPMENT entity", () => {
 		expect(buildFocusHref(entity, "controlRoom")).toBe("/sala-de-control?focus=STA-0005")
 	})
 
-	it("EQUIPMENT × maintenance → /maintenance?focus=<id> (equipment id)", () => {
-		expect(buildFocusHref(entity, "maintenance")).toBe("/maintenance?focus=EQP-0012")
+	it("EQUIPMENT × maintenance → /mantenimiento?focus=<id> (equipment id)", () => {
+		expect(buildFocusHref(entity, "maintenance")).toBe("/mantenimiento?focus=EQP-0012")
 	})
 
 	it("EQUIPMENT × integrity → /integrity?focus=<stationId>", () => {
@@ -103,8 +103,8 @@ describe("buildFocusHref — TANK entity", () => {
 		expect(buildFocusHref(entity, "controlRoom")).toBe("/sala-de-control?focus=TNK-0001")
 	})
 
-	it("TANK × maintenance → /maintenance?focus=<stationId>", () => {
-		expect(buildFocusHref(entity, "maintenance")).toBe("/maintenance?focus=STA-0001")
+	it("TANK × maintenance → /mantenimiento?focus=<stationId>", () => {
+		expect(buildFocusHref(entity, "maintenance")).toBe("/mantenimiento?focus=STA-0001")
 	})
 
 	it("TANK × integrity → /integrity?focus=<stationId>", () => {
@@ -123,8 +123,8 @@ describe("buildFocusHref — STATION entity", () => {
 		expect(buildFocusHref(entity, "controlRoom")).toBe("/sala-de-control?focus=STA-0005")
 	})
 
-	it("STATION × maintenance → /maintenance?focus=<stationId>", () => {
-		expect(buildFocusHref(entity, "maintenance")).toBe("/maintenance?focus=STA-0005")
+	it("STATION × maintenance → /mantenimiento?focus=<stationId>", () => {
+		expect(buildFocusHref(entity, "maintenance")).toBe("/mantenimiento?focus=STA-0005")
 	})
 
 	it("STATION × integrity → /integrity?focus=<stationId>", () => {
@@ -153,8 +153,8 @@ describe("buildFocusHref — CATHODIC_POINT entity", () => {
 		expect(buildFocusHref(entityWithStation, "controlRoom")).toBe("/sala-de-control?focus=STA-0007")
 	})
 
-	it("CATHODIC_POINT × maintenance → /maintenance?focus=<stationId> when stationId is known", () => {
-		expect(buildFocusHref(entityWithStation, "maintenance")).toBe("/maintenance?focus=STA-0007")
+	it("CATHODIC_POINT × maintenance → /mantenimiento?focus=<stationId> when stationId is known", () => {
+		expect(buildFocusHref(entityWithStation, "maintenance")).toBe("/mantenimiento?focus=STA-0007")
 	})
 
 	it("CATHODIC_POINT with null stationId × controlRoom → null (must not emit ?focus=null)", () => {

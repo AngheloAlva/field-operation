@@ -395,3 +395,11 @@ describe("maintenanceStore", () => {
 		expect(state).not.toHaveProperty("selectedEntityId")
 	})
 })
+
+describe("maintenanceStore — calendar opens on the demo date", () => {
+	it("starts on July 2026 (DEMO_TODAY), whatever the visitor's clock says", () => {
+		const initial = useMaintenanceStore.getInitialState()
+		expect(initial.calendarYear).toBe(2026)
+		expect(initial.calendarMonth).toBe(7)
+	})
+})

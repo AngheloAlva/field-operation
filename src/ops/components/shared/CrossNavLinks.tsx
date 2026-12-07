@@ -55,7 +55,7 @@ const MODULE_LABELS: Record<CrossNavModule, string> = {
  * (not disabled) so they never lead to a 404; add each module here when it is
  * ported.
  */
-export const AVAILABLE_MODULES: readonly CrossNavModule[] = ["controlRoom"]
+export const AVAILABLE_MODULES: readonly CrossNavModule[] = ["controlRoom", "maintenance"]
 
 const DIRECT_MODULES: CrossNavModule[] = ["controlRoom", "maintenance", "integrity"]
 

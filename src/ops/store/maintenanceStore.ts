@@ -10,6 +10,7 @@
  * - No imports from simulationStore, worldStore, or selectionStore (ADR-7, SR-205 §7).
  */
 
+import { DEMO_TODAY } from "@/lib/seed/random"
 import { create } from "zustand"
 import type { WorkOrder, WorkOrderStatus } from "@/ops/lib/domain"
 import type { MaintenanceBoardFilter, MaintenanceOverrides } from "@/ops/lib/maintenance/selectors"
@@ -37,12 +38,15 @@ const EMPTY_OVERRIDES: MaintenanceOverrides = {
 /** Empty board filter — used for initial state and reset. */
 const EMPTY_BOARD_FILTER: MaintenanceBoardFilter = {}
 
-/** Derive today's year and month (1-based) at store initialization time. */
+/**
+ * Year and month (1-based) the calendar opens on: the demo's fixed "today"
+ * (DEMO_TODAY), never the visitor's clock, so the plan always reads around
+ * 31 July 2026.
+ */
 function getTodayYearMonth(): { calendarYear: number; calendarMonth: number } {
-	const now = new Date()
 	return {
-		calendarYear: now.getFullYear(),
-		calendarMonth: now.getMonth() + 1, // 1-based (SR-205 §2)
+		calendarYear: Number(DEMO_TODAY.slice(0, 4)),
+		calendarMonth: Number(DEMO_TODAY.slice(5, 7)), // 1-based (SR-205 §2)
 	}
 }
 

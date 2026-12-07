@@ -6,6 +6,7 @@ import {
 	DashboardSpeed02Icon,
 	DashboardSquare02Icon,
 	MapPinIcon,
+	RepairIcon,
 	Route01Icon,
 	ShieldEnergyIcon,
 	SmartPhone01Icon,
@@ -45,7 +46,10 @@ import { DEMO_TODAY } from "@/lib/seed/random"
 const NAV_SECTIONS = [
 	{
 		label: "Operación del ducto",
-		items: [{ title: "Sala de control", href: "/sala-de-control", icon: DashboardSquare02Icon }],
+		items: [
+			{ title: "Sala de control", href: "/sala-de-control", icon: DashboardSquare02Icon },
+			{ title: "Mantenimiento", href: "/mantenimiento", icon: RepairIcon },
+		],
 	},
 	{
 		label: "Patrullaje",
@@ -155,7 +159,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 					</div>
 				</SidebarFooter>
 			</Sidebar>
-			<SidebarInset>
+			<SidebarInset className="min-w-0">
 				<header className="bg-background/95 sticky top-0 z-20 flex h-14 shrink-0 items-center gap-3 border-b px-4 backdrop-blur">
 					<SidebarTrigger className="-ml-1" />
 					<Separator orientation="vertical" className="h-5!" />
