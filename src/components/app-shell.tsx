@@ -7,6 +7,7 @@ import {
 	DashboardSquare02Icon,
 	FlashIcon,
 	MapPinIcon,
+	PipelineIcon,
 	RepairIcon,
 	Route01Icon,
 	ShieldEnergyIcon,
@@ -48,6 +49,7 @@ const NAV_SECTIONS = [
 	{
 		label: "Operación del ducto",
 		items: [
+			{ title: "Vista de la línea", href: "/linea", icon: PipelineIcon },
 			{ title: "Sala de control", href: "/sala-de-control", icon: DashboardSquare02Icon },
 			{ title: "Mantenimiento", href: "/mantenimiento", icon: RepairIcon },
 			{ title: "Protección catódica", href: "/proteccion-catodica", icon: FlashIcon },
