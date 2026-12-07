@@ -16,15 +16,15 @@ import { useMemo, memo, useCallback, useState, useEffect, useRef } from "react"
 import type { PipelineWorld, Tank, Station } from "@/ops/lib/domain"
 import { useSimulationStore, selectTankLevel, useActiveFlows } from "@/ops/store/simulationStore"
 import { useSelectionStore, EntityType } from "@/ops/store/selectionStore"
-import {
-	allocateAnchorAwareLanes,
-	buildEdges,
-	buildStationLayout,
-	flowRateToAnimDur,
-} from "@/ops/lib/diagrams/layout"
-import type { AnchorAwareLanePlacement, NodePosition } from "@/ops/lib/diagrams/layout"
+import { buildEdges, buildStationLayout, flowRateToAnimDur } from "@/ops/lib/diagrams/layout"
+import type { NodePosition } from "@/ops/lib/diagrams/layout"
 import { formatPk } from "@/ops/lib/format"
 import { TankGauge } from "./TankGauge"
+import {
+	buildCollisionFreeStationLabels,
+	STATION_LABEL_INLINE_GAP as LABEL_INLINE_GAP,
+	type StationLabelPlacement,
+} from "@/ops/lib/diagrams/stationLabels"
 import { ScrollHint } from "@/ops/components/shared/ScrollHint"
 
 // ============================================================================
@@ -38,9 +38,6 @@ const LABEL_LANE_HEIGHT = 16
 const LABEL_TO_TRACK_GAP = 16
 const SVG_BOTTOM_SPACE = 40
 // Geist Mono advances 0.6 em; labels are 11 px.
-const STATION_NAME_CHARACTER_WIDTH = 6.6
-const PK_CHARACTER_WIDTH = 6.6
-const LABEL_INLINE_GAP = 4
 // Directional lane offsets from baseline — downstream above, upstream below.
 const DOWNSTREAM_OFFSET = -7
 const UPSTREAM_OFFSET = 7
@@ -55,23 +52,13 @@ interface FlowDiagramProps {
 	world: PipelineWorld
 }
 
-function stationLabelWidth(station: Station): number {
-	const pkLabel = `· PK ${formatPk(station.km)}`
-	return Math.max(
-		28,
-		shortStationName(station.name).length * STATION_NAME_CHARACTER_WIDTH +
-			LABEL_INLINE_GAP +
-			pkLabel.length * PK_CHARACTER_WIDTH
-	)
-}
-
 // ============================================================================
 // STATION NODE
 // ============================================================================
 
 interface StationNodeProps {
 	station: Station
-	placement: AnchorAwareLanePlacement
+	placement: StationLabelPlacement
 	stationY: number
 	isSelected: boolean
 	onClick: (stationId: string) => void
@@ -331,18 +318,14 @@ export function FlowDiagram({ world }: FlowDiagramProps) {
 
 	const stationLabelPlacements = useMemo(
 		() =>
-			allocateAnchorAwareLanes(
-				axisStations.map((station) => ({
-					id: station.id,
-					x: stationXMap[station.id] ?? 0,
-					width: stationLabelWidth(station),
-				})),
-				{ left: PADDING, right: VIEW_W - PADDING }
-			),
+			buildCollisionFreeStationLabels(axisStations, (station) => stationXMap[station.id] ?? 0, {
+				left: PADDING,
+				right: VIEW_W - PADDING,
+			}),
 		[axisStations, stationXMap]
 	)
 	const stationLabelById = new Map(
-		stationLabelPlacements.map((placement) => [placement.id, placement])
+		stationLabelPlacements.map((placement) => [placement.stationId, placement])
 	)
 	const stationLaneCount = Math.max(
 		1,
@@ -494,8 +477,10 @@ export function FlowDiagram({ world }: FlowDiagramProps) {
 				<svg
 					viewBox={`0 0 ${VIEW_W} ${viewHeight}`}
 					preserveAspectRatio="xMidYMid meet"
-					className="mx-auto block w-full min-w-[720px] sm:min-w-0"
+					className="mx-auto block w-full min-w-(--svg-min-w) sm:min-w-0"
 					style={{
+						// Below sm the SVG is never narrower than its viewBox (11px text stays 11px).
+						["--svg-min-w" as string]: `${VIEW_W}px`,
 						display: "block",
 						aspectRatio: `${VIEW_W} / ${viewHeight}`,
 						maxWidth: `${VIEW_MAX_W}px`,

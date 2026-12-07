@@ -8,7 +8,7 @@
  * Below the plot sit the PK axis, the rectifiers and the stations.
  *
  * Label placement reuses the shared helpers (no private copy):
- *   - stations: buildCollisionFreeStationLabels (PkRuler) → allocateAnchorAwareLanes
+ *   - stations: buildCollisionFreeStationLabels (lib/diagrams/stationLabels)
  *   - rectifier tags: allocateAnchorAwareLanes (lib/diagrams/layout)
  * Only top-level stations are drawn (facilities inside Terminal Costa share its
  * km and would stack on the same label).
@@ -30,7 +30,7 @@ import { allocateAnchorAwareLanes, kmToX } from "@/ops/lib/diagrams/layout"
 import { evaluatePotential } from "@/ops/lib/integrity/thresholds"
 import { groupReadingsByKm } from "@/ops/lib/integrity/selectors"
 import { useSelectionStore, EntityType } from "@/ops/store/selectionStore"
-import { buildCollisionFreeStationLabels } from "@/ops/components/ui/PkRuler"
+import { buildCollisionFreeStationLabels } from "@/ops/lib/diagrams/stationLabels"
 import { InstrumentBezel } from "@/ops/components/shared/InstrumentBezel"
 import { ConceptInfo } from "@/ops/components/shared/ConceptInfo"
 import { ScrollHint } from "@/ops/components/shared/ScrollHint"
@@ -139,7 +139,7 @@ export function PipelineMap({ world, selectedPointKey }: PipelineMapProps) {
 
 	// Stations (top level only) and their collision-free labels.
 	const stations = world.stations.filter((s) => !s.parentId)
-	const stationLabels = buildCollisionFreeStationLabels(stations, xOfKm, {
+	const stationLabels = buildCollisionFreeStationLabels(stations, (station) => xOfKm(station.km), {
 		left: 0,
 		right: VB_WIDTH,
 	})

@@ -3,7 +3,8 @@ import { render, screen, cleanup } from "@testing-library/react"
 import { describe, expect, it, afterEach } from "vitest"
 import seedData from "@/ops/lib/data/seed.json"
 import type { Pipeline, PipelineWorld, Station } from "@/ops/lib/domain"
-import { PkRuler, buildCollisionFreeStationLabels } from "./PkRuler"
+import { buildCollisionFreeStationLabels } from "@/ops/lib/diagrams/stationLabels"
+import { PkRuler } from "./PkRuler"
 
 afterEach(cleanup)
 
@@ -28,6 +29,18 @@ function station(id: string, name: string, km: number): Station {
 }
 
 describe("buildCollisionFreeStationLabels", () => {
+	it("places each label at the x its caller gives the station (not only km-linear layouts)", () => {
+		const xById: Record<string, number> = { a: 100, b: 400 }
+		const placements = buildCollisionFreeStationLabels(
+			[station("a", "Estación A", 0), station("b", "Estación B", 200)],
+			(s) => xById[s.id]
+		)
+		expect(placements.map((p) => [p.stationId, p.x])).toEqual([
+			["a", 100],
+			["b", 400],
+		])
+	})
+
 	it("assigns overlapping endpoint labels to separate lanes without hiding any station", () => {
 		const stations = [
 			station("alfa", "Estación Alfa", 0.3),
@@ -36,7 +49,7 @@ describe("buildCollisionFreeStationLabels", () => {
 			station("puerto", "Estación Beta", 2),
 		]
 
-		const placements = buildCollisionFreeStationLabels(stations, (km) => km * 4)
+		const placements = buildCollisionFreeStationLabels(stations, (s) => s.km * 4)
 
 		expect(placements.map((placement) => placement.stationId)).toEqual([
 			"alfa",
@@ -54,7 +67,7 @@ describe("buildCollisionFreeStationLabels", () => {
 				station("b", "Estación B", 3),
 				station("c", "Estación C", 30),
 			],
-			(km) => km * 4
+			(s) => s.km * 4
 		)
 
 		for (const lane of new Set(placements.map((placement) => placement.lane))) {
@@ -72,7 +85,7 @@ describe("buildCollisionFreeStationLabels", () => {
 				station("center", "Estación central", 50),
 				station("right", "Terminal oriental de transferencia", 100),
 			],
-			(km) => km * 10,
+			(s) => s.km * 10,
 			{ left: 0, right: 1000 }
 		)
 
@@ -155,5 +168,17 @@ describe("PkRuler collision-free station labels", () => {
 			})
 			expect(marker.getAttribute("tabindex")).toBe("0")
 		}
+	})
+})
+
+describe("PkRuler on phones", () => {
+	it("keeps the SVG at least as wide as its viewBox so 11px text is never scaled down", () => {
+		const { container } = render(
+			<PkRuler pipeline={pipeline} stations={[station("a", "Estación A", 0)]} />
+		)
+		const svg = container.querySelector("svg")!
+		const viewBoxWidth = Number(svg.getAttribute("viewBox")!.split(" ")[2])
+		expect(svg.style.getPropertyValue("--svg-min-w")).toBe(`${viewBoxWidth}px`)
+		expect(svg.getAttribute("class")).toContain("min-w-(--svg-min-w)")
 	})
 })

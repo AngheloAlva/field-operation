@@ -2,7 +2,11 @@
 
 import { shortStationName } from "@/ops/components/shared/stationName"
 import type { Pipeline, Station } from "@/ops/lib/domain/types"
-import { allocateAnchorAwareLanes, kmToX, SvgTextAnchor } from "@/ops/lib/diagrams/layout"
+import { kmToX, SvgTextAnchor } from "@/ops/lib/diagrams/layout"
+import {
+	buildCollisionFreeStationLabels,
+	STATION_LABEL_INLINE_GAP as LABEL_INLINE_GAP,
+} from "@/ops/lib/diagrams/stationLabels"
 import { formatPk } from "@/ops/lib/format"
 import { ScrollHint } from "@/ops/components/shared/ScrollHint"
 
@@ -28,20 +32,6 @@ interface PkRulerProps {
 	className?: string
 }
 
-export interface StationLabelPlacement {
-	stationId: string
-	lane: number
-	x: number
-	textAnchor: StationLabelTextAnchor
-	left: number
-	right: number
-}
-
-interface StationLabelBounds {
-	left: number
-	right: number
-}
-
 // ---------------------------------------------------------------------------
 // Layout constants
 // ---------------------------------------------------------------------------
@@ -55,47 +45,6 @@ const STATION_DOT_R = 5.5 // station dot radius
 const LABEL_Y_TOP = 15 // first station-label baseline above track
 const LABEL_LANE_HEIGHT = 16 // single-line label height plus breathing room
 const LABEL_TO_TRACK_GAP = 5 // gap from the final label lane to the track
-const LABEL_CHARACTER_WIDTH = 6.6 // 11px monospace station-name width estimate in SVG units
-const PK_CHARACTER_WIDTH = 6.6 // 11px monospace PK width estimate in SVG units
-const LABEL_INLINE_GAP = 4 // space between station name and muted PK value
-const LABEL_HORIZONTAL_GUTTER = 8 // prevents labels in one lane from touching
-
-/**
- * Allocate station labels to the first lane with enough horizontal space.
- *
- * The output is pure and data-derived: labels in the same lane have disjoint
- * intervals, while every station remains represented by its marker and label.
- */
-export function buildCollisionFreeStationLabels(
-	stations: readonly Station[],
-	xOf: (km: number) => number,
-	bounds?: StationLabelBounds
-): StationLabelPlacement[] {
-	return allocateAnchorAwareLanes(
-		stations.map((station) => {
-			const pkLabel = `· PK ${formatPk(station.km)}`
-			return {
-				id: station.id,
-				x: xOf(station.km),
-				width: Math.max(
-					20,
-					shortStationName(station.name).length * LABEL_CHARACTER_WIDTH +
-						LABEL_INLINE_GAP +
-						pkLabel.length * PK_CHARACTER_WIDTH
-				),
-			}
-		}),
-		bounds,
-		LABEL_HORIZONTAL_GUTTER
-	).map((placement) => ({
-		stationId: placement.id,
-		lane: placement.lane,
-		x: placement.x,
-		textAnchor: placement.textAnchor,
-		left: placement.left,
-		right: placement.right,
-	}))
-}
 
 /**
  * PkRuler — "La progresiva"
@@ -127,7 +76,10 @@ export function PkRuler({
 	const xOf = (km: number) => kmToX(km, 0, totalLengthKm, vbWidth, H_PADDING)
 	const collisionFree = stationLabelLayout === StationLabelLayout.COLLISION_FREE
 	const labelPlacements = collisionFree
-		? buildCollisionFreeStationLabels(sorted, xOf, { left: 0, right: vbWidth })
+		? buildCollisionFreeStationLabels(sorted, (station) => xOf(station.km), {
+				left: 0,
+				right: vbWidth,
+			})
 		: []
 	const placementByStationId = new Map(
 		labelPlacements.map((placement) => [placement.stationId, placement])
@@ -176,8 +128,11 @@ export function PkRuler({
 				<svg
 					viewBox={`0 0 ${vbWidth} ${vbHeight}`}
 					preserveAspectRatio="xMidYMid meet"
-					className="mx-auto block w-full min-w-[720px] sm:min-w-0"
+					className="mx-auto block w-full min-w-(--svg-min-w) sm:min-w-0"
 					style={{
+						// Below sm the SVG is never narrower than its viewBox, so 11px
+						// labels render at 11px; the container scrolls sideways instead.
+						["--svg-min-w" as string]: `${vbWidth}px`,
 						display: "block",
 						aspectRatio: `${vbWidth} / ${vbHeight}`,
 						maxWidth: "1100px",

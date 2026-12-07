@@ -65,3 +65,12 @@ describe("FlowDiagram dense station labels", () => {
 		expect(endpointLabels[0]?.getAttribute("text-anchor")).toBe("start")
 	})
 })
+
+describe("FlowDiagram on phones", () => {
+	it("keeps the pipe SVG at least as wide as its viewBox so 11px text is never scaled down", () => {
+		const { container } = render(<FlowDiagram world={seedWorld} />)
+		const svg = container.querySelector("svg[viewBox]")!
+		const viewBoxWidth = Number(svg.getAttribute("viewBox")!.split(" ")[2])
+		expect((svg as SVGSVGElement).style.getPropertyValue("--svg-min-w")).toBe(`${viewBoxWidth}px`)
+	})
+})
