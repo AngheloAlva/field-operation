@@ -1,101 +1,77 @@
-# Operación en Terreno — maqueta funcional
+# Operación en terreno — Ducto Andino S.A.
 
-Verificación de presencia, inspecciones y hallazgos en terreno para un
-operador ficticio (**Ducto Andino S.A.**, Línea Troncal Cordillera–Costa).
-Pieza de portafolio: la definición completa del producto vive en
-[PROJECT.md](./PROJECT.md).
+> **Demo · Empresa ficticia · Datos simulados.**
+> Prototipo desarrollado por [Ingeniería Simple](https://ingsimple.com).
 
-- **Sin base de datos ni servicios externos.** Todo el dataset se genera con
-  una semilla determinista anclada al **31 de julio de 2026** y vive en un
-  store de Zustand. Cada ejecución del demo es idéntica a la anterior.
+Patrullaje verificado para un oleoducto: cada ronda en terreno se convierte en
+evidencia comprobable, el sistema señala los patrones sospechosos y un hallazgo
+se transforma en trabajo con un clic.
+
+## La empresa (ficticia)
+
+**Ducto Andino S.A.** opera el Oleoducto Cordillera–Costa (*Línea Troncal
+Cordillera–Costa*): 204 km de ducto de crudo desde una estación cabecera en la
+cordillera hasta Terminal Costa, con unas 120 personas. El patrullaje de la
+faja está contratado a **Patrullaje Sur Ltda.**
+
+- **Quién lo usa:** jefe de integridad de Ducto Andino, supervisor de
+  Patrullaje Sur, patrulleros en terreno y planificador de mantenimiento.
+- **El problema:** el contrato paga rondas de patrullaje, pero nadie podía
+  probar que una ronda ocurrió. Checklists en papel, fotos por WhatsApp, puntos
+  «marcados» desde la camioneta y hallazgos que nunca se convertían en trabajo.
+- **Qué cambia:** cada ronda queda respaldada por NFC/QR, GPS, fotografía y
+  hora; el motor de integridad detecta lo que no cierra (velocidades
+  imposibles, fotos reutilizadas, puntos sin registro) y un hallazgo pasa a ser
+  una solicitud de trabajo. La app de terreno funciona sin señal.
+
+Todos los nombres, lugares, personas y cifras son inventados. Los indicadores
+que aparecen como resultado son **resultado simulado**.
+
+## Qué se puede ver
+
+| Pantalla | Ruta | Qué muestra |
+|---|---|---|
+| Torre de control | `/` | Mapa del corredor en vivo, rondas del día y bandeja de anomalías |
+| Ejecuciones | `/ejecuciones` | Cada ronda con su veredicto, recorrido, perfil de elevación y evidencia |
+| Integridad | `/integridad` | Índice de integridad del contratista, banderas y casos para investigar |
+| Solicitudes | `/solicitudes` | Hallazgos convertidos en solicitudes de trabajo |
+| Terreno | `/terreno` | La app del patrullero, simulada en el navegador, con cola sin conexión |
+| Formularios | `/formularios` | Constructor de checklists |
+| Puntos y rutas | `/admin` | Puntos de control y rutas sobre el mapa |
+
+### Recorrido sugerido
+
+1. En la **Torre de control**, abrir la anomalía «Velocidad imposible».
+2. En `/ejecuciones/exe-0278`, ver la evidencia: 52 km en 12 minutos por camino
+   de montaña, marcada en el mapa y en el perfil de elevación.
+3. En `/integridad` → «Casos para investigar», abrir la fotografía
+   reutilizada (`exe-0282`) y compararla lado a lado con la original.
+4. En `/ejecuciones/exe-0293`, convertir el hallazgo crítico en una solicitud
+   de trabajo y verla en `/solicitudes`.
+
+Los identificadores son estables: el dataset sale de una semilla determinista.
+
+## Cómo está hecho
+
+- **Sin base de datos ni servicios externos.** Un generador determinista crea
+  75 días de historia anclados al **31 de julio de 2026** y los deja en un
+  store de Zustand. Cada visita ve exactamente los mismos datos.
 - **Motor de dominio puro** (`src/lib/domain/*`): veredictos, índice de
-  integridad, banderas, perfil de elevación — todo derivado, nada declarado a
-  mano, con suite de pruebas en Vitest.
-- Next.js (App Router) · MapLibre GL · Recharts · shadcn/ui.
+  integridad, banderas y perfil de elevación, todo derivado de los check-ins y
+  cubierto por pruebas en Vitest.
+- **Geografía como configuración:** el corredor, el operador y el contratista
+  viven en `src/lib/seed/corridor.ts`. Ninguna pantalla conoce un nombre de
+  lugar.
+- Next.js (App Router) · React 19 · Tailwind CSS 4 · MapLibre GL · Recharts ·
+  shadcn/ui.
 
-## Cómo ejecutar
+La definición completa del producto, con el modelo de veredictos y sus
+limitaciones, está en [PROJECT.md](./PROJECT.md).
+
+## Ejecutar en local
 
 ```bash
 pnpm install
-pnpm dev        # http://localhost:3000
-pnpm test       # vitest, motor de dominio
+pnpm dev     # http://localhost:3000
+pnpm test    # pruebas del motor de dominio
 ```
-
-## Guion de la demostración (4 minutos)
-
-Los identificadores de abajo son estables: la semilla es determinista.
-
-### 1. El problema, en una frase — Torre de control (`/`) · ~40 s
-
-Abrir la **Torre de control**. El mapa muestra el corredor completo, las
-rondas del día y un recorrido reciente **marcado en rojo**; la bandeja
-«Anomalías del día» lista lo que el motor detectó esta semana.
-
-> «Hoy nadie puede probar que la gente estuvo donde dice que estuvo. Esta
-> ronda se declaró completa. Miremos.»
-
-**Clic** en la anomalía «Velocidad imposible» de la bandeja (o en el trazo
-rojo del mapa).
-
-### 2. La evidencia — Detalle `/ejecuciones/exe-0278` · ~60 s
-
-Ronda Valle del 26 de julio, integridad **27/100**. Mostrar en orden:
-
-- La bandera **Velocidad imposible**: «KP 052 → KP 104: 52 km en 12 min
-  (≈260 km/h) por camino de montaña».
-- El mapa del recorrido con el tramo sospechoso en rojo.
-- El **perfil de elevación**: los check-ins sospechosos marcados en rojo
-  sobre el terreno.
-
-> «52 km en 12 minutos por ripio de montaña. Esto no ocurrió. El sistema no
-> acusa: produce evidencia graduada y señala lo que no cierra.»
-
-Los otros dos casos sembrados están en **`/integridad`** → «Casos para
-investigar»: la **fotografía reutilizada** (`exe-0282`, mismo hash que hace
-semanas) y el **punto sin registro** (`exe-0287`, ronda cerrada sin pasar por
-el KP 131).
-
-### 3. Cómo se ve lo legítimo — `/ejecuciones/exe-0297` · ~40 s
-
-La Ronda Cordillera de **hoy**, integridad **100/100**: línea de tiempo
-limpia, NFC en todos los puntos, distancias de pocos metros y precisión GPS
-aceptable en cada registro.
-
-Señalar las notas de **sincronización diferida**: los registros del tramo
-alto se capturaron sin señal y subieron minutos después, al bajar del paso.
-El perfil de elevación muestra el tramo sin cobertura sombreado.
-
-> «Así se ve una ronda real. Y así se ve por qué el sistema tiene que
-> funcionar sin conexión: los primeros 34 km no tienen señal.»
-
-### 4. El terreno — `/terreno` · ~60 s
-
-La aplicación del patrullero, simulada en el navegador. El panel izquierdo
-trae el guion y la **cola de sincronización** en vivo.
-
-1. **Iniciar ronda** y escanear la primera parada a mano: NFC, checklist,
-   fotografía.
-2. **«Avanzar hasta recuperar señal»**: la cola sube al pasar el KP 034 y
-   cada registro conserva su hora de captura original.
-3. En la parada con señal, marcar **«Sí»** en «¿Se observa intervención de
-   terceros?» (ítem crítico): el hallazgo es obligatorio, con foto.
-4. Completar la ronda: resumen con integridad y sincronizados en diferido.
-
-### 5. El cierre — `/ejecuciones/exe-0293` → `/solicitudes` · ~40 s
-
-Abrir `exe-0293` (Ronda Cordillera, 30 de julio): hallazgo **abierto**
-«Filtración visible en válvula», severidad crítica. **Clic** en «Crear
-solicitud de trabajo» — título, prioridad y responsable ya sugeridos — y
-crear. Terminar en **`/solicitudes`**: la solicitud entró al backlog
-operativo como `NEW`, vinculada a su evidencia.
-
-> «No es un reporte. Es trabajo que entra al sistema.»
-
-## Notas para presentar
-
-- La fecha del demo está fija (31 de julio de 2026): los datos no envejecen.
-- La simulación de terreno no altera el histórico; «Reiniciar simulación» la
-  devuelve a cero.
-- Las limitaciones del enfoque (NFC clonable, GPS falsificable, iOS sin Web
-  NFC) están documentadas en PROJECT.md §10 — son parte del argumento, no un
-  secreto.

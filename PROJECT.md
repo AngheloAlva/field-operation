@@ -1,7 +1,7 @@
-# Operación en Terreno — Verificación de presencia, inspecciones y hallazgos
+# Operación en terreno — Verificación de presencia, inspecciones y hallazgos
 
-> Documento de definición para construir una maqueta funcional.
-> Doble propósito: pieza de portafolio y propuesta comercial para OTC.
+> Documento de definición de producto de la maqueta funcional.
+> Pieza de portafolio de Ingeniería Simple: empresa ficticia, datos simulados.
 > Autocontenido: puede copiarse a un repositorio nuevo sin depender de este proyecto.
 
 ---
@@ -26,7 +26,7 @@ Tres rasgos del corredor definen el problema técnico:
 - **Longitud y aislamiento**: cientos de kilómetros, buena parte por caminos
   secundarios y de montaña.
 - **Desnivel pronunciado**: el trazado desciende del orden de 2.000 metros
-  desde el paso cordillerano hasta el terminal costero.
+  desde la estación cabecera en la cordillera hasta el terminal costero.
 - **Cobertura celular discontinua**: el tramo alto no tiene señal. Cualquier
   solución que dependa de conectividad permanente falla ahí.
 
@@ -46,13 +46,13 @@ Esto genera tres consecuencias:
 El mismo vacío existe, en menor escala, en las inspecciones de equipos y en los
 checklists de terreno: se ejecutan, pero la evidencia es débil o vive en papel.
 
-### La frase que resume la propuesta
+### La frase que resume el producto
 
 > Hoy nadie puede probar que la gente estuvo donde dice que estuvo.
 
 ---
 
-## 2. La propuesta: una sola primitiva
+## 2. El enfoque: una sola primitiva
 
 La tentación es construir tres módulos: patrullaje, inspecciones y escaneo de
 equipos. **Es un error de diseño.** Los tres son el mismo objeto:
@@ -77,8 +77,8 @@ formularios, un solo flujo móvil. Tres productos vendibles.
 ### Cierre del círculo
 
 Un hallazgo no termina en un reporte. Un hallazgo **genera una solicitud de
-trabajo**. En el sistema actual de OTC ese objeto ya existe (`WorkRequest`),
-lo que convierte esta propuesta en una extensión del ciclo operativo existente
+trabajo**. Los sistemas de mantenimiento ya manejan ese objeto (`WorkRequest`),
+lo que convierte esta solución en una extensión del ciclo operativo existente
 y no en un sistema paralelo.
 
 ---
@@ -128,7 +128,7 @@ Cada check-in recibe un veredicto derivado, nunca un booleano:
 | `MANUAL` | Registro forzado por supervisor, siempre con justificación obligatoria y auditoría |
 
 Cada **ejecución** obtiene además un **índice de integridad** derivado de sus
-check-ins. Ese índice es lo que se reporta al cliente, no un "cumplido/no
+check-ins. Ese índice es lo que se reporta al operador, no un "cumplido/no
 cumplido".
 
 ### 3.4 Principio rector
@@ -164,7 +164,7 @@ automáticamente, no.
 - Aplicación nativa. La maqueta es web; el escaneo NFC real se simula.
 - Autenticación robusta, multiempresa y permisos finos.
 - Notificaciones, correo, reportes exportables.
-- Integración real con sistemas de OTC.
+- Integración real con sistemas de mantenimiento existentes.
 
 **Justificación del recorte:** los objetivos de una maqueta de portafolio y de
 un sistema productivo son distintos. La maqueta debe **contar una historia en
@@ -445,7 +445,7 @@ Pantalla de conversión que cierra el ciclo operativo.
 
 1. **El problema, en una frase.** Torre de control con una ronda marcada en
    rojo. *"Esta ronda se declaró completa. Miremos."*
-2. **La evidencia.** Detalle de ejecución: dos check-ins separados por 280 km
+2. **La evidencia.** Detalle de ejecución: dos check-ins separados por 52 km
    con 12 minutos de diferencia. Bandera `IMPOSSIBLE_SPEED`. *"Esto no
    ocurrió."*
 3. **Cómo se verifica lo legítimo.** Otra ejecución con integridad 100:
@@ -463,7 +463,7 @@ Pantalla de conversión que cierra el ciclo operativo.
 
 Toda la geografía vive en **un archivo de semilla parametrizado**. Ninguna
 pantalla, consulta ni cálculo conoce un nombre de sitio. Cambiar de corredor
-—o mostrarle la maqueta a otro cliente— es reemplazar ese archivo.
+—o adaptar la maqueta a otra operación— es reemplazar ese archivo.
 
 Esto no es prolijidad: es lo que permite usar la misma pieza como portafolio
 público sin exponer la operación de nadie.
@@ -477,7 +477,7 @@ export const OPERATOR = {
 }
 
 export const CORRIDOR = [
-  { kp:   0, name: "Paso Alto",      elevation: 2100, kind: "BORDER"    },
+  { kp:   0, name: "Paso Alto",      elevation: 2100, kind: "HEAD_STATION" },
   { kp:  18, name: "Quebrada Honda", elevation: 1480, kind: "VALVE"     },
   { kp:  34, name: "Portezuelo",     elevation:  760, kind: "VALVE"     },
   { kp:  52, name: "Alto del Río",   elevation:  480, kind: "CROSSING"  },
@@ -528,7 +528,7 @@ El descenso de 2.100 metros no es decoración. Permite mostrar en pantalla:
 - El **tramo sin señal** dibujado sobre ese perfil, que explica solo por qué el
   sistema debe funcionar sin conexión.
 - Registros con **hora de captura distinta a la hora de sincronización**
-  (tomados a las 07:40, subidos a las 09:12 al bajar del paso), que es la
+  (tomados a las 07:40, subidos a las 09:12 al bajar de la cordillera), que es la
   prueba visible de que la cola diferida funciona.
 
 ---
@@ -537,22 +537,22 @@ El descenso de 2.100 metros no es decoración. Permite mostrar en pantalla:
 
 | Área | Decisión | Motivo |
 |---|---|---|
-| Framework | Next.js, App Router | Continuidad con el ecosistema del cliente |
-| Base de datos | PostgreSQL + Prisma | Continuidad con el sistema existente |
+| Framework | Next.js, App Router | Ecosistema React maduro y despliegue simple |
+| Base de datos | PostgreSQL + Prisma | Modelo relacional con migraciones tipadas |
 | Mapas | MapLibre GL con teselas abiertas | Sin dependencia de clave comercial en una maqueta |
-| Geodistancia | Fórmula de Haversine, calculada en el servidor | El cliente nunca decide si un check-in es válido |
-| Etiquetas QR | `qrcode` | Ya utilizada en el sistema actual |
+| Geodistancia | Fórmula de Haversine, calculada en el servidor | El dispositivo nunca decide si un check-in es válido |
+| Etiquetas QR | `qrcode` | Librería liviana y estable |
 | NFC | Web NFC donde exista; simulado en la maqueta | Sólo Chrome sobre Android lo soporta |
 | Fotografías | Almacenamiento de objetos, hash SHA-256 al ingresar | Habilita la detección de reutilización |
 
 **Regla no negociable:** el veredicto se calcula **siempre en el servidor**.
-Un cliente que se autocalifica no es evidencia.
+Un dispositivo que se autocalifica no es evidencia.
 
 ---
 
-## 10. Lo que esta propuesta no resuelve
+## 10. Lo que este enfoque no resuelve
 
-Declararlo explícitamente es parte de la propuesta:
+Declararlo explícitamente es parte del diseño:
 
 - **No impide el fraude.** Lo encarece y lo deja registrado.
 - **NFC es clonable** con equipamiento accesible. Eleva el costo, no lo elimina.
@@ -564,7 +564,7 @@ Declararlo explícitamente es parte de la propuesta:
 
 ---
 
-## 11. Valor para OTC
+## 11. Valor para el operador
 
 | Componente | Impacto | Fundamento |
 |---|---|---|
@@ -572,9 +572,9 @@ Declararlo explícitamente es parte de la propuesta:
 | Checklists configurables | **Medio-alto** | Reemplaza papel y planillas. Bajo brillo, uso diario y alto volumen |
 | Inspección de equipos | **Medio** | No crea capacidad nueva, pero demuestra integración con los datos existentes |
 
-El argumento de venta no es la suma de funcionalidades. Es que **hoy la
-evidencia del servicio contratado es la palabra de quien lo ejecuta**, y esta
-propuesta la reemplaza por evidencia graduada y auditable.
+El valor no está en la suma de funcionalidades. Está en que **hoy la
+evidencia del servicio contratado es la palabra de quien lo ejecuta**, y este
+sistema la reemplaza por evidencia graduada y auditable.
 
 ---
 
