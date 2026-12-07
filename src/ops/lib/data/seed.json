@@ -1,0 +1,7110 @@
+{
+  "pipeline": {
+    "id": "PL-0001",
+    "name": "Línea Troncal Cordillera–Costa",
+    "diameterInches": 16,
+    "totalLengthKm": 204,
+    "segments": [
+      {
+        "id": "SEG-0002",
+        "pipelineId": "PL-0001",
+        "fromKm": 0,
+        "toKm": 34,
+        "label": "Alta montaña pk0-pk34"
+      },
+      {
+        "id": "SEG-0003",
+        "pipelineId": "PL-0001",
+        "fromKm": 34,
+        "toKm": 78
+      },
+      {
+        "id": "SEG-0004",
+        "pipelineId": "PL-0001",
+        "fromKm": 78,
+        "toKm": 131
+      },
+      {
+        "id": "SEG-0005",
+        "pipelineId": "PL-0001",
+        "fromKm": 131,
+        "toKm": 204
+      }
+    ]
+  },
+  "stations": [
+    {
+      "id": "STA-0006",
+      "name": "Estación Cabecera Paso Alto",
+      "kind": "SOURCE",
+      "km": 0,
+      "pipelineId": "PL-0001",
+      "tag": "REC-PASOALTO"
+    },
+    {
+      "id": "STA-0007",
+      "name": "Estación de Bombeo Portezuelo",
+      "kind": "PUMP_STATION",
+      "km": 34,
+      "pipelineId": "PL-0001",
+      "tag": "EB-PORTEZUELO"
+    },
+    {
+      "id": "STA-0008",
+      "name": "Estación de Bombeo Vega Central",
+      "kind": "PUMP_STATION",
+      "km": 78,
+      "pipelineId": "PL-0001",
+      "tag": "EB-VEGACENTRAL"
+    },
+    {
+      "id": "STA-0009",
+      "name": "Estación de Bombeo Río Claro",
+      "kind": "PUMP_STATION",
+      "km": 131,
+      "pipelineId": "PL-0001",
+      "tag": "EB-RIOCLARO"
+    },
+    {
+      "id": "STA-0010",
+      "name": "Terminal Costa",
+      "kind": "TERMINAL",
+      "km": 204,
+      "pipelineId": "PL-0001",
+      "tag": "ENT-TERMCOSTA"
+    },
+    {
+      "id": "STA-0011",
+      "name": "Patio de tanques",
+      "kind": "TANK",
+      "km": 204,
+      "parentId": "STA-0010",
+      "pipelineId": "PL-0001",
+      "tag": "PAT-TERMCOSTA"
+    },
+    {
+      "id": "STA-0012",
+      "name": "Planta de proceso Costa",
+      "kind": "REFINERY",
+      "km": 204,
+      "parentId": "STA-0010",
+      "pipelineId": "PL-0001",
+      "tag": "PLA-TERMCOSTA"
+    },
+    {
+      "id": "STA-0013",
+      "name": "Muelle de embarque",
+      "kind": "VESSEL",
+      "km": 204,
+      "parentId": "STA-0010",
+      "pipelineId": "PL-0001",
+      "tag": "MUE-TERMCOSTA"
+    }
+  ],
+  "tanks": [
+    {
+      "id": "TNK-0014",
+      "tag": "TK-PORTEZUELO-01",
+      "stationId": "STA-0007",
+      "capacityM3": 51646,
+      "currentLevelM3": 35461,
+      "heightMm": 13732,
+      "product": "Crudo Pesado Valle",
+      "apiGravity": 30.505068071652204,
+      "temperatureF": 84.84860464697704
+    },
+    {
+      "id": "TNK-0015",
+      "tag": "TK-PORTEZUELO-02",
+      "stationId": "STA-0007",
+      "capacityM3": 62509,
+      "currentLevelM3": 13696,
+      "heightMm": 4382,
+      "product": "Condensado Paso Alto",
+      "apiGravity": 37.9209022060968,
+      "temperatureF": 84.14887659135275
+    },
+    {
+      "id": "TNK-0016",
+      "tag": "TK-VEGACENTRAL-01",
+      "stationId": "STA-0008",
+      "capacityM3": 35516,
+      "currentLevelM3": 17607,
+      "heightMm": 9915,
+      "product": "Mezcla Costa",
+      "apiGravity": 34.0495150978677,
+      "temperatureF": 78.35526178125292
+    },
+    {
+      "id": "TNK-0017",
+      "tag": "TK-VEGACENTRAL-02",
+      "stationId": "STA-0008",
+      "capacityM3": 39335,
+      "currentLevelM3": 25029,
+      "heightMm": 12726,
+      "product": "Mezcla Costa",
+      "apiGravity": 36.1417198413983,
+      "temperatureF": 72.10948397172615
+    },
+    {
+      "id": "TNK-0018",
+      "tag": "TK-RIOCLARO-01",
+      "stationId": "STA-0009",
+      "capacityM3": 51941,
+      "currentLevelM3": 32313,
+      "heightMm": 12442,
+      "product": "Crudo Pesado Valle",
+      "apiGravity": 39.27720062201843,
+      "temperatureF": 78.21064861724153
+    },
+    {
+      "id": "TNK-0019",
+      "tag": "TK-RIOCLARO-02",
+      "stationId": "STA-0009",
+      "capacityM3": 24548,
+      "currentLevelM3": 14764,
+      "heightMm": 12029,
+      "product": "Crudo Pesado Valle",
+      "apiGravity": 35.08845881326124,
+      "temperatureF": 74.74179198266938
+    },
+    {
+      "id": "TNK-0020",
+      "tag": "TK-TERMCOSTA-01",
+      "stationId": "STA-0011",
+      "capacityM3": 22035,
+      "currentLevelM3": 11869,
+      "heightMm": 10773,
+      "product": "Crudo Liviano Cordillera",
+      "apiGravity": 38.728291334118694,
+      "temperatureF": 80.02742323442362
+    },
+    {
+      "id": "TNK-0021",
+      "tag": "TK-TERMCOSTA-02",
+      "stationId": "STA-0011",
+      "capacityM3": 90563,
+      "currentLevelM3": 79847,
+      "heightMm": 17633,
+      "product": "Mezcla Costa",
+      "apiGravity": 36.91535142250359,
+      "temperatureF": 77.43687597103417
+    },
+    {
+      "id": "TNK-0022",
+      "tag": "TK-TERMCOSTA-03",
+      "stationId": "STA-0011",
+      "capacityM3": 81495,
+      "currentLevelM3": 30877,
+      "heightMm": 7578,
+      "product": "Mezcla Costa",
+      "apiGravity": 30.561317924875766,
+      "temperatureF": 76.91085328930058
+    },
+    {
+      "id": "TNK-0066",
+      "tag": "TK-R101",
+      "stationId": "STA-0006",
+      "capacityM3": 30000,
+      "currentLevelM3": 18000,
+      "heightMm": 12000,
+      "product": "Crudo Liviano Cordillera",
+      "apiGravity": 34,
+      "temperatureF": 59,
+      "volumeBasis": "15C"
+    },
+    {
+      "id": "TNK-0067",
+      "tag": "TK-R102",
+      "stationId": "STA-0006",
+      "capacityM3": 30000,
+      "currentLevelM3": 12600,
+      "heightMm": 8400,
+      "product": "Crudo Liviano Cordillera",
+      "apiGravity": 34,
+      "temperatureF": 59,
+      "volumeBasis": "15C"
+    },
+    {
+      "id": "TNK-0068",
+      "tag": "TK-E201",
+      "stationId": "STA-0010",
+      "capacityM3": 50000,
+      "currentLevelM3": 27500,
+      "heightMm": 11000,
+      "product": "Mezcla Costa",
+      "apiGravity": 34,
+      "temperatureF": 60,
+      "volumeBasis": "60F"
+    },
+    {
+      "id": "TNK-0069",
+      "tag": "TK-E202",
+      "stationId": "STA-0010",
+      "capacityM3": 50000,
+      "currentLevelM3": 22500,
+      "heightMm": 9000,
+      "product": "Mezcla Costa",
+      "apiGravity": 34,
+      "temperatureF": 60,
+      "volumeBasis": "60F"
+    },
+    {
+      "id": "TNK-0070",
+      "tag": "TK-E203",
+      "stationId": "STA-0010",
+      "capacityM3": 50000,
+      "currentLevelM3": 15000,
+      "heightMm": 6000,
+      "product": "Mezcla Costa",
+      "apiGravity": 34,
+      "temperatureF": 60,
+      "volumeBasis": "60F"
+    }
+  ],
+  "shippers": [
+    {
+      "id": "SHP-0073",
+      "name": "Cargador Norte S.A."
+    },
+    {
+      "id": "SHP-0074",
+      "name": "Petróleos del Valle SpA"
+    },
+    {
+      "id": "SHP-0075",
+      "name": "Energía Cordillera SpA"
+    },
+    {
+      "id": "SHP-0076",
+      "name": "Hidrocarburos Litre Ltda."
+    }
+  ],
+  "equipment": [
+    {
+      "id": "EQP-0023",
+      "tag": "MOV-PASOALTO-01",
+      "name": "Motor Eléctrico Estación Cabecera Paso Alto",
+      "type": "VALVE",
+      "criticality": "MEDIUM",
+      "isOperational": true,
+      "stationId": "STA-0006",
+      "operatingHours": 6163
+    },
+    {
+      "id": "EQP-0024",
+      "tag": "MOV-PASOALTO-02",
+      "name": "Bomba Principal Estación Cabecera Paso Alto",
+      "type": "VALVE",
+      "criticality": "LOW",
+      "isOperational": true,
+      "stationId": "STA-0006",
+      "operatingHours": 4884
+    },
+    {
+      "id": "EQP-0025",
+      "tag": "AG-PASOALTO-03",
+      "name": "Válvula de Control Estación Cabecera Paso Alto",
+      "type": "AGITATOR",
+      "criticality": "MEDIUM",
+      "isOperational": true,
+      "stationId": "STA-0006",
+      "operatingHours": 5046
+    },
+    {
+      "id": "EQP-0026",
+      "tag": "AG-PASOALTO-04",
+      "name": "Válvula de Bloqueo Estación Cabecera Paso Alto",
+      "type": "AGITATOR",
+      "criticality": "MEDIUM",
+      "isOperational": true,
+      "stationId": "STA-0006",
+      "operatingHours": 3699
+    },
+    {
+      "id": "EQP-0027",
+      "tag": "MOV-PASOALTO-05",
+      "name": "Actuador Neumático Estación Cabecera Paso Alto",
+      "type": "VALVE",
+      "criticality": "MEDIUM",
+      "isOperational": true,
+      "stationId": "STA-0006",
+      "operatingHours": 4606
+    },
+    {
+      "id": "EQP-0028",
+      "tag": "MOV-PASOALTO-06",
+      "name": "Bomba Principal Estación Cabecera Paso Alto",
+      "type": "VALVE",
+      "criticality": "MEDIUM",
+      "isOperational": true,
+      "stationId": "STA-0006",
+      "operatingHours": 6937
+    },
+    {
+      "id": "EQP-0029",
+      "tag": "J-PASOALTO-07",
+      "name": "Compresor Estación Cabecera Paso Alto",
+      "type": "PUMP",
+      "criticality": "HIGH",
+      "isOperational": true,
+      "stationId": "STA-0006",
+      "operatingHours": 3661
+    },
+    {
+      "id": "EQP-0030",
+      "tag": "J-PASOALTO-08",
+      "name": "Bomba Principal Estación Cabecera Paso Alto",
+      "type": "PUMP",
+      "criticality": "CRITICAL",
+      "isOperational": true,
+      "stationId": "STA-0006",
+      "operatingHours": 3565
+    },
+    {
+      "id": "EQP-0031",
+      "tag": "AG-PASOALTO-09",
+      "name": "Actuador Neumático Estación Cabecera Paso Alto",
+      "type": "AGITATOR",
+      "criticality": "MEDIUM",
+      "isOperational": true,
+      "stationId": "STA-0006",
+      "operatingHours": 7244
+    },
+    {
+      "id": "EQP-0032",
+      "tag": "MOT-PORTEZUELO-01",
+      "name": "Sensor de Presión Estación de Bombeo Portezuelo",
+      "type": "MOTOR",
+      "criticality": "HIGH",
+      "isOperational": true,
+      "stationId": "STA-0007",
+      "operatingHours": 2575
+    },
+    {
+      "id": "EQP-0033",
+      "tag": "MOT-PORTEZUELO-02",
+      "name": "Válvula de Control Estación de Bombeo Portezuelo",
+      "type": "MOTOR",
+      "criticality": "MEDIUM",
+      "isOperational": true,
+      "stationId": "STA-0007",
+      "operatingHours": 6365
+    },
+    {
+      "id": "EQP-0034",
+      "tag": "J-PORTEZUELO-03",
+      "name": "Medidor de Flujo Estación de Bombeo Portezuelo",
+      "type": "PUMP",
+      "criticality": "LOW",
+      "isOperational": true,
+      "stationId": "STA-0007",
+      "operatingHours": 1258
+    },
+    {
+      "id": "EQP-0035",
+      "tag": "J-PORTEZUELO-04",
+      "name": "Agitador de Tanque Estación de Bombeo Portezuelo",
+      "type": "PUMP",
+      "criticality": "MEDIUM",
+      "isOperational": true,
+      "stationId": "STA-0007",
+      "operatingHours": 1437
+    },
+    {
+      "id": "EQP-0036",
+      "tag": "REC-PORTEZUELO-05",
+      "name": "Bomba de Reserva Estación de Bombeo Portezuelo",
+      "type": "RECTIFIER",
+      "criticality": "MEDIUM",
+      "isOperational": true,
+      "stationId": "STA-0007",
+      "operatingHours": 3816
+    },
+    {
+      "id": "EQP-0037",
+      "tag": "MOT-PORTEZUELO-06",
+      "name": "Medidor de Flujo Estación de Bombeo Portezuelo",
+      "type": "MOTOR",
+      "criticality": "HIGH",
+      "isOperational": true,
+      "stationId": "STA-0007",
+      "operatingHours": 1777
+    },
+    {
+      "id": "EQP-0038",
+      "tag": "MOV-PORTEZUELO-07",
+      "name": "Agitador de Tanque Estación de Bombeo Portezuelo",
+      "type": "VALVE",
+      "criticality": "MEDIUM",
+      "isOperational": true,
+      "stationId": "STA-0007",
+      "operatingHours": 1325
+    },
+    {
+      "id": "EQP-0039",
+      "tag": "MOV-PORTEZUELO-08",
+      "name": "Rectificador Catódico Estación de Bombeo Portezuelo",
+      "type": "VALVE",
+      "criticality": "LOW",
+      "isOperational": true,
+      "stationId": "STA-0007",
+      "operatingHours": 6667
+    },
+    {
+      "id": "EQP-0040",
+      "tag": "J-PORTEZUELO-09",
+      "name": "Sensor de Presión Estación de Bombeo Portezuelo",
+      "type": "PUMP",
+      "criticality": "CRITICAL",
+      "isOperational": true,
+      "stationId": "STA-0007",
+      "operatingHours": 2198
+    },
+    {
+      "id": "EQP-0041",
+      "tag": "REC-PORTEZUELO-10",
+      "name": "Agitador de Tanque Estación de Bombeo Portezuelo",
+      "type": "RECTIFIER",
+      "criticality": "LOW",
+      "isOperational": true,
+      "stationId": "STA-0007",
+      "operatingHours": 6182
+    },
+    {
+      "id": "EQP-0042",
+      "tag": "MOV-VEGACENTRAL-01",
+      "name": "Medidor de Flujo Estación de Bombeo Vega Central",
+      "type": "VALVE",
+      "criticality": "MEDIUM",
+      "isOperational": true,
+      "stationId": "STA-0008",
+      "operatingHours": 7210
+    },
+    {
+      "id": "EQP-0043",
+      "tag": "MOT-VEGACENTRAL-02",
+      "name": "Transformador Estación de Bombeo Vega Central",
+      "type": "MOTOR",
+      "criticality": "MEDIUM",
+      "isOperational": true,
+      "stationId": "STA-0008",
+      "operatingHours": 1423
+    },
+    {
+      "id": "EQP-0044",
+      "tag": "J-VEGACENTRAL-03",
+      "name": "Bomba de Reserva Estación de Bombeo Vega Central",
+      "type": "PUMP",
+      "criticality": "HIGH",
+      "isOperational": true,
+      "stationId": "STA-0008",
+      "operatingHours": 6195
+    },
+    {
+      "id": "EQP-0045",
+      "tag": "J-VEGACENTRAL-04",
+      "name": "Medidor de Flujo Estación de Bombeo Vega Central",
+      "type": "PUMP",
+      "criticality": "CRITICAL",
+      "isOperational": true,
+      "stationId": "STA-0008",
+      "operatingHours": 7200
+    },
+    {
+      "id": "EQP-0046",
+      "tag": "REC-VEGACENTRAL-05",
+      "name": "Motor Eléctrico Estación de Bombeo Vega Central",
+      "type": "RECTIFIER",
+      "criticality": "CRITICAL",
+      "isOperational": true,
+      "stationId": "STA-0008",
+      "operatingHours": 1859
+    },
+    {
+      "id": "EQP-0047",
+      "tag": "MOT-VEGACENTRAL-06",
+      "name": "Agitador de Tanque Estación de Bombeo Vega Central",
+      "type": "MOTOR",
+      "criticality": "HIGH",
+      "isOperational": true,
+      "stationId": "STA-0008",
+      "operatingHours": 4309
+    },
+    {
+      "id": "EQP-0048",
+      "tag": "MOV-RIOCLARO-01",
+      "name": "Actuador Neumático Estación de Bombeo Río Claro",
+      "type": "VALVE",
+      "criticality": "CRITICAL",
+      "isOperational": true,
+      "stationId": "STA-0009",
+      "operatingHours": 958
+    },
+    {
+      "id": "EQP-0049",
+      "tag": "MOV-RIOCLARO-02",
+      "name": "Compresor Estación de Bombeo Río Claro",
+      "type": "VALVE",
+      "criticality": "MEDIUM",
+      "isOperational": true,
+      "stationId": "STA-0009",
+      "operatingHours": 6319
+    },
+    {
+      "id": "EQP-0050",
+      "tag": "MOT-RIOCLARO-03",
+      "name": "Sensor de Presión Estación de Bombeo Río Claro",
+      "type": "MOTOR",
+      "criticality": "LOW",
+      "isOperational": true,
+      "stationId": "STA-0009",
+      "operatingHours": 2518
+    },
+    {
+      "id": "EQP-0051",
+      "tag": "MOV-RIOCLARO-04",
+      "name": "Sensor de Presión Estación de Bombeo Río Claro",
+      "type": "VALVE",
+      "criticality": "HIGH",
+      "isOperational": true,
+      "stationId": "STA-0009",
+      "operatingHours": 2112
+    },
+    {
+      "id": "EQP-0052",
+      "tag": "MOT-RIOCLARO-05",
+      "name": "Bomba Principal Estación de Bombeo Río Claro",
+      "type": "MOTOR",
+      "criticality": "HIGH",
+      "isOperational": true,
+      "stationId": "STA-0009",
+      "operatingHours": 1823
+    },
+    {
+      "id": "EQP-0053",
+      "tag": "MOT-RIOCLARO-06",
+      "name": "Bomba de Reserva Estación de Bombeo Río Claro",
+      "type": "MOTOR",
+      "criticality": "CRITICAL",
+      "isOperational": true,
+      "stationId": "STA-0009",
+      "operatingHours": 2728
+    },
+    {
+      "id": "EQP-0054",
+      "tag": "REC-RIOCLARO-07",
+      "name": "Válvula de Bloqueo Estación de Bombeo Río Claro",
+      "type": "RECTIFIER",
+      "criticality": "HIGH",
+      "isOperational": true,
+      "stationId": "STA-0009",
+      "operatingHours": 4545
+    },
+    {
+      "id": "EQP-0055",
+      "tag": "REC-RIOCLARO-08",
+      "name": "Motor Eléctrico Estación de Bombeo Río Claro",
+      "type": "RECTIFIER",
+      "criticality": "HIGH",
+      "isOperational": true,
+      "stationId": "STA-0009",
+      "operatingHours": 1441
+    },
+    {
+      "id": "EQP-0056",
+      "tag": "J-TERMCOSTA-01",
+      "name": "Transformador Terminal Costa",
+      "type": "PUMP",
+      "criticality": "LOW",
+      "isOperational": false,
+      "stationId": "STA-0010",
+      "operatingHours": 1136
+    },
+    {
+      "id": "EQP-0057",
+      "tag": "TRF-TERMCOSTA-02",
+      "name": "Agitador de Tanque Terminal Costa",
+      "type": "TRANSFORMER",
+      "criticality": "HIGH",
+      "isOperational": true,
+      "stationId": "STA-0010",
+      "operatingHours": 1578
+    },
+    {
+      "id": "EQP-0058",
+      "tag": "TRF-TERMCOSTA-03",
+      "name": "Transformador Terminal Costa",
+      "type": "TRANSFORMER",
+      "criticality": "LOW",
+      "isOperational": true,
+      "stationId": "STA-0010",
+      "operatingHours": 3592
+    },
+    {
+      "id": "EQP-0059",
+      "tag": "AG-TERMCOSTA-04",
+      "name": "Transformador Terminal Costa",
+      "type": "AGITATOR",
+      "criticality": "HIGH",
+      "isOperational": true,
+      "stationId": "STA-0010",
+      "operatingHours": 6526
+    },
+    {
+      "id": "EQP-0060",
+      "tag": "AG-TERMCOSTA-05",
+      "name": "Rectificador Catódico Terminal Costa",
+      "type": "AGITATOR",
+      "criticality": "LOW",
+      "isOperational": true,
+      "stationId": "STA-0010",
+      "operatingHours": 3618
+    },
+    {
+      "id": "EQP-0061",
+      "tag": "TRF-TERMCOSTA-06",
+      "name": "Compresor Terminal Costa",
+      "type": "TRANSFORMER",
+      "criticality": "MEDIUM",
+      "isOperational": false,
+      "stationId": "STA-0010",
+      "operatingHours": 5304
+    },
+    {
+      "id": "EQP-0062",
+      "tag": "AG-TERMCOSTA-07",
+      "name": "Válvula de Bloqueo Terminal Costa",
+      "type": "AGITATOR",
+      "criticality": "HIGH",
+      "isOperational": true,
+      "stationId": "STA-0010",
+      "operatingHours": 6039
+    },
+    {
+      "id": "EQP-0063",
+      "tag": "TRF-TERMCOSTA-08",
+      "name": "Compresor Terminal Costa",
+      "type": "TRANSFORMER",
+      "criticality": "HIGH",
+      "isOperational": true,
+      "stationId": "STA-0010",
+      "operatingHours": 7443
+    },
+    {
+      "id": "EQP-0064",
+      "tag": "AG-TERMCOSTA-09",
+      "name": "Compresor Terminal Costa",
+      "type": "AGITATOR",
+      "criticality": "MEDIUM",
+      "isOperational": true,
+      "stationId": "STA-0010",
+      "operatingHours": 6771
+    },
+    {
+      "id": "EQP-0065",
+      "tag": "TRF-TERMCOSTA-10",
+      "name": "Bomba Principal Terminal Costa",
+      "type": "TRANSFORMER",
+      "criticality": "MEDIUM",
+      "isOperational": true,
+      "stationId": "STA-0010",
+      "operatingHours": 2861
+    },
+    {
+      "id": "EQP-0071",
+      "tag": "MOV-CUSTODIA",
+      "name": "Múltiple de custodia Estación Cabecera Paso Alto",
+      "type": "VALVE",
+      "criticality": "CRITICAL",
+      "isOperational": true,
+      "stationId": "STA-0006",
+      "operatingHours": 0
+    },
+    {
+      "id": "EQP-0072",
+      "tag": "J-TERMCOSTA-00",
+      "name": "Bomba de despacho Terminal Costa",
+      "type": "PUMP",
+      "criticality": "HIGH",
+      "isOperational": false,
+      "stationId": "STA-0010",
+      "operatingHours": 3200
+    }
+  ],
+  "movements": [
+    {
+      "id": "MOV-0077",
+      "type": "TRANSFER",
+      "fromNodeId": "STA-0009",
+      "toNodeId": "STA-0007",
+      "shipperId": "SHP-0073",
+      "volumeGsvM3": 6466.333358002094,
+      "volume15CM3": 6463.8373202257935,
+      "volume60FM3": 6466.333358002094,
+      "temperatureF": 78.21064861724153,
+      "apiGravity": 39.27720062201843,
+      "startedAt": "2026-07-02T00:00:00.000Z",
+      "endedAt": "2026-07-02T05:00:00.000Z"
+    },
+    {
+      "id": "MOV-0078",
+      "type": "RECEPTION",
+      "fromNodeId": "STA-0008",
+      "toNodeId": "STA-0007",
+      "shipperId": "SHP-0074",
+      "volumeGsvM3": 5754.0690024173355,
+      "volume15CM3": 5751.842659109912,
+      "volume60FM3": 5754.0690024173355,
+      "temperatureF": 72.10948397172615,
+      "apiGravity": 36.1417198413983,
+      "startedAt": "2026-07-02T07:00:00.000Z",
+      "endedAt": "2026-07-02T12:00:00.000Z"
+    },
+    {
+      "id": "MOV-0079",
+      "type": "RECEPTION",
+      "fromNodeId": "STA-0008",
+      "toNodeId": "STA-0009",
+      "shipperId": "SHP-0076",
+      "volumeGsvM3": 2490.9011458421483,
+      "volume15CM3": 2489.9373754923026,
+      "volume60FM3": 2490.9011458421483,
+      "temperatureF": 72.10948397172615,
+      "apiGravity": 36.1417198413983,
+      "startedAt": "2026-07-02T15:00:00.000Z",
+      "endedAt": "2026-07-02T19:00:00.000Z"
+    },
+    {
+      "id": "MOV-0080",
+      "type": "TRANSFER",
+      "fromNodeId": "STA-0008",
+      "toNodeId": "STA-0010",
+      "shipperId": "SHP-0074",
+      "volumeGsvM3": 2035.4067319790909,
+      "volume15CM3": 2034.6191998598688,
+      "volume60FM3": 2035.4067319790909,
+      "temperatureF": 72.10948397172615,
+      "apiGravity": 36.1417198413983,
+      "startedAt": "2026-07-03T09:00:00.000Z",
+      "endedAt": "2026-07-03T17:00:00.000Z"
+    },
+    {
+      "id": "MOV-0081",
+      "type": "TRANSFER",
+      "fromNodeId": "STA-0007",
+      "toNodeId": "STA-0010",
+      "shipperId": "SHP-0076",
+      "volumeGsvM3": 3605.6592209832834,
+      "volume15CM3": 3604.2706010429342,
+      "volume60FM3": 3605.6592209832834,
+      "temperatureF": 84.14887659135275,
+      "apiGravity": 37.9209022060968,
+      "startedAt": "2026-07-03T12:00:00.000Z",
+      "endedAt": "2026-07-03T18:00:00.000Z"
+    },
+    {
+      "id": "MOV-0082",
+      "type": "PIPELINE",
+      "fromNodeId": "STA-0006",
+      "toNodeId": "STA-0008",
+      "shipperId": "SHP-0073",
+      "volumeGsvM3": 2724.1087330354994,
+      "volume15CM3": 2723.049357417097,
+      "volume60FM3": 2724.1087330354994,
+      "temperatureF": 59,
+      "apiGravity": 34,
+      "startedAt": "2026-07-03T04:00:00.000Z",
+      "endedAt": "2026-07-03T12:00:00.000Z"
+    },
+    {
+      "id": "MOV-0083",
+      "type": "RECEPTION",
+      "fromNodeId": "STA-0011",
+      "toNodeId": "STA-0008",
+      "shipperId": "SHP-0073",
+      "volumeGsvM3": 2267.794007579979,
+      "volume15CM3": 2266.918188061714,
+      "volume60FM3": 2267.794007579979,
+      "temperatureF": 76.91085328930058,
+      "apiGravity": 30.561317924875766,
+      "startedAt": "2026-07-04T03:00:00.000Z",
+      "endedAt": "2026-07-04T06:00:00.000Z"
+    },
+    {
+      "id": "MOV-0084",
+      "type": "PIPELINE",
+      "fromNodeId": "STA-0007",
+      "toNodeId": "STA-0008",
+      "volumeGsvM3": 8956.19967318393,
+      "volume15CM3": 8952.750440548865,
+      "volume60FM3": 8956.19967318393,
+      "temperatureF": 84.14887659135275,
+      "apiGravity": 37.9209022060968,
+      "startedAt": "2026-07-04T00:00:00.000Z",
+      "endedAt": "2026-07-04T05:00:00.000Z"
+    },
+    {
+      "id": "MOV-0085",
+      "type": "PIPELINE",
+      "fromNodeId": "STA-0008",
+      "toNodeId": "STA-0006",
+      "shipperId": "SHP-0075",
+      "volumeGsvM3": 5689.861878392291,
+      "volume15CM3": 5687.660377870175,
+      "volume60FM3": 5689.861878392291,
+      "temperatureF": 72.10948397172615,
+      "apiGravity": 36.1417198413983,
+      "startedAt": "2026-07-04T10:00:00.000Z",
+      "endedAt": "2026-07-04T15:00:00.000Z"
+    },
+    {
+      "id": "MOV-0086",
+      "type": "RECEPTION",
+      "fromNodeId": "STA-0006",
+      "toNodeId": "STA-0007",
+      "shipperId": "SHP-0073",
+      "volumeGsvM3": 2969.656917972192,
+      "volume15CM3": 2968.5020513929803,
+      "volume60FM3": 2969.656917972192,
+      "temperatureF": 59,
+      "apiGravity": 34,
+      "startedAt": "2026-07-05T06:00:00.000Z",
+      "endedAt": "2026-07-05T10:00:00.000Z"
+    },
+    {
+      "id": "MOV-0087",
+      "type": "PIPELINE",
+      "fromNodeId": "STA-0011",
+      "toNodeId": "STA-0008",
+      "shipperId": "SHP-0074",
+      "volumeGsvM3": 2906.1094609201164,
+      "volume15CM3": 2904.987124685176,
+      "volume60FM3": 2906.1094609201164,
+      "temperatureF": 76.91085328930058,
+      "apiGravity": 30.561317924875766,
+      "startedAt": "2026-07-05T07:00:00.000Z",
+      "endedAt": "2026-07-05T15:00:00.000Z"
+    },
+    {
+      "id": "MOV-0088",
+      "type": "RECEPTION",
+      "fromNodeId": "STA-0011",
+      "toNodeId": "STA-0010",
+      "volumeGsvM3": 9444.166411185586,
+      "volume15CM3": 9440.519084643136,
+      "volume60FM3": 9444.166411185586,
+      "temperatureF": 76.91085328930058,
+      "apiGravity": 30.561317924875766,
+      "startedAt": "2026-07-05T14:00:00.000Z",
+      "endedAt": "2026-07-05T17:00:00.000Z"
+    },
+    {
+      "id": "MOV-0089",
+      "type": "TRANSFER",
+      "fromNodeId": "STA-0010",
+      "toNodeId": "STA-0007",
+      "volumeGsvM3": 4511.60875443197,
+      "volume15CM3": 4509.854921962317,
+      "volume60FM3": 4511.60875443197,
+      "temperatureF": 60,
+      "apiGravity": 34,
+      "startedAt": "2026-07-06T14:00:00.000Z",
+      "endedAt": "2026-07-06T21:00:00.000Z"
+    },
+    {
+      "id": "MOV-0090",
+      "type": "TRANSFER",
+      "fromNodeId": "STA-0006",
+      "toNodeId": "STA-0007",
+      "shipperId": "SHP-0073",
+      "volumeGsvM3": 3388.914523197529,
+      "volume15CM3": 3387.596611994063,
+      "volume60FM3": 3388.914523197529,
+      "temperatureF": 59,
+      "apiGravity": 34,
+      "startedAt": "2026-07-06T15:00:00.000Z",
+      "endedAt": "2026-07-06T23:00:00.000Z"
+    },
+    {
+      "id": "MOV-0091",
+      "type": "RECEPTION",
+      "fromNodeId": "STA-0010",
+      "toNodeId": "STA-0008",
+      "shipperId": "SHP-0076",
+      "volumeGsvM3": 1399.6086969692544,
+      "volume15CM3": 1399.0646162851433,
+      "volume60FM3": 1399.6086969692544,
+      "temperatureF": 60,
+      "apiGravity": 34,
+      "startedAt": "2026-07-06T02:00:00.000Z",
+      "endedAt": "2026-07-06T06:00:00.000Z"
+    },
+    {
+      "id": "MOV-0092",
+      "type": "TRANSFER",
+      "fromNodeId": "STA-0011",
+      "toNodeId": "STA-0008",
+      "shipperId": "SHP-0073",
+      "volumeGsvM3": 8256.288958778578,
+      "volume15CM3": 8253.100389184354,
+      "volume60FM3": 8256.288958778578,
+      "temperatureF": 76.91085328930058,
+      "apiGravity": 30.561317924875766,
+      "startedAt": "2026-07-07T13:00:00.000Z",
+      "endedAt": "2026-07-07T20:00:00.000Z"
+    },
+    {
+      "id": "MOV-0093",
+      "type": "TRANSFER",
+      "fromNodeId": "STA-0006",
+      "toNodeId": "STA-0010",
+      "shipperId": "SHP-0076",
+      "volumeGsvM3": 4720.79305729078,
+      "volume15CM3": 4718.957193324056,
+      "volume60FM3": 4720.79305729078,
+      "temperatureF": 59,
+      "apiGravity": 34,
+      "startedAt": "2026-07-07T00:00:00.000Z",
+      "endedAt": "2026-07-07T05:00:00.000Z"
+    },
+    {
+      "id": "MOV-0094",
+      "type": "TRANSFER",
+      "fromNodeId": "STA-0007",
+      "toNodeId": "STA-0010",
+      "shipperId": "SHP-0073",
+      "volumeGsvM3": 2644.769262144238,
+      "volume15CM3": 2643.750702399694,
+      "volume60FM3": 2644.769262144238,
+      "temperatureF": 84.14887659135275,
+      "apiGravity": 37.9209022060968,
+      "startedAt": "2026-07-07T09:00:00.000Z",
+      "endedAt": "2026-07-07T13:00:00.000Z"
+    },
+    {
+      "id": "MOV-0095",
+      "type": "PIPELINE",
+      "fromNodeId": "STA-0007",
+      "toNodeId": "STA-0009",
+      "shipperId": "SHP-0073",
+      "volumeGsvM3": 1460.0019058361065,
+      "volume15CM3": 1459.4397779587723,
+      "volume60FM3": 1460.0019058361065,
+      "temperatureF": 84.84860464697704,
+      "apiGravity": 30.505068071652204,
+      "startedAt": "2026-07-08T10:00:00.000Z",
+      "endedAt": "2026-07-08T15:00:00.000Z"
+    },
+    {
+      "id": "MOV-0096",
+      "type": "RECEPTION",
+      "fromNodeId": "STA-0011",
+      "toNodeId": "STA-0007",
+      "shipperId": "SHP-0076",
+      "volumeGsvM3": 3669.927742960682,
+      "volume15CM3": 3668.510708826092,
+      "volume60FM3": 3669.927742960682,
+      "temperatureF": 77.43687597103417,
+      "apiGravity": 36.91535142250359,
+      "startedAt": "2026-07-08T13:00:00.000Z",
+      "endedAt": "2026-07-08T16:00:00.000Z"
+    },
+    {
+      "id": "MOV-0097",
+      "type": "PIPELINE",
+      "fromNodeId": "STA-0007",
+      "toNodeId": "STA-0008",
+      "shipperId": "SHP-0073",
+      "volumeGsvM3": 2814.4509849224823,
+      "volume15CM3": 2813.367368968495,
+      "volume60FM3": 2814.4509849224823,
+      "temperatureF": 84.84860464697704,
+      "apiGravity": 30.505068071652204,
+      "startedAt": "2026-07-08T02:00:00.000Z",
+      "endedAt": "2026-07-08T08:00:00.000Z"
+    },
+    {
+      "id": "MOV-0098",
+      "type": "RECEPTION",
+      "fromNodeId": "STA-0010",
+      "toNodeId": "STA-0006",
+      "volumeGsvM3": 2195.696189732163,
+      "volume15CM3": 2194.8426398166785,
+      "volume60FM3": 2195.696189732163,
+      "temperatureF": 60,
+      "apiGravity": 34,
+      "startedAt": "2026-07-09T00:00:00.000Z",
+      "endedAt": "2026-07-09T07:00:00.000Z"
+    },
+    {
+      "id": "MOV-0099",
+      "type": "TRANSFER",
+      "fromNodeId": "STA-0010",
+      "toNodeId": "STA-0007",
+      "shipperId": "SHP-0075",
+      "volumeGsvM3": 6572.958941824812,
+      "volume15CM3": 6570.4037847973905,
+      "volume60FM3": 6572.958941824812,
+      "temperatureF": 60,
+      "apiGravity": 34,
+      "startedAt": "2026-07-09T14:00:00.000Z",
+      "endedAt": "2026-07-09T19:00:00.000Z"
+    },
+    {
+      "id": "MOV-0100",
+      "type": "TRANSFER",
+      "fromNodeId": "STA-0008",
+      "toNodeId": "STA-0009",
+      "shipperId": "SHP-0074",
+      "volumeGsvM3": 2373.9312558679335,
+      "volume15CM3": 2373.014957400482,
+      "volume60FM3": 2373.9312558679335,
+      "temperatureF": 78.35526178125292,
+      "apiGravity": 34.0495150978677,
+      "startedAt": "2026-07-09T01:00:00.000Z",
+      "endedAt": "2026-07-09T06:00:00.000Z"
+    },
+    {
+      "id": "MOV-0101",
+      "type": "PIPELINE",
+      "fromNodeId": "STA-0006",
+      "toNodeId": "STA-0007",
+      "shipperId": "SHP-0076",
+      "volumeGsvM3": 2598.9649816038536,
+      "volume15CM3": 2597.9542729998966,
+      "volume60FM3": 2598.9649816038536,
+      "temperatureF": 59,
+      "apiGravity": 34,
+      "startedAt": "2026-07-10T00:00:00.000Z",
+      "endedAt": "2026-07-10T05:00:00.000Z"
+    },
+    {
+      "id": "MOV-0102",
+      "type": "PIPELINE",
+      "fromNodeId": "STA-0010",
+      "toNodeId": "STA-0011",
+      "shipperId": "SHP-0074",
+      "volumeGsvM3": 761.2625864994008,
+      "volume15CM3": 760.9666550224475,
+      "volume60FM3": 761.2625864994008,
+      "temperatureF": 60,
+      "apiGravity": 34,
+      "startedAt": "2026-07-10T12:00:00.000Z",
+      "endedAt": "2026-07-10T14:00:00.000Z"
+    },
+    {
+      "id": "MOV-0103",
+      "type": "PIPELINE",
+      "fromNodeId": "STA-0009",
+      "toNodeId": "STA-0007",
+      "shipperId": "SHP-0076",
+      "volumeGsvM3": 2154.9005082091135,
+      "volume15CM3": 2154.0687055823582,
+      "volume60FM3": 2154.9005082091135,
+      "temperatureF": 78.21064861724153,
+      "apiGravity": 39.27720062201843,
+      "startedAt": "2026-07-10T14:00:00.000Z",
+      "endedAt": "2026-07-10T19:00:00.000Z"
+    },
+    {
+      "id": "MOV-0104",
+      "type": "PIPELINE",
+      "fromNodeId": "STA-0009",
+      "toNodeId": "STA-0010",
+      "shipperId": "SHP-0073",
+      "volumeGsvM3": 3985.8535425971777,
+      "volume15CM3": 3984.3129198384418,
+      "volume60FM3": 3985.8535425971777,
+      "temperatureF": 74.74179198266938,
+      "apiGravity": 35.08845881326124,
+      "startedAt": "2026-07-11T07:00:00.000Z",
+      "endedAt": "2026-07-11T15:00:00.000Z"
+    },
+    {
+      "id": "MOV-0105",
+      "type": "PIPELINE",
+      "fromNodeId": "STA-0010",
+      "toNodeId": "STA-0011",
+      "shipperId": "SHP-0073",
+      "volumeGsvM3": 1750.509696017728,
+      "volume15CM3": 1749.8292068817182,
+      "volume60FM3": 1750.509696017728,
+      "temperatureF": 60,
+      "apiGravity": 34,
+      "startedAt": "2026-07-11T02:00:00.000Z",
+      "endedAt": "2026-07-11T09:00:00.000Z"
+    },
+    {
+      "id": "MOV-0106",
+      "type": "PIPELINE",
+      "fromNodeId": "STA-0011",
+      "toNodeId": "STA-0006",
+      "shipperId": "SHP-0076",
+      "volumeGsvM3": 7461.236650510626,
+      "volume15CM3": 7458.355714492115,
+      "volume60FM3": 7461.236650510626,
+      "temperatureF": 77.43687597103417,
+      "apiGravity": 36.91535142250359,
+      "startedAt": "2026-07-11T00:00:00.000Z",
+      "endedAt": "2026-07-11T05:00:00.000Z"
+    },
+    {
+      "id": "MOV-0107",
+      "type": "RECEPTION",
+      "fromNodeId": "STA-0007",
+      "toNodeId": "STA-0010",
+      "shipperId": "SHP-0076",
+      "volumeGsvM3": 6842.105557087274,
+      "volume15CM3": 6839.470509339208,
+      "volume60FM3": 6842.105557087274,
+      "temperatureF": 84.14887659135275,
+      "apiGravity": 37.9209022060968,
+      "startedAt": "2026-07-12T05:00:00.000Z",
+      "endedAt": "2026-07-12T12:00:00.000Z"
+    },
+    {
+      "id": "MOV-0108",
+      "type": "RECEPTION",
+      "fromNodeId": "STA-0006",
+      "toNodeId": "STA-0010",
+      "shipperId": "SHP-0074",
+      "volumeGsvM3": 2248.5949902328775,
+      "volume15CM3": 2247.720536625565,
+      "volume60FM3": 2248.5949902328775,
+      "temperatureF": 59,
+      "apiGravity": 34,
+      "startedAt": "2026-07-12T15:00:00.000Z",
+      "endedAt": "2026-07-12T19:00:00.000Z"
+    },
+    {
+      "id": "MOV-0109",
+      "type": "TRANSFER",
+      "fromNodeId": "STA-0006",
+      "toNodeId": "STA-0011",
+      "volumeGsvM3": 3045.988130517339,
+      "volume15CM3": 3044.803579577693,
+      "volume60FM3": 3045.988130517339,
+      "temperatureF": 59,
+      "apiGravity": 34,
+      "startedAt": "2026-07-12T05:00:00.000Z",
+      "endedAt": "2026-07-12T10:00:00.000Z"
+    },
+    {
+      "id": "MOV-0110",
+      "type": "TRANSFER",
+      "fromNodeId": "STA-0007",
+      "toNodeId": "STA-0010",
+      "shipperId": "SHP-0075",
+      "volumeGsvM3": 4098.094239496313,
+      "volume15CM3": 4096.516397024495,
+      "volume60FM3": 4098.094239496313,
+      "temperatureF": 84.84860464697704,
+      "apiGravity": 30.505068071652204,
+      "startedAt": "2026-07-13T03:00:00.000Z",
+      "endedAt": "2026-07-13T10:00:00.000Z"
+    },
+    {
+      "id": "MOV-0111",
+      "type": "RECEPTION",
+      "fromNodeId": "STA-0009",
+      "toNodeId": "STA-0011",
+      "shipperId": "SHP-0076",
+      "volumeGsvM3": 2228.0570156806234,
+      "volume15CM3": 2227.1958211310907,
+      "volume60FM3": 2228.0570156806234,
+      "temperatureF": 74.74179198266938,
+      "apiGravity": 35.08845881326124,
+      "startedAt": "2026-07-13T11:00:00.000Z",
+      "endedAt": "2026-07-13T16:00:00.000Z"
+    },
+    {
+      "id": "MOV-0112",
+      "type": "TRANSFER",
+      "fromNodeId": "STA-0006",
+      "toNodeId": "STA-0007",
+      "shipperId": "SHP-0073",
+      "volumeGsvM3": 5386.897133837007,
+      "volume15CM3": 5384.80222939607,
+      "volume60FM3": 5386.897133837007,
+      "temperatureF": 59,
+      "apiGravity": 34,
+      "startedAt": "2026-07-13T01:00:00.000Z",
+      "endedAt": "2026-07-13T03:00:00.000Z"
+    },
+    {
+      "id": "MOV-0113",
+      "type": "TRANSFER",
+      "fromNodeId": "STA-0010",
+      "toNodeId": "STA-0007",
+      "volumeGsvM3": 4609.337633151241,
+      "volume15CM3": 4607.5458097807705,
+      "volume60FM3": 4609.337633151241,
+      "temperatureF": 60,
+      "apiGravity": 34,
+      "startedAt": "2026-07-14T04:00:00.000Z",
+      "endedAt": "2026-07-14T06:00:00.000Z"
+    },
+    {
+      "id": "MOV-0114",
+      "type": "PIPELINE",
+      "fromNodeId": "STA-0008",
+      "toNodeId": "STA-0011",
+      "shipperId": "SHP-0073",
+      "volumeGsvM3": 1573.4738038616574,
+      "volume15CM3": 1572.8664688213146,
+      "volume60FM3": 1573.4738038616574,
+      "temperatureF": 78.35526178125292,
+      "apiGravity": 34.0495150978677,
+      "startedAt": "2026-07-14T11:00:00.000Z",
+      "endedAt": "2026-07-14T19:00:00.000Z"
+    },
+    {
+      "id": "MOV-0115",
+      "type": "TRANSFER",
+      "fromNodeId": "STA-0011",
+      "toNodeId": "STA-0006",
+      "shipperId": "SHP-0073",
+      "volumeGsvM3": 11425.181472355307,
+      "volume15CM3": 11420.769976196763,
+      "volume60FM3": 11425.181472355307,
+      "temperatureF": 77.43687597103417,
+      "apiGravity": 36.91535142250359,
+      "startedAt": "2026-07-14T10:00:00.000Z",
+      "endedAt": "2026-07-14T13:00:00.000Z"
+    },
+    {
+      "id": "MOV-0116",
+      "type": "TRANSFER",
+      "fromNodeId": "STA-0011",
+      "toNodeId": "STA-0008",
+      "volumeGsvM3": 2939.306220615216,
+      "volume15CM3": 2938.171063828679,
+      "volume60FM3": 2939.306220615216,
+      "temperatureF": 76.91085328930058,
+      "apiGravity": 30.561317924875766,
+      "startedAt": "2026-07-15T08:00:00.000Z",
+      "endedAt": "2026-07-15T15:00:00.000Z"
+    },
+    {
+      "id": "MOV-0117",
+      "type": "RECEPTION",
+      "fromNodeId": "STA-0008",
+      "toNodeId": "STA-0011",
+      "shipperId": "SHP-0076",
+      "volumeGsvM3": 2216.6082480230666,
+      "volume15CM3": 2215.7506060768037,
+      "volume60FM3": 2216.6082480230666,
+      "temperatureF": 72.10948397172615,
+      "apiGravity": 36.1417198413983,
+      "startedAt": "2026-07-15T15:00:00.000Z",
+      "endedAt": "2026-07-15T22:00:00.000Z"
+    },
+    {
+      "id": "MOV-0118",
+      "type": "RECEPTION",
+      "fromNodeId": "STA-0010",
+      "toNodeId": "STA-0011",
+      "volumeGsvM3": 5936.640351155317,
+      "volume15CM3": 5934.332555161643,
+      "volume60FM3": 5936.640351155317,
+      "temperatureF": 60,
+      "apiGravity": 34,
+      "startedAt": "2026-07-15T15:00:00.000Z",
+      "endedAt": "2026-07-15T23:00:00.000Z"
+    },
+    {
+      "id": "MOV-0119",
+      "type": "RECEPTION",
+      "fromNodeId": "STA-0010",
+      "toNodeId": "STA-0009",
+      "shipperId": "SHP-0075",
+      "volumeGsvM3": 5471.151889829377,
+      "volume15CM3": 5469.025046755638,
+      "volume60FM3": 5471.151889829377,
+      "temperatureF": 60,
+      "apiGravity": 34,
+      "startedAt": "2026-07-16T01:00:00.000Z",
+      "endedAt": "2026-07-16T09:00:00.000Z"
+    },
+    {
+      "id": "MOV-0120",
+      "type": "TRANSFER",
+      "fromNodeId": "STA-0007",
+      "toNodeId": "STA-0010",
+      "volumeGsvM3": 3616.294623438153,
+      "volume15CM3": 3614.9019075666524,
+      "volume60FM3": 3616.294623438153,
+      "temperatureF": 84.14887659135275,
+      "apiGravity": 37.9209022060968,
+      "startedAt": "2026-07-16T05:00:00.000Z",
+      "endedAt": "2026-07-16T08:00:00.000Z"
+    },
+    {
+      "id": "MOV-0121",
+      "type": "RECEPTION",
+      "fromNodeId": "STA-0010",
+      "toNodeId": "STA-0009",
+      "shipperId": "SHP-0073",
+      "volumeGsvM3": 2443.990637710268,
+      "volume15CM3": 2443.040566378898,
+      "volume60FM3": 2443.990637710268,
+      "temperatureF": 60,
+      "apiGravity": 34,
+      "startedAt": "2026-07-16T05:00:00.000Z",
+      "endedAt": "2026-07-16T11:00:00.000Z"
+    },
+    {
+      "id": "MOV-0122",
+      "type": "PIPELINE",
+      "fromNodeId": "STA-0009",
+      "toNodeId": "STA-0007",
+      "volumeGsvM3": 3327.83181904457,
+      "volume15CM3": 3326.5455366002016,
+      "volume60FM3": 3327.83181904457,
+      "temperatureF": 74.74179198266938,
+      "apiGravity": 35.08845881326124,
+      "startedAt": "2026-07-17T07:00:00.000Z",
+      "endedAt": "2026-07-17T09:00:00.000Z"
+    },
+    {
+      "id": "MOV-0123",
+      "type": "RECEPTION",
+      "fromNodeId": "STA-0009",
+      "toNodeId": "STA-0006",
+      "shipperId": "SHP-0073",
+      "volumeGsvM3": 2933.2699538050765,
+      "volume15CM3": 2932.137696587975,
+      "volume60FM3": 2933.2699538050765,
+      "temperatureF": 78.21064861724153,
+      "apiGravity": 39.27720062201843,
+      "startedAt": "2026-07-17T09:00:00.000Z",
+      "endedAt": "2026-07-17T11:00:00.000Z"
+    },
+    {
+      "id": "MOV-0124",
+      "type": "PIPELINE",
+      "fromNodeId": "STA-0011",
+      "toNodeId": "STA-0007",
+      "shipperId": "SHP-0074",
+      "volumeGsvM3": 3249.6695579131633,
+      "volume15CM3": 3248.4147940561547,
+      "volume60FM3": 3249.6695579131633,
+      "temperatureF": 77.43687597103417,
+      "apiGravity": 36.91535142250359,
+      "startedAt": "2026-07-17T08:00:00.000Z",
+      "endedAt": "2026-07-17T15:00:00.000Z"
+    },
+    {
+      "id": "MOV-0125",
+      "type": "TRANSFER",
+      "fromNodeId": "STA-0009",
+      "toNodeId": "STA-0006",
+      "shipperId": "SHP-0073",
+      "volumeGsvM3": 9881.75582862927,
+      "volume15CM3": 9877.941420296313,
+      "volume60FM3": 9881.75582862927,
+      "temperatureF": 78.21064861724153,
+      "apiGravity": 39.27720062201843,
+      "startedAt": "2026-07-18T12:00:00.000Z",
+      "endedAt": "2026-07-18T19:00:00.000Z"
+    },
+    {
+      "id": "MOV-0126",
+      "type": "PIPELINE",
+      "fromNodeId": "STA-0007",
+      "toNodeId": "STA-0011",
+      "volumeGsvM3": 1673.9147932938201,
+      "volume15CM3": 1673.2701313005607,
+      "volume60FM3": 1673.9147932938201,
+      "temperatureF": 84.14887659135275,
+      "apiGravity": 37.9209022060968,
+      "startedAt": "2026-07-18T02:00:00.000Z",
+      "endedAt": "2026-07-18T04:00:00.000Z"
+    },
+    {
+      "id": "MOV-0127",
+      "type": "TRANSFER",
+      "fromNodeId": "STA-0008",
+      "toNodeId": "STA-0010",
+      "shipperId": "SHP-0075",
+      "volumeGsvM3": 7958.508457329008,
+      "volume15CM3": 7955.436603801394,
+      "volume60FM3": 7958.508457329008,
+      "temperatureF": 78.35526178125292,
+      "apiGravity": 34.0495150978677,
+      "startedAt": "2026-07-18T13:00:00.000Z",
+      "endedAt": "2026-07-18T21:00:00.000Z"
+    },
+    {
+      "id": "MOV-0128",
+      "type": "RECEPTION",
+      "fromNodeId": "STA-0009",
+      "toNodeId": "STA-0011",
+      "shipperId": "SHP-0075",
+      "volumeGsvM3": 2864.6359785438076,
+      "volume15CM3": 2863.530214392483,
+      "volume60FM3": 2864.6359785438076,
+      "temperatureF": 78.21064861724153,
+      "apiGravity": 39.27720062201843,
+      "startedAt": "2026-07-19T00:00:00.000Z",
+      "endedAt": "2026-07-19T08:00:00.000Z"
+    },
+    {
+      "id": "MOV-0129",
+      "type": "RECEPTION",
+      "fromNodeId": "STA-0006",
+      "toNodeId": "STA-0007",
+      "shipperId": "SHP-0076",
+      "volumeGsvM3": 6318.483057881768,
+      "volume15CM3": 6316.0258700259255,
+      "volume60FM3": 6318.483057881768,
+      "temperatureF": 59,
+      "apiGravity": 34,
+      "startedAt": "2026-07-19T13:00:00.000Z",
+      "endedAt": "2026-07-19T21:00:00.000Z"
+    },
+    {
+      "id": "MOV-0130",
+      "type": "PIPELINE",
+      "fromNodeId": "STA-0011",
+      "toNodeId": "STA-0007",
+      "shipperId": "SHP-0075",
+      "volumeGsvM3": 6008.194548739418,
+      "volume15CM3": 6005.874661984385,
+      "volume60FM3": 6008.194548739418,
+      "temperatureF": 77.43687597103417,
+      "apiGravity": 36.91535142250359,
+      "startedAt": "2026-07-19T13:00:00.000Z",
+      "endedAt": "2026-07-19T21:00:00.000Z"
+    },
+    {
+      "id": "MOV-0131",
+      "type": "RECEPTION",
+      "fromNodeId": "STA-0011",
+      "toNodeId": "STA-0010",
+      "shipperId": "SHP-0073",
+      "volumeGsvM3": 8735.20745885808,
+      "volume15CM3": 8731.834616663662,
+      "volume60FM3": 8735.20745885808,
+      "temperatureF": 77.43687597103417,
+      "apiGravity": 36.91535142250359,
+      "startedAt": "2026-07-20T02:00:00.000Z",
+      "endedAt": "2026-07-20T05:00:00.000Z"
+    },
+    {
+      "id": "MOV-0132",
+      "type": "PIPELINE",
+      "fromNodeId": "STA-0008",
+      "toNodeId": "STA-0011",
+      "shipperId": "SHP-0074",
+      "volumeGsvM3": 3363.400535873894,
+      "volume15CM3": 3362.1023185186823,
+      "volume60FM3": 3363.400535873894,
+      "temperatureF": 78.35526178125292,
+      "apiGravity": 34.0495150978677,
+      "startedAt": "2026-07-20T15:00:00.000Z",
+      "endedAt": "2026-07-20T17:00:00.000Z"
+    },
+    {
+      "id": "MOV-0133",
+      "type": "PIPELINE",
+      "fromNodeId": "STA-0009",
+      "toNodeId": "STA-0007",
+      "shipperId": "SHP-0075",
+      "volumeGsvM3": 10424.626004725,
+      "volume15CM3": 10420.602045725207,
+      "volume60FM3": 10424.626004725,
+      "temperatureF": 78.21064861724153,
+      "apiGravity": 39.27720062201843,
+      "startedAt": "2026-07-20T00:00:00.000Z",
+      "endedAt": "2026-07-20T02:00:00.000Z"
+    },
+    {
+      "id": "MOV-0134",
+      "type": "RECEPTION",
+      "fromNodeId": "STA-0011",
+      "toNodeId": "STA-0009",
+      "shipperId": "SHP-0075",
+      "volumeGsvM3": 1279.1764306004159,
+      "volume15CM3": 1278.682514427325,
+      "volume60FM3": 1279.1764306004159,
+      "temperatureF": 77.43687597103417,
+      "apiGravity": 36.91535142250359,
+      "startedAt": "2026-07-21T06:00:00.000Z",
+      "endedAt": "2026-07-21T11:00:00.000Z"
+    },
+    {
+      "id": "MOV-0135",
+      "type": "PIPELINE",
+      "fromNodeId": "STA-0010",
+      "toNodeId": "STA-0011",
+      "shipperId": "SHP-0073",
+      "volumeGsvM3": 1500.6281425648042,
+      "volume15CM3": 1500.0447918124325,
+      "volume60FM3": 1500.6281425648042,
+      "temperatureF": 60,
+      "apiGravity": 34,
+      "startedAt": "2026-07-21T03:00:00.000Z",
+      "endedAt": "2026-07-21T08:00:00.000Z"
+    },
+    {
+      "id": "MOV-0136",
+      "type": "TRANSFER",
+      "fromNodeId": "STA-0009",
+      "toNodeId": "STA-0006",
+      "volumeGsvM3": 2243.120097340238,
+      "volume15CM3": 2242.2542415004964,
+      "volume60FM3": 2243.120097340238,
+      "temperatureF": 78.21064861724153,
+      "apiGravity": 39.27720062201843,
+      "startedAt": "2026-07-21T10:00:00.000Z",
+      "endedAt": "2026-07-21T12:00:00.000Z"
+    },
+    {
+      "id": "MOV-0137",
+      "type": "PIPELINE",
+      "fromNodeId": "STA-0010",
+      "toNodeId": "STA-0009",
+      "shipperId": "SHP-0073",
+      "volumeGsvM3": 6440.426077741985,
+      "volume15CM3": 6437.922441237059,
+      "volume60FM3": 6440.426077741985,
+      "temperatureF": 60,
+      "apiGravity": 34,
+      "startedAt": "2026-07-22T01:00:00.000Z",
+      "endedAt": "2026-07-22T04:00:00.000Z"
+    },
+    {
+      "id": "MOV-0138",
+      "type": "RECEPTION",
+      "fromNodeId": "STA-0009",
+      "toNodeId": "STA-0010",
+      "shipperId": "SHP-0074",
+      "volumeGsvM3": 935.0149760114948,
+      "volume15CM3": 934.6540554445644,
+      "volume60FM3": 935.0149760114948,
+      "temperatureF": 78.21064861724153,
+      "apiGravity": 39.27720062201843,
+      "startedAt": "2026-07-22T06:00:00.000Z",
+      "endedAt": "2026-07-22T08:00:00.000Z"
+    },
+    {
+      "id": "MOV-0139",
+      "type": "TRANSFER",
+      "fromNodeId": "STA-0006",
+      "toNodeId": "STA-0009",
+      "shipperId": "SHP-0075",
+      "volumeGsvM3": 2489.113429824359,
+      "volume15CM3": 2488.1454412683165,
+      "volume60FM3": 2489.113429824359,
+      "temperatureF": 59,
+      "apiGravity": 34,
+      "startedAt": "2026-07-22T14:00:00.000Z",
+      "endedAt": "2026-07-22T18:00:00.000Z"
+    },
+    {
+      "id": "MOV-0140",
+      "type": "TRANSFER",
+      "fromNodeId": "STA-0007",
+      "toNodeId": "STA-0006",
+      "shipperId": "SHP-0074",
+      "volumeGsvM3": 7428.175674897729,
+      "volume15CM3": 7425.314918450598,
+      "volume60FM3": 7428.175674897729,
+      "temperatureF": 84.14887659135275,
+      "apiGravity": 37.9209022060968,
+      "startedAt": "2026-07-23T12:00:00.000Z",
+      "endedAt": "2026-07-23T19:00:00.000Z"
+    },
+    {
+      "id": "MOV-0141",
+      "type": "PIPELINE",
+      "fromNodeId": "STA-0011",
+      "toNodeId": "STA-0010",
+      "volumeGsvM3": 5570.358359918064,
+      "volume15CM3": 5568.207093727642,
+      "volume60FM3": 5570.358359918064,
+      "temperatureF": 76.91085328930058,
+      "apiGravity": 30.561317924875766,
+      "startedAt": "2026-07-23T11:00:00.000Z",
+      "endedAt": "2026-07-23T13:00:00.000Z"
+    },
+    {
+      "id": "MOV-0142",
+      "type": "TRANSFER",
+      "fromNodeId": "STA-0007",
+      "toNodeId": "STA-0008",
+      "shipperId": "SHP-0074",
+      "volumeGsvM3": 4066.9304886555196,
+      "volume15CM3": 4065.364222842129,
+      "volume60FM3": 4066.9304886555196,
+      "temperatureF": 84.14887659135275,
+      "apiGravity": 37.9209022060968,
+      "startedAt": "2026-07-23T05:00:00.000Z",
+      "endedAt": "2026-07-23T13:00:00.000Z"
+    },
+    {
+      "id": "MOV-0143",
+      "type": "TRANSFER",
+      "fromNodeId": "STA-0007",
+      "toNodeId": "STA-0008",
+      "shipperId": "SHP-0076",
+      "volumeGsvM3": 4082.1403143223806,
+      "volume15CM3": 4080.5681908652373,
+      "volume60FM3": 4082.1403143223806,
+      "temperatureF": 84.14887659135275,
+      "apiGravity": 37.9209022060968,
+      "startedAt": "2026-07-24T08:00:00.000Z",
+      "endedAt": "2026-07-24T13:00:00.000Z"
+    },
+    {
+      "id": "MOV-0144",
+      "type": "PIPELINE",
+      "fromNodeId": "STA-0011",
+      "toNodeId": "STA-0010",
+      "volumeGsvM3": 6682.251688699666,
+      "volume15CM3": 6679.671534701548,
+      "volume60FM3": 6682.251688699666,
+      "temperatureF": 77.43687597103417,
+      "apiGravity": 36.91535142250359,
+      "startedAt": "2026-07-24T13:00:00.000Z",
+      "endedAt": "2026-07-24T19:00:00.000Z"
+    },
+    {
+      "id": "MOV-0145",
+      "type": "PIPELINE",
+      "fromNodeId": "STA-0011",
+      "toNodeId": "STA-0007",
+      "shipperId": "SHP-0075",
+      "volumeGsvM3": 5611.292811749205,
+      "volume15CM3": 5609.125736719108,
+      "volume60FM3": 5611.292811749205,
+      "temperatureF": 76.91085328930058,
+      "apiGravity": 30.561317924875766,
+      "startedAt": "2026-07-24T12:00:00.000Z",
+      "endedAt": "2026-07-24T15:00:00.000Z"
+    },
+    {
+      "id": "MOV-0146",
+      "type": "RECEPTION",
+      "fromNodeId": "STA-0010",
+      "toNodeId": "STA-0011",
+      "shipperId": "SHP-0073",
+      "volumeGsvM3": 7974.107941253275,
+      "volume15CM3": 7971.008104768087,
+      "volume60FM3": 7974.107941253275,
+      "temperatureF": 60,
+      "apiGravity": 34,
+      "startedAt": "2026-07-25T06:00:00.000Z",
+      "endedAt": "2026-07-25T09:00:00.000Z"
+    },
+    {
+      "id": "MOV-0147",
+      "type": "TRANSFER",
+      "fromNodeId": "STA-0008",
+      "toNodeId": "STA-0011",
+      "shipperId": "SHP-0074",
+      "volumeGsvM3": 2717.2017602598858,
+      "volume15CM3": 2716.152965016751,
+      "volume60FM3": 2717.2017602598858,
+      "temperatureF": 78.35526178125292,
+      "apiGravity": 34.0495150978677,
+      "startedAt": "2026-07-25T01:00:00.000Z",
+      "endedAt": "2026-07-25T08:00:00.000Z"
+    },
+    {
+      "id": "MOV-0148",
+      "type": "TRANSFER",
+      "fromNodeId": "STA-0008",
+      "toNodeId": "STA-0010",
+      "shipperId": "SHP-0075",
+      "volumeGsvM3": 8892.620417603413,
+      "volume15CM3": 8889.179717475581,
+      "volume60FM3": 8892.620417603413,
+      "temperatureF": 72.10948397172615,
+      "apiGravity": 36.1417198413983,
+      "startedAt": "2026-07-25T07:00:00.000Z",
+      "endedAt": "2026-07-25T15:00:00.000Z"
+    },
+    {
+      "id": "MOV-0149",
+      "type": "PIPELINE",
+      "fromNodeId": "STA-0010",
+      "toNodeId": "STA-0008",
+      "shipperId": "SHP-0076",
+      "volumeGsvM3": 7833.81188867773,
+      "volume15CM3": 7830.766590559178,
+      "volume60FM3": 7833.81188867773,
+      "temperatureF": 60,
+      "apiGravity": 34,
+      "startedAt": "2026-07-26T12:00:00.000Z",
+      "endedAt": "2026-07-26T18:00:00.000Z"
+    },
+    {
+      "id": "MOV-0150",
+      "type": "RECEPTION",
+      "fromNodeId": "STA-0008",
+      "toNodeId": "STA-0011",
+      "shipperId": "SHP-0073",
+      "volumeGsvM3": 3879.3835404082333,
+      "volume15CM3": 3877.8825435348062,
+      "volume60FM3": 3879.3835404082333,
+      "temperatureF": 72.10948397172615,
+      "apiGravity": 36.1417198413983,
+      "startedAt": "2026-07-26T02:00:00.000Z",
+      "endedAt": "2026-07-26T05:00:00.000Z"
+    },
+    {
+      "id": "MOV-0151",
+      "type": "PIPELINE",
+      "fromNodeId": "STA-0006",
+      "toNodeId": "STA-0010",
+      "shipperId": "SHP-0074",
+      "volumeGsvM3": 3971.0597093962233,
+      "volume15CM3": 3969.5154083981247,
+      "volume60FM3": 3971.0597093962233,
+      "temperatureF": 59,
+      "apiGravity": 34,
+      "startedAt": "2026-07-26T00:00:00.000Z",
+      "endedAt": "2026-07-26T03:00:00.000Z"
+    },
+    {
+      "id": "MOV-0152",
+      "type": "PIPELINE",
+      "fromNodeId": "STA-0008",
+      "toNodeId": "STA-0009",
+      "shipperId": "SHP-0075",
+      "volumeGsvM3": 2601.520815935938,
+      "volume15CM3": 2600.514245028421,
+      "volume60FM3": 2601.520815935938,
+      "temperatureF": 72.10948397172615,
+      "apiGravity": 36.1417198413983,
+      "startedAt": "2026-07-27T09:00:00.000Z",
+      "endedAt": "2026-07-27T14:00:00.000Z"
+    },
+    {
+      "id": "MOV-0153",
+      "type": "TRANSFER",
+      "fromNodeId": "STA-0007",
+      "toNodeId": "STA-0008",
+      "shipperId": "SHP-0073",
+      "volumeGsvM3": 3293.3770793875506,
+      "volume15CM3": 3292.1090679832528,
+      "volume60FM3": 3293.3770793875506,
+      "temperatureF": 84.84860464697704,
+      "apiGravity": 30.505068071652204,
+      "startedAt": "2026-07-27T06:00:00.000Z",
+      "endedAt": "2026-07-27T12:00:00.000Z"
+    },
+    {
+      "id": "MOV-0154",
+      "type": "PIPELINE",
+      "fromNodeId": "STA-0006",
+      "toNodeId": "STA-0007",
+      "volumeGsvM3": 6203.704556226287,
+      "volume15CM3": 6201.292004454422,
+      "volume60FM3": 6203.704556226287,
+      "temperatureF": 59,
+      "apiGravity": 34,
+      "startedAt": "2026-07-27T05:00:00.000Z",
+      "endedAt": "2026-07-27T11:00:00.000Z"
+    },
+    {
+      "id": "MOV-0155",
+      "type": "RECEPTION",
+      "fromNodeId": "STA-0011",
+      "toNodeId": "STA-0006",
+      "shipperId": "SHP-0073",
+      "volumeGsvM3": 2986.4073405677664,
+      "volume15CM3": 2985.254227635369,
+      "volume60FM3": 2986.4073405677664,
+      "temperatureF": 77.43687597103417,
+      "apiGravity": 36.91535142250359,
+      "startedAt": "2026-07-28T11:00:00.000Z",
+      "endedAt": "2026-07-28T13:00:00.000Z"
+    },
+    {
+      "id": "MOV-0156",
+      "type": "TRANSFER",
+      "fromNodeId": "STA-0007",
+      "toNodeId": "STA-0009",
+      "shipperId": "SHP-0076",
+      "volumeGsvM3": 6988.030734600938,
+      "volume15CM3": 6985.3394878060735,
+      "volume60FM3": 6988.030734600938,
+      "temperatureF": 84.14887659135275,
+      "apiGravity": 37.9209022060968,
+      "startedAt": "2026-07-28T03:00:00.000Z",
+      "endedAt": "2026-07-28T05:00:00.000Z"
+    },
+    {
+      "id": "MOV-0157",
+      "type": "PIPELINE",
+      "fromNodeId": "STA-0011",
+      "toNodeId": "STA-0010",
+      "shipperId": "SHP-0075",
+      "volumeGsvM3": 1930.126077166135,
+      "volume15CM3": 1929.3815607380297,
+      "volume60FM3": 1930.126077166135,
+      "temperatureF": 80.02742323442362,
+      "apiGravity": 38.728291334118694,
+      "startedAt": "2026-07-28T11:00:00.000Z",
+      "endedAt": "2026-07-28T19:00:00.000Z"
+    },
+    {
+      "id": "MOV-0158",
+      "type": "TRANSFER",
+      "fromNodeId": "STA-0008",
+      "toNodeId": "STA-0006",
+      "volumeGsvM3": 6854.923541108778,
+      "volume15CM3": 6852.277653229889,
+      "volume60FM3": 6854.923541108778,
+      "temperatureF": 78.35526178125292,
+      "apiGravity": 34.0495150978677,
+      "startedAt": "2026-07-29T11:00:00.000Z",
+      "endedAt": "2026-07-29T15:00:00.000Z"
+    },
+    {
+      "id": "MOV-0159",
+      "type": "TRANSFER",
+      "fromNodeId": "STA-0010",
+      "toNodeId": "STA-0008",
+      "shipperId": "SHP-0075",
+      "volumeGsvM3": 1181.3827323823994,
+      "volume15CM3": 1180.9234843607035,
+      "volume60FM3": 1181.3827323823994,
+      "temperatureF": 60,
+      "apiGravity": 34,
+      "startedAt": "2026-07-29T02:00:00.000Z",
+      "endedAt": "2026-07-29T07:00:00.000Z"
+    },
+    {
+      "id": "MOV-0160",
+      "type": "PIPELINE",
+      "fromNodeId": "STA-0006",
+      "toNodeId": "STA-0010",
+      "shipperId": "SHP-0076",
+      "volumeGsvM3": 9446.844339311141,
+      "volume15CM3": 9443.170566512521,
+      "volume60FM3": 9446.844339311141,
+      "temperatureF": 59,
+      "apiGravity": 34,
+      "startedAt": "2026-07-30T01:00:00.000Z",
+      "endedAt": "2026-07-30T08:00:00.000Z"
+    },
+    {
+      "id": "MOV-0161",
+      "type": "RECEPTION",
+      "fromNodeId": "STA-0010",
+      "toNodeId": "STA-0011",
+      "shipperId": "SHP-0074",
+      "volumeGsvM3": 1467.8913636845427,
+      "volume15CM3": 1467.3207389527277,
+      "volume60FM3": 1467.8913636845427,
+      "temperatureF": 60,
+      "apiGravity": 34,
+      "startedAt": "2026-07-30T12:00:00.000Z",
+      "endedAt": "2026-07-30T20:00:00.000Z"
+    },
+    {
+      "id": "MOV-0162",
+      "type": "RECEPTION",
+      "fromNodeId": "STA-0011",
+      "toNodeId": "STA-0006",
+      "shipperId": "SHP-0076",
+      "volumeGsvM3": 2135.0465173222874,
+      "volume15CM3": 2134.2221322101323,
+      "volume60FM3": 2135.0465173222874,
+      "temperatureF": 77.43687597103417,
+      "apiGravity": 36.91535142250359,
+      "startedAt": "2026-07-31T11:00:00.000Z",
+      "endedAt": "2026-07-31T18:00:00.000Z"
+    },
+    {
+      "id": "MOV-0163",
+      "type": "RECEPTION",
+      "fromNodeId": "STA-0009",
+      "toNodeId": "STA-0008",
+      "volumeGsvM3": 3337.025814660211,
+      "volume15CM3": 3335.7359785280973,
+      "volume60FM3": 3337.025814660211,
+      "temperatureF": 74.74179198266938,
+      "apiGravity": 35.08845881326124,
+      "startedAt": "2026-07-31T08:00:00.000Z",
+      "endedAt": "2026-07-31T15:00:00.000Z"
+    },
+    {
+      "id": "MOV-0164",
+      "type": "RECEPTION",
+      "fromNodeId": "STA-0008",
+      "toNodeId": "STA-0010",
+      "volumeGsvM3": 1309.734191851275,
+      "volume15CM3": 1309.2286559686347,
+      "volume60FM3": 1309.734191851275,
+      "temperatureF": 78.35526178125292,
+      "apiGravity": 34.0495150978677,
+      "startedAt": "2026-07-31T14:00:00.000Z",
+      "endedAt": "2026-07-31T17:00:00.000Z"
+    }
+  ],
+  "volumeTargets": [
+    {
+      "id": "VTG-0165",
+      "period": "2026-07",
+      "budgetM3": 361699,
+      "programM3": 380344,
+      "realM3": 382186
+    },
+    {
+      "id": "VTG-0166",
+      "period": "2026-07",
+      "shipperId": "SHP-0073",
+      "budgetM3": 101153,
+      "programM3": 111284,
+      "realM3": 107183
+    },
+    {
+      "id": "VTG-0167",
+      "period": "2026-07",
+      "shipperId": "SHP-0074",
+      "budgetM3": 48202,
+      "programM3": 43924,
+      "realM3": 43279
+    },
+    {
+      "id": "VTG-0168",
+      "period": "2026-07",
+      "shipperId": "SHP-0075",
+      "budgetM3": 74236,
+      "programM3": 74086,
+      "realM3": 73073
+    },
+    {
+      "id": "VTG-0169",
+      "period": "2026-07",
+      "shipperId": "SHP-0076",
+      "budgetM3": 73001,
+      "programM3": 78093,
+      "realM3": 76193
+    },
+    {
+      "id": "VTG-0170",
+      "period": "2026-06",
+      "budgetM3": 141608,
+      "programM3": 134559
+    },
+    {
+      "id": "VTG-0171",
+      "period": "2026-06",
+      "shipperId": "SHP-0073",
+      "budgetM3": 22686,
+      "programM3": 21948
+    },
+    {
+      "id": "VTG-0172",
+      "period": "2026-06",
+      "shipperId": "SHP-0074",
+      "budgetM3": 24988,
+      "programM3": 24676
+    },
+    {
+      "id": "VTG-0173",
+      "period": "2026-06",
+      "shipperId": "SHP-0075",
+      "budgetM3": 18856,
+      "programM3": 19500
+    },
+    {
+      "id": "VTG-0174",
+      "period": "2026-06",
+      "shipperId": "SHP-0076",
+      "budgetM3": 31469,
+      "programM3": 33672
+    },
+    {
+      "id": "VTG-0175",
+      "period": "2026-05",
+      "budgetM3": 154430,
+      "programM3": 143587
+    },
+    {
+      "id": "VTG-0176",
+      "period": "2026-05",
+      "shipperId": "SHP-0073",
+      "budgetM3": 25252,
+      "programM3": 25128
+    },
+    {
+      "id": "VTG-0177",
+      "period": "2026-05",
+      "shipperId": "SHP-0074",
+      "budgetM3": 25518,
+      "programM3": 24932
+    },
+    {
+      "id": "VTG-0178",
+      "period": "2026-05",
+      "shipperId": "SHP-0075",
+      "budgetM3": 12871,
+      "programM3": 14186
+    },
+    {
+      "id": "VTG-0179",
+      "period": "2026-05",
+      "shipperId": "SHP-0076",
+      "budgetM3": 9907,
+      "programM3": 10736
+    },
+    {
+      "id": "VTG-0180",
+      "period": "2026-04",
+      "budgetM3": 67750,
+      "programM3": 74157
+    },
+    {
+      "id": "VTG-0181",
+      "period": "2026-04",
+      "shipperId": "SHP-0073",
+      "budgetM3": 23877,
+      "programM3": 26384
+    },
+    {
+      "id": "VTG-0182",
+      "period": "2026-04",
+      "shipperId": "SHP-0074",
+      "budgetM3": 18832,
+      "programM3": 19696
+    },
+    {
+      "id": "VTG-0183",
+      "period": "2026-04",
+      "shipperId": "SHP-0075",
+      "budgetM3": 34876,
+      "programM3": 38730
+    },
+    {
+      "id": "VTG-0184",
+      "period": "2026-04",
+      "shipperId": "SHP-0076",
+      "budgetM3": 35193,
+      "programM3": 33741
+    },
+    {
+      "id": "VTG-0185",
+      "period": "2026-03",
+      "budgetM3": 78399,
+      "programM3": 71453
+    },
+    {
+      "id": "VTG-0186",
+      "period": "2026-03",
+      "shipperId": "SHP-0073",
+      "budgetM3": 23369,
+      "programM3": 21999
+    },
+    {
+      "id": "VTG-0187",
+      "period": "2026-03",
+      "shipperId": "SHP-0074",
+      "budgetM3": 33868,
+      "programM3": 31022
+    },
+    {
+      "id": "VTG-0188",
+      "period": "2026-03",
+      "shipperId": "SHP-0075",
+      "budgetM3": 16439,
+      "programM3": 16140
+    },
+    {
+      "id": "VTG-0189",
+      "period": "2026-03",
+      "shipperId": "SHP-0076",
+      "budgetM3": 18446,
+      "programM3": 17298
+    },
+    {
+      "id": "VTG-0190",
+      "period": "2026-02",
+      "budgetM3": 130807,
+      "programM3": 130993
+    },
+    {
+      "id": "VTG-0191",
+      "period": "2026-02",
+      "shipperId": "SHP-0073",
+      "budgetM3": 31880,
+      "programM3": 33649
+    },
+    {
+      "id": "VTG-0192",
+      "period": "2026-02",
+      "shipperId": "SHP-0074",
+      "budgetM3": 22289,
+      "programM3": 20763
+    },
+    {
+      "id": "VTG-0193",
+      "period": "2026-02",
+      "shipperId": "SHP-0075",
+      "budgetM3": 35828,
+      "programM3": 38558
+    },
+    {
+      "id": "VTG-0194",
+      "period": "2026-02",
+      "shipperId": "SHP-0076",
+      "budgetM3": 18013,
+      "programM3": 16795
+    },
+    {
+      "id": "VTG-0195",
+      "period": "2026-01",
+      "budgetM3": 69219,
+      "programM3": 66395
+    },
+    {
+      "id": "VTG-0196",
+      "period": "2026-01",
+      "shipperId": "SHP-0073",
+      "budgetM3": 25044,
+      "programM3": 27738
+    },
+    {
+      "id": "VTG-0197",
+      "period": "2026-01",
+      "shipperId": "SHP-0074",
+      "budgetM3": 13790,
+      "programM3": 15248
+    },
+    {
+      "id": "VTG-0198",
+      "period": "2026-01",
+      "shipperId": "SHP-0075",
+      "budgetM3": 24838,
+      "programM3": 23570
+    },
+    {
+      "id": "VTG-0199",
+      "period": "2026-01",
+      "shipperId": "SHP-0076",
+      "budgetM3": 26301,
+      "programM3": 27737
+    },
+    {
+      "id": "VTG-0200",
+      "period": "2025-12",
+      "budgetM3": 148224,
+      "programM3": 137749
+    },
+    {
+      "id": "VTG-0201",
+      "period": "2025-12",
+      "shipperId": "SHP-0073",
+      "budgetM3": 34995,
+      "programM3": 32513
+    },
+    {
+      "id": "VTG-0202",
+      "period": "2025-12",
+      "shipperId": "SHP-0074",
+      "budgetM3": 25984,
+      "programM3": 24252
+    },
+    {
+      "id": "VTG-0203",
+      "period": "2025-12",
+      "shipperId": "SHP-0075",
+      "budgetM3": 20482,
+      "programM3": 20285
+    },
+    {
+      "id": "VTG-0204",
+      "period": "2025-12",
+      "shipperId": "SHP-0076",
+      "budgetM3": 15219,
+      "programM3": 16818
+    },
+    {
+      "id": "VTG-0205",
+      "period": "2025-11",
+      "budgetM3": 150935,
+      "programM3": 137402
+    },
+    {
+      "id": "VTG-0206",
+      "period": "2025-11",
+      "shipperId": "SHP-0073",
+      "budgetM3": 24292,
+      "programM3": 24787
+    },
+    {
+      "id": "VTG-0207",
+      "period": "2025-11",
+      "shipperId": "SHP-0074",
+      "budgetM3": 14826,
+      "programM3": 15815
+    },
+    {
+      "id": "VTG-0208",
+      "period": "2025-11",
+      "shipperId": "SHP-0075",
+      "budgetM3": 29881,
+      "programM3": 31229
+    },
+    {
+      "id": "VTG-0209",
+      "period": "2025-11",
+      "shipperId": "SHP-0076",
+      "budgetM3": 34465,
+      "programM3": 36663
+    },
+    {
+      "id": "VTG-0210",
+      "period": "2025-10",
+      "budgetM3": 90791,
+      "programM3": 82810
+    },
+    {
+      "id": "VTG-0211",
+      "period": "2025-10",
+      "shipperId": "SHP-0073",
+      "budgetM3": 20916,
+      "programM3": 20873
+    },
+    {
+      "id": "VTG-0212",
+      "period": "2025-10",
+      "shipperId": "SHP-0074",
+      "budgetM3": 15363,
+      "programM3": 15913
+    },
+    {
+      "id": "VTG-0213",
+      "period": "2025-10",
+      "shipperId": "SHP-0075",
+      "budgetM3": 29257,
+      "programM3": 27495
+    },
+    {
+      "id": "VTG-0214",
+      "period": "2025-10",
+      "shipperId": "SHP-0076",
+      "budgetM3": 22927,
+      "programM3": 24183
+    },
+    {
+      "id": "VTG-0215",
+      "period": "2025-09",
+      "budgetM3": 61615,
+      "programM3": 60296
+    },
+    {
+      "id": "VTG-0216",
+      "period": "2025-09",
+      "shipperId": "SHP-0073",
+      "budgetM3": 33652,
+      "programM3": 33735
+    },
+    {
+      "id": "VTG-0217",
+      "period": "2025-09",
+      "shipperId": "SHP-0074",
+      "budgetM3": 17035,
+      "programM3": 16595
+    },
+    {
+      "id": "VTG-0218",
+      "period": "2025-09",
+      "shipperId": "SHP-0075",
+      "budgetM3": 11672,
+      "programM3": 11222
+    },
+    {
+      "id": "VTG-0219",
+      "period": "2025-09",
+      "shipperId": "SHP-0076",
+      "budgetM3": 23876,
+      "programM3": 24423
+    },
+    {
+      "id": "VTG-0220",
+      "period": "2025-08",
+      "budgetM3": 61211,
+      "programM3": 63100
+    },
+    {
+      "id": "VTG-0221",
+      "period": "2025-08",
+      "shipperId": "SHP-0073",
+      "budgetM3": 22486,
+      "programM3": 21078
+    },
+    {
+      "id": "VTG-0222",
+      "period": "2025-08",
+      "shipperId": "SHP-0074",
+      "budgetM3": 23255,
+      "programM3": 22999
+    },
+    {
+      "id": "VTG-0223",
+      "period": "2025-08",
+      "shipperId": "SHP-0075",
+      "budgetM3": 40781,
+      "programM3": 38854
+    },
+    {
+      "id": "VTG-0224",
+      "period": "2025-08",
+      "shipperId": "SHP-0076",
+      "budgetM3": 33955,
+      "programM3": 33784
+    }
+  ],
+  "custodyDifferences": [
+    {
+      "id": "CDF-0225",
+      "period": "2025-08",
+      "shipperId": "SHP-0073",
+      "originVolM3": 46664,
+      "destVolM3": 46580.87,
+      "diffM3": -83.12999999999738,
+      "diffPct": -0.178145894051083
+    },
+    {
+      "id": "CDF-0226",
+      "period": "2025-08",
+      "shipperId": "SHP-0074",
+      "originVolM3": 54501,
+      "destVolM3": 54525.38,
+      "diffM3": 24.37999999999738,
+      "diffPct": 0.04473312416285459
+    },
+    {
+      "id": "CDF-0227",
+      "period": "2025-08",
+      "shipperId": "SHP-0075",
+      "originVolM3": 39182,
+      "destVolM3": 39053.86,
+      "diffM3": -128.13999999999942,
+      "diffPct": -0.3270379255780701
+    },
+    {
+      "id": "CDF-0228",
+      "period": "2025-08",
+      "shipperId": "SHP-0076",
+      "originVolM3": 56467,
+      "destVolM3": 56428.76,
+      "diffM3": -38.23999999999796,
+      "diffPct": -0.06772096976995053
+    },
+    {
+      "id": "CDF-0229",
+      "period": "2025-09",
+      "shipperId": "SHP-0073",
+      "originVolM3": 27312,
+      "destVolM3": 27296.1,
+      "diffM3": -15.900000000001455,
+      "diffPct": -0.058216168717052784
+    },
+    {
+      "id": "CDF-0230",
+      "period": "2025-09",
+      "shipperId": "SHP-0074",
+      "originVolM3": 24978,
+      "destVolM3": 24997.64,
+      "diffM3": 19.639999999999418,
+      "diffPct": 0.07862919369044526
+    },
+    {
+      "id": "CDF-0231",
+      "period": "2025-09",
+      "shipperId": "SHP-0075",
+      "originVolM3": 49748,
+      "destVolM3": 49753.21,
+      "diffM3": 5.209999999999127,
+      "diffPct": 0.010472782825438464
+    },
+    {
+      "id": "CDF-0232",
+      "period": "2025-09",
+      "shipperId": "SHP-0076",
+      "originVolM3": 37501,
+      "destVolM3": 37481.38,
+      "diffM3": -19.62000000000262,
+      "diffPct": -0.05231860483721133
+    },
+    {
+      "id": "CDF-0233",
+      "period": "2025-10",
+      "shipperId": "SHP-0073",
+      "originVolM3": 38537,
+      "destVolM3": 38449.74,
+      "diffM3": -87.26000000000204,
+      "diffPct": -0.2264317409243118
+    },
+    {
+      "id": "CDF-0234",
+      "period": "2025-10",
+      "shipperId": "SHP-0074",
+      "originVolM3": 51229,
+      "destVolM3": 51238.95,
+      "diffM3": 9.94999999999709,
+      "diffPct": 0.019422592672113628
+    },
+    {
+      "id": "CDF-0235",
+      "period": "2025-10",
+      "shipperId": "SHP-0075",
+      "originVolM3": 55397,
+      "destVolM3": 55349.75,
+      "diffM3": -47.25,
+      "diffPct": -0.08529342744191924
+    },
+    {
+      "id": "CDF-0236",
+      "period": "2025-10",
+      "shipperId": "SHP-0076",
+      "originVolM3": 57430,
+      "destVolM3": 57468.84,
+      "diffM3": 38.83999999999651,
+      "diffPct": 0.06763015845376373
+    },
+    {
+      "id": "CDF-0237",
+      "period": "2025-11",
+      "shipperId": "SHP-0073",
+      "originVolM3": 36402,
+      "destVolM3": 36302.58,
+      "diffM3": -99.41999999999825,
+      "diffPct": -0.2731168617108902
+    },
+    {
+      "id": "CDF-0238",
+      "period": "2025-11",
+      "shipperId": "SHP-0074",
+      "originVolM3": 39437,
+      "destVolM3": 39450.17,
+      "diffM3": 13.169999999998254,
+      "diffPct": 0.033395035119299775
+    },
+    {
+      "id": "CDF-0239",
+      "period": "2025-11",
+      "shipperId": "SHP-0075",
+      "originVolM3": 33200,
+      "destVolM3": 33095.32,
+      "diffM3": -104.68000000000029,
+      "diffPct": -0.315301204819278
+    },
+    {
+      "id": "CDF-0240",
+      "period": "2025-11",
+      "shipperId": "SHP-0076",
+      "originVolM3": 28075,
+      "destVolM3": 27997.53,
+      "diffM3": -77.47000000000116,
+      "diffPct": -0.27593944790739505
+    },
+    {
+      "id": "CDF-0241",
+      "period": "2025-12",
+      "shipperId": "SHP-0073",
+      "originVolM3": 32602,
+      "destVolM3": 32602.29,
+      "diffM3": 0.2900000000008731,
+      "diffPct": 0.0008895159806173643
+    },
+    {
+      "id": "CDF-0242",
+      "period": "2025-12",
+      "shipperId": "SHP-0074",
+      "originVolM3": 44950,
+      "destVolM3": 45005.4,
+      "diffM3": 55.400000000001455,
+      "diffPct": 0.12324805339266176
+    },
+    {
+      "id": "CDF-0243",
+      "period": "2025-12",
+      "shipperId": "SHP-0075",
+      "originVolM3": 53767,
+      "destVolM3": 53672.57,
+      "diffM3": -94.43000000000029,
+      "diffPct": -0.17562817341492046
+    },
+    {
+      "id": "CDF-0244",
+      "period": "2025-12",
+      "shipperId": "SHP-0076",
+      "originVolM3": 43596,
+      "destVolM3": 43536.2,
+      "diffM3": -59.80000000000291,
+      "diffPct": -0.13716854757317853
+    },
+    {
+      "id": "CDF-0245",
+      "period": "2026-01",
+      "shipperId": "SHP-0073",
+      "originVolM3": 35793,
+      "destVolM3": 35798.43,
+      "diffM3": 5.430000000000291,
+      "diffPct": 0.015170564076775602
+    },
+    {
+      "id": "CDF-0246",
+      "period": "2026-01",
+      "shipperId": "SHP-0074",
+      "originVolM3": 56449,
+      "destVolM3": 56472.92,
+      "diffM3": 23.919999999998254,
+      "diffPct": 0.042374532764084843
+    },
+    {
+      "id": "CDF-0247",
+      "period": "2026-01",
+      "shipperId": "SHP-0075",
+      "originVolM3": 35370,
+      "destVolM3": 35378.41,
+      "diffM3": 8.410000000003492,
+      "diffPct": 0.023777212326840522
+    },
+    {
+      "id": "CDF-0248",
+      "period": "2026-01",
+      "shipperId": "SHP-0076",
+      "originVolM3": 36379,
+      "destVolM3": 36326.99,
+      "diffM3": -52.01000000000204,
+      "diffPct": -0.14296709640177585
+    },
+    {
+      "id": "CDF-0249",
+      "period": "2026-02",
+      "shipperId": "SHP-0073",
+      "originVolM3": 31422,
+      "destVolM3": 31382.02,
+      "diffM3": -39.97999999999956,
+      "diffPct": -0.12723569473617072
+    },
+    {
+      "id": "CDF-0250",
+      "period": "2026-02",
+      "shipperId": "SHP-0074",
+      "originVolM3": 38385,
+      "destVolM3": 38433.28,
+      "diffM3": 48.279999999998836,
+      "diffPct": 0.1257782988146381
+    },
+    {
+      "id": "CDF-0251",
+      "period": "2026-02",
+      "shipperId": "SHP-0075",
+      "originVolM3": 55916,
+      "destVolM3": 55749.12,
+      "diffM3": -166.87999999999738,
+      "diffPct": -0.2984476715072562
+    },
+    {
+      "id": "CDF-0252",
+      "period": "2026-02",
+      "shipperId": "SHP-0076",
+      "originVolM3": 40092,
+      "destVolM3": 39980.27,
+      "diffM3": -111.7300000000032,
+      "diffPct": -0.2786840267385094
+    },
+    {
+      "id": "CDF-0253",
+      "period": "2026-03",
+      "shipperId": "SHP-0073",
+      "originVolM3": 54582,
+      "destVolM3": 54388.34,
+      "diffM3": -193.6600000000035,
+      "diffPct": -0.3548056135722463
+    },
+    {
+      "id": "CDF-0254",
+      "period": "2026-03",
+      "shipperId": "SHP-0074",
+      "originVolM3": 36978,
+      "destVolM3": 36936,
+      "diffM3": -42,
+      "diffPct": -0.11358104819081617
+    },
+    {
+      "id": "CDF-0255",
+      "period": "2026-03",
+      "shipperId": "SHP-0075",
+      "originVolM3": 42115,
+      "destVolM3": 42130.04,
+      "diffM3": 15.040000000000873,
+      "diffPct": 0.03571174165974326
+    },
+    {
+      "id": "CDF-0256",
+      "period": "2026-03",
+      "shipperId": "SHP-0076",
+      "originVolM3": 45328,
+      "destVolM3": 45292.35,
+      "diffM3": -35.650000000001455,
+      "diffPct": -0.07864895870102687
+    },
+    {
+      "id": "CDF-0257",
+      "period": "2026-04",
+      "shipperId": "SHP-0073",
+      "originVolM3": 54287,
+      "destVolM3": 54205.44,
+      "diffM3": -81.55999999999767,
+      "diffPct": -0.15023854698177774
+    },
+    {
+      "id": "CDF-0258",
+      "period": "2026-04",
+      "shipperId": "SHP-0074",
+      "originVolM3": 45046,
+      "destVolM3": 44933.26,
+      "diffM3": -112.73999999999796,
+      "diffPct": -0.2502774941171202
+    },
+    {
+      "id": "CDF-0259",
+      "period": "2026-04",
+      "shipperId": "SHP-0075",
+      "originVolM3": 57928,
+      "destVolM3": 57862.78,
+      "diffM3": -65.22000000000116,
+      "diffPct": -0.11258804032592384
+    },
+    {
+      "id": "CDF-0260",
+      "period": "2026-04",
+      "shipperId": "SHP-0076",
+      "originVolM3": 53991,
+      "destVolM3": 54032.73,
+      "diffM3": 41.7300000000032,
+      "diffPct": 0.0772906595543761
+    },
+    {
+      "id": "CDF-0261",
+      "period": "2026-05",
+      "shipperId": "SHP-0073",
+      "originVolM3": 28050,
+      "destVolM3": 28027.93,
+      "diffM3": -22.06999999999971,
+      "diffPct": -0.07868092691622
+    },
+    {
+      "id": "CDF-0262",
+      "period": "2026-05",
+      "shipperId": "SHP-0074",
+      "originVolM3": 29208,
+      "destVolM3": 29160.66,
+      "diffM3": -47.340000000000146,
+      "diffPct": -0.16207888249794627
+    },
+    {
+      "id": "CDF-0263",
+      "period": "2026-05",
+      "shipperId": "SHP-0075",
+      "originVolM3": 25999,
+      "destVolM3": 25992.04,
+      "diffM3": -6.959999999999127,
+      "diffPct": -0.026770260394627203
+    },
+    {
+      "id": "CDF-0264",
+      "period": "2026-05",
+      "shipperId": "SHP-0076",
+      "originVolM3": 56604,
+      "destVolM3": 56672.65,
+      "diffM3": 68.65000000000146,
+      "diffPct": 0.12128118154194306
+    },
+    {
+      "id": "CDF-0265",
+      "period": "2026-06",
+      "shipperId": "SHP-0073",
+      "originVolM3": 51926,
+      "destVolM3": 51910.47,
+      "diffM3": -15.529999999998836,
+      "diffPct": -0.02990794592304209
+    },
+    {
+      "id": "CDF-0266",
+      "period": "2026-06",
+      "shipperId": "SHP-0074",
+      "originVolM3": 45884,
+      "destVolM3": 45877.68,
+      "diffM3": -6.319999999999709,
+      "diffPct": -0.013773864527939387
+    },
+    {
+      "id": "CDF-0267",
+      "period": "2026-06",
+      "shipperId": "SHP-0075",
+      "originVolM3": 23783,
+      "destVolM3": 23705.59,
+      "diffM3": -77.40999999999985,
+      "diffPct": -0.32548458983307343
+    },
+    {
+      "id": "CDF-0268",
+      "period": "2026-06",
+      "shipperId": "SHP-0076",
+      "originVolM3": 30763,
+      "destVolM3": 30797.63,
+      "diffM3": 34.63000000000102,
+      "diffPct": 0.11257029548483899
+    },
+    {
+      "id": "CDF-0269",
+      "period": "2026-07",
+      "shipperId": "SHP-0073",
+      "originVolM3": 21684,
+      "destVolM3": 21614.09,
+      "diffM3": -69.90999999999985,
+      "diffPct": -0.32240361556908254
+    },
+    {
+      "id": "CDF-0270",
+      "period": "2026-07",
+      "shipperId": "SHP-0074",
+      "originVolM3": 25752,
+      "destVolM3": 25750.76,
+      "diffM3": -1.2400000000016007,
+      "diffPct": -0.004815159987579996
+    },
+    {
+      "id": "CDF-0271",
+      "period": "2026-07",
+      "shipperId": "SHP-0075",
+      "originVolM3": 28223,
+      "destVolM3": 28216.54,
+      "diffM3": -6.459999999999127,
+      "diffPct": -0.022889132976647155
+    },
+    {
+      "id": "CDF-0272",
+      "period": "2026-07",
+      "shipperId": "SHP-0076",
+      "originVolM3": 37099,
+      "destVolM3": 37063.3,
+      "diffM3": -35.69999999999709,
+      "diffPct": -0.09622900886815572
+    }
+  ],
+  "maintenancePlans": [
+    {
+      "id": "PLN-0273",
+      "name": "Plan Preventivo — Válvula de Control Estación Cabecera Paso Alto",
+      "description": "Plan de mantenimiento preventivo para AG-PASOALTO-03",
+      "isActive": true,
+      "equipmentId": "EQP-0025",
+      "tasks": [
+        {
+          "id": "TSK-0274",
+          "planId": "PLN-0273",
+          "name": "Válvula de Control Estación Cabecera Paso Alto — Mantenimiento 1",
+          "type": "PREVENTIVE",
+          "frequency": "BY_HOURS",
+          "intervalHours": 1500,
+          "nextDueDate": "2026-10-31",
+          "nextDueAtHours": 6144
+        },
+        {
+          "id": "TSK-0275",
+          "planId": "PLN-0273",
+          "name": "Válvula de Control Estación Cabecera Paso Alto — Mantenimiento 2",
+          "type": "PREVENTIVE",
+          "frequency": "MONTHLY",
+          "nextDueDate": "2026-08-17"
+        }
+      ]
+    },
+    {
+      "id": "PLN-0276",
+      "name": "Plan Preventivo — Válvula de Bloqueo Estación Cabecera Paso Alto",
+      "description": "Plan de mantenimiento preventivo para AG-PASOALTO-04",
+      "isActive": true,
+      "equipmentId": "EQP-0026",
+      "tasks": [
+        {
+          "id": "TSK-0277",
+          "planId": "PLN-0276",
+          "name": "Válvula de Bloqueo Estación Cabecera Paso Alto — Mantenimiento 1",
+          "type": "PREVENTIVE",
+          "frequency": "QUARTERLY",
+          "nextDueDate": "2026-10-23"
+        },
+        {
+          "id": "TSK-0278",
+          "planId": "PLN-0276",
+          "name": "Válvula de Bloqueo Estación Cabecera Paso Alto — Mantenimiento 2",
+          "type": "PREVENTIVE",
+          "frequency": "BY_HOURS",
+          "intervalHours": 1500,
+          "nextDueDate": "2026-09-01",
+          "nextDueAtHours": 4083
+        }
+      ]
+    },
+    {
+      "id": "PLN-0279",
+      "name": "Plan Preventivo — Compresor Estación Cabecera Paso Alto",
+      "description": "Plan de mantenimiento preventivo para J-PASOALTO-07",
+      "isActive": true,
+      "equipmentId": "EQP-0029",
+      "tasks": [
+        {
+          "id": "TSK-0280",
+          "planId": "PLN-0279",
+          "name": "Compresor Estación Cabecera Paso Alto — Mantenimiento 1",
+          "type": "PREVENTIVE",
+          "frequency": "ANNUAL",
+          "nextDueDate": "2027-04-12"
+        }
+      ]
+    },
+    {
+      "id": "PLN-0281",
+      "name": "Plan Preventivo — Actuador Neumático Estación Cabecera Paso Alto",
+      "description": "Plan de mantenimiento preventivo para AG-PASOALTO-09",
+      "isActive": true,
+      "equipmentId": "EQP-0031",
+      "tasks": [
+        {
+          "id": "TSK-0282",
+          "planId": "PLN-0281",
+          "name": "Actuador Neumático Estación Cabecera Paso Alto — Mantenimiento 1",
+          "type": "PREVENTIVE",
+          "frequency": "MONTHLY",
+          "nextDueDate": "2026-08-25"
+        }
+      ]
+    },
+    {
+      "id": "PLN-0283",
+      "name": "Plan Preventivo — Sensor de Presión Estación de Bombeo Portezuelo",
+      "description": "Plan de mantenimiento preventivo para MOT-PORTEZUELO-01",
+      "isActive": true,
+      "equipmentId": "EQP-0032",
+      "tasks": [
+        {
+          "id": "TSK-0284",
+          "planId": "PLN-0283",
+          "name": "Sensor de Presión Estación de Bombeo Portezuelo — Mantenimiento 1",
+          "type": "PREVENTIVE",
+          "frequency": "BIANNUAL",
+          "nextDueDate": "2026-10-18"
+        },
+        {
+          "id": "TSK-0285",
+          "planId": "PLN-0283",
+          "name": "Sensor de Presión Estación de Bombeo Portezuelo — Mantenimiento 2",
+          "type": "PREVENTIVE",
+          "frequency": "BIANNUAL",
+          "nextDueDate": "2027-01-20"
+        }
+      ]
+    },
+    {
+      "id": "PLN-0286",
+      "name": "Plan Preventivo — Válvula de Control Estación de Bombeo Portezuelo",
+      "description": "Plan de mantenimiento preventivo para MOT-PORTEZUELO-02",
+      "isActive": true,
+      "equipmentId": "EQP-0033",
+      "tasks": [
+        {
+          "id": "TSK-0287",
+          "planId": "PLN-0286",
+          "name": "Válvula de Control Estación de Bombeo Portezuelo — Mantenimiento 1",
+          "type": "PREVENTIVE",
+          "frequency": "BIANNUAL",
+          "nextDueDate": "2027-01-11"
+        },
+        {
+          "id": "TSK-0288",
+          "planId": "PLN-0286",
+          "name": "Válvula de Control Estación de Bombeo Portezuelo — Mantenimiento 2",
+          "type": "PREVENTIVE",
+          "frequency": "BIANNUAL",
+          "nextDueDate": "2027-01-28"
+        },
+        {
+          "id": "TSK-0289",
+          "planId": "PLN-0286",
+          "name": "Válvula de Control Estación de Bombeo Portezuelo — Mantenimiento 3",
+          "type": "PREVENTIVE",
+          "frequency": "ANNUAL",
+          "nextDueDate": "2027-07-28"
+        }
+      ]
+    },
+    {
+      "id": "PLN-0290",
+      "name": "Plan Preventivo — Medidor de Flujo Estación de Bombeo Portezuelo",
+      "description": "Plan de mantenimiento preventivo para J-PORTEZUELO-03",
+      "isActive": true,
+      "equipmentId": "EQP-0034",
+      "tasks": [
+        {
+          "id": "TSK-0291",
+          "planId": "PLN-0290",
+          "name": "Medidor de Flujo Estación de Bombeo Portezuelo — Mantenimiento 1",
+          "type": "PREVENTIVE",
+          "frequency": "QUARTERLY",
+          "nextDueDate": "2026-10-30"
+        },
+        {
+          "id": "TSK-0292",
+          "planId": "PLN-0290",
+          "name": "Medidor de Flujo Estación de Bombeo Portezuelo — Mantenimiento 2",
+          "type": "PREVENTIVE",
+          "frequency": "QUARTERLY",
+          "nextDueDate": "2026-10-17"
+        }
+      ]
+    },
+    {
+      "id": "PLN-0293",
+      "name": "Plan Preventivo — Agitador de Tanque Estación de Bombeo Portezuelo",
+      "description": "Plan de mantenimiento preventivo para J-PORTEZUELO-04",
+      "isActive": true,
+      "equipmentId": "EQP-0035",
+      "tasks": [
+        {
+          "id": "TSK-0294",
+          "planId": "PLN-0293",
+          "name": "Agitador de Tanque Estación de Bombeo Portezuelo — Mantenimiento 1",
+          "type": "PREVENTIVE",
+          "frequency": "BY_HOURS",
+          "intervalHours": 2000,
+          "nextDueDate": "2026-11-16",
+          "nextDueAtHours": 2732
+        }
+      ]
+    },
+    {
+      "id": "PLN-0295",
+      "name": "Plan Preventivo — Medidor de Flujo Estación de Bombeo Portezuelo",
+      "description": "Plan de mantenimiento preventivo para MOT-PORTEZUELO-06",
+      "isActive": true,
+      "equipmentId": "EQP-0037",
+      "tasks": [
+        {
+          "id": "TSK-0296",
+          "planId": "PLN-0295",
+          "name": "Medidor de Flujo Estación de Bombeo Portezuelo — Mantenimiento 1",
+          "type": "PREVENTIVE",
+          "frequency": "MONTHLY",
+          "nextDueDate": "2026-08-24"
+        },
+        {
+          "id": "TSK-0297",
+          "planId": "PLN-0295",
+          "name": "Medidor de Flujo Estación de Bombeo Portezuelo — Mantenimiento 2",
+          "type": "PREVENTIVE",
+          "frequency": "BY_HOURS",
+          "intervalHours": 1500,
+          "nextDueDate": "2026-08-05",
+          "nextDueAtHours": 1839
+        }
+      ]
+    },
+    {
+      "id": "PLN-0298",
+      "name": "Plan Preventivo — Sensor de Presión Estación de Bombeo Portezuelo",
+      "description": "Plan de mantenimiento preventivo para J-PORTEZUELO-09",
+      "isActive": true,
+      "equipmentId": "EQP-0040",
+      "tasks": [
+        {
+          "id": "TSK-0299",
+          "planId": "PLN-0298",
+          "name": "Sensor de Presión Estación de Bombeo Portezuelo — Mantenimiento 1",
+          "type": "PREVENTIVE",
+          "frequency": "BY_HOURS",
+          "intervalHours": 2000,
+          "nextDueDate": "2026-08-02",
+          "nextDueAtHours": 2225
+        },
+        {
+          "id": "TSK-0300",
+          "planId": "PLN-0298",
+          "name": "Sensor de Presión Estación de Bombeo Portezuelo — Mantenimiento 2",
+          "type": "PREVENTIVE",
+          "frequency": "BY_HOURS",
+          "intervalHours": 2000,
+          "nextDueDate": "2026-11-19",
+          "nextDueAtHours": 3532
+        }
+      ]
+    },
+    {
+      "id": "PLN-0301",
+      "name": "Plan Preventivo — Transformador Estación de Bombeo Vega Central",
+      "description": "Plan de mantenimiento preventivo para MOT-VEGACENTRAL-02",
+      "isActive": true,
+      "equipmentId": "EQP-0043",
+      "tasks": [
+        {
+          "id": "TSK-0302",
+          "planId": "PLN-0301",
+          "name": "Transformador Estación de Bombeo Vega Central — Mantenimiento 1",
+          "type": "PREVENTIVE",
+          "frequency": "BY_HOURS",
+          "intervalHours": 1500,
+          "nextDueDate": "2026-09-05",
+          "nextDueAtHours": 1857
+        }
+      ]
+    },
+    {
+      "id": "PLN-0303",
+      "name": "Plan Preventivo — Bomba de Reserva Estación de Bombeo Vega Central",
+      "description": "Plan de mantenimiento preventivo para J-VEGACENTRAL-03",
+      "isActive": true,
+      "equipmentId": "EQP-0044",
+      "tasks": [
+        {
+          "id": "TSK-0304",
+          "planId": "PLN-0303",
+          "name": "Bomba de Reserva Estación de Bombeo Vega Central — Mantenimiento 1",
+          "type": "PREVENTIVE",
+          "frequency": "BY_HOURS",
+          "intervalHours": 2000,
+          "nextDueDate": "2026-08-20",
+          "nextDueAtHours": 6436
+        },
+        {
+          "id": "TSK-0305",
+          "planId": "PLN-0303",
+          "name": "Bomba de Reserva Estación de Bombeo Vega Central — Mantenimiento 2",
+          "type": "PREVENTIVE",
+          "frequency": "BY_HOURS",
+          "intervalHours": 2000,
+          "nextDueDate": "2026-09-24",
+          "nextDueAtHours": 6855
+        },
+        {
+          "id": "TSK-0306",
+          "planId": "PLN-0303",
+          "name": "Bomba de Reserva Estación de Bombeo Vega Central — Mantenimiento 3",
+          "type": "PREVENTIVE",
+          "frequency": "BY_HOURS",
+          "intervalHours": 2000,
+          "nextDueDate": "2026-11-19",
+          "nextDueAtHours": 7532
+        }
+      ]
+    },
+    {
+      "id": "PLN-0307",
+      "name": "Plan Preventivo — Medidor de Flujo Estación de Bombeo Vega Central",
+      "description": "Plan de mantenimiento preventivo para J-VEGACENTRAL-04",
+      "isActive": true,
+      "equipmentId": "EQP-0045",
+      "tasks": [
+        {
+          "id": "TSK-0308",
+          "planId": "PLN-0307",
+          "name": "Medidor de Flujo Estación de Bombeo Vega Central — Mantenimiento 1",
+          "type": "PREVENTIVE",
+          "frequency": "BY_HOURS",
+          "intervalHours": 2000,
+          "nextDueDate": "2027-01-03",
+          "nextDueAtHours": 9077
+        }
+      ]
+    },
+    {
+      "id": "PLN-0309",
+      "name": "Plan Preventivo — Agitador de Tanque Estación de Bombeo Vega Central",
+      "description": "Plan de mantenimiento preventivo para MOT-VEGACENTRAL-06",
+      "isActive": true,
+      "equipmentId": "EQP-0047",
+      "tasks": [
+        {
+          "id": "TSK-0310",
+          "planId": "PLN-0309",
+          "name": "Agitador de Tanque Estación de Bombeo Vega Central — Mantenimiento 1",
+          "type": "PREVENTIVE",
+          "frequency": "BY_HOURS",
+          "intervalHours": 1500,
+          "nextDueDate": "2026-11-19",
+          "nextDueAtHours": 5639
+        }
+      ]
+    },
+    {
+      "id": "PLN-0311",
+      "name": "Plan Preventivo — Sensor de Presión Estación de Bombeo Río Claro",
+      "description": "Plan de mantenimiento preventivo para MOT-RIOCLARO-03",
+      "isActive": true,
+      "equipmentId": "EQP-0050",
+      "tasks": [
+        {
+          "id": "TSK-0312",
+          "planId": "PLN-0311",
+          "name": "Sensor de Presión Estación de Bombeo Río Claro — Mantenimiento 1",
+          "type": "PREVENTIVE",
+          "frequency": "ANNUAL",
+          "nextDueDate": "2027-06-26"
+        }
+      ]
+    },
+    {
+      "id": "PLN-0313",
+      "name": "Plan Preventivo — Bomba de Reserva Estación de Bombeo Río Claro",
+      "description": "Plan de mantenimiento preventivo para MOT-RIOCLARO-06",
+      "isActive": true,
+      "equipmentId": "EQP-0053",
+      "tasks": [
+        {
+          "id": "TSK-0314",
+          "planId": "PLN-0313",
+          "name": "Bomba de Reserva Estación de Bombeo Río Claro — Mantenimiento 1",
+          "type": "PREVENTIVE",
+          "frequency": "BY_HOURS",
+          "intervalHours": 1500,
+          "nextDueDate": "2026-11-09",
+          "nextDueAtHours": 3935
+        }
+      ]
+    },
+    {
+      "id": "PLN-0315",
+      "name": "Plan Preventivo — Transformador Terminal Costa",
+      "description": "Plan de mantenimiento preventivo para AG-TERMCOSTA-04",
+      "isActive": true,
+      "equipmentId": "EQP-0059",
+      "tasks": [
+        {
+          "id": "TSK-0316",
+          "planId": "PLN-0315",
+          "name": "Transformador Terminal Costa — Mantenimiento 1",
+          "type": "PREVENTIVE",
+          "frequency": "ANNUAL",
+          "nextDueDate": "2027-07-16"
+        }
+      ]
+    },
+    {
+      "id": "PLN-0317",
+      "name": "Plan Preventivo — Rectificador Catódico Terminal Costa",
+      "description": "Plan de mantenimiento preventivo para AG-TERMCOSTA-05",
+      "isActive": true,
+      "equipmentId": "EQP-0060",
+      "tasks": [
+        {
+          "id": "TSK-0318",
+          "planId": "PLN-0317",
+          "name": "Rectificador Catódico Terminal Costa — Mantenimiento 1",
+          "type": "PREVENTIVE",
+          "frequency": "QUARTERLY",
+          "nextDueDate": "2026-09-19"
+        },
+        {
+          "id": "TSK-0319",
+          "planId": "PLN-0317",
+          "name": "Rectificador Catódico Terminal Costa — Mantenimiento 2",
+          "type": "PREVENTIVE",
+          "frequency": "BY_HOURS",
+          "intervalHours": 1500,
+          "nextDueDate": "2026-09-16",
+          "nextDueAtHours": 4182
+        },
+        {
+          "id": "TSK-0320",
+          "planId": "PLN-0317",
+          "name": "Rectificador Catódico Terminal Costa — Mantenimiento 3",
+          "type": "PREVENTIVE",
+          "frequency": "ANNUAL",
+          "nextDueDate": "2027-07-20"
+        }
+      ]
+    },
+    {
+      "id": "PLN-0321",
+      "name": "Plan Preventivo — Compresor Terminal Costa",
+      "description": "Plan de mantenimiento preventivo para AG-TERMCOSTA-09",
+      "isActive": true,
+      "equipmentId": "EQP-0064",
+      "tasks": [
+        {
+          "id": "TSK-0322",
+          "planId": "PLN-0321",
+          "name": "Compresor Terminal Costa — Mantenimiento 1",
+          "type": "PREVENTIVE",
+          "frequency": "ANNUAL",
+          "nextDueDate": "2027-07-22"
+        },
+        {
+          "id": "TSK-0323",
+          "planId": "PLN-0321",
+          "name": "Compresor Terminal Costa — Mantenimiento 2",
+          "type": "PREVENTIVE",
+          "frequency": "ANNUAL",
+          "nextDueDate": "2027-07-18"
+        }
+      ]
+    },
+    {
+      "id": "PLN-0324",
+      "name": "Plan Preventivo — Bomba de despacho Terminal Costa",
+      "description": "Plan de mantenimiento preventivo para J-TERMCOSTA-00",
+      "isActive": true,
+      "equipmentId": "EQP-0072",
+      "tasks": [
+        {
+          "id": "TSK-0325",
+          "planId": "PLN-0324",
+          "name": "Bomba de despacho Terminal Costa — Mantenimiento 1",
+          "type": "PREVENTIVE",
+          "frequency": "QUARTERLY",
+          "nextDueDate": "2026-09-21"
+        }
+      ]
+    }
+  ],
+  "workOrders": [
+    {
+      "id": "WO-0326",
+      "otNumber": "OT-PASOALTO-0001",
+      "type": "PREVENTIVE",
+      "status": "IN_PROGRESS",
+      "priority": "URGENT",
+      "progress": 48,
+      "description": "Mantenimiento preventivo — Válvula de Control Estación Cabecera Paso Alto — Mantenimiento 1",
+      "equipmentId": "EQP-0025",
+      "stationId": "STA-0006",
+      "taskId": "TSK-0274",
+      "programDate": "2026-07-15",
+      "estimatedHours": 6.281719193328172,
+      "startedAt": "2026-07-09"
+    },
+    {
+      "id": "WO-0327",
+      "otNumber": "OT-PASOALTO-0002",
+      "type": "PREVENTIVE",
+      "status": "ON_HOLD",
+      "priority": "MEDIUM",
+      "progress": 3,
+      "description": "Mantenimiento preventivo — Válvula de Bloqueo Estación Cabecera Paso Alto — Mantenimiento 1",
+      "equipmentId": "EQP-0026",
+      "stationId": "STA-0006",
+      "taskId": "TSK-0277",
+      "programDate": "2026-07-12",
+      "estimatedHours": 5.737517170608044,
+      "startedAt": "2026-07-17"
+    },
+    {
+      "id": "WO-0328",
+      "otNumber": "OT-PORTEZUELO-0001",
+      "type": "PREVENTIVE",
+      "status": "COMPLETED",
+      "priority": "URGENT",
+      "progress": 100,
+      "description": "Mantenimiento preventivo — Sensor de Presión Estación de Bombeo Portezuelo — Mantenimiento 2",
+      "equipmentId": "EQP-0032",
+      "stationId": "STA-0007",
+      "taskId": "TSK-0285",
+      "programDate": "2026-07-17",
+      "estimatedHours": 2.1009044107049704,
+      "startedAt": "2026-07-21",
+      "endedAt": "2026-07-26"
+    },
+    {
+      "id": "WO-0329",
+      "otNumber": "OT-PORTEZUELO-0002",
+      "type": "PREVENTIVE",
+      "status": "COMPLETED",
+      "priority": "MEDIUM",
+      "progress": 100,
+      "description": "Mantenimiento preventivo — Agitador de Tanque Estación de Bombeo Portezuelo — Mantenimiento 1",
+      "equipmentId": "EQP-0035",
+      "stationId": "STA-0007",
+      "taskId": "TSK-0294",
+      "programDate": "2026-07-03",
+      "estimatedHours": 8.757163017056882,
+      "startedAt": "2026-07-11",
+      "endedAt": "2026-07-26"
+    },
+    {
+      "id": "WO-0330",
+      "otNumber": "OT-PORTEZUELO-0003",
+      "type": "PREVENTIVE",
+      "status": "PLANNED",
+      "priority": "URGENT",
+      "progress": 0,
+      "description": "Mantenimiento preventivo — Sensor de Presión Estación de Bombeo Portezuelo — Mantenimiento 1",
+      "equipmentId": "EQP-0040",
+      "stationId": "STA-0007",
+      "taskId": "TSK-0299",
+      "programDate": "2026-08-04",
+      "estimatedHours": 8.536876137834042
+    },
+    {
+      "id": "WO-0331",
+      "otNumber": "OT-PORTEZUELO-0004",
+      "type": "PREVENTIVE",
+      "status": "COMPLETED",
+      "priority": "MEDIUM",
+      "progress": 100,
+      "description": "Mantenimiento preventivo — Sensor de Presión Estación de Bombeo Portezuelo — Mantenimiento 2",
+      "equipmentId": "EQP-0040",
+      "stationId": "STA-0007",
+      "taskId": "TSK-0300",
+      "programDate": "2026-08-25",
+      "estimatedHours": 6.905144080519676,
+      "startedAt": "2026-07-08",
+      "endedAt": "2026-07-24"
+    },
+    {
+      "id": "WO-0332",
+      "otNumber": "OT-VEGACENTRAL-0001",
+      "type": "PREVENTIVE",
+      "status": "IN_PROGRESS",
+      "priority": "MEDIUM",
+      "progress": 55,
+      "description": "Mantenimiento preventivo — Bomba de Reserva Estación de Bombeo Vega Central — Mantenimiento 2",
+      "equipmentId": "EQP-0044",
+      "stationId": "STA-0008",
+      "taskId": "TSK-0305",
+      "programDate": "2026-07-24",
+      "estimatedHours": 11.584786012303084,
+      "startedAt": "2026-07-30"
+    },
+    {
+      "id": "WO-0333",
+      "otNumber": "OT-VEGACENTRAL-0002",
+      "type": "PREVENTIVE",
+      "status": "IN_PROGRESS",
+      "priority": "URGENT",
+      "progress": 20,
+      "description": "Mantenimiento preventivo — Bomba de Reserva Estación de Bombeo Vega Central — Mantenimiento 3",
+      "equipmentId": "EQP-0044",
+      "stationId": "STA-0008",
+      "taskId": "TSK-0306",
+      "programDate": "2026-07-13",
+      "estimatedHours": 14.76855307770893,
+      "startedAt": "2026-07-01"
+    },
+    {
+      "id": "WO-0334",
+      "otNumber": "OT-VEGACENTRAL-0003",
+      "type": "PREVENTIVE",
+      "status": "IN_PROGRESS",
+      "priority": "MEDIUM",
+      "progress": 39,
+      "description": "Mantenimiento preventivo — Medidor de Flujo Estación de Bombeo Vega Central — Mantenimiento 1",
+      "equipmentId": "EQP-0045",
+      "stationId": "STA-0008",
+      "taskId": "TSK-0308",
+      "programDate": "2026-07-14",
+      "estimatedHours": 10.082224271260202,
+      "startedAt": "2026-07-17"
+    },
+    {
+      "id": "WO-0335",
+      "otNumber": "OT-VEGACENTRAL-0004",
+      "type": "PREVENTIVE",
+      "status": "IN_PROGRESS",
+      "priority": "LOW",
+      "progress": 48,
+      "description": "Mantenimiento preventivo — Agitador de Tanque Estación de Bombeo Vega Central — Mantenimiento 1",
+      "equipmentId": "EQP-0047",
+      "stationId": "STA-0008",
+      "taskId": "TSK-0310",
+      "programDate": "2026-08-23",
+      "estimatedHours": 9.450253976508975,
+      "startedAt": "2026-07-25"
+    },
+    {
+      "id": "WO-0336",
+      "otNumber": "OT-RIOCLARO-0001",
+      "type": "PREVENTIVE",
+      "status": "ON_HOLD",
+      "priority": "MEDIUM",
+      "progress": 18,
+      "description": "Mantenimiento preventivo — Sensor de Presión Estación de Bombeo Río Claro — Mantenimiento 1",
+      "equipmentId": "EQP-0050",
+      "stationId": "STA-0009",
+      "taskId": "TSK-0312",
+      "programDate": "2026-08-04",
+      "estimatedHours": 4.784199016168714,
+      "startedAt": "2026-07-08"
+    },
+    {
+      "id": "WO-0337",
+      "otNumber": "OT-RIOCLARO-0002",
+      "type": "PREVENTIVE",
+      "status": "ON_HOLD",
+      "priority": "URGENT",
+      "progress": 36,
+      "description": "Mantenimiento preventivo — Bomba de Reserva Estación de Bombeo Río Claro — Mantenimiento 1",
+      "equipmentId": "EQP-0053",
+      "stationId": "STA-0009",
+      "taskId": "TSK-0314",
+      "programDate": "2026-07-01",
+      "estimatedHours": 14.450331097934395,
+      "startedAt": "2026-07-29"
+    },
+    {
+      "id": "WO-0338",
+      "otNumber": "OT-TERMCOSTA-0001",
+      "type": "PREVENTIVE",
+      "status": "PLANNED",
+      "priority": "LOW",
+      "progress": 0,
+      "description": "Mantenimiento preventivo — Transformador Terminal Costa — Mantenimiento 1",
+      "equipmentId": "EQP-0059",
+      "stationId": "STA-0010",
+      "taskId": "TSK-0316",
+      "programDate": "2026-08-07",
+      "estimatedHours": 4.223066604230553
+    },
+    {
+      "id": "WO-0339",
+      "otNumber": "OT-TERMCOSTA-0002",
+      "type": "PREVENTIVE",
+      "status": "PLANNED",
+      "priority": "MEDIUM",
+      "progress": 0,
+      "description": "Mantenimiento preventivo — Rectificador Catódico Terminal Costa — Mantenimiento 3",
+      "equipmentId": "EQP-0060",
+      "stationId": "STA-0010",
+      "taskId": "TSK-0320",
+      "programDate": "2026-08-29",
+      "estimatedHours": 12.281086568720639
+    },
+    {
+      "id": "WO-0340",
+      "otNumber": "OT-TERMCOSTA-0003",
+      "type": "PREVENTIVE",
+      "status": "IN_PROGRESS",
+      "priority": "LOW",
+      "progress": 17,
+      "description": "Mantenimiento preventivo — Bomba de despacho Terminal Costa — Mantenimiento 1",
+      "equipmentId": "EQP-0072",
+      "stationId": "STA-0010",
+      "taskId": "TSK-0325",
+      "programDate": "2026-08-08",
+      "estimatedHours": 3.9483574838377535,
+      "startedAt": "2026-07-18"
+    },
+    {
+      "id": "WO-0341",
+      "otNumber": "OT-TERMCOSTA-0004",
+      "type": "CORRECTIVE",
+      "status": "IN_PROGRESS",
+      "priority": "URGENT",
+      "progress": 59,
+      "description": "Reparación correctiva — Transformador Terminal Costa",
+      "equipmentId": "EQP-0056",
+      "stationId": "STA-0010",
+      "programDate": "2026-07-26",
+      "estimatedHours": 6.8052029851824045,
+      "startedAt": "2026-07-28"
+    },
+    {
+      "id": "WO-0342",
+      "otNumber": "OT-TERMCOSTA-0005",
+      "type": "CORRECTIVE",
+      "status": "IN_PROGRESS",
+      "priority": "URGENT",
+      "progress": 70,
+      "description": "Reparación correctiva — Compresor Terminal Costa",
+      "equipmentId": "EQP-0061",
+      "stationId": "STA-0010",
+      "programDate": "2026-07-21",
+      "estimatedHours": 9.209835129790008,
+      "startedAt": "2026-07-30"
+    },
+    {
+      "id": "WO-0343",
+      "otNumber": "OT-TERMCOSTA-0006",
+      "type": "CORRECTIVE",
+      "status": "IN_PROGRESS",
+      "priority": "URGENT",
+      "progress": 66,
+      "description": "Reparación correctiva — Bomba de despacho Terminal Costa",
+      "equipmentId": "EQP-0072",
+      "stationId": "STA-0010",
+      "programDate": "2026-07-23",
+      "estimatedHours": 21.32659791596234,
+      "startedAt": "2026-07-26"
+    },
+    {
+      "id": "WO-0344",
+      "otNumber": "OT-PASOALTO-0003",
+      "type": "PREVENTIVE",
+      "status": "PLANNED",
+      "priority": "HIGH",
+      "progress": 0,
+      "description": "Permiso de trabajo — prueba de hermeticidad del múltiple de custodia",
+      "equipmentId": "EQP-0071",
+      "stationId": "STA-0006",
+      "programDate": "2026-07-26",
+      "estimatedHours": 6
+    }
+  ],
+  "cathodicReadings": [
+    {
+      "id": "CAT-0345",
+      "segmentId": "SEG-0002",
+      "stationId": "STA-0006",
+      "km": 0,
+      "potentialV": -0.926,
+      "takenAt": "2026-06-21T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0346",
+      "segmentId": "SEG-0002",
+      "stationId": "STA-0006",
+      "km": 0,
+      "potentialV": -0.905,
+      "takenAt": "2026-06-27T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0347",
+      "segmentId": "SEG-0002",
+      "stationId": "STA-0006",
+      "km": 0,
+      "potentialV": -0.926,
+      "takenAt": "2026-07-02T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0348",
+      "segmentId": "SEG-0002",
+      "stationId": "STA-0006",
+      "km": 0,
+      "potentialV": -0.915,
+      "takenAt": "2026-07-08T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0349",
+      "segmentId": "SEG-0002",
+      "stationId": "STA-0006",
+      "km": 0,
+      "potentialV": -0.94,
+      "takenAt": "2026-07-14T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0350",
+      "segmentId": "SEG-0002",
+      "stationId": "STA-0006",
+      "km": 0,
+      "potentialV": -0.905,
+      "takenAt": "2026-07-20T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0351",
+      "segmentId": "SEG-0002",
+      "stationId": "STA-0006",
+      "km": 0,
+      "potentialV": -0.932,
+      "takenAt": "2026-07-25T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0352",
+      "segmentId": "SEG-0002",
+      "stationId": "STA-0006",
+      "km": 0,
+      "potentialV": -0.904,
+      "takenAt": "2026-07-31T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0353",
+      "segmentId": "SEG-0002",
+      "stationId": "STA-0006",
+      "km": 6.8,
+      "potentialV": -1.15,
+      "takenAt": "2026-06-01T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0354",
+      "segmentId": "SEG-0002",
+      "stationId": "STA-0006",
+      "km": 6.8,
+      "potentialV": -1.155,
+      "takenAt": "2026-06-06T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0355",
+      "segmentId": "SEG-0002",
+      "stationId": "STA-0006",
+      "km": 6.8,
+      "potentialV": -1.13,
+      "takenAt": "2026-06-12T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0356",
+      "segmentId": "SEG-0002",
+      "stationId": "STA-0006",
+      "km": 6.8,
+      "potentialV": -1.148,
+      "takenAt": "2026-06-17T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0357",
+      "segmentId": "SEG-0002",
+      "stationId": "STA-0006",
+      "km": 6.8,
+      "potentialV": -1.145,
+      "takenAt": "2026-06-23T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0358",
+      "segmentId": "SEG-0002",
+      "stationId": "STA-0006",
+      "km": 6.8,
+      "potentialV": -1.153,
+      "takenAt": "2026-06-28T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0359",
+      "segmentId": "SEG-0002",
+      "stationId": "STA-0006",
+      "km": 6.8,
+      "potentialV": -1.173,
+      "takenAt": "2026-07-04T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0360",
+      "segmentId": "SEG-0002",
+      "stationId": "STA-0006",
+      "km": 6.8,
+      "potentialV": -1.174,
+      "takenAt": "2026-07-09T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0361",
+      "segmentId": "SEG-0002",
+      "stationId": "STA-0006",
+      "km": 6.8,
+      "potentialV": -1.148,
+      "takenAt": "2026-07-15T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0362",
+      "segmentId": "SEG-0002",
+      "stationId": "STA-0006",
+      "km": 6.8,
+      "potentialV": -1.134,
+      "takenAt": "2026-07-20T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0363",
+      "segmentId": "SEG-0002",
+      "stationId": "STA-0006",
+      "km": 6.8,
+      "potentialV": -1.166,
+      "takenAt": "2026-07-26T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0364",
+      "segmentId": "SEG-0002",
+      "stationId": "STA-0006",
+      "km": 6.8,
+      "potentialV": -1.162,
+      "takenAt": "2026-07-31T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0365",
+      "segmentId": "SEG-0002",
+      "stationId": "STA-0006",
+      "km": 13.6,
+      "potentialV": -1.09,
+      "takenAt": "2026-06-26T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0366",
+      "segmentId": "SEG-0002",
+      "stationId": "STA-0006",
+      "km": 13.6,
+      "potentialV": -1.114,
+      "takenAt": "2026-07-02T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0367",
+      "segmentId": "SEG-0002",
+      "stationId": "STA-0006",
+      "km": 13.6,
+      "potentialV": -1.104,
+      "takenAt": "2026-07-08T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0368",
+      "segmentId": "SEG-0002",
+      "stationId": "STA-0006",
+      "km": 13.6,
+      "potentialV": -1.085,
+      "takenAt": "2026-07-13T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0369",
+      "segmentId": "SEG-0002",
+      "stationId": "STA-0006",
+      "km": 13.6,
+      "potentialV": -1.064,
+      "takenAt": "2026-07-19T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0370",
+      "segmentId": "SEG-0002",
+      "stationId": "STA-0006",
+      "km": 13.6,
+      "potentialV": -1.097,
+      "takenAt": "2026-07-25T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0371",
+      "segmentId": "SEG-0002",
+      "stationId": "STA-0006",
+      "km": 13.6,
+      "potentialV": -1.089,
+      "takenAt": "2026-07-31T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0372",
+      "segmentId": "SEG-0002",
+      "stationId": "STA-0007",
+      "km": 20.4,
+      "potentialV": -0.991,
+      "takenAt": "2026-07-01T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0373",
+      "segmentId": "SEG-0002",
+      "stationId": "STA-0007",
+      "km": 20.4,
+      "potentialV": -0.997,
+      "takenAt": "2026-07-07T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0374",
+      "segmentId": "SEG-0002",
+      "stationId": "STA-0007",
+      "km": 20.4,
+      "potentialV": -0.955,
+      "takenAt": "2026-07-13T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0375",
+      "segmentId": "SEG-0002",
+      "stationId": "STA-0007",
+      "km": 20.4,
+      "potentialV": -0.972,
+      "takenAt": "2026-07-19T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0376",
+      "segmentId": "SEG-0002",
+      "stationId": "STA-0007",
+      "km": 20.4,
+      "potentialV": -0.998,
+      "takenAt": "2026-07-25T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0377",
+      "segmentId": "SEG-0002",
+      "stationId": "STA-0007",
+      "km": 20.4,
+      "potentialV": -0.982,
+      "takenAt": "2026-07-31T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0378",
+      "segmentId": "SEG-0002",
+      "stationId": "STA-0007",
+      "km": 27.2,
+      "potentialV": -0.907,
+      "takenAt": "2026-06-21T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0379",
+      "segmentId": "SEG-0002",
+      "stationId": "STA-0007",
+      "km": 27.2,
+      "potentialV": -0.875,
+      "takenAt": "2026-06-27T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0380",
+      "segmentId": "SEG-0002",
+      "stationId": "STA-0007",
+      "km": 27.2,
+      "potentialV": -0.884,
+      "takenAt": "2026-07-02T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0381",
+      "segmentId": "SEG-0002",
+      "stationId": "STA-0007",
+      "km": 27.2,
+      "potentialV": -0.864,
+      "takenAt": "2026-07-08T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0382",
+      "segmentId": "SEG-0002",
+      "stationId": "STA-0007",
+      "km": 27.2,
+      "potentialV": -0.897,
+      "takenAt": "2026-07-14T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0383",
+      "segmentId": "SEG-0002",
+      "stationId": "STA-0007",
+      "km": 27.2,
+      "potentialV": -0.897,
+      "takenAt": "2026-07-20T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0384",
+      "segmentId": "SEG-0002",
+      "stationId": "STA-0007",
+      "km": 27.2,
+      "potentialV": -0.859,
+      "takenAt": "2026-07-25T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0385",
+      "segmentId": "SEG-0002",
+      "stationId": "STA-0007",
+      "km": 27.2,
+      "potentialV": -0.903,
+      "takenAt": "2026-07-31T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0386",
+      "segmentId": "SEG-0002",
+      "stationId": "STA-0007",
+      "km": 34,
+      "potentialV": -0.757,
+      "takenAt": "2026-06-06T12:00:00.000Z",
+      "level": "WARNING"
+    },
+    {
+      "id": "CAT-0387",
+      "segmentId": "SEG-0002",
+      "stationId": "STA-0007",
+      "km": 34,
+      "potentialV": -0.733,
+      "takenAt": "2026-06-11T12:00:00.000Z",
+      "level": "CRITICAL"
+    },
+    {
+      "id": "CAT-0388",
+      "segmentId": "SEG-0002",
+      "stationId": "STA-0007",
+      "km": 34,
+      "potentialV": -0.764,
+      "takenAt": "2026-06-17T12:00:00.000Z",
+      "level": "WARNING"
+    },
+    {
+      "id": "CAT-0389",
+      "segmentId": "SEG-0002",
+      "stationId": "STA-0007",
+      "km": 34,
+      "potentialV": -0.734,
+      "takenAt": "2026-06-22T12:00:00.000Z",
+      "level": "CRITICAL"
+    },
+    {
+      "id": "CAT-0390",
+      "segmentId": "SEG-0002",
+      "stationId": "STA-0007",
+      "km": 34,
+      "potentialV": -0.775,
+      "takenAt": "2026-06-28T12:00:00.000Z",
+      "level": "WARNING"
+    },
+    {
+      "id": "CAT-0391",
+      "segmentId": "SEG-0002",
+      "stationId": "STA-0007",
+      "km": 34,
+      "potentialV": -0.746,
+      "takenAt": "2026-07-03T12:00:00.000Z",
+      "level": "CRITICAL"
+    },
+    {
+      "id": "CAT-0392",
+      "segmentId": "SEG-0002",
+      "stationId": "STA-0007",
+      "km": 34,
+      "potentialV": -0.75,
+      "takenAt": "2026-07-09T12:00:00.000Z",
+      "level": "WARNING"
+    },
+    {
+      "id": "CAT-0393",
+      "segmentId": "SEG-0002",
+      "stationId": "STA-0007",
+      "km": 34,
+      "potentialV": -0.729,
+      "takenAt": "2026-07-14T12:00:00.000Z",
+      "level": "CRITICAL"
+    },
+    {
+      "id": "CAT-0394",
+      "segmentId": "SEG-0002",
+      "stationId": "STA-0007",
+      "km": 34,
+      "potentialV": -0.726,
+      "takenAt": "2026-07-20T12:00:00.000Z",
+      "level": "CRITICAL"
+    },
+    {
+      "id": "CAT-0395",
+      "segmentId": "SEG-0002",
+      "stationId": "STA-0007",
+      "km": 34,
+      "potentialV": -0.741,
+      "takenAt": "2026-07-25T12:00:00.000Z",
+      "level": "CRITICAL"
+    },
+    {
+      "id": "CAT-0396",
+      "segmentId": "SEG-0002",
+      "stationId": "STA-0007",
+      "km": 34,
+      "potentialV": -0.746,
+      "takenAt": "2026-07-31T12:00:00.000Z",
+      "level": "CRITICAL"
+    },
+    {
+      "id": "CAT-0397",
+      "segmentId": "SEG-0003",
+      "stationId": "STA-0007",
+      "km": 34,
+      "potentialV": -0.928,
+      "takenAt": "2026-06-11T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0398",
+      "segmentId": "SEG-0003",
+      "stationId": "STA-0007",
+      "km": 34,
+      "potentialV": -0.877,
+      "takenAt": "2026-06-17T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0399",
+      "segmentId": "SEG-0003",
+      "stationId": "STA-0007",
+      "km": 34,
+      "potentialV": -0.896,
+      "takenAt": "2026-06-22T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0400",
+      "segmentId": "SEG-0003",
+      "stationId": "STA-0007",
+      "km": 34,
+      "potentialV": -0.924,
+      "takenAt": "2026-06-28T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0401",
+      "segmentId": "SEG-0003",
+      "stationId": "STA-0007",
+      "km": 34,
+      "potentialV": -0.928,
+      "takenAt": "2026-07-03T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0402",
+      "segmentId": "SEG-0003",
+      "stationId": "STA-0007",
+      "km": 34,
+      "potentialV": -0.927,
+      "takenAt": "2026-07-09T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0403",
+      "segmentId": "SEG-0003",
+      "stationId": "STA-0007",
+      "km": 34,
+      "potentialV": -0.919,
+      "takenAt": "2026-07-14T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0404",
+      "segmentId": "SEG-0003",
+      "stationId": "STA-0007",
+      "km": 34,
+      "potentialV": -0.916,
+      "takenAt": "2026-07-20T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0405",
+      "segmentId": "SEG-0003",
+      "stationId": "STA-0007",
+      "km": 34,
+      "potentialV": -0.926,
+      "takenAt": "2026-07-25T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0406",
+      "segmentId": "SEG-0003",
+      "stationId": "STA-0007",
+      "km": 34,
+      "potentialV": -0.919,
+      "takenAt": "2026-07-31T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0407",
+      "segmentId": "SEG-0003",
+      "stationId": "STA-0007",
+      "km": 45,
+      "potentialV": -0.803,
+      "takenAt": "2026-06-11T12:00:00.000Z",
+      "level": "WARNING"
+    },
+    {
+      "id": "CAT-0408",
+      "segmentId": "SEG-0003",
+      "stationId": "STA-0007",
+      "km": 45,
+      "potentialV": -0.81,
+      "takenAt": "2026-06-17T12:00:00.000Z",
+      "level": "WARNING"
+    },
+    {
+      "id": "CAT-0409",
+      "segmentId": "SEG-0003",
+      "stationId": "STA-0007",
+      "km": 45,
+      "potentialV": -0.826,
+      "takenAt": "2026-06-22T12:00:00.000Z",
+      "level": "WARNING"
+    },
+    {
+      "id": "CAT-0410",
+      "segmentId": "SEG-0003",
+      "stationId": "STA-0007",
+      "km": 45,
+      "potentialV": -0.824,
+      "takenAt": "2026-06-28T12:00:00.000Z",
+      "level": "WARNING"
+    },
+    {
+      "id": "CAT-0411",
+      "segmentId": "SEG-0003",
+      "stationId": "STA-0007",
+      "km": 45,
+      "potentialV": -0.842,
+      "takenAt": "2026-07-03T12:00:00.000Z",
+      "level": "WARNING"
+    },
+    {
+      "id": "CAT-0412",
+      "segmentId": "SEG-0003",
+      "stationId": "STA-0007",
+      "km": 45,
+      "potentialV": -0.822,
+      "takenAt": "2026-07-09T12:00:00.000Z",
+      "level": "WARNING"
+    },
+    {
+      "id": "CAT-0413",
+      "segmentId": "SEG-0003",
+      "stationId": "STA-0007",
+      "km": 45,
+      "potentialV": -0.814,
+      "takenAt": "2026-07-14T12:00:00.000Z",
+      "level": "WARNING"
+    },
+    {
+      "id": "CAT-0414",
+      "segmentId": "SEG-0003",
+      "stationId": "STA-0007",
+      "km": 45,
+      "potentialV": -0.838,
+      "takenAt": "2026-07-20T12:00:00.000Z",
+      "level": "WARNING"
+    },
+    {
+      "id": "CAT-0415",
+      "segmentId": "SEG-0003",
+      "stationId": "STA-0007",
+      "km": 45,
+      "potentialV": -0.799,
+      "takenAt": "2026-07-25T12:00:00.000Z",
+      "level": "WARNING"
+    },
+    {
+      "id": "CAT-0416",
+      "segmentId": "SEG-0003",
+      "stationId": "STA-0007",
+      "km": 45,
+      "potentialV": -0.846,
+      "takenAt": "2026-07-31T12:00:00.000Z",
+      "level": "WARNING"
+    },
+    {
+      "id": "CAT-0417",
+      "segmentId": "SEG-0003",
+      "stationId": "STA-0007",
+      "km": 56,
+      "potentialV": -1.055,
+      "takenAt": "2026-06-11T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0418",
+      "segmentId": "SEG-0003",
+      "stationId": "STA-0007",
+      "km": 56,
+      "potentialV": -1.029,
+      "takenAt": "2026-06-17T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0419",
+      "segmentId": "SEG-0003",
+      "stationId": "STA-0007",
+      "km": 56,
+      "potentialV": -1.022,
+      "takenAt": "2026-06-22T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0420",
+      "segmentId": "SEG-0003",
+      "stationId": "STA-0007",
+      "km": 56,
+      "potentialV": -1.04,
+      "takenAt": "2026-06-28T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0421",
+      "segmentId": "SEG-0003",
+      "stationId": "STA-0007",
+      "km": 56,
+      "potentialV": -1.023,
+      "takenAt": "2026-07-03T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0422",
+      "segmentId": "SEG-0003",
+      "stationId": "STA-0007",
+      "km": 56,
+      "potentialV": -1.07,
+      "takenAt": "2026-07-09T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0423",
+      "segmentId": "SEG-0003",
+      "stationId": "STA-0007",
+      "km": 56,
+      "potentialV": -1.07,
+      "takenAt": "2026-07-14T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0424",
+      "segmentId": "SEG-0003",
+      "stationId": "STA-0007",
+      "km": 56,
+      "potentialV": -1.026,
+      "takenAt": "2026-07-20T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0425",
+      "segmentId": "SEG-0003",
+      "stationId": "STA-0007",
+      "km": 56,
+      "potentialV": -1.061,
+      "takenAt": "2026-07-25T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0426",
+      "segmentId": "SEG-0003",
+      "stationId": "STA-0007",
+      "km": 56,
+      "potentialV": -1.06,
+      "takenAt": "2026-07-31T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0427",
+      "segmentId": "SEG-0003",
+      "stationId": "STA-0008",
+      "km": 67,
+      "potentialV": -1.117,
+      "takenAt": "2026-06-16T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0428",
+      "segmentId": "SEG-0003",
+      "stationId": "STA-0008",
+      "km": 67,
+      "potentialV": -1.126,
+      "takenAt": "2026-06-22T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0429",
+      "segmentId": "SEG-0003",
+      "stationId": "STA-0008",
+      "km": 67,
+      "potentialV": -1.162,
+      "takenAt": "2026-06-27T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0430",
+      "segmentId": "SEG-0003",
+      "stationId": "STA-0008",
+      "km": 67,
+      "potentialV": -1.145,
+      "takenAt": "2026-07-03T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0431",
+      "segmentId": "SEG-0003",
+      "stationId": "STA-0008",
+      "km": 67,
+      "potentialV": -1.154,
+      "takenAt": "2026-07-08T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0432",
+      "segmentId": "SEG-0003",
+      "stationId": "STA-0008",
+      "km": 67,
+      "potentialV": -1.176,
+      "takenAt": "2026-07-14T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0433",
+      "segmentId": "SEG-0003",
+      "stationId": "STA-0008",
+      "km": 67,
+      "potentialV": -1.157,
+      "takenAt": "2026-07-20T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0434",
+      "segmentId": "SEG-0003",
+      "stationId": "STA-0008",
+      "km": 67,
+      "potentialV": -1.141,
+      "takenAt": "2026-07-25T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0435",
+      "segmentId": "SEG-0003",
+      "stationId": "STA-0008",
+      "km": 67,
+      "potentialV": -1.138,
+      "takenAt": "2026-07-31T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0436",
+      "segmentId": "SEG-0003",
+      "stationId": "STA-0008",
+      "km": 78,
+      "potentialV": -0.89,
+      "takenAt": "2026-07-01T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0437",
+      "segmentId": "SEG-0003",
+      "stationId": "STA-0008",
+      "km": 78,
+      "potentialV": -0.905,
+      "takenAt": "2026-07-07T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0438",
+      "segmentId": "SEG-0003",
+      "stationId": "STA-0008",
+      "km": 78,
+      "potentialV": -0.91,
+      "takenAt": "2026-07-13T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0439",
+      "segmentId": "SEG-0003",
+      "stationId": "STA-0008",
+      "km": 78,
+      "potentialV": -0.921,
+      "takenAt": "2026-07-19T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0440",
+      "segmentId": "SEG-0003",
+      "stationId": "STA-0008",
+      "km": 78,
+      "potentialV": -0.944,
+      "takenAt": "2026-07-25T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0441",
+      "segmentId": "SEG-0003",
+      "stationId": "STA-0008",
+      "km": 78,
+      "potentialV": -0.916,
+      "takenAt": "2026-07-31T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0442",
+      "segmentId": "SEG-0004",
+      "stationId": "STA-0008",
+      "km": 78,
+      "potentialV": -1.128,
+      "takenAt": "2026-07-01T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0443",
+      "segmentId": "SEG-0004",
+      "stationId": "STA-0008",
+      "km": 78,
+      "potentialV": -1.126,
+      "takenAt": "2026-07-07T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0444",
+      "segmentId": "SEG-0004",
+      "stationId": "STA-0008",
+      "km": 78,
+      "potentialV": -1.145,
+      "takenAt": "2026-07-13T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0445",
+      "segmentId": "SEG-0004",
+      "stationId": "STA-0008",
+      "km": 78,
+      "potentialV": -1.149,
+      "takenAt": "2026-07-19T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0446",
+      "segmentId": "SEG-0004",
+      "stationId": "STA-0008",
+      "km": 78,
+      "potentialV": -1.13,
+      "takenAt": "2026-07-25T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0447",
+      "segmentId": "SEG-0004",
+      "stationId": "STA-0008",
+      "km": 78,
+      "potentialV": -1.111,
+      "takenAt": "2026-07-31T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0448",
+      "segmentId": "SEG-0004",
+      "stationId": "STA-0008",
+      "km": 91.3,
+      "potentialV": -1.414,
+      "takenAt": "2026-06-06T12:00:00.000Z",
+      "level": "WARNING"
+    },
+    {
+      "id": "CAT-0449",
+      "segmentId": "SEG-0004",
+      "stationId": "STA-0008",
+      "km": 91.3,
+      "potentialV": -1.406,
+      "takenAt": "2026-06-11T12:00:00.000Z",
+      "level": "WARNING"
+    },
+    {
+      "id": "CAT-0450",
+      "segmentId": "SEG-0004",
+      "stationId": "STA-0008",
+      "km": 91.3,
+      "potentialV": -1.441,
+      "takenAt": "2026-06-17T12:00:00.000Z",
+      "level": "WARNING"
+    },
+    {
+      "id": "CAT-0451",
+      "segmentId": "SEG-0004",
+      "stationId": "STA-0008",
+      "km": 91.3,
+      "potentialV": -1.434,
+      "takenAt": "2026-06-22T12:00:00.000Z",
+      "level": "WARNING"
+    },
+    {
+      "id": "CAT-0452",
+      "segmentId": "SEG-0004",
+      "stationId": "STA-0008",
+      "km": 91.3,
+      "potentialV": -1.429,
+      "takenAt": "2026-06-28T12:00:00.000Z",
+      "level": "WARNING"
+    },
+    {
+      "id": "CAT-0453",
+      "segmentId": "SEG-0004",
+      "stationId": "STA-0008",
+      "km": 91.3,
+      "potentialV": -1.43,
+      "takenAt": "2026-07-03T12:00:00.000Z",
+      "level": "WARNING"
+    },
+    {
+      "id": "CAT-0454",
+      "segmentId": "SEG-0004",
+      "stationId": "STA-0008",
+      "km": 91.3,
+      "potentialV": -1.42,
+      "takenAt": "2026-07-09T12:00:00.000Z",
+      "level": "WARNING"
+    },
+    {
+      "id": "CAT-0455",
+      "segmentId": "SEG-0004",
+      "stationId": "STA-0008",
+      "km": 91.3,
+      "potentialV": -1.412,
+      "takenAt": "2026-07-14T12:00:00.000Z",
+      "level": "WARNING"
+    },
+    {
+      "id": "CAT-0456",
+      "segmentId": "SEG-0004",
+      "stationId": "STA-0008",
+      "km": 91.3,
+      "potentialV": -1.441,
+      "takenAt": "2026-07-20T12:00:00.000Z",
+      "level": "WARNING"
+    },
+    {
+      "id": "CAT-0457",
+      "segmentId": "SEG-0004",
+      "stationId": "STA-0008",
+      "km": 91.3,
+      "potentialV": -1.441,
+      "takenAt": "2026-07-25T12:00:00.000Z",
+      "level": "WARNING"
+    },
+    {
+      "id": "CAT-0458",
+      "segmentId": "SEG-0004",
+      "stationId": "STA-0008",
+      "km": 91.3,
+      "potentialV": -1.417,
+      "takenAt": "2026-07-31T12:00:00.000Z",
+      "level": "WARNING"
+    },
+    {
+      "id": "CAT-0459",
+      "segmentId": "SEG-0004",
+      "stationId": "STA-0008",
+      "km": 104.5,
+      "potentialV": -0.856,
+      "takenAt": "2026-06-16T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0460",
+      "segmentId": "SEG-0004",
+      "stationId": "STA-0008",
+      "km": 104.5,
+      "potentialV": -0.854,
+      "takenAt": "2026-06-22T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0461",
+      "segmentId": "SEG-0004",
+      "stationId": "STA-0008",
+      "km": 104.5,
+      "potentialV": -0.886,
+      "takenAt": "2026-06-27T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0462",
+      "segmentId": "SEG-0004",
+      "stationId": "STA-0008",
+      "km": 104.5,
+      "potentialV": -0.878,
+      "takenAt": "2026-07-03T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0463",
+      "segmentId": "SEG-0004",
+      "stationId": "STA-0008",
+      "km": 104.5,
+      "potentialV": -0.896,
+      "takenAt": "2026-07-08T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0464",
+      "segmentId": "SEG-0004",
+      "stationId": "STA-0008",
+      "km": 104.5,
+      "potentialV": -0.884,
+      "takenAt": "2026-07-14T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0465",
+      "segmentId": "SEG-0004",
+      "stationId": "STA-0008",
+      "km": 104.5,
+      "potentialV": -0.895,
+      "takenAt": "2026-07-20T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0466",
+      "segmentId": "SEG-0004",
+      "stationId": "STA-0008",
+      "km": 104.5,
+      "potentialV": -0.851,
+      "takenAt": "2026-07-25T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0467",
+      "segmentId": "SEG-0004",
+      "stationId": "STA-0008",
+      "km": 104.5,
+      "potentialV": -0.889,
+      "takenAt": "2026-07-31T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0468",
+      "segmentId": "SEG-0004",
+      "stationId": "STA-0009",
+      "km": 117.8,
+      "potentialV": -1.028,
+      "takenAt": "2026-06-11T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0469",
+      "segmentId": "SEG-0004",
+      "stationId": "STA-0009",
+      "km": 117.8,
+      "potentialV": -1.026,
+      "takenAt": "2026-06-17T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0470",
+      "segmentId": "SEG-0004",
+      "stationId": "STA-0009",
+      "km": 117.8,
+      "potentialV": -1.053,
+      "takenAt": "2026-06-22T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0471",
+      "segmentId": "SEG-0004",
+      "stationId": "STA-0009",
+      "km": 117.8,
+      "potentialV": -1.013,
+      "takenAt": "2026-06-28T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0472",
+      "segmentId": "SEG-0004",
+      "stationId": "STA-0009",
+      "km": 117.8,
+      "potentialV": -1.035,
+      "takenAt": "2026-07-03T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0473",
+      "segmentId": "SEG-0004",
+      "stationId": "STA-0009",
+      "km": 117.8,
+      "potentialV": -1.043,
+      "takenAt": "2026-07-09T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0474",
+      "segmentId": "SEG-0004",
+      "stationId": "STA-0009",
+      "km": 117.8,
+      "potentialV": -1.067,
+      "takenAt": "2026-07-14T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0475",
+      "segmentId": "SEG-0004",
+      "stationId": "STA-0009",
+      "km": 117.8,
+      "potentialV": -1.058,
+      "takenAt": "2026-07-20T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0476",
+      "segmentId": "SEG-0004",
+      "stationId": "STA-0009",
+      "km": 117.8,
+      "potentialV": -1.015,
+      "takenAt": "2026-07-25T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0477",
+      "segmentId": "SEG-0004",
+      "stationId": "STA-0009",
+      "km": 117.8,
+      "potentialV": -1.015,
+      "takenAt": "2026-07-31T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0478",
+      "segmentId": "SEG-0004",
+      "stationId": "STA-0009",
+      "km": 131,
+      "potentialV": -0.843,
+      "takenAt": "2026-06-26T12:00:00.000Z",
+      "level": "WARNING"
+    },
+    {
+      "id": "CAT-0479",
+      "segmentId": "SEG-0004",
+      "stationId": "STA-0009",
+      "km": 131,
+      "potentialV": -0.856,
+      "takenAt": "2026-07-02T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0480",
+      "segmentId": "SEG-0004",
+      "stationId": "STA-0009",
+      "km": 131,
+      "potentialV": -0.85,
+      "takenAt": "2026-07-08T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0481",
+      "segmentId": "SEG-0004",
+      "stationId": "STA-0009",
+      "km": 131,
+      "potentialV": -0.823,
+      "takenAt": "2026-07-13T12:00:00.000Z",
+      "level": "WARNING"
+    },
+    {
+      "id": "CAT-0482",
+      "segmentId": "SEG-0004",
+      "stationId": "STA-0009",
+      "km": 131,
+      "potentialV": -0.845,
+      "takenAt": "2026-07-19T12:00:00.000Z",
+      "level": "WARNING"
+    },
+    {
+      "id": "CAT-0483",
+      "segmentId": "SEG-0004",
+      "stationId": "STA-0009",
+      "km": 131,
+      "potentialV": -0.827,
+      "takenAt": "2026-07-25T12:00:00.000Z",
+      "level": "WARNING"
+    },
+    {
+      "id": "CAT-0484",
+      "segmentId": "SEG-0004",
+      "stationId": "STA-0009",
+      "km": 131,
+      "potentialV": -0.812,
+      "takenAt": "2026-07-31T12:00:00.000Z",
+      "level": "WARNING"
+    },
+    {
+      "id": "CAT-0485",
+      "segmentId": "SEG-0005",
+      "stationId": "STA-0009",
+      "km": 131,
+      "potentialV": -1.022,
+      "takenAt": "2026-06-16T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0486",
+      "segmentId": "SEG-0005",
+      "stationId": "STA-0009",
+      "km": 131,
+      "potentialV": -1.007,
+      "takenAt": "2026-06-22T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0487",
+      "segmentId": "SEG-0005",
+      "stationId": "STA-0009",
+      "km": 131,
+      "potentialV": -1.024,
+      "takenAt": "2026-06-27T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0488",
+      "segmentId": "SEG-0005",
+      "stationId": "STA-0009",
+      "km": 131,
+      "potentialV": -0.982,
+      "takenAt": "2026-07-03T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0489",
+      "segmentId": "SEG-0005",
+      "stationId": "STA-0009",
+      "km": 131,
+      "potentialV": -0.98,
+      "takenAt": "2026-07-08T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0490",
+      "segmentId": "SEG-0005",
+      "stationId": "STA-0009",
+      "km": 131,
+      "potentialV": -1.032,
+      "takenAt": "2026-07-14T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0491",
+      "segmentId": "SEG-0005",
+      "stationId": "STA-0009",
+      "km": 131,
+      "potentialV": -1.017,
+      "takenAt": "2026-07-20T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0492",
+      "segmentId": "SEG-0005",
+      "stationId": "STA-0009",
+      "km": 131,
+      "potentialV": -0.983,
+      "takenAt": "2026-07-25T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0493",
+      "segmentId": "SEG-0005",
+      "stationId": "STA-0009",
+      "km": 131,
+      "potentialV": -1.017,
+      "takenAt": "2026-07-31T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0494",
+      "segmentId": "SEG-0005",
+      "stationId": "STA-0009",
+      "km": 155.3,
+      "potentialV": -1.207,
+      "takenAt": "2026-06-11T12:00:00.000Z",
+      "level": "WARNING"
+    },
+    {
+      "id": "CAT-0495",
+      "segmentId": "SEG-0005",
+      "stationId": "STA-0009",
+      "km": 155.3,
+      "potentialV": -1.178,
+      "takenAt": "2026-06-17T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0496",
+      "segmentId": "SEG-0005",
+      "stationId": "STA-0009",
+      "km": 155.3,
+      "potentialV": -1.206,
+      "takenAt": "2026-06-22T12:00:00.000Z",
+      "level": "WARNING"
+    },
+    {
+      "id": "CAT-0497",
+      "segmentId": "SEG-0005",
+      "stationId": "STA-0009",
+      "km": 155.3,
+      "potentialV": -1.181,
+      "takenAt": "2026-06-28T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0498",
+      "segmentId": "SEG-0005",
+      "stationId": "STA-0009",
+      "km": 155.3,
+      "potentialV": -1.167,
+      "takenAt": "2026-07-03T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0499",
+      "segmentId": "SEG-0005",
+      "stationId": "STA-0009",
+      "km": 155.3,
+      "potentialV": -1.198,
+      "takenAt": "2026-07-09T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0500",
+      "segmentId": "SEG-0005",
+      "stationId": "STA-0009",
+      "km": 155.3,
+      "potentialV": -1.156,
+      "takenAt": "2026-07-14T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0501",
+      "segmentId": "SEG-0005",
+      "stationId": "STA-0009",
+      "km": 155.3,
+      "potentialV": -1.174,
+      "takenAt": "2026-07-20T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0502",
+      "segmentId": "SEG-0005",
+      "stationId": "STA-0009",
+      "km": 155.3,
+      "potentialV": -1.158,
+      "takenAt": "2026-07-25T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0503",
+      "segmentId": "SEG-0005",
+      "stationId": "STA-0009",
+      "km": 155.3,
+      "potentialV": -1.171,
+      "takenAt": "2026-07-31T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0504",
+      "segmentId": "SEG-0005",
+      "stationId": "STA-0010",
+      "km": 179.7,
+      "potentialV": -0.943,
+      "takenAt": "2026-06-16T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0505",
+      "segmentId": "SEG-0005",
+      "stationId": "STA-0010",
+      "km": 179.7,
+      "potentialV": -0.979,
+      "takenAt": "2026-06-22T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0506",
+      "segmentId": "SEG-0005",
+      "stationId": "STA-0010",
+      "km": 179.7,
+      "potentialV": -0.933,
+      "takenAt": "2026-06-27T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0507",
+      "segmentId": "SEG-0005",
+      "stationId": "STA-0010",
+      "km": 179.7,
+      "potentialV": -0.964,
+      "takenAt": "2026-07-03T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0508",
+      "segmentId": "SEG-0005",
+      "stationId": "STA-0010",
+      "km": 179.7,
+      "potentialV": -0.924,
+      "takenAt": "2026-07-08T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0509",
+      "segmentId": "SEG-0005",
+      "stationId": "STA-0010",
+      "km": 179.7,
+      "potentialV": -0.949,
+      "takenAt": "2026-07-14T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0510",
+      "segmentId": "SEG-0005",
+      "stationId": "STA-0010",
+      "km": 179.7,
+      "potentialV": -0.923,
+      "takenAt": "2026-07-20T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0511",
+      "segmentId": "SEG-0005",
+      "stationId": "STA-0010",
+      "km": 179.7,
+      "potentialV": -0.949,
+      "takenAt": "2026-07-25T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0512",
+      "segmentId": "SEG-0005",
+      "stationId": "STA-0010",
+      "km": 179.7,
+      "potentialV": -0.96,
+      "takenAt": "2026-07-31T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0513",
+      "segmentId": "SEG-0005",
+      "stationId": "STA-0010",
+      "km": 204,
+      "potentialV": -1.207,
+      "takenAt": "2026-06-11T12:00:00.000Z",
+      "level": "WARNING"
+    },
+    {
+      "id": "CAT-0514",
+      "segmentId": "SEG-0005",
+      "stationId": "STA-0010",
+      "km": 204,
+      "potentialV": -1.209,
+      "takenAt": "2026-06-17T12:00:00.000Z",
+      "level": "WARNING"
+    },
+    {
+      "id": "CAT-0515",
+      "segmentId": "SEG-0005",
+      "stationId": "STA-0010",
+      "km": 204,
+      "potentialV": -1.184,
+      "takenAt": "2026-06-22T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0516",
+      "segmentId": "SEG-0005",
+      "stationId": "STA-0010",
+      "km": 204,
+      "potentialV": -1.197,
+      "takenAt": "2026-06-28T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0517",
+      "segmentId": "SEG-0005",
+      "stationId": "STA-0010",
+      "km": 204,
+      "potentialV": -1.175,
+      "takenAt": "2026-07-03T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0518",
+      "segmentId": "SEG-0005",
+      "stationId": "STA-0010",
+      "km": 204,
+      "potentialV": -1.189,
+      "takenAt": "2026-07-09T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0519",
+      "segmentId": "SEG-0005",
+      "stationId": "STA-0010",
+      "km": 204,
+      "potentialV": -1.21,
+      "takenAt": "2026-07-14T12:00:00.000Z",
+      "level": "WARNING"
+    },
+    {
+      "id": "CAT-0520",
+      "segmentId": "SEG-0005",
+      "stationId": "STA-0010",
+      "km": 204,
+      "potentialV": -1.172,
+      "takenAt": "2026-07-20T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0521",
+      "segmentId": "SEG-0005",
+      "stationId": "STA-0010",
+      "km": 204,
+      "potentialV": -1.194,
+      "takenAt": "2026-07-25T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0522",
+      "segmentId": "SEG-0005",
+      "stationId": "STA-0010",
+      "km": 204,
+      "potentialV": -1.175,
+      "takenAt": "2026-07-31T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0523",
+      "segmentId": "SEG-0002",
+      "stationId": "STA-0006",
+      "km": 34.1,
+      "potentialV": -0.93,
+      "takenAt": "2026-06-26T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0524",
+      "segmentId": "SEG-0002",
+      "stationId": "STA-0006",
+      "km": 34.1,
+      "potentialV": -0.93,
+      "takenAt": "2026-07-01T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0525",
+      "segmentId": "SEG-0002",
+      "stationId": "STA-0006",
+      "km": 34.1,
+      "potentialV": -0.93,
+      "takenAt": "2026-07-06T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0526",
+      "segmentId": "SEG-0002",
+      "stationId": "STA-0006",
+      "km": 34.1,
+      "potentialV": -0.93,
+      "takenAt": "2026-07-11T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0527",
+      "segmentId": "SEG-0002",
+      "stationId": "STA-0006",
+      "km": 34.1,
+      "potentialV": -0.93,
+      "takenAt": "2026-07-16T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0528",
+      "segmentId": "SEG-0002",
+      "stationId": "STA-0006",
+      "km": 34.1,
+      "potentialV": -0.9,
+      "takenAt": "2026-07-21T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0529",
+      "segmentId": "SEG-0002",
+      "stationId": "STA-0006",
+      "km": 34.1,
+      "potentialV": -0.87,
+      "takenAt": "2026-07-26T12:00:00.000Z",
+      "level": "OK"
+    },
+    {
+      "id": "CAT-0530",
+      "segmentId": "SEG-0002",
+      "stationId": "STA-0006",
+      "km": 34.1,
+      "potentialV": -0.84,
+      "takenAt": "2026-07-31T12:00:00.000Z",
+      "level": "WARNING"
+    }
+  ],
+  "telemetry": [
+    {
+      "id": "TEL-0531",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0014",
+      "value": 35984,
+      "unit": "mm",
+      "timestamp": "2026-07-31T06:00:00.000Z"
+    },
+    {
+      "id": "TEL-0532",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0014",
+      "value": 34892,
+      "unit": "mm",
+      "timestamp": "2026-07-30T20:00:00.000Z"
+    },
+    {
+      "id": "TEL-0533",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0014",
+      "value": 34897,
+      "unit": "mm",
+      "timestamp": "2026-07-29T01:00:00.000Z"
+    },
+    {
+      "id": "TEL-0534",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0014",
+      "value": 35755,
+      "unit": "mm",
+      "timestamp": "2026-07-28T20:00:00.000Z"
+    },
+    {
+      "id": "TEL-0535",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0014",
+      "value": 35975,
+      "unit": "mm",
+      "timestamp": "2026-07-27T23:00:00.000Z"
+    },
+    {
+      "id": "TEL-0536",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0014",
+      "value": 35095,
+      "unit": "mm",
+      "timestamp": "2026-07-26T11:00:00.000Z"
+    },
+    {
+      "id": "TEL-0537",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0014",
+      "value": 35359,
+      "unit": "mm",
+      "timestamp": "2026-07-25T07:00:00.000Z"
+    },
+    {
+      "id": "TEL-0538",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0015",
+      "value": 13612,
+      "unit": "mm",
+      "timestamp": "2026-07-31T17:00:00.000Z"
+    },
+    {
+      "id": "TEL-0539",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0015",
+      "value": 13907,
+      "unit": "mm",
+      "timestamp": "2026-07-30T11:00:00.000Z"
+    },
+    {
+      "id": "TEL-0540",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0015",
+      "value": 13822,
+      "unit": "mm",
+      "timestamp": "2026-07-29T00:00:00.000Z"
+    },
+    {
+      "id": "TEL-0541",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0015",
+      "value": 13808,
+      "unit": "mm",
+      "timestamp": "2026-07-28T04:00:00.000Z"
+    },
+    {
+      "id": "TEL-0542",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0015",
+      "value": 13887,
+      "unit": "mm",
+      "timestamp": "2026-07-27T22:00:00.000Z"
+    },
+    {
+      "id": "TEL-0543",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0015",
+      "value": 13591,
+      "unit": "mm",
+      "timestamp": "2026-07-26T16:00:00.000Z"
+    },
+    {
+      "id": "TEL-0544",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0015",
+      "value": 13748,
+      "unit": "mm",
+      "timestamp": "2026-07-25T21:00:00.000Z"
+    },
+    {
+      "id": "TEL-0545",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0016",
+      "value": 17781,
+      "unit": "mm",
+      "timestamp": "2026-07-31T12:00:00.000Z"
+    },
+    {
+      "id": "TEL-0546",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0016",
+      "value": 17536,
+      "unit": "mm",
+      "timestamp": "2026-07-30T10:00:00.000Z"
+    },
+    {
+      "id": "TEL-0547",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0016",
+      "value": 17438,
+      "unit": "mm",
+      "timestamp": "2026-07-29T03:00:00.000Z"
+    },
+    {
+      "id": "TEL-0548",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0016",
+      "value": 17813,
+      "unit": "mm",
+      "timestamp": "2026-07-28T02:00:00.000Z"
+    },
+    {
+      "id": "TEL-0549",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0016",
+      "value": 17523,
+      "unit": "mm",
+      "timestamp": "2026-07-27T07:00:00.000Z"
+    },
+    {
+      "id": "TEL-0550",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0016",
+      "value": 17745,
+      "unit": "mm",
+      "timestamp": "2026-07-26T05:00:00.000Z"
+    },
+    {
+      "id": "TEL-0551",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0016",
+      "value": 17736,
+      "unit": "mm",
+      "timestamp": "2026-07-25T01:00:00.000Z"
+    },
+    {
+      "id": "TEL-0552",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0017",
+      "value": 24972,
+      "unit": "mm",
+      "timestamp": "2026-07-31T01:00:00.000Z"
+    },
+    {
+      "id": "TEL-0553",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0017",
+      "value": 24947,
+      "unit": "mm",
+      "timestamp": "2026-07-30T08:00:00.000Z"
+    },
+    {
+      "id": "TEL-0554",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0017",
+      "value": 25489,
+      "unit": "mm",
+      "timestamp": "2026-07-29T18:00:00.000Z"
+    },
+    {
+      "id": "TEL-0555",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0017",
+      "value": 25435,
+      "unit": "mm",
+      "timestamp": "2026-07-28T13:00:00.000Z"
+    },
+    {
+      "id": "TEL-0556",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0017",
+      "value": 25165,
+      "unit": "mm",
+      "timestamp": "2026-07-27T08:00:00.000Z"
+    },
+    {
+      "id": "TEL-0557",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0017",
+      "value": 24909,
+      "unit": "mm",
+      "timestamp": "2026-07-26T23:00:00.000Z"
+    },
+    {
+      "id": "TEL-0558",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0017",
+      "value": 25461,
+      "unit": "mm",
+      "timestamp": "2026-07-25T07:00:00.000Z"
+    },
+    {
+      "id": "TEL-0559",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0018",
+      "value": 32953,
+      "unit": "mm",
+      "timestamp": "2026-07-31T15:00:00.000Z"
+    },
+    {
+      "id": "TEL-0560",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0018",
+      "value": 32726,
+      "unit": "mm",
+      "timestamp": "2026-07-30T03:00:00.000Z"
+    },
+    {
+      "id": "TEL-0561",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0018",
+      "value": 32551,
+      "unit": "mm",
+      "timestamp": "2026-07-29T04:00:00.000Z"
+    },
+    {
+      "id": "TEL-0562",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0018",
+      "value": 32712,
+      "unit": "mm",
+      "timestamp": "2026-07-28T21:00:00.000Z"
+    },
+    {
+      "id": "TEL-0563",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0018",
+      "value": 32113,
+      "unit": "mm",
+      "timestamp": "2026-07-27T17:00:00.000Z"
+    },
+    {
+      "id": "TEL-0564",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0018",
+      "value": 32840,
+      "unit": "mm",
+      "timestamp": "2026-07-26T07:00:00.000Z"
+    },
+    {
+      "id": "TEL-0565",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0018",
+      "value": 32911,
+      "unit": "mm",
+      "timestamp": "2026-07-25T04:00:00.000Z"
+    },
+    {
+      "id": "TEL-0566",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0019",
+      "value": 14715,
+      "unit": "mm",
+      "timestamp": "2026-07-31T01:00:00.000Z"
+    },
+    {
+      "id": "TEL-0567",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0019",
+      "value": 14764,
+      "unit": "mm",
+      "timestamp": "2026-07-30T17:00:00.000Z"
+    },
+    {
+      "id": "TEL-0568",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0019",
+      "value": 14770,
+      "unit": "mm",
+      "timestamp": "2026-07-29T16:00:00.000Z"
+    },
+    {
+      "id": "TEL-0569",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0019",
+      "value": 14784,
+      "unit": "mm",
+      "timestamp": "2026-07-28T11:00:00.000Z"
+    },
+    {
+      "id": "TEL-0570",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0019",
+      "value": 14570,
+      "unit": "mm",
+      "timestamp": "2026-07-27T10:00:00.000Z"
+    },
+    {
+      "id": "TEL-0571",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0019",
+      "value": 14970,
+      "unit": "mm",
+      "timestamp": "2026-07-26T07:00:00.000Z"
+    },
+    {
+      "id": "TEL-0572",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0019",
+      "value": 14851,
+      "unit": "mm",
+      "timestamp": "2026-07-25T19:00:00.000Z"
+    },
+    {
+      "id": "TEL-0573",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0020",
+      "value": 11966,
+      "unit": "mm",
+      "timestamp": "2026-07-31T16:00:00.000Z"
+    },
+    {
+      "id": "TEL-0574",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0020",
+      "value": 12094,
+      "unit": "mm",
+      "timestamp": "2026-07-30T10:00:00.000Z"
+    },
+    {
+      "id": "TEL-0575",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0020",
+      "value": 12088,
+      "unit": "mm",
+      "timestamp": "2026-07-29T05:00:00.000Z"
+    },
+    {
+      "id": "TEL-0576",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0020",
+      "value": 11898,
+      "unit": "mm",
+      "timestamp": "2026-07-28T22:00:00.000Z"
+    },
+    {
+      "id": "TEL-0577",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0020",
+      "value": 11685,
+      "unit": "mm",
+      "timestamp": "2026-07-27T07:00:00.000Z"
+    },
+    {
+      "id": "TEL-0578",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0020",
+      "value": 11889,
+      "unit": "mm",
+      "timestamp": "2026-07-26T09:00:00.000Z"
+    },
+    {
+      "id": "TEL-0579",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0020",
+      "value": 11902,
+      "unit": "mm",
+      "timestamp": "2026-07-25T15:00:00.000Z"
+    },
+    {
+      "id": "TEL-0580",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0021",
+      "value": 79212,
+      "unit": "mm",
+      "timestamp": "2026-07-31T20:00:00.000Z"
+    },
+    {
+      "id": "TEL-0581",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0021",
+      "value": 79558,
+      "unit": "mm",
+      "timestamp": "2026-07-30T01:00:00.000Z"
+    },
+    {
+      "id": "TEL-0582",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0021",
+      "value": 80188,
+      "unit": "mm",
+      "timestamp": "2026-07-29T00:00:00.000Z"
+    },
+    {
+      "id": "TEL-0583",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0021",
+      "value": 78789,
+      "unit": "mm",
+      "timestamp": "2026-07-28T20:00:00.000Z"
+    },
+    {
+      "id": "TEL-0584",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0021",
+      "value": 80180,
+      "unit": "mm",
+      "timestamp": "2026-07-27T18:00:00.000Z"
+    },
+    {
+      "id": "TEL-0585",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0021",
+      "value": 79300,
+      "unit": "mm",
+      "timestamp": "2026-07-26T07:00:00.000Z"
+    },
+    {
+      "id": "TEL-0586",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0021",
+      "value": 78528,
+      "unit": "mm",
+      "timestamp": "2026-07-25T23:00:00.000Z"
+    },
+    {
+      "id": "TEL-0587",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0022",
+      "value": 31426,
+      "unit": "mm",
+      "timestamp": "2026-07-31T15:00:00.000Z"
+    },
+    {
+      "id": "TEL-0588",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0022",
+      "value": 30498,
+      "unit": "mm",
+      "timestamp": "2026-07-30T04:00:00.000Z"
+    },
+    {
+      "id": "TEL-0589",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0022",
+      "value": 30749,
+      "unit": "mm",
+      "timestamp": "2026-07-29T07:00:00.000Z"
+    },
+    {
+      "id": "TEL-0590",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0022",
+      "value": 31493,
+      "unit": "mm",
+      "timestamp": "2026-07-28T22:00:00.000Z"
+    },
+    {
+      "id": "TEL-0591",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0022",
+      "value": 30306,
+      "unit": "mm",
+      "timestamp": "2026-07-27T08:00:00.000Z"
+    },
+    {
+      "id": "TEL-0592",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0022",
+      "value": 30720,
+      "unit": "mm",
+      "timestamp": "2026-07-26T21:00:00.000Z"
+    },
+    {
+      "id": "TEL-0593",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0022",
+      "value": 31474,
+      "unit": "mm",
+      "timestamp": "2026-07-25T05:00:00.000Z"
+    },
+    {
+      "id": "TEL-0594",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0066",
+      "value": 18104,
+      "unit": "mm",
+      "timestamp": "2026-07-31T05:00:00.000Z"
+    },
+    {
+      "id": "TEL-0595",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0066",
+      "value": 17671,
+      "unit": "mm",
+      "timestamp": "2026-07-30T14:00:00.000Z"
+    },
+    {
+      "id": "TEL-0596",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0066",
+      "value": 18329,
+      "unit": "mm",
+      "timestamp": "2026-07-29T00:00:00.000Z"
+    },
+    {
+      "id": "TEL-0597",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0066",
+      "value": 18271,
+      "unit": "mm",
+      "timestamp": "2026-07-28T14:00:00.000Z"
+    },
+    {
+      "id": "TEL-0598",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0066",
+      "value": 17644,
+      "unit": "mm",
+      "timestamp": "2026-07-27T05:00:00.000Z"
+    },
+    {
+      "id": "TEL-0599",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0066",
+      "value": 17980,
+      "unit": "mm",
+      "timestamp": "2026-07-26T00:00:00.000Z"
+    },
+    {
+      "id": "TEL-0600",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0066",
+      "value": 18292,
+      "unit": "mm",
+      "timestamp": "2026-07-25T03:00:00.000Z"
+    },
+    {
+      "id": "TEL-0601",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0067",
+      "value": 12741,
+      "unit": "mm",
+      "timestamp": "2026-07-31T16:00:00.000Z"
+    },
+    {
+      "id": "TEL-0602",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0067",
+      "value": 12793,
+      "unit": "mm",
+      "timestamp": "2026-07-30T21:00:00.000Z"
+    },
+    {
+      "id": "TEL-0603",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0067",
+      "value": 12832,
+      "unit": "mm",
+      "timestamp": "2026-07-29T08:00:00.000Z"
+    },
+    {
+      "id": "TEL-0604",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0067",
+      "value": 12520,
+      "unit": "mm",
+      "timestamp": "2026-07-28T08:00:00.000Z"
+    },
+    {
+      "id": "TEL-0605",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0067",
+      "value": 12765,
+      "unit": "mm",
+      "timestamp": "2026-07-27T08:00:00.000Z"
+    },
+    {
+      "id": "TEL-0606",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0067",
+      "value": 12368,
+      "unit": "mm",
+      "timestamp": "2026-07-26T23:00:00.000Z"
+    },
+    {
+      "id": "TEL-0607",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0067",
+      "value": 12492,
+      "unit": "mm",
+      "timestamp": "2026-07-25T08:00:00.000Z"
+    },
+    {
+      "id": "TEL-0608",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0068",
+      "value": 27258,
+      "unit": "mm",
+      "timestamp": "2026-07-31T20:00:00.000Z"
+    },
+    {
+      "id": "TEL-0609",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0068",
+      "value": 27353,
+      "unit": "mm",
+      "timestamp": "2026-07-30T19:00:00.000Z"
+    },
+    {
+      "id": "TEL-0610",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0068",
+      "value": 27531,
+      "unit": "mm",
+      "timestamp": "2026-07-29T14:00:00.000Z"
+    },
+    {
+      "id": "TEL-0611",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0068",
+      "value": 27615,
+      "unit": "mm",
+      "timestamp": "2026-07-28T12:00:00.000Z"
+    },
+    {
+      "id": "TEL-0612",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0068",
+      "value": 27635,
+      "unit": "mm",
+      "timestamp": "2026-07-27T23:00:00.000Z"
+    },
+    {
+      "id": "TEL-0613",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0068",
+      "value": 27864,
+      "unit": "mm",
+      "timestamp": "2026-07-26T23:00:00.000Z"
+    },
+    {
+      "id": "TEL-0614",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0068",
+      "value": 27168,
+      "unit": "mm",
+      "timestamp": "2026-07-25T01:00:00.000Z"
+    },
+    {
+      "id": "TEL-0615",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0069",
+      "value": 22155,
+      "unit": "mm",
+      "timestamp": "2026-07-31T03:00:00.000Z"
+    },
+    {
+      "id": "TEL-0616",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0069",
+      "value": 22236,
+      "unit": "mm",
+      "timestamp": "2026-07-30T10:00:00.000Z"
+    },
+    {
+      "id": "TEL-0617",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0069",
+      "value": 22916,
+      "unit": "mm",
+      "timestamp": "2026-07-29T08:00:00.000Z"
+    },
+    {
+      "id": "TEL-0618",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0069",
+      "value": 22646,
+      "unit": "mm",
+      "timestamp": "2026-07-28T03:00:00.000Z"
+    },
+    {
+      "id": "TEL-0619",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0069",
+      "value": 22689,
+      "unit": "mm",
+      "timestamp": "2026-07-27T18:00:00.000Z"
+    },
+    {
+      "id": "TEL-0620",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0069",
+      "value": 22685,
+      "unit": "mm",
+      "timestamp": "2026-07-26T16:00:00.000Z"
+    },
+    {
+      "id": "TEL-0621",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0069",
+      "value": 22103,
+      "unit": "mm",
+      "timestamp": "2026-07-25T04:00:00.000Z"
+    },
+    {
+      "id": "TEL-0622",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0070",
+      "value": 14754,
+      "unit": "mm",
+      "timestamp": "2026-07-31T09:00:00.000Z"
+    },
+    {
+      "id": "TEL-0623",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0070",
+      "value": 15075,
+      "unit": "mm",
+      "timestamp": "2026-07-30T11:00:00.000Z"
+    },
+    {
+      "id": "TEL-0624",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0070",
+      "value": 15249,
+      "unit": "mm",
+      "timestamp": "2026-07-29T08:00:00.000Z"
+    },
+    {
+      "id": "TEL-0625",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0070",
+      "value": 14744,
+      "unit": "mm",
+      "timestamp": "2026-07-28T02:00:00.000Z"
+    },
+    {
+      "id": "TEL-0626",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0070",
+      "value": 14798,
+      "unit": "mm",
+      "timestamp": "2026-07-27T11:00:00.000Z"
+    },
+    {
+      "id": "TEL-0627",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0070",
+      "value": 14743,
+      "unit": "mm",
+      "timestamp": "2026-07-26T20:00:00.000Z"
+    },
+    {
+      "id": "TEL-0628",
+      "metric": "LEVEL",
+      "sourceId": "TNK-0070",
+      "value": 15245,
+      "unit": "mm",
+      "timestamp": "2026-07-25T20:00:00.000Z"
+    },
+    {
+      "id": "TEL-0629",
+      "metric": "PRESSURE",
+      "sourceId": "SEG-0002",
+      "value": 31.9,
+      "unit": "kg/cm²",
+      "timestamp": "2026-07-31T12:00:00.000Z"
+    },
+    {
+      "id": "TEL-0630",
+      "metric": "PRESSURE",
+      "sourceId": "SEG-0002",
+      "value": 21.5,
+      "unit": "kg/cm²",
+      "timestamp": "2026-07-30T12:00:00.000Z"
+    },
+    {
+      "id": "TEL-0631",
+      "metric": "PRESSURE",
+      "sourceId": "SEG-0002",
+      "value": 28.9,
+      "unit": "kg/cm²",
+      "timestamp": "2026-07-29T12:00:00.000Z"
+    },
+    {
+      "id": "TEL-0632",
+      "metric": "PRESSURE",
+      "sourceId": "SEG-0003",
+      "value": 20.9,
+      "unit": "kg/cm²",
+      "timestamp": "2026-07-31T12:00:00.000Z"
+    },
+    {
+      "id": "TEL-0633",
+      "metric": "PRESSURE",
+      "sourceId": "SEG-0003",
+      "value": 35.4,
+      "unit": "kg/cm²",
+      "timestamp": "2026-07-30T12:00:00.000Z"
+    },
+    {
+      "id": "TEL-0634",
+      "metric": "PRESSURE",
+      "sourceId": "SEG-0003",
+      "value": 24.6,
+      "unit": "kg/cm²",
+      "timestamp": "2026-07-29T12:00:00.000Z"
+    },
+    {
+      "id": "TEL-0635",
+      "metric": "PRESSURE",
+      "sourceId": "SEG-0004",
+      "value": 30.2,
+      "unit": "kg/cm²",
+      "timestamp": "2026-07-31T12:00:00.000Z"
+    },
+    {
+      "id": "TEL-0636",
+      "metric": "PRESSURE",
+      "sourceId": "SEG-0004",
+      "value": 28.9,
+      "unit": "kg/cm²",
+      "timestamp": "2026-07-30T12:00:00.000Z"
+    },
+    {
+      "id": "TEL-0637",
+      "metric": "PRESSURE",
+      "sourceId": "SEG-0004",
+      "value": 26.9,
+      "unit": "kg/cm²",
+      "timestamp": "2026-07-29T12:00:00.000Z"
+    },
+    {
+      "id": "TEL-0638",
+      "metric": "PRESSURE",
+      "sourceId": "SEG-0005",
+      "value": 34.5,
+      "unit": "kg/cm²",
+      "timestamp": "2026-07-31T12:00:00.000Z"
+    },
+    {
+      "id": "TEL-0639",
+      "metric": "PRESSURE",
+      "sourceId": "SEG-0005",
+      "value": 30.6,
+      "unit": "kg/cm²",
+      "timestamp": "2026-07-30T12:00:00.000Z"
+    },
+    {
+      "id": "TEL-0640",
+      "metric": "PRESSURE",
+      "sourceId": "SEG-0005",
+      "value": 20.5,
+      "unit": "kg/cm²",
+      "timestamp": "2026-07-29T12:00:00.000Z"
+    },
+    {
+      "id": "TEL-0641",
+      "metric": "FLOW_RATE",
+      "sourceId": "EQP-0029",
+      "value": 1085,
+      "unit": "m³/h",
+      "timestamp": "2026-07-31T12:00:00.000Z"
+    },
+    {
+      "id": "TEL-0642",
+      "metric": "FLOW_RATE",
+      "sourceId": "EQP-0030",
+      "value": 560,
+      "unit": "m³/h",
+      "timestamp": "2026-07-31T12:00:00.000Z"
+    },
+    {
+      "id": "TEL-0643",
+      "metric": "FLOW_RATE",
+      "sourceId": "EQP-0034",
+      "value": 1002,
+      "unit": "m³/h",
+      "timestamp": "2026-07-31T12:00:00.000Z"
+    },
+    {
+      "id": "TEL-0644",
+      "metric": "FLOW_RATE",
+      "sourceId": "EQP-0035",
+      "value": 1034,
+      "unit": "m³/h",
+      "timestamp": "2026-07-31T12:00:00.000Z"
+    },
+    {
+      "id": "TEL-0645",
+      "metric": "FLOW_RATE",
+      "sourceId": "EQP-0040",
+      "value": 1458,
+      "unit": "m³/h",
+      "timestamp": "2026-07-31T12:00:00.000Z"
+    },
+    {
+      "id": "TEL-0646",
+      "metric": "FLOW_RATE",
+      "sourceId": "EQP-0044",
+      "value": 1129,
+      "unit": "m³/h",
+      "timestamp": "2026-07-31T12:00:00.000Z"
+    },
+    {
+      "id": "TEL-0647",
+      "metric": "FLOW_RATE",
+      "sourceId": "EQP-0045",
+      "value": 1252,
+      "unit": "m³/h",
+      "timestamp": "2026-07-31T12:00:00.000Z"
+    },
+    {
+      "id": "TEL-0648",
+      "metric": "FLOW_RATE",
+      "sourceId": "EQP-0056",
+      "value": 650,
+      "unit": "m³/h",
+      "timestamp": "2026-07-31T12:00:00.000Z"
+    },
+    {
+      "id": "TEL-0649",
+      "metric": "FLOW_RATE",
+      "sourceId": "EQP-0072",
+      "value": 1471,
+      "unit": "m³/h",
+      "timestamp": "2026-07-31T12:00:00.000Z"
+    }
+  ],
+  "operators": [
+    {
+      "id": "OPR-0650",
+      "name": "María Soto",
+      "initials": "MS"
+    },
+    {
+      "id": "OPR-0651",
+      "name": "Juan Pérez",
+      "initials": "JP"
+    },
+    {
+      "id": "OPR-0652",
+      "name": "Carla Muñoz",
+      "initials": "CM"
+    },
+    {
+      "id": "OPR-0653",
+      "name": "Diego Herrera",
+      "initials": "DH"
+    },
+    {
+      "id": "OPR-0654",
+      "name": "Ana Riquelme",
+      "initials": "AR"
+    }
+  ],
+  "workstations": [
+    {
+      "id": "WST-0655",
+      "label": "SALA-CONTROL-PC1"
+    }
+  ],
+  "shiftRosters": [
+    {
+      "id": "ROS-0656",
+      "workstationId": "WST-0655",
+      "operatorIds": [
+        "OPR-0650",
+        "OPR-0651",
+        "OPR-0652",
+        "OPR-0653",
+        "OPR-0654"
+      ],
+      "startedAt": "2026-07-31T08:00:00.000Z"
+    }
+  ],
+  "shiftLogEntries": [
+    {
+      "id": "SLE-0657",
+      "timestamp": "2026-07-31T08:05:00.000Z",
+      "type": "HANDOVER",
+      "description": "Recepción de turno sin novedades. Dotación completa declarada.",
+      "authorId": "OPR-0650",
+      "workstationId": "WST-0655"
+    },
+    {
+      "id": "SLE-0658",
+      "timestamp": "2026-07-31T10:30:00.000Z",
+      "type": "OPERATION",
+      "description": "Alineación de múltiple para despacho desde TK-R101.",
+      "stationId": "STA-0006",
+      "authorId": "OPR-0651",
+      "workstationId": "WST-0655"
+    }
+  ],
+  "pipelineStoppages": [
+    {
+      "id": "STP-0677",
+      "period": "2025-10",
+      "startedAt": "2025-10-17T03:00:00.000Z",
+      "durationHours": 21,
+      "responsible": "AMBOS",
+      "cause": "Mantenimiento programado de bombas"
+    },
+    {
+      "id": "STP-0687",
+      "period": "2025-11",
+      "startedAt": "2025-11-17T01:00:00.000Z",
+      "durationHours": 2.9,
+      "responsible": "OPERADOR",
+      "cause": "Mantenimiento programado de bombas"
+    },
+    {
+      "id": "STP-0697",
+      "period": "2025-12",
+      "startedAt": "2025-12-26T00:00:00.000Z",
+      "durationHours": 21.4,
+      "responsible": "OPERADOR",
+      "cause": "Falla en bomba de refuerzo"
+    },
+    {
+      "id": "STP-0716",
+      "period": "2026-02",
+      "startedAt": "2026-02-07T14:00:00.000Z",
+      "durationHours": 15.4,
+      "responsible": "CARGADOR",
+      "cause": "Inspección de integridad en línea"
+    },
+    {
+      "id": "STP-0717",
+      "period": "2026-02",
+      "startedAt": "2026-02-25T06:00:00.000Z",
+      "durationHours": 20.8,
+      "responsible": "CARGADOR",
+      "cause": "Corte de energía en estación intermedia"
+    },
+    {
+      "id": "STP-0727",
+      "period": "2026-03",
+      "startedAt": "2026-03-24T23:00:00.000Z",
+      "durationHours": 8.9,
+      "responsible": "CARGADOR",
+      "cause": "Corte de energía en estación intermedia"
+    },
+    {
+      "id": "STP-0737",
+      "period": "2026-04",
+      "startedAt": "2026-04-26T03:00:00.000Z",
+      "durationHours": 2.1,
+      "responsible": "AMBOS",
+      "cause": "Corte de energía en estación intermedia"
+    },
+    {
+      "id": "STP-0738",
+      "period": "2026-04",
+      "startedAt": "2026-04-11T02:00:00.000Z",
+      "durationHours": 18.6,
+      "responsible": "OPERADOR",
+      "cause": "Mantenimiento programado de bombas"
+    },
+    {
+      "id": "STP-0748",
+      "period": "2026-05",
+      "startedAt": "2026-05-21T20:00:00.000Z",
+      "durationHours": 8.1,
+      "responsible": "CARGADOR",
+      "cause": "Inspección de integridad en línea"
+    },
+    {
+      "id": "STP-0749",
+      "period": "2026-05",
+      "startedAt": "2026-05-12T04:00:00.000Z",
+      "durationHours": 2.9,
+      "responsible": "AMBOS",
+      "cause": "Corte de energía en estación intermedia"
+    },
+    {
+      "id": "STP-0759",
+      "period": "2026-06",
+      "startedAt": "2026-06-26T00:00:00.000Z",
+      "durationHours": 9.6,
+      "responsible": "AMBOS",
+      "cause": "Mal tiempo en terminal marítimo"
+    },
+    {
+      "id": "STP-0760",
+      "period": "2026-06",
+      "startedAt": "2026-06-27T03:00:00.000Z",
+      "durationHours": 21.5,
+      "responsible": "CARGADOR",
+      "cause": "Mantenimiento programado de bombas"
+    }
+  ],
+  "emissionEntries": [
+    {
+      "id": "EMI-0659",
+      "period": "2025-08",
+      "scope": "SCOPE_1",
+      "tonsCo2e": 464.8,
+      "source": "Combustión de bombas"
+    },
+    {
+      "id": "EMI-0660",
+      "period": "2025-08",
+      "scope": "SCOPE_1",
+      "tonsCo2e": 648.9,
+      "source": "Generadores de respaldo"
+    },
+    {
+      "id": "EMI-0661",
+      "period": "2025-08",
+      "scope": "SCOPE_2",
+      "tonsCo2e": 335.4,
+      "source": "Electricidad comprada"
+    },
+    {
+      "id": "EMI-0662",
+      "period": "2025-08",
+      "scope": "SCOPE_3",
+      "tonsCo2e": 59.3,
+      "source": "Transporte contratado"
+    },
+    {
+      "id": "EMI-0663",
+      "period": "2025-08",
+      "scope": "SCOPE_3",
+      "tonsCo2e": 49.5,
+      "source": "Servicios logísticos de terceros"
+    },
+    {
+      "id": "EMI-0668",
+      "period": "2025-09",
+      "scope": "SCOPE_1",
+      "tonsCo2e": 667.1,
+      "source": "Combustión de bombas"
+    },
+    {
+      "id": "EMI-0669",
+      "period": "2025-09",
+      "scope": "SCOPE_1",
+      "tonsCo2e": 439.5,
+      "source": "Generadores de respaldo"
+    },
+    {
+      "id": "EMI-0670",
+      "period": "2025-09",
+      "scope": "SCOPE_2",
+      "tonsCo2e": 413.2,
+      "source": "Electricidad comprada"
+    },
+    {
+      "id": "EMI-0671",
+      "period": "2025-09",
+      "scope": "SCOPE_3",
+      "tonsCo2e": 17.7,
+      "source": "Transporte contratado"
+    },
+    {
+      "id": "EMI-0672",
+      "period": "2025-09",
+      "scope": "SCOPE_3",
+      "tonsCo2e": 32.8,
+      "source": "Servicios logísticos de terceros"
+    },
+    {
+      "id": "EMI-0678",
+      "period": "2025-10",
+      "scope": "SCOPE_1",
+      "tonsCo2e": 653.8,
+      "source": "Combustión de bombas"
+    },
+    {
+      "id": "EMI-0679",
+      "period": "2025-10",
+      "scope": "SCOPE_1",
+      "tonsCo2e": 534.1,
+      "source": "Generadores de respaldo"
+    },
+    {
+      "id": "EMI-0680",
+      "period": "2025-10",
+      "scope": "SCOPE_2",
+      "tonsCo2e": 321.3,
+      "source": "Electricidad comprada"
+    },
+    {
+      "id": "EMI-0681",
+      "period": "2025-10",
+      "scope": "SCOPE_3",
+      "tonsCo2e": 30.7,
+      "source": "Transporte contratado"
+    },
+    {
+      "id": "EMI-0682",
+      "period": "2025-10",
+      "scope": "SCOPE_3",
+      "tonsCo2e": 37.8,
+      "source": "Servicios logísticos de terceros"
+    },
+    {
+      "id": "EMI-0688",
+      "period": "2025-11",
+      "scope": "SCOPE_1",
+      "tonsCo2e": 505.2,
+      "source": "Combustión de bombas"
+    },
+    {
+      "id": "EMI-0689",
+      "period": "2025-11",
+      "scope": "SCOPE_1",
+      "tonsCo2e": 500.9,
+      "source": "Generadores de respaldo"
+    },
+    {
+      "id": "EMI-0690",
+      "period": "2025-11",
+      "scope": "SCOPE_2",
+      "tonsCo2e": 272.2,
+      "source": "Electricidad comprada"
+    },
+    {
+      "id": "EMI-0691",
+      "period": "2025-11",
+      "scope": "SCOPE_3",
+      "tonsCo2e": 67.6,
+      "source": "Transporte contratado"
+    },
+    {
+      "id": "EMI-0692",
+      "period": "2025-11",
+      "scope": "SCOPE_3",
+      "tonsCo2e": 58.4,
+      "source": "Servicios logísticos de terceros"
+    },
+    {
+      "id": "EMI-0698",
+      "period": "2025-12",
+      "scope": "SCOPE_1",
+      "tonsCo2e": 677.7,
+      "source": "Combustión de bombas"
+    },
+    {
+      "id": "EMI-0699",
+      "period": "2025-12",
+      "scope": "SCOPE_1",
+      "tonsCo2e": 476.2,
+      "source": "Generadores de respaldo"
+    },
+    {
+      "id": "EMI-0700",
+      "period": "2025-12",
+      "scope": "SCOPE_2",
+      "tonsCo2e": 370.6,
+      "source": "Electricidad comprada"
+    },
+    {
+      "id": "EMI-0701",
+      "period": "2025-12",
+      "scope": "SCOPE_3",
+      "tonsCo2e": 20.9,
+      "source": "Transporte contratado"
+    },
+    {
+      "id": "EMI-0702",
+      "period": "2025-12",
+      "scope": "SCOPE_3",
+      "tonsCo2e": 37.6,
+      "source": "Servicios logísticos de terceros"
+    },
+    {
+      "id": "EMI-0707",
+      "period": "2026-01",
+      "scope": "SCOPE_1",
+      "tonsCo2e": 774.9,
+      "source": "Combustión de bombas"
+    },
+    {
+      "id": "EMI-0708",
+      "period": "2026-01",
+      "scope": "SCOPE_1",
+      "tonsCo2e": 588.9,
+      "source": "Generadores de respaldo"
+    },
+    {
+      "id": "EMI-0709",
+      "period": "2026-01",
+      "scope": "SCOPE_2",
+      "tonsCo2e": 278.5,
+      "source": "Electricidad comprada"
+    },
+    {
+      "id": "EMI-0710",
+      "period": "2026-01",
+      "scope": "SCOPE_3",
+      "tonsCo2e": 42.2,
+      "source": "Transporte contratado"
+    },
+    {
+      "id": "EMI-0711",
+      "period": "2026-01",
+      "scope": "SCOPE_3",
+      "tonsCo2e": 27.8,
+      "source": "Servicios logísticos de terceros"
+    },
+    {
+      "id": "EMI-0718",
+      "period": "2026-02",
+      "scope": "SCOPE_1",
+      "tonsCo2e": 488.9,
+      "source": "Combustión de bombas"
+    },
+    {
+      "id": "EMI-0719",
+      "period": "2026-02",
+      "scope": "SCOPE_1",
+      "tonsCo2e": 672.7,
+      "source": "Generadores de respaldo"
+    },
+    {
+      "id": "EMI-0720",
+      "period": "2026-02",
+      "scope": "SCOPE_2",
+      "tonsCo2e": 231.3,
+      "source": "Electricidad comprada"
+    },
+    {
+      "id": "EMI-0721",
+      "period": "2026-02",
+      "scope": "SCOPE_3",
+      "tonsCo2e": 26.1,
+      "source": "Transporte contratado"
+    },
+    {
+      "id": "EMI-0722",
+      "period": "2026-02",
+      "scope": "SCOPE_3",
+      "tonsCo2e": 34,
+      "source": "Servicios logísticos de terceros"
+    },
+    {
+      "id": "EMI-0728",
+      "period": "2026-03",
+      "scope": "SCOPE_1",
+      "tonsCo2e": 583.8,
+      "source": "Combustión de bombas"
+    },
+    {
+      "id": "EMI-0729",
+      "period": "2026-03",
+      "scope": "SCOPE_1",
+      "tonsCo2e": 422.6,
+      "source": "Generadores de respaldo"
+    },
+    {
+      "id": "EMI-0730",
+      "period": "2026-03",
+      "scope": "SCOPE_2",
+      "tonsCo2e": 416.9,
+      "source": "Electricidad comprada"
+    },
+    {
+      "id": "EMI-0731",
+      "period": "2026-03",
+      "scope": "SCOPE_3",
+      "tonsCo2e": 21.3,
+      "source": "Transporte contratado"
+    },
+    {
+      "id": "EMI-0732",
+      "period": "2026-03",
+      "scope": "SCOPE_3",
+      "tonsCo2e": 38.1,
+      "source": "Servicios logísticos de terceros"
+    },
+    {
+      "id": "EMI-0739",
+      "period": "2026-04",
+      "scope": "SCOPE_1",
+      "tonsCo2e": 592.5,
+      "source": "Combustión de bombas"
+    },
+    {
+      "id": "EMI-0740",
+      "period": "2026-04",
+      "scope": "SCOPE_1",
+      "tonsCo2e": 513.6,
+      "source": "Generadores de respaldo"
+    },
+    {
+      "id": "EMI-0741",
+      "period": "2026-04",
+      "scope": "SCOPE_2",
+      "tonsCo2e": 417.6,
+      "source": "Electricidad comprada"
+    },
+    {
+      "id": "EMI-0742",
+      "period": "2026-04",
+      "scope": "SCOPE_3",
+      "tonsCo2e": 54.7,
+      "source": "Transporte contratado"
+    },
+    {
+      "id": "EMI-0743",
+      "period": "2026-04",
+      "scope": "SCOPE_3",
+      "tonsCo2e": 54.3,
+      "source": "Servicios logísticos de terceros"
+    },
+    {
+      "id": "EMI-0750",
+      "period": "2026-05",
+      "scope": "SCOPE_1",
+      "tonsCo2e": 465.3,
+      "source": "Combustión de bombas"
+    },
+    {
+      "id": "EMI-0751",
+      "period": "2026-05",
+      "scope": "SCOPE_1",
+      "tonsCo2e": 475.6,
+      "source": "Generadores de respaldo"
+    },
+    {
+      "id": "EMI-0752",
+      "period": "2026-05",
+      "scope": "SCOPE_2",
+      "tonsCo2e": 259.5,
+      "source": "Electricidad comprada"
+    },
+    {
+      "id": "EMI-0753",
+      "period": "2026-05",
+      "scope": "SCOPE_3",
+      "tonsCo2e": 44,
+      "source": "Transporte contratado"
+    },
+    {
+      "id": "EMI-0754",
+      "period": "2026-05",
+      "scope": "SCOPE_3",
+      "tonsCo2e": 45.2,
+      "source": "Servicios logísticos de terceros"
+    },
+    {
+      "id": "EMI-0761",
+      "period": "2026-06",
+      "scope": "SCOPE_1",
+      "tonsCo2e": 287.5,
+      "source": "Combustión de bombas"
+    },
+    {
+      "id": "EMI-0762",
+      "period": "2026-06",
+      "scope": "SCOPE_1",
+      "tonsCo2e": 530.5,
+      "source": "Generadores de respaldo"
+    },
+    {
+      "id": "EMI-0763",
+      "period": "2026-06",
+      "scope": "SCOPE_2",
+      "tonsCo2e": 243,
+      "source": "Electricidad comprada"
+    },
+    {
+      "id": "EMI-0764",
+      "period": "2026-06",
+      "scope": "SCOPE_3",
+      "tonsCo2e": 39.1,
+      "source": "Transporte contratado"
+    },
+    {
+      "id": "EMI-0765",
+      "period": "2026-06",
+      "scope": "SCOPE_3",
+      "tonsCo2e": 39.1,
+      "source": "Servicios logísticos de terceros"
+    },
+    {
+      "id": "EMI-0770",
+      "period": "2026-07",
+      "scope": "SCOPE_1",
+      "tonsCo2e": 603.7,
+      "source": "Combustión de bombas"
+    },
+    {
+      "id": "EMI-0771",
+      "period": "2026-07",
+      "scope": "SCOPE_1",
+      "tonsCo2e": 332.8,
+      "source": "Generadores de respaldo"
+    },
+    {
+      "id": "EMI-0772",
+      "period": "2026-07",
+      "scope": "SCOPE_2",
+      "tonsCo2e": 291.9,
+      "source": "Electricidad comprada"
+    },
+    {
+      "id": "EMI-0773",
+      "period": "2026-07",
+      "scope": "SCOPE_3",
+      "tonsCo2e": 34.9,
+      "source": "Transporte contratado"
+    },
+    {
+      "id": "EMI-0774",
+      "period": "2026-07",
+      "scope": "SCOPE_3",
+      "tonsCo2e": 34.4,
+      "source": "Servicios logísticos de terceros"
+    }
+  ],
+  "closingComments": [
+    {
+      "id": "CLC-0664",
+      "period": "2025-08",
+      "area": "Operaciones",
+      "comment": "Cierre 2025-08 — Operaciones: inspección interna de la línea de 16 pulgadas: revisión de hallazgos y priorización de intervenciones completada.",
+      "authorId": "OPR-0653"
+    },
+    {
+      "id": "CLC-0665",
+      "period": "2025-08",
+      "area": "Mantenimiento",
+      "comment": "Cierre 2025-08 — Mantenimiento: taller volumétrico Recepción–Entrega: criterios de conversión y conciliación validados con las partes.",
+      "authorId": "OPR-0653"
+    },
+    {
+      "id": "CLC-0666",
+      "period": "2025-08",
+      "area": "Integridad",
+      "comment": "Cierre 2025-08 — Integridad: instalación del rectificador de Portezuelo: puesta en servicio verificada y parámetros iniciales registrados.",
+      "authorId": "OPR-0652"
+    },
+    {
+      "id": "CLC-0667",
+      "period": "2025-08",
+      "area": "Medio Ambiente",
+      "comment": "Cierre 2025-08 — Medio Ambiente: estudio de protección catódica PK0–204: campaña de potenciales y plan de seguimiento emitidos.",
+      "authorId": "OPR-0650"
+    },
+    {
+      "id": "CLC-0673",
+      "period": "2025-09",
+      "area": "Operaciones",
+      "comment": "Cierre 2025-09 — Operaciones: programa de mantenimiento de bombeo: disponibilidad revisada y ventanas de intervención coordinadas.",
+      "authorId": "OPR-0653"
+    },
+    {
+      "id": "CLC-0674",
+      "period": "2025-09",
+      "area": "Mantenimiento",
+      "comment": "Cierre 2025-09 — Mantenimiento: balance de despacho en Terminal Costa: documentación de transferencia y trazabilidad de cargadores conciliadas.",
+      "authorId": "OPR-0652"
+    },
+    {
+      "id": "CLC-0675",
+      "period": "2025-09",
+      "area": "Integridad",
+      "comment": "Cierre 2025-09 — Integridad: inspección interna de la línea de 16 pulgadas: revisión de hallazgos y priorización de intervenciones completada.",
+      "authorId": "OPR-0650"
+    },
+    {
+      "id": "CLC-0676",
+      "period": "2025-09",
+      "area": "Medio Ambiente",
+      "comment": "Cierre 2025-09 — Medio Ambiente: taller volumétrico Recepción–Entrega: criterios de conversión y conciliación validados con las partes.",
+      "authorId": "OPR-0654"
+    },
+    {
+      "id": "CLC-0683",
+      "period": "2025-10",
+      "area": "Operaciones",
+      "comment": "Cierre 2025-10 — Operaciones: instalación del rectificador de Portezuelo: puesta en servicio verificada y parámetros iniciales registrados.",
+      "authorId": "OPR-0654"
+    },
+    {
+      "id": "CLC-0684",
+      "period": "2025-10",
+      "area": "Mantenimiento",
+      "comment": "Cierre 2025-10 — Mantenimiento: estudio de protección catódica PK0–204: campaña de potenciales y plan de seguimiento emitidos.",
+      "authorId": "OPR-0653"
+    },
+    {
+      "id": "CLC-0685",
+      "period": "2025-10",
+      "area": "Integridad",
+      "comment": "Cierre 2025-10 — Integridad: programa de mantenimiento de bombeo: disponibilidad revisada y ventanas de intervención coordinadas.",
+      "authorId": "OPR-0653"
+    },
+    {
+      "id": "CLC-0686",
+      "period": "2025-10",
+      "area": "Medio Ambiente",
+      "comment": "Cierre 2025-10 — Medio Ambiente: balance de despacho en Terminal Costa: documentación de transferencia y trazabilidad de cargadores conciliadas.",
+      "authorId": "OPR-0650"
+    },
+    {
+      "id": "CLC-0693",
+      "period": "2025-11",
+      "area": "Operaciones",
+      "comment": "Cierre 2025-11 — Operaciones: inspección interna de la línea de 16 pulgadas: revisión de hallazgos y priorización de intervenciones completada.",
+      "authorId": "OPR-0652"
+    },
+    {
+      "id": "CLC-0694",
+      "period": "2025-11",
+      "area": "Mantenimiento",
+      "comment": "Cierre 2025-11 — Mantenimiento: taller volumétrico Recepción–Entrega: criterios de conversión y conciliación validados con las partes.",
+      "authorId": "OPR-0652"
+    },
+    {
+      "id": "CLC-0695",
+      "period": "2025-11",
+      "area": "Integridad",
+      "comment": "Cierre 2025-11 — Integridad: instalación del rectificador de Portezuelo: puesta en servicio verificada y parámetros iniciales registrados.",
+      "authorId": "OPR-0653"
+    },
+    {
+      "id": "CLC-0696",
+      "period": "2025-11",
+      "area": "Medio Ambiente",
+      "comment": "Cierre 2025-11 — Medio Ambiente: estudio de protección catódica PK0–204: campaña de potenciales y plan de seguimiento emitidos.",
+      "authorId": "OPR-0654"
+    },
+    {
+      "id": "CLC-0703",
+      "period": "2025-12",
+      "area": "Operaciones",
+      "comment": "Cierre 2025-12 — Operaciones: programa de mantenimiento de bombeo: disponibilidad revisada y ventanas de intervención coordinadas.",
+      "authorId": "OPR-0652"
+    },
+    {
+      "id": "CLC-0704",
+      "period": "2025-12",
+      "area": "Mantenimiento",
+      "comment": "Cierre 2025-12 — Mantenimiento: balance de despacho en Terminal Costa: documentación de transferencia y trazabilidad de cargadores conciliadas.",
+      "authorId": "OPR-0653"
+    },
+    {
+      "id": "CLC-0705",
+      "period": "2025-12",
+      "area": "Integridad",
+      "comment": "Cierre 2025-12 — Integridad: inspección interna de la línea de 16 pulgadas: revisión de hallazgos y priorización de intervenciones completada.",
+      "authorId": "OPR-0653"
+    },
+    {
+      "id": "CLC-0706",
+      "period": "2025-12",
+      "area": "Medio Ambiente",
+      "comment": "Cierre 2025-12 — Medio Ambiente: taller volumétrico Recepción–Entrega: criterios de conversión y conciliación validados con las partes.",
+      "authorId": "OPR-0650"
+    },
+    {
+      "id": "CLC-0712",
+      "period": "2026-01",
+      "area": "Operaciones",
+      "comment": "Cierre 2026-01 — Operaciones: instalación del rectificador de Portezuelo: puesta en servicio verificada y parámetros iniciales registrados.",
+      "authorId": "OPR-0654"
+    },
+    {
+      "id": "CLC-0713",
+      "period": "2026-01",
+      "area": "Mantenimiento",
+      "comment": "Cierre 2026-01 — Mantenimiento: estudio de protección catódica PK0–204: campaña de potenciales y plan de seguimiento emitidos.",
+      "authorId": "OPR-0652"
+    },
+    {
+      "id": "CLC-0714",
+      "period": "2026-01",
+      "area": "Integridad",
+      "comment": "Cierre 2026-01 — Integridad: programa de mantenimiento de bombeo: disponibilidad revisada y ventanas de intervención coordinadas.",
+      "authorId": "OPR-0654"
+    },
+    {
+      "id": "CLC-0715",
+      "period": "2026-01",
+      "area": "Medio Ambiente",
+      "comment": "Cierre 2026-01 — Medio Ambiente: balance de despacho en Terminal Costa: documentación de transferencia y trazabilidad de cargadores conciliadas.",
+      "authorId": "OPR-0651"
+    },
+    {
+      "id": "CLC-0723",
+      "period": "2026-02",
+      "area": "Operaciones",
+      "comment": "Cierre 2026-02 — Operaciones: inspección interna de la línea de 16 pulgadas: revisión de hallazgos y priorización de intervenciones completada.",
+      "authorId": "OPR-0653"
+    },
+    {
+      "id": "CLC-0724",
+      "period": "2026-02",
+      "area": "Mantenimiento",
+      "comment": "Cierre 2026-02 — Mantenimiento: taller volumétrico Recepción–Entrega: criterios de conversión y conciliación validados con las partes.",
+      "authorId": "OPR-0652"
+    },
+    {
+      "id": "CLC-0725",
+      "period": "2026-02",
+      "area": "Integridad",
+      "comment": "Cierre 2026-02 — Integridad: instalación del rectificador de Portezuelo: puesta en servicio verificada y parámetros iniciales registrados.",
+      "authorId": "OPR-0651"
+    },
+    {
+      "id": "CLC-0726",
+      "period": "2026-02",
+      "area": "Medio Ambiente",
+      "comment": "Cierre 2026-02 — Medio Ambiente: estudio de protección catódica PK0–204: campaña de potenciales y plan de seguimiento emitidos.",
+      "authorId": "OPR-0653"
+    },
+    {
+      "id": "CLC-0733",
+      "period": "2026-03",
+      "area": "Operaciones",
+      "comment": "Cierre 2026-03 — Operaciones: programa de mantenimiento de bombeo: disponibilidad revisada y ventanas de intervención coordinadas.",
+      "authorId": "OPR-0653"
+    },
+    {
+      "id": "CLC-0734",
+      "period": "2026-03",
+      "area": "Mantenimiento",
+      "comment": "Cierre 2026-03 — Mantenimiento: balance de despacho en Terminal Costa: documentación de transferencia y trazabilidad de cargadores conciliadas.",
+      "authorId": "OPR-0652"
+    },
+    {
+      "id": "CLC-0735",
+      "period": "2026-03",
+      "area": "Integridad",
+      "comment": "Cierre 2026-03 — Integridad: inspección interna de la línea de 16 pulgadas: revisión de hallazgos y priorización de intervenciones completada.",
+      "authorId": "OPR-0652"
+    },
+    {
+      "id": "CLC-0736",
+      "period": "2026-03",
+      "area": "Medio Ambiente",
+      "comment": "Cierre 2026-03 — Medio Ambiente: taller volumétrico Recepción–Entrega: criterios de conversión y conciliación validados con las partes.",
+      "authorId": "OPR-0650"
+    },
+    {
+      "id": "CLC-0744",
+      "period": "2026-04",
+      "area": "Operaciones",
+      "comment": "Cierre 2026-04 — Operaciones: instalación del rectificador de Portezuelo: puesta en servicio verificada y parámetros iniciales registrados.",
+      "authorId": "OPR-0650"
+    },
+    {
+      "id": "CLC-0745",
+      "period": "2026-04",
+      "area": "Mantenimiento",
+      "comment": "Cierre 2026-04 — Mantenimiento: estudio de protección catódica PK0–204: campaña de potenciales y plan de seguimiento emitidos.",
+      "authorId": "OPR-0653"
+    },
+    {
+      "id": "CLC-0746",
+      "period": "2026-04",
+      "area": "Integridad",
+      "comment": "Cierre 2026-04 — Integridad: programa de mantenimiento de bombeo: disponibilidad revisada y ventanas de intervención coordinadas.",
+      "authorId": "OPR-0654"
+    },
+    {
+      "id": "CLC-0747",
+      "period": "2026-04",
+      "area": "Medio Ambiente",
+      "comment": "Cierre 2026-04 — Medio Ambiente: balance de despacho en Terminal Costa: documentación de transferencia y trazabilidad de cargadores conciliadas.",
+      "authorId": "OPR-0651"
+    },
+    {
+      "id": "CLC-0755",
+      "period": "2026-05",
+      "area": "Operaciones",
+      "comment": "Cierre 2026-05 — Operaciones: inspección interna de la línea de 16 pulgadas: revisión de hallazgos y priorización de intervenciones completada.",
+      "authorId": "OPR-0650"
+    },
+    {
+      "id": "CLC-0756",
+      "period": "2026-05",
+      "area": "Mantenimiento",
+      "comment": "Cierre 2026-05 — Mantenimiento: taller volumétrico Recepción–Entrega: criterios de conversión y conciliación validados con las partes.",
+      "authorId": "OPR-0650"
+    },
+    {
+      "id": "CLC-0757",
+      "period": "2026-05",
+      "area": "Integridad",
+      "comment": "Cierre 2026-05 — Integridad: instalación del rectificador de Portezuelo: puesta en servicio verificada y parámetros iniciales registrados.",
+      "authorId": "OPR-0653"
+    },
+    {
+      "id": "CLC-0758",
+      "period": "2026-05",
+      "area": "Medio Ambiente",
+      "comment": "Cierre 2026-05 — Medio Ambiente: estudio de protección catódica PK0–204: campaña de potenciales y plan de seguimiento emitidos.",
+      "authorId": "OPR-0653"
+    },
+    {
+      "id": "CLC-0766",
+      "period": "2026-06",
+      "area": "Operaciones",
+      "comment": "Cierre 2026-06 — Operaciones: programa de mantenimiento de bombeo: disponibilidad revisada y ventanas de intervención coordinadas.",
+      "authorId": "OPR-0652"
+    },
+    {
+      "id": "CLC-0767",
+      "period": "2026-06",
+      "area": "Mantenimiento",
+      "comment": "Cierre 2026-06 — Mantenimiento: balance de despacho en Terminal Costa: documentación de transferencia y trazabilidad de cargadores conciliadas.",
+      "authorId": "OPR-0650"
+    },
+    {
+      "id": "CLC-0768",
+      "period": "2026-06",
+      "area": "Integridad",
+      "comment": "Cierre 2026-06 — Integridad: inspección interna de la línea de 16 pulgadas: revisión de hallazgos y priorización de intervenciones completada.",
+      "authorId": "OPR-0654"
+    },
+    {
+      "id": "CLC-0769",
+      "period": "2026-06",
+      "area": "Medio Ambiente",
+      "comment": "Cierre 2026-06 — Medio Ambiente: taller volumétrico Recepción–Entrega: criterios de conversión y conciliación validados con las partes.",
+      "authorId": "OPR-0652"
+    },
+    {
+      "id": "CLC-0775",
+      "period": "2026-07",
+      "area": "Operaciones",
+      "comment": "Cierre 2026-07 — Operaciones: instalación del rectificador de Portezuelo: puesta en servicio verificada y parámetros iniciales registrados.",
+      "authorId": "OPR-0653"
+    },
+    {
+      "id": "CLC-0776",
+      "period": "2026-07",
+      "area": "Mantenimiento",
+      "comment": "Cierre 2026-07 — Mantenimiento: estudio de protección catódica PK0–204: campaña de potenciales y plan de seguimiento emitidos.",
+      "authorId": "OPR-0653"
+    },
+    {
+      "id": "CLC-0777",
+      "period": "2026-07",
+      "area": "Integridad",
+      "comment": "Cierre 2026-07 — Integridad: programa de mantenimiento de bombeo: disponibilidad revisada y ventanas de intervención coordinadas.",
+      "authorId": "OPR-0652"
+    },
+    {
+      "id": "CLC-0778",
+      "period": "2026-07",
+      "area": "Medio Ambiente",
+      "comment": "Cierre 2026-07 — Medio Ambiente: balance de despacho en Terminal Costa: documentación de transferencia y trazabilidad de cargadores conciliadas.",
+      "authorId": "OPR-0650"
+    }
+  ]
+}
