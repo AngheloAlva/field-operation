@@ -12,7 +12,7 @@
  *      sim clock) instead of wiping the live session.
  */
 
-import { describe, it, expect, vi, beforeEach, afterEach } from "vitest"
+import { describe, it, expect, vi, beforeEach, afterEach, onTestFinished } from "vitest"
 import { render, screen, fireEvent, act, cleanup } from "@testing-library/react"
 
 // ---------------------------------------------------------------------------
@@ -79,6 +79,14 @@ describe("ControlRoomPage — hero + capture", () => {
 	})
 
 	it("a capture commit does NOT wipe the live session (init guard seam)", async () => {
+		// Freeze the animation loop so the simulated clock only moves if the
+		// page re-initialises the session (what this test guards against);
+		// otherwise real frames advance it and the equality check below flakes.
+		vi.stubGlobal("requestAnimationFrame", () => 0)
+		vi.stubGlobal("cancelAnimationFrame", () => {})
+		onTestFinished(() => {
+			vi.unstubAllGlobals()
+		})
 		render(<ControlRoomPage />)
 
 		// Live session: transport running at 60×
@@ -110,9 +118,7 @@ describe("ControlRoomPage — hero + capture", () => {
 
 		const state = useSimulationStore.getState()
 		// Captured level is live…
-		// The transport keeps running at 60×, so the level may drift a few m³ between
-		// the commit and this read; it must still be the captured value, not the seed.
-		expect(Math.abs(state.tankLevels[TANK_ID] - 28_000)).toBeLessThan(100)
+		expect(state.tankLevels[TANK_ID]).toBe(28_000)
 		// …and the session survived the world republish: no re-init wipe
 		expect(state.isRunning).toBe(true)
 		expect(state.speedMultiplier).toBe(60)
