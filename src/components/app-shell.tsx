@@ -30,6 +30,7 @@ import {
 	SidebarProvider,
 	SidebarTrigger,
 } from "@/components/ui/sidebar"
+import { DEMO_NOTICE, OPERATOR_MONOGRAM, PRODUCT_NAME, STUDIO_CREDIT, STUDIO_URL } from "@/lib/brand"
 import { formatLongDate } from "@/lib/labels"
 import { OPERATOR } from "@/lib/seed/corridor"
 import { DEMO_TODAY } from "@/lib/seed/random"
@@ -54,6 +55,35 @@ const NAV_SECTIONS = [
 	},
 ] as const
 
+function OperatorMark() {
+	return (
+		<div
+			aria-hidden
+			className="bg-primary text-primary-foreground relative flex size-8 shrink-0 items-start justify-center overflow-hidden rounded-lg pt-1 text-[11px] font-bold tracking-wide"
+		>
+			{OPERATOR_MONOGRAM}
+			<svg viewBox="0 0 32 32" className="absolute inset-0 size-full" fill="none">
+				<path
+					d="M4 24c4.5 0 6-6.5 11-6.5s6.5 4 13 4"
+					stroke="currentColor"
+					strokeOpacity={0.55}
+					strokeWidth={2}
+					strokeLinecap="round"
+				/>
+			</svg>
+		</div>
+	)
+}
+
+/** Standard fiction notice, verbatim at every width. */
+function DemoNotice() {
+	return (
+		<p className="border-primary/25 bg-primary/5 text-primary rounded-full border px-2.5 py-1 text-[11px] leading-none font-medium whitespace-nowrap">
+			{DEMO_NOTICE}
+		</p>
+	)
+}
+
 function isActivePath(pathname: string, href: string): boolean {
 	if (href === "/") return pathname === "/"
 	return pathname === href || pathname.startsWith(`${href}/`)
@@ -67,12 +97,10 @@ export function AppShell({ children }: { children: ReactNode }) {
 			<Sidebar collapsible="icon">
 				<SidebarHeader>
 					<div className="flex items-center gap-2 px-2 py-1.5 group-data-[collapsible=icon]:px-0 group-data-[collapsible=icon]:justify-center">
-						<div className="bg-primary text-primary-foreground flex size-8 shrink-0 items-center justify-center rounded-lg text-[11px] font-semibold">
-							OT
-						</div>
+						<OperatorMark />
 						<div className="grid leading-tight group-data-[collapsible=icon]:hidden">
-							<span className="text-sm font-semibold">Operación en Terreno</span>
-							<span className="text-muted-foreground text-[11px]">{OPERATOR.contractor}</span>
+							<span className="text-sm font-semibold">{PRODUCT_NAME}</span>
+							<span className="text-muted-foreground text-[11px]">{OPERATOR.name}</span>
 						</div>
 					</div>
 				</SidebarHeader>
@@ -103,23 +131,39 @@ export function AppShell({ children }: { children: ReactNode }) {
 					))}
 				</SidebarContent>
 				<SidebarFooter>
-					<p className="text-muted-foreground px-2 pb-1 text-[11px] leading-snug group-data-[collapsible=icon]:hidden">
-						Maqueta funcional · datos ficticios
-					</p>
+					<div className="grid gap-1 px-2 pb-1 text-[11px] leading-snug group-data-[collapsible=icon]:hidden">
+						<p className="text-muted-foreground">Rondas contratadas a {OPERATOR.contractor}</p>
+						<a
+							href={STUDIO_URL}
+							target="_blank"
+							rel="noopener noreferrer"
+							className="text-muted-foreground hover:text-foreground underline-offset-2 hover:underline"
+						>
+							{STUDIO_CREDIT}
+						</a>
+					</div>
 				</SidebarFooter>
 			</Sidebar>
 			<SidebarInset>
 				<header className="bg-background/95 sticky top-0 z-20 flex h-14 shrink-0 items-center gap-3 border-b px-4 backdrop-blur">
 					<SidebarTrigger className="-ml-1" />
 					<Separator orientation="vertical" className="h-5!" />
-					<div className="min-w-0 leading-tight">
+					<div className="sm:hidden" title={OPERATOR.name}>
+						<OperatorMark />
+						<span className="sr-only">{OPERATOR.name}</span>
+					</div>
+					<div className="min-w-0 leading-tight max-sm:hidden">
 						<p className="truncate text-sm font-medium">
-							{OPERATOR.name} — {OPERATOR.line}
+							{OPERATOR.name}
+							<span className="max-md:hidden"> — {OPERATOR.line}</span>
 						</p>
 					</div>
-					<p className="text-muted-foreground ml-auto hidden text-xs tabular-nums sm:block">
-						{formatLongDate(DEMO_TODAY)}
-					</p>
+					<div className="ml-auto flex shrink-0 items-center gap-3">
+						<p className="text-muted-foreground hidden text-xs tabular-nums lg:block">
+							{formatLongDate(DEMO_TODAY)}
+						</p>
+						<DemoNotice />
+					</div>
 				</header>
 				<div className="flex flex-1 flex-col">{children}</div>
 			</SidebarInset>

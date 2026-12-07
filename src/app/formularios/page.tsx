@@ -1,6 +1,6 @@
 import { FormsBuilder } from "@/components/forms/forms-builder"
 
-export const metadata = { title: "Formularios — Operación en Terreno" }
+export const metadata = { title: "Formularios" }
 
 export default function FormulariosPage() {
 	return (

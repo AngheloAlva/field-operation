@@ -1,6 +1,6 @@
 import { WorkRequestsTable } from "@/components/work-requests/work-requests-table"
 
-export const metadata = { title: "Solicitudes de trabajo — Operación en Terreno" }
+export const metadata = { title: "Solicitudes de trabajo" }
 
 export default function SolicitudesPage() {
 	return (

@@ -1,6 +1,6 @@
 import { ExecutionDetail } from "@/components/executions/execution-detail"
 
-export const metadata = { title: "Detalle de ejecución — Operación en Terreno" }
+export const metadata = { title: "Detalle de ejecución" }
 
 /**
  * There is no database: the execution is resolved client-side from the

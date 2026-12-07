@@ -3,6 +3,8 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
 import { AppShell } from "@/components/app-shell";
+import { PRODUCT_DESCRIPTION, PRODUCT_NAME, TITLE_TEMPLATE } from "@/lib/brand";
+import { OPERATOR } from "@/lib/seed/corridor";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -15,9 +17,11 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Operación en Terreno",
-  description:
-    "Verificación de presencia, inspecciones y hallazgos en terreno.",
+  title: {
+    default: `${PRODUCT_NAME} — ${OPERATOR.name}`,
+    template: TITLE_TEMPLATE,
+  },
+  description: PRODUCT_DESCRIPTION,
 };
 
 export default function RootLayout({
@@ -27,7 +31,7 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="es"
+      lang="es-CL"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full">

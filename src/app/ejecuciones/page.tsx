@@ -1,6 +1,6 @@
 import { ExecutionsTable } from "@/components/executions/executions-table"
 
-export const metadata = { title: "Ejecuciones — Operación en Terreno" }
+export const metadata = { title: "Ejecuciones" }
 
 export default async function EjecucionesPage({
 	searchParams,

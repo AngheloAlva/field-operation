@@ -7,7 +7,7 @@ import {
 } from "@/components/integrity/integrity-trend-charts"
 import { InvestigationCases } from "@/components/integrity/investigation-cases"
 
-export const metadata = { title: "Integridad — Operación en Terreno" }
+export const metadata = { title: "Integridad" }
 
 export default function IntegridadPage() {
 	return (

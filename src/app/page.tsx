@@ -3,8 +3,9 @@ import { ControlMap } from "@/components/tower/control-map"
 import { KpiRow } from "@/components/tower/kpi-row"
 import { RecentExecutions } from "@/components/tower/recent-executions"
 import { TowerLiveDriver } from "@/components/tower/tower-live-driver"
+import { pageTitle } from "@/lib/brand"
 
-export const metadata = { title: "Torre de control — Operación en Terreno" }
+export const metadata = { title: { absolute: pageTitle("Torre de control") } }
 
 export default function TorreDeControlPage() {
 	return (

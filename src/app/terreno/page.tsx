@@ -1,6 +1,6 @@
 import { FieldSimulation } from "@/components/terrain/field-simulation"
 
-export const metadata = { title: "Terreno — Operación en Terreno" }
+export const metadata = { title: "Terreno" }
 
 export default function TerrenoPage() {
 	return <FieldSimulation />

@@ -2,7 +2,7 @@ import { CheckpointsAdmin } from "@/components/admin/checkpoints-admin"
 import { RoutesAdmin } from "@/components/admin/routes-admin"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 
-export const metadata = { title: "Puntos y rutas — Operación en Terreno" }
+export const metadata = { title: "Puntos y rutas" }
 
 export default function AdminPage() {
 	return (
