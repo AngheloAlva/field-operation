@@ -8,6 +8,7 @@
  * potential in volts (es-CL format), the X axis the reading date.
  */
 
+import Link from "next/link"
 import { useMemo } from "react"
 import {
 	LineChart,
@@ -35,6 +36,8 @@ import {
 import { evaluatePotential } from "@/ops/lib/integrity/thresholds"
 import { INK_TERTIARY, CHART_FONT_MONO } from "@/ops/lib/charts/palette"
 import { useSelection, EntityType } from "@/ops/store/selectionStore"
+import { useAppStore } from "@/lib/store"
+import { cathodicAttentionPoints, nearestCheckpointForKm } from "@/integration/cathodic-attention"
 import { CrossNavLinks } from "@/ops/components/shared/CrossNavLinks"
 import { ConceptInfo } from "@/ops/components/shared/ConceptInfo"
 import { InstrumentBezel } from "@/ops/components/shared/InstrumentBezel"
@@ -67,6 +70,21 @@ export function ReadingDetail({ world }: ReadingDetailProps) {
 					}))
 				: [],
 		[world.cathodicReadings, selectedPointKey]
+	)
+
+	const checkpoints = useAppStore((s) => s.checkpoints)
+	const attentionPoint = useMemo(
+		() =>
+			selectedPointKey
+				? (cathodicAttentionPoints(world.cathodicReadings).find(
+						(p) => p.pointKey === selectedPointKey
+					) ?? null)
+				: null,
+		[world.cathodicReadings, selectedPointKey]
+	)
+	const nearCheckpoint = useMemo(
+		() => (attentionPoint ? nearestCheckpointForKm(attentionPoint.km, checkpoints) : null),
+		[attentionPoint, checkpoints]
 	)
 
 	if (!selectedPointKey) {
@@ -195,6 +213,25 @@ export function ReadingDetail({ world }: ReadingDetailProps) {
 					Línea verde: criterio -0,85 V. Línea roja: límite -0,75 V.
 				</p>
 			</div>
+
+			{attentionPoint && (
+				<div className="bg-ops-warning-bg mx-4 mb-4 rounded-md px-3 py-2 text-[12px]">
+					<p className="font-semibold">Punto de atención para la próxima ronda</p>
+					{nearCheckpoint ? (
+						<p className="mt-1">
+							{nearCheckpoint.label}
+							<Link
+								href="/terreno"
+								className="text-primary ml-2 inline-flex min-h-11 items-center underline-offset-2 hover:underline"
+							>
+								Ver ronda en Terreno
+							</Link>
+						</p>
+					) : (
+						<p className="text-muted-foreground mt-1">Sin punto de control cercano (±3 km)</p>
+					)}
+				</div>
+			)}
 
 			<div className="px-4 pb-4">
 				<CrossNavLinks entity={entity} exclude={["integrity"]} />

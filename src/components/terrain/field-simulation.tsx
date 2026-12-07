@@ -18,6 +18,7 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Textarea } from "@/components/ui/textarea"
 import { VerdictBadge } from "@/components/executions/verdict-badge"
+import { CathodicAttentionBadge } from "@/components/terrain/cathodic-attention-badge"
 import { ChecklistForm } from "@/components/terrain/checklist-form"
 import { PhoneFrame } from "@/components/terrain/phone-frame"
 import { SimMap } from "@/components/terrain/sim-map"
@@ -125,18 +126,21 @@ function BriefingScreen() {
 
 			<ol className="min-h-0 flex-1 space-y-1 overflow-y-auto rounded-xl border p-3">
 				{SIM_STOPS.map((stop) => (
-					<li key={stop.stopId} className="flex items-center gap-2 text-xs">
-						<span className="text-muted-foreground w-5 shrink-0 text-right tabular-nums">
-							{stop.order}
-						</span>
-						<span className="truncate">{stop.checkpoint.label}</span>
-						{!stop.online && (
-							<HugeiconsIcon
-								icon={CellularNetworkOfflineIcon}
-								className="text-muted-foreground ml-auto size-3.5 shrink-0"
-								strokeWidth={2}
-							/>
-						)}
+					<li key={stop.stopId} className="text-xs">
+						<div className="flex items-center gap-2">
+							<span className="text-muted-foreground w-5 shrink-0 text-right tabular-nums">
+								{stop.order}
+							</span>
+							<span className="truncate">{stop.checkpoint.label}</span>
+							{!stop.online && (
+								<HugeiconsIcon
+									icon={CellularNetworkOfflineIcon}
+									className="text-muted-foreground ml-auto size-3.5 shrink-0"
+									strokeWidth={2}
+								/>
+							)}
+						</div>
+						<CathodicAttentionBadge checkpoint={stop.checkpoint} className="ml-7" />
 					</li>
 				))}
 			</ol>
