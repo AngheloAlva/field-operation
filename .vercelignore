@@ -1,0 +1,6 @@
+docs/
+odd/
+.atl/
+.playwright-*
+.codegraph/
+.interface-design/
