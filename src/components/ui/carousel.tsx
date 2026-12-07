@@ -96,6 +96,8 @@ function Carousel({
 
   React.useEffect(() => {
     if (!api) return
+    // Syncs the scroll buttons with the Embla instance once it exists.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     onSelect(api)
     api.on("reInit", onSelect)
     api.on("select", onSelect)
