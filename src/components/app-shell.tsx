@@ -2,6 +2,7 @@
 
 import { HugeiconsIcon } from "@hugeicons/react"
 import {
+	BookOpen01Icon,
 	ClipboardIcon,
 	DashboardSpeed02Icon,
 	DashboardSquare02Icon,
@@ -72,6 +73,7 @@ const NAV_SECTIONS = [
 		items: [
 			{ title: "Formularios", href: "/formularios", icon: ClipboardIcon },
 			{ title: "Puntos y rutas", href: "/admin", icon: MapPinIcon },
+			{ title: "Glosario", href: "/glosario", icon: BookOpen01Icon },
 		],
 	},
 ] as const

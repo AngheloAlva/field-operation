@@ -1,9 +1,9 @@
-export type GlossaryCategory = "Integridad" | "Volumetría" | "Mantención" | "Equipos"
+export type GlossaryCategory = "Integridad" | "Volumetría" | "Mantenimiento" | "Equipos"
 
 export const GLOSSARY_CATEGORIES: GlossaryCategory[] = [
 	"Integridad",
 	"Volumetría",
-	"Mantención",
+	"Mantenimiento",
 	"Equipos",
 ]
 
@@ -173,7 +173,7 @@ export const GLOSSARY: Record<string, GlossaryTerm> = {
 		id: "cargador",
 		label: "Cargador",
 		short: "Empresa que contrata el transporte de su producto por el ducto.",
-		long: "También llamado 'shipper': es el dueño del producto que paga por moverlo. El cumplimiento se mide por cargador.",
+		long: "Es el dueño del producto que paga por transportarlo por el ducto. El cumplimiento y las diferencias de custodia se miden por cargador.",
 		category: "Volumetría",
 	},
 	"api-gravity": {
@@ -229,70 +229,70 @@ export const GLOSSARY: Record<string, GlossaryTerm> = {
 		label: "Vencida",
 		short: "Tarea de mantención cuya fecha límite ya pasó sin ejecutarse.",
 		long: "Representa un riesgo operativo: el equipo opera fuera de su intervalo de mantención recomendado. Requiere acción prioritaria.",
-		category: "Mantención",
+		category: "Mantenimiento",
 	},
 	"mantenimiento-proximo": {
 		id: "mantenimiento-proximo",
 		label: "Próxima",
 		short: "Tarea de mantención cuya fecha de ejecución se acerca.",
 		long: "Está dentro de la ventana de anticipación; conviene planificarla antes de que venza.",
-		category: "Mantención",
+		category: "Mantenimiento",
 	},
 	"orden-trabajo": {
 		id: "orden-trabajo",
 		label: "Orden de Trabajo (OT)",
 		short: "Documento que autoriza y registra un trabajo de mantención sobre un equipo.",
 		long: "Detalla la tarea, el equipo, la prioridad y el estado de avance. Es la unidad de ejecución del mantenimiento.",
-		category: "Mantención",
+		category: "Mantenimiento",
 	},
 	"criticidad": {
 		id: "criticidad",
 		label: "Criticidad",
 		short: "Nivel de importancia de un equipo para la operación y la seguridad.",
 		long: "Determina la prioridad y la frecuencia de mantención: mayor criticidad implica mayor impacto si el equipo falla (BAJA, MEDIA, ALTA, CRÍTICA).",
-		category: "Mantención",
+		category: "Mantenimiento",
 	},
 	"equipos-criticos": {
 		id: "equipos-criticos",
 		label: "Equipos críticos",
 		short: "Equipos cuya falla tiene el mayor impacto operativo o de seguridad.",
 		long: "Reciben mantención prioritaria y monitoreo más frecuente por su rol clave en el sistema.",
-		category: "Mantención",
+		category: "Mantenimiento",
 	},
 	"mantenimiento-preventivo": {
 		id: "mantenimiento-preventivo",
 		label: "Mantención preventiva",
 		short: "Trabajo planificado para evitar fallas antes de que ocurran.",
 		long: "Se ejecuta a intervalos regulares (por tiempo u horas de operación) para conservar el equipo y reducir fallas imprevistas.",
-		category: "Mantención",
+		category: "Mantenimiento",
 	},
 	"mantenimiento-correctivo": {
 		id: "mantenimiento-correctivo",
 		label: "Mantención correctiva",
 		short: "Trabajo para reparar un equipo que ya falló o presenta una anomalía.",
 		long: "Restablece la función del equipo tras una falla; suele ser no planificado y de mayor costo que el preventivo.",
-		category: "Mantención",
+		category: "Mantenimiento",
 	},
 	"mantenimiento-predictivo": {
 		id: "mantenimiento-predictivo",
 		label: "Mantención predictiva",
 		short: "Trabajo basado en la condición real del equipo medida con sensores o análisis.",
 		long: "Anticipa la falla monitoreando variables (vibración, temperatura, etc.) para intervenir justo antes de que ocurra.",
-		category: "Mantención",
+		category: "Mantenimiento",
 	},
 	"frecuencia-mantenimiento": {
 		id: "frecuencia-mantenimiento",
 		label: "Frecuencia",
 		short: "Cada cuánto se repite una tarea de mantención.",
 		long: "Puede ser por calendario (diaria, semanal, mensual, trimestral, semestral, anual) o por horas de operación del equipo.",
-		category: "Mantención",
+		category: "Mantenimiento",
 	},
 	"plan-mantenimiento": {
 		id: "plan-mantenimiento",
 		label: "Plan de mantención",
 		short: "Conjunto de tareas de mantención programadas para un equipo.",
 		long: "Agrupa las tareas con su tipo y frecuencia, definiendo el régimen de cuidado del equipo en el tiempo.",
-		category: "Mantención",
+		category: "Mantenimiento",
 	},
 	// ---------------------------------------------------------------------------
 	// Equipos
