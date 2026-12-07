@@ -58,6 +58,6 @@ describe("ExecutionDetail — work order link", () => {
 		useOpsStore.getState().addWorkOrder(order)
 		render(<ExecutionDetail executionId={finding.executionId} />)
 		const link = screen.getByRole("link", { name: new RegExp(order.otNumber) })
-		expect(link.getAttribute("href")).toBe(`/mantenimiento?focus=${order.equipmentId}`)
+		expect(link.getAttribute("href")).toBe(`/mantenimiento?tab=ordenes&focus=${order.equipmentId}`)
 	})
 })

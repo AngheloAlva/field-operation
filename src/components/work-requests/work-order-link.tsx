@@ -22,7 +22,7 @@ export function WorkOrderLink({
 	if (!order) return null
 	return (
 		<Link
-			href={`/mantenimiento?focus=${order.equipmentId}`}
+			href={`/mantenimiento?tab=ordenes&focus=${order.equipmentId}`}
 			className={cn(
 				"text-muted-foreground hover:text-foreground font-mono text-xs underline underline-offset-4",
 				className

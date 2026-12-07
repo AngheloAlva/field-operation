@@ -7,13 +7,15 @@
  *
  * - `now` is the demo date (DEMO_TODAY), never the real clock.
  * - The calendar opens on the month of the demo date.
+ * - ?tab=<tablero|calendario|ordenes> opens that tab on arrival.
  * - useFocusSync needs a Suspense boundary (it uses useSearchParams). The
  *   onFocusStation callback syncs the board filter when an arriving ?focus=
  *   resolves to a station.
  * Route metadata lives in layout.tsx because this page is a client component.
  */
 
-import { Suspense, useCallback } from "react"
+import { Suspense, useCallback, useEffect } from "react"
+import { useSearchParams } from "next/navigation"
 import { DEMO_TODAY } from "@/lib/seed/random"
 import { useWorldData } from "@/ops/hooks/useWorldData"
 import { useFocusSync } from "@/ops/hooks/useFocusSync"
@@ -32,8 +34,12 @@ const TABS = [
 	{ id: "ordenes", label: "Órdenes" },
 ] as const
 
+const TAB_IDS: readonly string[] = TABS.map((tab) => tab.id)
+
 function MaintenancePageBody() {
 	const { world } = useWorldData()
+	// ?tab=ordenes opens a tab directly (links from Solicitudes and the guided tour).
+	const tabParam = useSearchParams().get("tab")
 
 	const activeTab = useMaintenanceStore((s) => s.activeTab)
 	const setActiveTab = useMaintenanceStore((s) => s.setActiveTab)
@@ -51,6 +57,10 @@ function MaintenancePageBody() {
 	)
 
 	useFocusSync({ onFocusStation })
+
+	useEffect(() => {
+		if (tabParam && TAB_IDS.includes(tabParam)) setActiveTab(tabParam as typeof activeTab)
+	}, [tabParam, setActiveTab])
 
 	if (!world) {
 		return (

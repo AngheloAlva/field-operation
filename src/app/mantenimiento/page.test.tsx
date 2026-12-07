@@ -6,6 +6,7 @@
 
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest"
 import { render, screen, fireEvent, cleanup, within } from "@testing-library/react"
+import { useSearchParams } from "next/navigation"
 
 vi.mock("next/navigation", () => ({
 	useSearchParams: vi.fn(() => new URLSearchParams()),
@@ -50,6 +51,22 @@ beforeEach(() => {
 afterEach(cleanup)
 
 describe("MantenimientoPage", () => {
+	it("opens the tab named in ?tab= (links from Solicitudes and the guided tour)", () => {
+		vi.mocked(useSearchParams).mockReturnValueOnce(
+			new URLSearchParams("tab=ordenes") as unknown as ReturnType<typeof useSearchParams>
+		)
+		render(<MantenimientoPage />)
+		expect(useMaintenanceStore.getState().activeTab).toBe(MAINTENANCE_TAB.ORDENES)
+	})
+
+	it("ignores an unknown ?tab= value", () => {
+		vi.mocked(useSearchParams).mockReturnValueOnce(
+			new URLSearchParams("tab=otra") as unknown as ReturnType<typeof useSearchParams>
+		)
+		render(<MantenimientoPage />)
+		expect(useMaintenanceStore.getState().activeTab).toBe(MAINTENANCE_TAB.TABLERO)
+	})
+
 	it("renders the Spanish title and the three tabs", () => {
 		render(<MantenimientoPage />)
 		expect(screen.getByRole("heading", { level: 1, name: "Mantenimiento" })).toBeTruthy()

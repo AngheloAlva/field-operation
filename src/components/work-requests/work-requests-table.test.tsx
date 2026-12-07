@@ -54,7 +54,7 @@ describe("WorkRequestsTable — work order link", () => {
 		const link = within(screen.getByText(request.code).closest("tr")!).getByRole("link", {
 			name: new RegExp(created.otNumber),
 		})
-		expect(link.getAttribute("href")).toBe(`/mantenimiento?focus=${equipmentId}`)
+		expect(link.getAttribute("href")).toBe(`/mantenimiento?tab=ordenes&focus=${equipmentId}`)
 		expect(
 			within(screen.getByText(request.code).closest("tr")!).queryByRole("button", {
 				name: "Crear orden de trabajo",
