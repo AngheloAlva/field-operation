@@ -77,7 +77,7 @@ describe("CrossNavLinks — EQUIPMENT entity", () => {
 		const hrefs = getAllHrefs(container)
 
 		// Hub link: /equipment/<id>
-		expect(hrefs).toContain("/equipment/EQP-0012")
+		expect(hrefs).toContain("/equipos/EQP-0012")
 		// ControlRoom: stationId focus (equipment bridges via station)
 		expect(hrefs).toContain("/sala-de-control?focus=STA-0005")
 		// Maintenance: equipment id focus (maintenance natively selects equipment)
@@ -92,7 +92,7 @@ describe("CrossNavLinks — EQUIPMENT entity", () => {
 		)
 		const hrefs = getAllHrefs(container)
 
-		expect(hrefs).not.toContain("/equipment/EQP-0012")
+		expect(hrefs).not.toContain("/equipos/EQP-0012")
 		// Other module links still present
 		expect(hrefs).toContain("/sala-de-control?focus=STA-0005")
 		expect(hrefs).toContain("/mantenimiento?focus=EQP-0012")
@@ -106,7 +106,7 @@ describe("CrossNavLinks — EQUIPMENT entity", () => {
 		const hrefs = getAllHrefs(container)
 
 		expect(hrefs).not.toContain("/mantenimiento?focus=EQP-0012")
-		expect(hrefs).toContain("/equipment/EQP-0012")
+		expect(hrefs).toContain("/equipos/EQP-0012")
 		expect(hrefs).toContain("/sala-de-control?focus=STA-0005")
 		expect(hrefs).toContain("/proteccion-catodica?focus=STA-0005")
 	})
@@ -124,7 +124,7 @@ describe("CrossNavLinks — STATION entity", () => {
 		const hrefs = getAllHrefs(container)
 
 		// No equipment hub link — station is not an equipment
-		expect(hrefs.some((h) => h.startsWith("/equipment/"))).toBe(false)
+		expect(hrefs.some((h) => h.startsWith("/equipos/"))).toBe(false)
 		// ControlRoom link excluded
 		expect(hrefs.some((h) => h.startsWith("/sala-de-control"))).toBe(false)
 		// Maintenance and integrity use stationId (which IS entity.id for a station)
@@ -151,7 +151,7 @@ describe("CrossNavLinks — TANK entity", () => {
 		const hrefs = getAllHrefs(container)
 
 		// No equipment hub link
-		expect(hrefs.some((h) => h.startsWith("/equipment/"))).toBe(false)
+		expect(hrefs.some((h) => h.startsWith("/equipos/"))).toBe(false)
 		// Maintenance → stationId
 		expect(hrefs).toContain("/mantenimiento?focus=STA-0001")
 		// Integrity → stationId
@@ -177,7 +177,7 @@ describe("CrossNavLinks — CATHODIC_POINT with stationId", () => {
 		const hrefs = getAllHrefs(container)
 
 		// No equipment hub link
-		expect(hrefs.some((h) => h.startsWith("/equipment/"))).toBe(false)
+		expect(hrefs.some((h) => h.startsWith("/equipos/"))).toBe(false)
 		// ControlRoom and maintenance use stationId
 		expect(hrefs).toContain("/sala-de-control?focus=STA-0007")
 		expect(hrefs).toContain("/mantenimiento?focus=STA-0007")
@@ -203,7 +203,7 @@ describe("CrossNavLinks — CATHODIC_POINT with null stationId", () => {
 		expect(hrefs.some((h) => h.startsWith("/sala-de-control"))).toBe(false)
 		expect(hrefs.some((h) => h.startsWith("/mantenimiento"))).toBe(false)
 		// No equipment hub link
-		expect(hrefs.some((h) => h.startsWith("/equipment/"))).toBe(false)
+		expect(hrefs.some((h) => h.startsWith("/equipos/"))).toBe(false)
 	})
 })
 
@@ -222,18 +222,22 @@ describe("CrossNavLinks — null entity", () => {
 	})
 })
 
-describe("CrossNavLinks — modules not ported yet", () => {
-	it("hides links to modules that are not available (no 404s)", () => {
+describe("CrossNavLinks — default available modules", () => {
+	it("links an equipment to every module, with the equipment detail first", () => {
 		const { container } = render(<CrossNavLinks entity={EQUIPMENT_ENTITY} />)
 		const hrefs = getAllHrefs(container)
-		expect(AVAILABLE_MODULES).toEqual(["controlRoom", "maintenance", "integrity"])
+		expect(AVAILABLE_MODULES).toEqual(["controlRoom", "maintenance", "integrity", "equipment"])
 		expect(hrefs).toEqual([
+			"/equipos/EQP-0012",
 			"/sala-de-control?focus=STA-0005",
 			"/mantenimiento?focus=EQP-0012",
 			"/proteccion-catodica?focus=STA-0005",
 		])
-		// the equipment detail stays hidden until its page exists
-		expect(hrefs.some((h) => h.startsWith("/equipment"))).toBe(false)
+	})
+
+	it("labels the equipment detail link in Spanish", () => {
+		render(<CrossNavLinks entity={EQUIPMENT_ENTITY} />)
+		expect(screen.getByRole("link", { name: "Ver detalle de equipo" })).toBeTruthy()
 	})
 
 	it("labels the cathodic link in Spanish", () => {

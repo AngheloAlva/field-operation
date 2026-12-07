@@ -5,10 +5,11 @@ import { useMemo } from "react"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { VerdictBadge, VERDICT_COLOR } from "@/components/executions/verdict-badge"
 import { cn } from "@/lib/utils"
-import type { FormItem, Response } from "@/lib/domain/types"
+import type { Checkpoint, FormItem, Response } from "@/lib/domain/types"
 import { formatTime } from "@/lib/labels"
 import { resolvePhotoUrl } from "@/lib/seed/photos"
 import { useAppStore } from "@/lib/store"
+import { StationEquipmentLink } from "@/ops/components/equipment/StationEquipmentLink"
 import {
 	selectFormItemById,
 	selectRouteStopsWithCheckpoints,
@@ -91,6 +92,7 @@ interface TimelineEntry {
 	key: string
 	order: number
 	label: string
+	checkpoint: Checkpoint
 	visit: CheckInDetail | null
 	formName: string | null
 }
@@ -117,6 +119,7 @@ export function ExecutionTimeline({
 			key: stop.id,
 			order: stop.order,
 			label: checkpoint.label,
+			checkpoint,
 			visit: visitByStopId.get(stop.id) ?? null,
 			formName: stop.formId ? (formNameById.get(stop.formId) ?? null) : null,
 		}))
@@ -161,6 +164,7 @@ export function ExecutionTimeline({
 									</span>
 								)}
 							</div>
+							<StationEquipmentLink checkpoint={entry.checkpoint} />
 
 							{entry.visit ? (
 								<div className="mt-1 space-y-0.5">

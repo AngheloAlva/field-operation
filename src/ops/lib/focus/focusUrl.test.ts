@@ -87,8 +87,8 @@ describe("buildFocusHref — EQUIPMENT entity", () => {
 		expect(buildFocusHref(entity, "integrity")).toBe("/proteccion-catodica?focus=STA-0005")
 	})
 
-	it("EQUIPMENT × equipment → /equipment/<id> (hub link)", () => {
-		expect(buildFocusHref(entity, "equipment")).toBe("/equipment/EQP-0012")
+	it("EQUIPMENT × equipment → /equipos/<id> (hub link)", () => {
+		expect(buildFocusHref(entity, "equipment")).toBe("/equipos/EQP-0012")
 	})
 })
 
@@ -168,7 +168,9 @@ describe("buildFocusHref — CATHODIC_POINT entity", () => {
 	it("CATHODIC_POINT × integrity → /proteccion-catodica?focus=<stationId> when stationId is known", () => {
 		// Per design: cathodic is already IN integrity; this path is exclude-handled at component level
 		// but buildFocusHref for cathodic×integrity: use stationId if known
-		expect(buildFocusHref(entityWithStation, "integrity")).toBe("/proteccion-catodica?focus=STA-0007")
+		expect(buildFocusHref(entityWithStation, "integrity")).toBe(
+			"/proteccion-catodica?focus=STA-0007"
+		)
 	})
 
 	it("CATHODIC_POINT × integrity × null stationId → null", () => {

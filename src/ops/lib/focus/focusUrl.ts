@@ -15,7 +15,7 @@ export const MODULE_PATH = {
 	controlRoom: "/sala-de-control",
 	maintenance: "/mantenimiento",
 	integrity: "/proteccion-catodica",
-	equipment: "/equipment",
+	equipment: "/equipos",
 } as const
 
 export type ModuleKey = keyof typeof MODULE_PATH
@@ -68,7 +68,7 @@ export function buildFocusHref(entity: ResolvedEntity, target: ModuleKey): strin
 	const { id, type, stationId } = entity
 
 	if (type === EntityType.EQUIPMENT) {
-		// Equipment hub: /equipment/<id> — no ?focus=
+		// Equipment hub: /equipos/<id> — no ?focus=
 		if (target === "equipment") return `${MODULE_PATH.equipment}/${id}`
 		// Maintenance uses equipment id directly (natively selects equipment)
 		if (target === "maintenance") return `${MODULE_PATH.maintenance}?focus=${id}`

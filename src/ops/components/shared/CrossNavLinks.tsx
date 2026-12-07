@@ -5,10 +5,10 @@
  *
  * F4-3-R1: renders next/link elements (NEVER useRouter) for cross-module navigation.
  * F4-3-R2: reused in ControlRoom ContextPanel, Maintenance board, Integrity ReadingDetail,
- *          and /equipment/[id] aggregate page.
+ *          and /equipos/[id] aggregate page.
  *
  * Link decision rules (ADR-4):
- * - Equipment hub link (/equipment/<id>): ONLY when entity.type === EQUIPMENT.
+ * - Equipment hub link (/equipos/<id>): ONLY when entity.type === EQUIPMENT.
  * - Direct module links (control room/maintenance/integrity): rendered for non-excluded modules
  *   EXCEPT when buildFocusHref returns null (no bridge, e.g. CATHODIC_POINT with null stationId).
  * - Returns null for a null entity — no crash (F4-3-R8).
@@ -55,7 +55,12 @@ const MODULE_LABELS: Record<CrossNavModule, string> = {
  * (not disabled) so they never lead to a 404; add each module here when it is
  * ported.
  */
-export const AVAILABLE_MODULES: readonly CrossNavModule[] = ["controlRoom", "maintenance", "integrity"]
+export const AVAILABLE_MODULES: readonly CrossNavModule[] = [
+	"controlRoom",
+	"maintenance",
+	"integrity",
+	"equipment",
+]
 
 const DIRECT_MODULES: CrossNavModule[] = ["controlRoom", "maintenance", "integrity"]
 

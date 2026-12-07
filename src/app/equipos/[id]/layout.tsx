@@ -1,0 +1,19 @@
+import type { Metadata } from "next"
+import type { ReactNode } from "react"
+import seedData from "@/ops/lib/data/seed.json"
+
+// The page is a client component, so the route metadata lives here.
+export const metadata: Metadata = {
+	title: "Detalle de equipo",
+	description:
+		"Detalle de un equipo: tareas y órdenes de mantenimiento, horas de operación, flujo de la estación, integridad catódica y últimas rondas de patrullaje.",
+}
+
+/** Every equipment of the committed dataset is prerendered. */
+export function generateStaticParams() {
+	return (seedData.equipment as Array<{ id: string }>).map((equipment) => ({ id: equipment.id }))
+}
+
+export default function EquipoLayout({ children }: { children: ReactNode }) {
+	return <div className="flex min-w-0 flex-1 flex-col gap-4 p-4">{children}</div>
+}

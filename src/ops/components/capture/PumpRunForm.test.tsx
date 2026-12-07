@@ -79,7 +79,7 @@ describe("PumpRunForm", () => {
 
 		// Cross-nav: the success state offers the affected equipment detail
 		const link = screen.getByRole("link", { name: /ver equipo/i }) as HTMLAnchorElement
-		expect(link.getAttribute("href")).toBe("/equipment/EQP-1")
+		expect(link.getAttribute("href")).toBe("/equipos/EQP-1")
 
 		// Live propagation: 1995 + 8 = 2003 accumulated hours in the world
 		const equipment = useOpsStore.getState().world?.equipment.find((e) => e.id === "EQP-1")

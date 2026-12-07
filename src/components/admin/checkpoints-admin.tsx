@@ -41,6 +41,7 @@ import { cn } from "@/lib/utils"
 import type { Checkpoint, TagType } from "@/lib/domain/types"
 import { useAppStore } from "@/lib/store"
 import { selectCorridorBounds, selectCorridorLine } from "@/lib/store/selectors"
+import { StationEquipmentLink } from "@/ops/components/equipment/StationEquipmentLink"
 
 const CORRIDOR_COLOR = "#78716c" // stone-500, same quiet underlay as the tower
 
@@ -263,7 +264,10 @@ export function CheckpointsAdmin() {
 									<TableCell className="text-muted-foreground pl-4 font-mono text-xs">
 										{checkpoint.code}
 									</TableCell>
-									<TableCell className="font-medium">{checkpoint.label}</TableCell>
+									<TableCell className="font-medium">
+										{checkpoint.label}
+										<StationEquipmentLink checkpoint={checkpoint} className="block" />
+									</TableCell>
 									<TableCell>
 										<Badge variant={checkpoint.tagType === "NFC" ? "secondary" : "outline"}>
 											{checkpoint.tagType}
