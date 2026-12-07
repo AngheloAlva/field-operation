@@ -35,7 +35,7 @@ const TRACE_LINE_PAINT: NonNullable<LineLayerSpecification["paint"]> = {
 }
 
 const KIND_LABEL: Record<CheckpointKind, string> = {
-	BORDER: "Hito fronterizo",
+	HEAD_STATION: "Estación cabecera",
 	VALVE: "Válvula",
 	CROSSING: "Cruce",
 	STATION: "Estación",
@@ -51,7 +51,7 @@ const KIND_GLYPH: Record<CheckpointKind, string> = {
 	CROSSING: "size-2 rotate-45 rounded-[2px] bg-foreground/60",
 	STATION: "size-2.5 rounded-[3px] bg-foreground/80",
 	TERMINAL: "size-3 rounded-[3px] border-2 border-foreground bg-background",
-	BORDER: "size-2.5 rounded-full bg-foreground",
+	HEAD_STATION: "size-2.5 rounded-full bg-foreground",
 	ASSET: "size-2 rounded-[2px] border border-foreground/50 bg-background",
 }
 

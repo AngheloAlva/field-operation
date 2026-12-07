@@ -5,7 +5,9 @@
  * computation knows a site name; swapping corridors means replacing this file.
  *
  * The geographic anchor and bearing below are INVENTED: they produce a
- * plausible mountain-to-coast polyline but identify no real pipeline.
+ * plausible mountain-to-coast polyline inside Chile (Andes of the Región de
+ * O'Higgins down to the coast of the Región del Maule) but identify no real
+ * pipeline.
  */
 import { interpolateElevation } from "@/lib/domain/profile"
 
@@ -15,7 +17,7 @@ export const OPERATOR = {
 	contractor: "Patrullaje Sur Ltda.", // ficticio
 }
 
-export type CorridorKind = "BORDER" | "VALVE" | "CROSSING" | "STATION" | "TERMINAL"
+export type CorridorKind = "HEAD_STATION" | "VALVE" | "CROSSING" | "STATION" | "TERMINAL"
 
 export interface CorridorPoint {
 	kp: number
@@ -25,7 +27,7 @@ export interface CorridorPoint {
 }
 
 export const CORRIDOR: CorridorPoint[] = [
-	{ kp: 0, name: "Paso Alto", elevation: 2100, kind: "BORDER" },
+	{ kp: 0, name: "Paso Alto", elevation: 2100, kind: "HEAD_STATION" },
 	{ kp: 18, name: "Quebrada Honda", elevation: 1480, kind: "VALVE" },
 	{ kp: 34, name: "Portezuelo", elevation: 760, kind: "VALVE" },
 	{ kp: 52, name: "Alto del Río", elevation: 480, kind: "CROSSING" },
@@ -40,8 +42,12 @@ export const CORRIDOR: CorridorPoint[] = [
 // El tramo sin cobertura es un dato del corredor, no una excepción del código.
 export const NO_SIGNAL_RANGE = { fromKp: 0, toKp: 34 }
 
-/** Fictional geographic anchor of KP 0 (the mountain pass). Not a real place. */
-export const CORRIDOR_ANCHOR = { lat: -34.1815, lng: -69.8974 }
+/**
+ * Fictional geographic anchor of KP 0 (the head station in the Andes). Not a
+ * real place. Chosen so the whole trace stays on the Chilean side: KP 0 sits
+ * west of the border range, KP 204 ends just inland of the Maule coast.
+ */
+export const CORRIDOR_ANCHOR = { lat: -34.56, lng: -70.42 }
 
 /** Base heading of the descent, degrees clockwise from north (west-southwest). */
 export const CORRIDOR_BASE_BEARING_DEG = 246
