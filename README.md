@@ -80,6 +80,23 @@ Los identificadores son estables: el dataset sale de una semilla determinista.
 La definición completa del producto, con el modelo de veredictos y sus
 limitaciones, está en [PROJECT.md](./PROJECT.md).
 
+## Primera carga (medida)
+
+Build de producción, caché vacía, red tipo 4G (9 Mbps, 60 ms), mediana de 3
+cargas. «Interactiva» = React ya hidrató la bandeja de anomalías; «mapa
+completo» = llegó la última tesela del mapa base.
+
+| Versión | Perfil | Interactiva | Mapa completo |
+|---|---|---|---|
+| Antes (`main`, publicado en Vercel) | escritorio | 0,81 s | 1,00 s |
+| Antes (`main`, publicado en Vercel) | teléfono (CPU 4× más lenta) | 0,86 s | 1,15 s |
+| Ahora (torre de control) | escritorio | 0,76 s | 0,97 s |
+| Ahora (torre de control) | teléfono (CPU 4× más lenta) | 0,85 s | 1,14 s |
+| Ahora (Vista de la línea, inicio) | escritorio / teléfono | 0,48 s / 0,50 s | — |
+
+La meta de menos de 3 s ya se cumplía; no hizo falta optimizar. El script de
+medición está en `scripts/measure-first-load.js`.
+
 ## Ejecutar en local
 
 ```bash
