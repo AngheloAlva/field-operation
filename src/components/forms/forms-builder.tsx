@@ -162,7 +162,7 @@ export function FormsBuilder() {
 	return (
 		<div className="grid items-start gap-4 xl:grid-cols-[minmax(0,1fr)_auto]">
 			<div className="flex min-w-0 flex-col gap-4">
-				<div className="grid gap-3 sm:grid-cols-3">
+				<div className="grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-3">
 					{forms.map((form) => {
 						const formUsage = usage.get(form.id)
 						const selected = form.id === selectedFormId
