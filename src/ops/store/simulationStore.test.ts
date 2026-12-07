@@ -8,7 +8,6 @@ import { describe, it, expect, beforeEach } from "vitest"
 import {
 	useSimulationStore,
 	selectTankLevel,
-	useSimulatedTimeSeconds,
 	INITIAL_SLICE,
 } from "./simulationStore"
 import { SIM_SPEEDS } from "@/ops/lib/domain"
@@ -278,15 +277,14 @@ describe("simulationStore", () => {
 		getStore().start()
 		// Set speed to 600× so ticks advance the simulated clock enough to change hours quickly
 		getStore().setSpeed(600)
-		// Snapshot the initial activeFlows and current hour
-		const initialFlows = getStore().activeFlows
+		// Snapshot the current hour
 		const initialHour = Math.floor((getStore().simulatedTime / 3_600_000) % 24)
 
 		// Tick forward until the hour changes (each tick is at most 200ms wall × 600× = 120 000ms sim = 2 min)
 		// We need ~60 ticks at 200ms wall to advance one simulated hour at 600×.
 		// Do up to 200 ticks max to avoid infinite loop; bail as soon as the hour changes.
 		let hoursChanged = false
-		let refAfterChange: typeof initialFlows | null = null
+		let refAfterChange: ReturnType<typeof getStore>["activeFlows"] | null = null
 		for (let i = 0; i < 200; i++) {
 			getStore().tick(200)
 			const newHour = Math.floor((getStore().simulatedTime / 3_600_000) % 24)

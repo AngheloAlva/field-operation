@@ -51,7 +51,6 @@ export function validateWorld(world: PipelineWorld): ValidationResult {
 	const tankIds = new Set(world.tanks.map((t) => t.id))
 	const equipmentIds = new Set(world.equipment.map((e) => e.id))
 	const shipperIds = new Set(world.shippers.map((s) => s.id))
-	const planIds = new Set(world.maintenancePlans.map((p) => p.id))
 
 	// Collect all task IDs from plans
 	const taskIds = new Set<string>()

@@ -48,7 +48,6 @@ import {
 	MaintenanceFrequency,
 	TelemetryMetric,
 	Criticality,
-	AlertLevel,
 	VolumeBasis,
 	StoppageResponsible,
 	EmissionScope,
@@ -785,7 +784,6 @@ function generateWorkOrders(
 ): WorkOrder[] {
 	const workOrders: WorkOrder[] = []
 	const today = todayString()
-	const stationIds = stations.map((s) => s.id)
 	const equipById = new Map(equipment.map((e) => [e.id, e]))
 	// Build map from planId -> plan.equipmentId for task → plan → equipment resolution
 	const planEquipmentId = new Map<string, string | undefined>(
