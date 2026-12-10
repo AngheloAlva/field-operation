@@ -172,13 +172,38 @@ describe("PkRuler collision-free station labels", () => {
 })
 
 describe("PkRuler on phones", () => {
-	it("keeps the SVG at least as wide as its viewBox so 11px text is never scaled down", () => {
+	it("never draws the SVG narrower than its viewBox, so text is never scaled down", () => {
 		const { container } = render(
 			<PkRuler pipeline={pipeline} stations={[station("a", "Estación A", 0)]} />
 		)
 		const svg = container.querySelector("svg")!
 		const viewBoxWidth = Number(svg.getAttribute("viewBox")!.split(" ")[2])
-		expect(svg.style.getPropertyValue("--svg-min-w")).toBe(`${viewBoxWidth}px`)
-		expect(svg.getAttribute("class")).toContain("min-w-(--svg-min-w)")
+		expect(viewBoxWidth).toBeGreaterThanOrEqual(700)
+		expect(svg.getAttribute("width")).toBe(String(viewBoxWidth))
+	})
+	it("draws 1:1: viewBox width equals the rendered width and no text is above 13 px or below 11 px", () => {
+		const { container } = render(
+			<PkRuler
+				pipeline={seedWorld.pipeline}
+				stations={seedWorld.stations.filter((s) => !s.parentId)}
+				stationLabelLayout="collision-free"
+			/>
+		)
+		const svg = container.querySelector("svg[viewBox]")!
+		const viewBoxWidth = Number(svg.getAttribute("viewBox")!.split(" ")[2])
+		expect(svg.getAttribute("width")).toBe(String(viewBoxWidth))
+		expect(svg.getAttribute("preserveAspectRatio")).toBeNull()
+		const sizes = Array.from(svg.querySelectorAll("text, tspan"))
+			.map((node) => node.getAttribute("font-size"))
+			.filter((size): size is string => size !== null)
+			.map(Number)
+		expect(sizes.length).toBeGreaterThan(0)
+		for (const size of sizes) {
+			expect(size).toBeGreaterThanOrEqual(11)
+			expect(size).toBeLessThanOrEqual(13)
+		}
+		for (const text of Array.from(svg.querySelectorAll("text"))) {
+			expect(text.getAttribute("font-size"), text.textContent ?? "").not.toBeNull()
+		}
 	})
 })

@@ -4,6 +4,9 @@
  * No side effects, no store imports, no React dependencies.
  */
 
+import { shortStationName } from "@/ops/components/shared/stationName"
+import { formatPk } from "@/ops/lib/format"
+
 // ============================================================================
 // TYPES
 // ============================================================================
@@ -239,4 +242,69 @@ export function buildEdges(
 	}
 
 	return edges
+}
+
+// ============================================================================
+// Type tiers and text metrics for 1:1 SVG diagrams
+// ============================================================================
+
+/**
+ * Real rendered font sizes (px) inside the diagrams. The SVGs are drawn 1:1
+ * (1 viewBox unit = 1 CSS px), so these are the sizes the user sees.
+ */
+export const DIAGRAM_FONT_PX = {
+	/** Axis numbers, units and secondary captions. */
+	caption: 11,
+	/** Names of things: stations, bands. */
+	name: 12,
+} as const
+
+export const DIAGRAM_FONT_MONO = "var(--font-geist-mono), monospace"
+
+/** Narrowest width a diagram is drawn at; below it the panel scrolls sideways. */
+export const DIAGRAM_MIN_WIDTH = 700
+
+/** Geist Mono advances 0.6 em per character. */
+const MONO_ADVANCE_EM = 0.6
+/** Space between a station name and its muted PK value. */
+export const DIAGRAM_LABEL_INLINE_GAP = 4
+const STATION_LABEL_GUTTER = 12
+
+/** Estimated width of `text` in a monospace face at `fontPx`. */
+export function monoTextWidth(text: string, fontPx: number): number {
+	return text.length * fontPx * MONO_ADVANCE_EM
+}
+
+export interface StationLabelSource {
+	id: string
+	km: number
+	name: string
+}
+
+export interface StationLabelLane extends AnchorAwareLanePlacement {
+	stationId: string
+}
+
+/**
+ * Collision-free lanes for "<short name> · PK <km>" labels at the real tiers:
+ * the name at 12 px, the PK caption at 11 px. Same lane rule as
+ * `allocateAnchorAwareLanes`; only the width estimate follows the real sizes.
+ */
+export function buildStationLabelLanes(
+	stations: readonly StationLabelSource[],
+	xOf: (station: StationLabelSource) => number,
+	bounds?: AnchorAwareLaneBounds
+): StationLabelLane[] {
+	return allocateAnchorAwareLanes(
+		stations.map((station) => ({
+			id: station.id,
+			x: xOf(station),
+			width:
+				monoTextWidth(shortStationName(station.name), DIAGRAM_FONT_PX.name) +
+				DIAGRAM_LABEL_INLINE_GAP +
+				monoTextWidth(`· PK ${formatPk(station.km)}`, DIAGRAM_FONT_PX.caption),
+		})),
+		bounds,
+		STATION_LABEL_GUTTER
+	).map((placement) => ({ ...placement, stationId: placement.id }))
 }

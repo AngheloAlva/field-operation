@@ -65,6 +65,26 @@ describe("PipelineMap", () => {
 		}
 	})
 
+	it("draws 1:1: viewBox width equals the rendered width and no text is above 13 px or below 11 px", () => {
+		const { container } = render(<PipelineMap world={seedWorld} selectedPointKey={null} />)
+		const svg = container.querySelector("svg[viewBox]")!
+		const viewBoxWidth = Number(svg.getAttribute("viewBox")!.split(" ")[2])
+		expect(svg.getAttribute("width")).toBe(String(viewBoxWidth))
+		expect(svg.getAttribute("preserveAspectRatio")).toBeNull()
+		const sizes = Array.from(svg.querySelectorAll("text, tspan"))
+			.map((node) => node.getAttribute("font-size"))
+			.filter((size): size is string => size !== null)
+			.map(Number)
+		expect(sizes.length).toBeGreaterThan(0)
+		for (const size of sizes) {
+			expect(size).toBeGreaterThanOrEqual(11)
+			expect(size).toBeLessThanOrEqual(13)
+		}
+		for (const text of Array.from(svg.querySelectorAll("text"))) {
+			expect(text.getAttribute("font-size"), text.textContent ?? "").not.toBeNull()
+		}
+	})
+
 	it("describes points in Spanish and selects one on click and on Enter", () => {
 		render(<PipelineMap world={seedWorld} selectedPointKey={null} />)
 		const critical = screen.getByRole("button", { name: /Sin protección/ })

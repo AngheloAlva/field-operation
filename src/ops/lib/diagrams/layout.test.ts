@@ -8,7 +8,9 @@ import { describe, it, expect } from "vitest"
 import {
 	allocateAnchorAwareLanes,
 	buildEdges,
+	buildStationLabelLanes,
 	buildStationLayout,
+	monoTextWidth,
 	flowRateToAnimDur,
 	kmToX,
 } from "./layout"
@@ -217,5 +219,32 @@ describe("flowRateToAnimDur", () => {
 	it("returns exactly 1 at the domain maximum rate (1500 m³/h maps to fastest animation)", () => {
 		// 1500 m³/h is the domain maximum — flow is fast so animation is fast (dur=1s)
 		expect(flowRateToAnimDur(1500)).toBe(1)
+	})
+})
+
+// ============================================================================
+// buildStationLabelLanes
+// ============================================================================
+
+describe("buildStationLabelLanes", () => {
+	const at = (id: string, name: string, km: number) => ({ id, name, km })
+
+	it("estimates widths from the real px sizes (12 px name + 11 px PK caption)", () => {
+		expect(monoTextWidth("abcde", 12)).toBeCloseTo(36)
+		const [placement] = buildStationLabelLanes([at("a", "Estación Alfa", 0)], () => 500, {
+			left: 0,
+			right: 1000,
+		})
+		// "Alfa" (4 × 7.2) + 4 + "· PK 0" (6 × 6.6) = 72.4 wide, gutter 12.
+		expect(placement.right - placement.left).toBeCloseTo(72.4 + 12)
+		expect(placement.stationId).toBe("a")
+	})
+
+	it("moves a label that would touch its neighbour to another lane", () => {
+		const lanes = buildStationLabelLanes(
+			[at("a", "Estación Alfa", 0), at("b", "Estación Beta", 1)],
+			(s) => (s.id === "a" ? 100 : 130)
+		)
+		expect(new Set(lanes.map((l) => l.lane)).size).toBe(2)
 	})
 })

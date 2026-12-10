@@ -2,11 +2,16 @@
 
 import { shortStationName } from "@/ops/components/shared/stationName"
 import type { Pipeline, Station } from "@/ops/lib/domain/types"
-import { kmToX, SvgTextAnchor } from "@/ops/lib/diagrams/layout"
 import {
-	buildCollisionFreeStationLabels,
-	STATION_LABEL_INLINE_GAP as LABEL_INLINE_GAP,
-} from "@/ops/lib/diagrams/stationLabels"
+	buildStationLabelLanes,
+	DIAGRAM_FONT_MONO,
+	DIAGRAM_FONT_PX,
+	DIAGRAM_LABEL_INLINE_GAP,
+	DIAGRAM_MIN_WIDTH,
+	kmToX,
+	SvgTextAnchor,
+} from "@/ops/lib/diagrams/layout"
+import { useElementWidth } from "@/ops/hooks/useElementWidth"
 import { formatPk } from "@/ops/lib/format"
 import { ScrollHint } from "@/ops/components/shared/ScrollHint"
 
@@ -35,6 +40,8 @@ interface PkRulerProps {
 // ---------------------------------------------------------------------------
 // Layout constants
 // ---------------------------------------------------------------------------
+/** Width used until the panel is measured (server render, jsdom). */
+const FALLBACK_WIDTH = 760
 const RULER_BOTTOM_SPACE = 30 // track-to-bottom space, including km labels
 const H_PADDING = 40 // horizontal inset so km 0 / km max station labels never clip
 const TRACK_Y = 38 // compact-layout vertical center of the pipe track
@@ -67,16 +74,18 @@ export function PkRuler({
 	// Sort stations by km
 	const sorted = [...stations].sort((a, b) => a.km - b.km)
 
-	// We render at 100% width — use a viewBox so SVG scales.
-	// ViewBox width = totalLengthKm * 4 for reasonable resolution, then scale with preserveAspectRatio.
-	const vbWidth = 760 // fixed logical width for the viewBox (1 unit ≈ 1 px at the panel width)
+	// Drawn 1:1: the viewBox is as wide as the panel (1 unit = 1 CSS px), so the
+	// 11/12 px text keeps its real size at any width. Below DIAGRAM_MIN_WIDTH the
+	// panel scrolls sideways instead of shrinking the text.
+	const [panelRef, panelWidth] = useElementWidth<HTMLDivElement>(FALLBACK_WIDTH)
+	const vbWidth = Math.max(panelWidth, DIAGRAM_MIN_WIDTH)
 
 	// Shared km→x mapping (same helper FlowDiagram/PipelineMap use) so the ruler
 	// stays in lockstep with the rest of the diagrams. minKm=0, padding=H_PADDING.
 	const xOf = (km: number) => kmToX(km, 0, totalLengthKm, vbWidth, H_PADDING)
 	const collisionFree = stationLabelLayout === StationLabelLayout.COLLISION_FREE
 	const labelPlacements = collisionFree
-		? buildCollisionFreeStationLabels(sorted, (station) => xOf(station.km), {
+		? buildStationLabelLanes(sorted, (station) => xOf(station.km), {
 				left: 0,
 				right: vbWidth,
 			})
@@ -121,22 +130,14 @@ export function PkRuler({
 				</span>
 			</div>
 
-			{/* SVG ruler — below sm it keeps a readable minimum width inside a
-          horizontal scroll container; from sm up it scales to the panel. */}
+			{/* SVG ruler, drawn 1:1 with the panel width; scrolls sideways when narrower than the minimum. */}
 			<ScrollHint />
-			<div className="overflow-x-auto">
+			<div ref={panelRef} className="overflow-x-auto">
 				<svg
+					width={vbWidth}
+					height={vbHeight}
 					viewBox={`0 0 ${vbWidth} ${vbHeight}`}
-					preserveAspectRatio="xMidYMid meet"
-					className="mx-auto block w-full min-w-(--svg-min-w) sm:min-w-0"
-					style={{
-						// Below sm the SVG is never narrower than its viewBox, so 11px
-						// labels render at 11px; the container scrolls sideways instead.
-						["--svg-min-w" as string]: `${vbWidth}px`,
-						display: "block",
-						aspectRatio: `${vbWidth} / ${vbHeight}`,
-						maxWidth: "1100px",
-					}}
+					className="block"
 					role={collisionFree ? "group" : undefined}
 					aria-label={
 						collisionFree ? `Progresiva del oleoducto — ${totalLengthKm} km total` : undefined
@@ -205,9 +206,10 @@ export function PkRuler({
 								x={xOf(km)}
 								y={kmLabelY}
 								textAnchor="middle"
-								fontSize="11"
+								fontSize={DIAGRAM_FONT_PX.caption}
 								fill="var(--ops-ink-tertiary)"
-								fontFamily="var(--font-geist-mono), monospace"
+								fontFamily={DIAGRAM_FONT_MONO}
+								className="tabular-nums"
 							>
 								{km}
 							</text>
@@ -263,17 +265,17 @@ export function PkRuler({
 									x={labelX}
 									y={labelY}
 									textAnchor={labelTextAnchor}
-									fontSize="11"
+									fontSize={DIAGRAM_FONT_PX.name}
 									fill="var(--ops-ink-secondary)"
-									fontFamily="var(--font-geist-mono), monospace"
+									fontFamily={DIAGRAM_FONT_MONO}
 									fontWeight="500"
 								>
 									{collisionFree ? (
 										<>
 											{shortStationName(station.name)}
 											<tspan
-												dx={LABEL_INLINE_GAP}
-												fontSize="11"
+												dx={DIAGRAM_LABEL_INLINE_GAP}
+												fontSize={DIAGRAM_FONT_PX.caption}
 												fill="var(--ops-ink-tertiary)"
 												fontWeight="400"
 											>
@@ -288,12 +290,13 @@ export function PkRuler({
 								{/* PK value below name in compact mode */}
 								<text
 									x={x}
-									y={labelY + 10}
+									y={labelY + 12}
 									display={collisionFree ? "none" : undefined}
 									textAnchor="middle"
-									fontSize="11"
+									fontSize={DIAGRAM_FONT_PX.caption}
 									fill="var(--ops-ink-tertiary)"
-									fontFamily="var(--font-geist-mono), monospace"
+									fontFamily={DIAGRAM_FONT_MONO}
+									className="tabular-nums"
 								>
 									pk{formatPk(station.km)}
 								</text>

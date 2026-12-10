@@ -8,13 +8,15 @@
  * Below the plot sit the PK axis, the rectifiers and the stations.
  *
  * Label placement reuses the shared helpers (no private copy):
- *   - stations: buildCollisionFreeStationLabels (lib/diagrams/stationLabels)
+ *   - stations: buildStationLabelLanes (lib/diagrams/layout)
  *   - rectifier tags: allocateAnchorAwareLanes (lib/diagrams/layout)
  * Only top-level stations are drawn (facilities inside Terminal Costa share its
  * km and would stack on the same label).
  *
- * Below `sm` the SVG keeps a 1080 px minimum width inside a horizontal scroll,
- * so every label stays at its 11 px size; a visible hint says so.
+ * Drawn 1:1: the viewBox is as wide as the panel (1 unit = 1 CSS px), so labels
+ * keep their real 11 px (numbers, units) and 12 px (band and station names) size
+ * at any width. Below DIAGRAM_MIN_WIDTH the panel scrolls sideways; a visible
+ * hint says so.
  */
 
 import { useMemo } from "react"
@@ -26,23 +28,35 @@ import {
 	EquipmentType,
 	type PipelineWorld,
 } from "@/ops/lib/domain"
-import { allocateAnchorAwareLanes, kmToX } from "@/ops/lib/diagrams/layout"
+import {
+	allocateAnchorAwareLanes,
+	buildStationLabelLanes,
+	DIAGRAM_FONT_MONO,
+	DIAGRAM_FONT_PX,
+	DIAGRAM_LABEL_INLINE_GAP,
+	DIAGRAM_MIN_WIDTH,
+	kmToX,
+	monoTextWidth,
+} from "@/ops/lib/diagrams/layout"
+import { useElementWidth } from "@/ops/hooks/useElementWidth"
 import { evaluatePotential } from "@/ops/lib/integrity/thresholds"
 import { groupReadingsByKm } from "@/ops/lib/integrity/selectors"
 import { useSelectionStore, EntityType } from "@/ops/store/selectionStore"
-import { buildCollisionFreeStationLabels } from "@/ops/lib/diagrams/stationLabels"
+
 import { InstrumentBezel } from "@/ops/components/shared/InstrumentBezel"
 import { ConceptInfo } from "@/ops/components/shared/ConceptInfo"
 import { ScrollHint } from "@/ops/components/shared/ScrollHint"
+import { StatusIcon, StatusKind } from "@/ops/components/shared/StatusIcon"
 import { shortStationName } from "@/ops/components/shared/stationName"
 import { formatPk } from "@/ops/lib/format"
 import { BAND_LABELS, formatKm, formatPotential, levelLabel } from "./labels"
 
 // ============================================================================
-// Geometry (SVG user units == px at the 1080 px minimum width)
+// Geometry (SVG user units == CSS px; the viewBox is as wide as the panel)
 // ============================================================================
 
-const VB_WIDTH = 1080
+/** Width used until the panel is measured (server render, jsdom). */
+const FALLBACK_WIDTH = 1080
 /** Left gutter holds the band names; right gutter keeps the last marker clear. */
 const PAD_LEFT = 124
 const PAD_RIGHT = 40
@@ -52,10 +66,10 @@ const PLOT_BOTTOM = PLOT_TOP + PLOT_HEIGHT
 const KM_LABEL_Y = PLOT_BOTTOM + 22
 const RECT_LABELS_TOP = PLOT_BOTTOM + 44
 const LANE_HEIGHT = 16
-const CHAR_WIDTH = 6.6 // 11 px monospace
+
 const MARKER_R = 5
 const HIT_R = 10
-const FONT_MONO = "var(--font-geist-mono), monospace"
+const FONT_MONO = DIAGRAM_FONT_MONO
 
 const LEVEL_FILL: Record<string, string> = {
 	[AlertLevel.OK]: "var(--ops-ok)",
@@ -81,6 +95,8 @@ interface Marker {
 
 export function PipelineMap({ world, selectedPointKey }: PipelineMapProps) {
 	const selectEntity = useSelectionStore((s) => s.selectEntity)
+	const [panelRef, panelWidth] = useElementWidth<HTMLDivElement>(FALLBACK_WIDTH)
+	const vbWidth = Math.max(panelWidth, DIAGRAM_MIN_WIDTH)
 
 	const markers = useMemo<Marker[]>(
 		() =>
@@ -98,7 +114,7 @@ export function PipelineMap({ world, selectedPointKey }: PipelineMapProps) {
 
 	const totalKm = world.pipeline.totalLengthKm
 	/** PK → x, mapped onto the plot area between the two gutters. */
-	const xOfKm = (km: number) => PAD_LEFT + kmToX(km, 0, totalKm, VB_WIDTH - PAD_LEFT - PAD_RIGHT, 0)
+	const xOfKm = (km: number) => PAD_LEFT + kmToX(km, 0, totalKm, vbWidth - PAD_LEFT - PAD_RIGHT, 0)
 
 	// Potential domain: always contains every band edge and every marker.
 	const potentials = markers.map((m) => m.potentialV)
@@ -139,9 +155,9 @@ export function PipelineMap({ world, selectedPointKey }: PipelineMapProps) {
 
 	// Stations (top level only) and their collision-free labels.
 	const stations = world.stations.filter((s) => !s.parentId)
-	const stationLabels = buildCollisionFreeStationLabels(stations, (station) => xOfKm(station.km), {
+	const stationLabels = buildStationLabelLanes(stations, (station) => xOfKm(station.km), {
 		left: 0,
-		right: VB_WIDTH,
+		right: vbWidth,
 	})
 	const stationLabelById = new Map(stationLabels.map((p) => [p.stationId, p]))
 	const stationLaneCount = Math.max(1, ...stationLabels.map((p) => p.lane + 1))
@@ -167,9 +183,9 @@ export function PipelineMap({ world, selectedPointKey }: PipelineMapProps) {
 		rectifierGroups.map((g) => ({
 			id: String(g.km),
 			x: xOfKm(g.km),
-			width: Math.max(20, g.label.length * CHAR_WIDTH),
+			width: Math.max(20, monoTextWidth(g.label, DIAGRAM_FONT_PX.caption)),
 		})),
-		{ left: 0, right: VB_WIDTH }
+		{ left: 0, right: vbWidth }
 	)
 	const rectifierPlacementById = new Map(rectifierPlacements.map((p) => [p.id, p]))
 	const rectifierLaneCount =
@@ -188,14 +204,14 @@ export function PipelineMap({ world, selectedPointKey }: PipelineMapProps) {
 	return (
 		<InstrumentBezel label="Mapa de protección catódica" sublabel={`PK 0 → PK ${totalKm}`}>
 			<ScrollHint />
-			<div className="overflow-x-auto px-3 pb-2">
+			<div ref={panelRef} className="overflow-x-auto px-3 pb-2">
 				<svg
-					viewBox={`0 0 ${VB_WIDTH} ${viewHeight}`}
-					preserveAspectRatio="xMidYMid meet"
+					width={vbWidth}
+					height={viewHeight}
+					viewBox={`0 0 ${vbWidth} ${viewHeight}`}
 					role="group"
 					aria-labelledby="cathodic-map-title"
-					className="block w-full min-w-[1080px]"
-					style={{ aspectRatio: `${VB_WIDTH} / ${viewHeight}` }}
+					className="block"
 				>
 					<title id="cathodic-map-title">Mapa de protección catódica por PK</title>
 
@@ -205,7 +221,7 @@ export function PipelineMap({ world, selectedPointKey }: PipelineMapProps) {
 							<rect
 								x={PAD_LEFT}
 								y={yOf(band.from)}
-								width={VB_WIDTH - PAD_LEFT - PAD_RIGHT}
+								width={vbWidth - PAD_LEFT - PAD_RIGHT}
 								height={yOf(band.to) - yOf(band.from)}
 								fill={band.fill}
 							/>
@@ -213,7 +229,8 @@ export function PipelineMap({ world, selectedPointKey }: PipelineMapProps) {
 								x={PAD_LEFT - 8}
 								y={(yOf(band.from) + yOf(band.to)) / 2 + 4}
 								textAnchor="end"
-								fontSize={11}
+								fontSize={DIAGRAM_FONT_PX.name}
+								fontWeight={500}
 								fontFamily={FONT_MONO}
 								fill="var(--ops-ink-secondary)"
 							>
@@ -227,7 +244,7 @@ export function PipelineMap({ world, selectedPointKey }: PipelineMapProps) {
 						<line
 							key={v}
 							x1={PAD_LEFT}
-							x2={VB_WIDTH - PAD_RIGHT}
+							x2={vbWidth - PAD_RIGHT}
 							y1={yOf(v)}
 							y2={yOf(v)}
 							stroke="var(--ops-border-strong)"
@@ -239,7 +256,7 @@ export function PipelineMap({ world, selectedPointKey }: PipelineMapProps) {
 					{/* PK axis */}
 					<line
 						x1={PAD_LEFT}
-						x2={VB_WIDTH - PAD_RIGHT}
+						x2={vbWidth - PAD_RIGHT}
 						y1={PLOT_BOTTOM}
 						y2={PLOT_BOTTOM}
 						stroke="var(--ops-border-strong)"
@@ -249,7 +266,7 @@ export function PipelineMap({ world, selectedPointKey }: PipelineMapProps) {
 						x={PAD_LEFT - 8}
 						y={KM_LABEL_Y}
 						textAnchor="end"
-						fontSize={11}
+						fontSize={DIAGRAM_FONT_PX.caption}
 						fontFamily={FONT_MONO}
 						fill="var(--ops-ink-tertiary)"
 					>
@@ -270,9 +287,10 @@ export function PipelineMap({ world, selectedPointKey }: PipelineMapProps) {
 									x={xOfKm(km)}
 									y={KM_LABEL_Y}
 									textAnchor="middle"
-									fontSize={11}
+									fontSize={DIAGRAM_FONT_PX.caption}
 									fontFamily={FONT_MONO}
 									fill="var(--ops-ink-tertiary)"
+									className="tabular-nums"
 								>
 									{km}
 								</text>
@@ -283,7 +301,7 @@ export function PipelineMap({ world, selectedPointKey }: PipelineMapProps) {
 					{/* Pipe track with rectifiers and stations */}
 					<line
 						x1={PAD_LEFT}
-						x2={VB_WIDTH - PAD_RIGHT}
+						x2={vbWidth - PAD_RIGHT}
 						y1={trackY}
 						y2={trackY}
 						stroke="var(--ops-border-strong)"
@@ -314,7 +332,7 @@ export function PipelineMap({ world, selectedPointKey }: PipelineMapProps) {
 									x={placement.x}
 									y={RECT_LABELS_TOP + placement.lane * LANE_HEIGHT}
 									textAnchor={placement.textAnchor}
-									fontSize={11}
+									fontSize={DIAGRAM_FONT_PX.caption}
 									fontFamily={FONT_MONO}
 									fill="var(--ops-warning)"
 								>
@@ -342,13 +360,18 @@ export function PipelineMap({ world, selectedPointKey }: PipelineMapProps) {
 									x={placement.x}
 									y={stationLabelsTop + placement.lane * LANE_HEIGHT}
 									textAnchor={placement.textAnchor}
-									fontSize={11}
+									fontSize={DIAGRAM_FONT_PX.name}
 									fontWeight={500}
 									fontFamily={FONT_MONO}
 									fill="var(--ops-ink-secondary)"
 								>
 									{shortStationName(station.name)}
-									<tspan dx={4} fontWeight={400} fill="var(--ops-ink-tertiary)">
+									<tspan
+										dx={DIAGRAM_LABEL_INLINE_GAP}
+										fontSize={DIAGRAM_FONT_PX.caption}
+										fontWeight={400}
+										fill="var(--ops-ink-tertiary)"
+									>
 										· PK {formatPk(station.km)}
 									</tspan>
 								</text>
@@ -406,15 +429,15 @@ export function PipelineMap({ world, selectedPointKey }: PipelineMapProps) {
 			{/* Legend + concept hints: plain HTML so it wraps on phones. */}
 			<div className="text-muted-foreground flex flex-wrap items-center gap-x-4 gap-y-1 border-t px-4 py-2 text-[11px] font-medium tracking-wide uppercase">
 				<span className="flex items-center gap-1.5">
-					<span aria-hidden="true" className="bg-ops-ok inline-block size-2.5 rounded-full" />
+					<StatusIcon status={StatusKind.OK} size={12} decorative />
 					Protegido ≤ -0,85 V
 				</span>
 				<span className="flex items-center gap-1.5">
-					<span aria-hidden="true" className="bg-ops-warning inline-block size-2.5 rounded-full" />
+					<StatusIcon status={StatusKind.WARNING} size={12} decorative />
 					Advertencia
 				</span>
 				<span className="flex items-center gap-1.5">
-					<span aria-hidden="true" className="bg-ops-critical inline-block size-2.5 rounded-full" />
+					<StatusIcon status={StatusKind.CRITICAL} size={12} decorative />
 					Sin protección &gt; -0,75 V
 				</span>
 				<span className="flex items-center gap-1">
