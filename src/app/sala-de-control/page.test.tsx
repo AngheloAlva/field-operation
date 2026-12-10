@@ -8,11 +8,11 @@
  *   2. The "+ Captura de datos" deck action opens/closes the CaptureDrawer.
  *   3. THE SEAM: a capture commit republishes the world through
  *      worldStore.loadWorld, which re-fires the page's init(world) effect.
- *      The init guard must soft-sync (keep captured levels + transport +
- *      sim clock) instead of wiping the live session.
+ *      The init guard must soft-sync (keep captured levels + the
+ *      reference instant) instead of wiping the live session.
  */
 
-import { describe, it, expect, vi, beforeEach, afterEach, onTestFinished } from "vitest"
+import { describe, it, expect, vi, beforeEach, afterEach } from "vitest"
 import { render, screen, fireEvent, act, cleanup } from "@testing-library/react"
 
 // ---------------------------------------------------------------------------
@@ -79,21 +79,8 @@ describe("ControlRoomPage — hero + capture", () => {
 	})
 
 	it("a capture commit does NOT wipe the live session (init guard seam)", async () => {
-		// Freeze the animation loop so the simulated clock only moves if the
-		// page re-initialises the session (what this test guards against);
-		// otherwise real frames advance it and the equality check below flakes.
-		vi.stubGlobal("requestAnimationFrame", () => 0)
-		vi.stubGlobal("cancelAnimationFrame", () => {})
-		onTestFinished(() => {
-			vi.unstubAllGlobals()
-		})
 		render(<ControlRoomPage />)
 
-		// Live session: transport running at 60×
-		await act(async () => {
-			useSimulationStore.getState().start()
-			useSimulationStore.getState().setSpeed(60)
-		})
 		const timeBefore = useSimulationStore.getState().simulatedTime
 		expect(timeBefore).toBeGreaterThan(0)
 
@@ -120,8 +107,6 @@ describe("ControlRoomPage — hero + capture", () => {
 		// Captured level is live…
 		expect(state.tankLevels[TANK_ID]).toBe(28_000)
 		// …and the session survived the world republish: no re-init wipe
-		expect(state.isRunning).toBe(true)
-		expect(state.speedMultiplier).toBe(60)
 		expect(state.simulatedTime).toBe(timeBefore)
 		// The sim adopted the derived world (schedules see the capture)
 		expect(state._world).toBe(useOpsStore.getState().world)

@@ -3,21 +3,21 @@
 /**
  * CrudeMovementDiagram — the control room hero.
  *
- * Illustrative crude-movement diagram over the topology of the line
- * (lib/data/canonical.ts) with live data from the simulation stores:
- *   1. Breathes — tank levels + edge animation from simulationStore.
- *   2. Explicit custody jump — Recepción 15°C left / Entrega 60°F right.
+ * An isometric drawing of the line (lib/diagrams/heroScene.ts) fed with the
+ * current state of the dataset:
+ *   1. Tank level gauges and pipe flow follow the ops store.
+ *   2. Custody boundary on the ground — Recepción 15 °C / Entrega 60 °F.
  *   3. Custody-difference chip at the boundary (lib/volumetrics/custody).
- *   4. Clickable nodes → selectEntity (+ ?focus= via useFocusSync on the page).
- *   5. Per-node status via resolveNodeStatus (ok / permit / lockout / alert).
- *   6. Facilities inside Terminal Costa drawn inside a frame, not on the KP axis.
+ *   4. Every station, tank and the custody valve is a button → selectEntity
+ *      (+ ?focus= via useFocusSync on the page).
+ *   5. Per-node status via resolveNodeStatus, shown as an icon + label under
+ *      the station name. A normal node shows nothing: silence means normal.
  *
- * Complements FlowDiagram (the technical per-km schematic) — does not replace it.
- * Layout is pure data in lib/diagrams/heroLayout.ts.
+ * The drawing is SVG and scales with the panel; the labels are HTML on top of
+ * it and keep the type scale of the rest of the app at any width.
  */
 
-import { shortStationName } from "@/ops/components/shared/stationName"
-import { useMemo, memo, useCallback } from "react"
+import { memo, useCallback, useMemo, useState, type CSSProperties, type ReactNode } from "react"
 import Link from "next/link"
 import type { PipelineWorld, Station, Tank } from "@/ops/lib/domain"
 import { CUSTODY_MANIFOLD_TAG } from "@/ops/lib/data/canonical"
@@ -31,361 +31,64 @@ import { useSelectionStore, EntityType } from "@/ops/store/selectionStore"
 import { useCaptureStore } from "@/ops/store/captureStore"
 import { cn } from "@/ops/lib/cn"
 import { flowRateToAnimDur } from "@/ops/lib/diagrams/layout"
+import { depthOf, pipePath, polygonPath, project } from "@/ops/lib/diagrams/iso"
 import {
-	HERO_VIEW,
-	HERO_NODES,
-	HERO_EDGES,
-	HERO_TANK_SLOTS,
 	HERO_BOUNDARY,
-	HERO_TERMINAL_FRAME,
-	HeroNodeRole,
-	HeroGlyph,
-	heroEdgePath,
-	heroEdgeLength,
-	heroEdgeJoints,
+	HERO_NODES,
+	HERO_PADS,
+	HERO_PIER,
+	HERO_PIPES,
+	HERO_TANKS,
+	HERO_TANK_LINES,
+	HERO_VESSEL,
+	HERO_VIEW,
+	HERO_WATER,
+	HeroNodeKind,
+	LabelPlacement,
+	PIPE_Z,
+	TANK,
 	computeEdgeGroupActivity,
-} from "@/ops/lib/diagrams/heroLayout"
-import type {
-	HeroNodeSpec,
-	HeroEdgeSpec,
-	HeroTankSlot,
-	HeroFlowTags,
-} from "@/ops/lib/diagrams/heroLayout"
+	type HeroFlowTags,
+	type HeroNode,
+	type HeroPipe,
+	type HeroTank,
+} from "@/ops/lib/diagrams/heroScene"
+import { InstrumentBezel } from "@/ops/components/shared/InstrumentBezel"
 import { ScrollHint } from "@/ops/components/shared/ScrollHint"
+import { shortStationName } from "@/ops/components/shared/stationName"
+import { StatusIcon, StatusKind, STATUS_SPEC } from "@/ops/components/shared/StatusIcon"
 import { TANK_HIGH_LEVEL_ALARM } from "@/ops/lib/simulation/types"
-import { HeroTankCylinder } from "./HeroTankCylinder"
-import { HeroNodeGlyph, HERO_GLYPH_METRICS } from "./HeroNodeGlyph"
-import { ValueSourceBadge, ValueSourceKind } from "@/ops/components/capture/ValueSourceBadge"
+import {
+	IsoDefs,
+	IsoHeadStation,
+	IsoInlet,
+	IsoPad,
+	IsoPier,
+	IsoPlant,
+	IsoPumpStation,
+	IsoTank,
+	IsoTerminal,
+	IsoValve,
+	IsoVessel,
+	IsoWater,
+} from "./HeroIsoFigures"
 
 // ============================================================================
 // CONSTANTS
 // ============================================================================
 
-const VIEW_W = HERO_VIEW.width
-const VIEW_H = HERO_VIEW.height
-/** Rendered width cap — avoids letterboxing on ultra-wide panels. */
-const VIEW_MAX_W = 1480
-/**
- * Minimum rendered width. Below it the diagram scrolls sideways so the 13 px
- * SVG labels stay at 11 px or more on a phone.
- */
-const VIEW_MIN_W = 1100
+/** Rendered width cap — the drawing stops growing on ultra-wide panels. */
+const VIEW_MAX_W = 1500
+/** Below this width the diagram scrolls sideways instead of crowding labels. */
+const VIEW_MIN_W = 1120
 
-const MONO_STYLE = { fontFamily: "var(--font-geist-mono), monospace" } as const
-
-/**
- * Status → semantic-token mapping:
- * OK / PERMIT / LOTO / ALERT → none / amber / red / teal.
- */
-const STATUS_STYLE: Record<NodeStatus, { ring: string | null; label: string | null }> = {
-	[NodeStatus.OK]: { ring: null, label: null },
-	[NodeStatus.PERMIT]: { ring: "var(--ops-warning)", label: "PERMISO" },
-	[NodeStatus.LOTO]: { ring: "var(--ops-critical)", label: "BLOQUEADO" },
-	[NodeStatus.ALERT]: { ring: "var(--ops-flow)", label: "ALERTA" },
+/** Node status → how it is shown. OK shows nothing: silence means normal. */
+const NODE_STATUS: Record<NodeStatus, { kind: StatusKind; label: string } | null> = {
+	[NodeStatus.OK]: null,
+	[NodeStatus.PERMIT]: { kind: StatusKind.PERMIT, label: "Permiso" },
+	[NodeStatus.LOTO]: { kind: StatusKind.LOCKED, label: "Bloqueado" },
+	[NodeStatus.ALERT]: { kind: StatusKind.CATHODIC, label: "Alerta" },
 }
-
-const M3_FORMAT = new Intl.NumberFormat("es-CL", { maximumFractionDigits: 0 })
-const PCT_FORMAT = new Intl.NumberFormat("es-CL", {
-	minimumFractionDigits: 2,
-	maximumFractionDigits: 2,
-})
-
-/** Convert a viewBox coordinate to a CSS percentage of the container. */
-function pctX(x: number): string {
-	return `${(x / VIEW_W) * 100}%`
-}
-function pctY(y: number): string {
-	return `${(y / VIEW_H) * 100}%`
-}
-
-// ============================================================================
-// HERO EDGE — animated polyline (PipeEdge pattern over waypoints)
-// ============================================================================
-
-interface HeroEdgeProps {
-	edge: HeroEdgeSpec
-	isActive: boolean
-	flowRateM3h: number
-}
-
-/**
- * Pipe body is built from concentric strokes on one path: a grey casing, a
- * lighter bore, and a thin off-centre specular line. Stacked, they read as a
- * shaded tube at any bearing — which a stroke gradient cannot do, since SVG
- * gradients are fixed in user space and ignore the path's direction.
- */
-const PIPE_CASING_W = 11
-const PIPE_BORE_W = 8.5
-const PIPE_SHEEN_W = 2.25
-/** Flange plate — perpendicular to the pipe bearing at each joint. */
-const FLANGE_LEN = 15
-
-const HeroEdge = memo(function HeroEdge({ edge, isActive, flowRateM3h }: HeroEdgeProps) {
-	const pathD = heroEdgePath(edge)
-	const pathLen = heroEdgeLength(edge)
-	const joints = heroEdgeJoints(edge)
-	const animDur = flowRateToAnimDur(flowRateM3h)
-	const dashLen = pathLen * 0.15
-	const gapLen = pathLen * 0.85
-
-	return (
-		<g data-edge-id={edge.id} data-hero-flow={isActive || undefined}>
-			{/* Pipe casing — the outer wall */}
-			<path
-				d={pathD}
-				fill="none"
-				stroke="var(--ops-border-strong)"
-				strokeWidth={PIPE_CASING_W}
-				strokeLinecap="round"
-				strokeLinejoin="round"
-			/>
-			{/* Bore — the tube interior */}
-			<path
-				d={pathD}
-				fill="none"
-				stroke="var(--ops-surface-overlay)"
-				strokeWidth={PIPE_BORE_W}
-				strokeLinecap="round"
-				strokeLinejoin="round"
-			/>
-			{/* Specular sheen — the highlight that turns a line into a cylinder */}
-			<path
-				d={pathD}
-				fill="none"
-				stroke="rgb(255 255 255 / 0.7)"
-				strokeWidth={PIPE_SHEEN_W}
-				strokeLinecap="round"
-				strokeLinejoin="round"
-			/>
-
-			{/* Active flow — crude travelling through the bore, not painted over it */}
-			{isActive && (
-				<>
-					<path
-						d={pathD}
-						fill="none"
-						stroke="var(--ops-flow)"
-						strokeWidth={PIPE_BORE_W - 1.5}
-						strokeLinecap="round"
-						strokeDasharray={`${dashLen} ${gapLen}`}
-						className="hero-flow-motion"
-						style={{ animation: `flow-dash ${animDur}s linear infinite` }}
-					/>
-					<circle
-						cx={edge.waypoints[0].x}
-						cy={edge.waypoints[0].y}
-						r="2.75"
-						fill="var(--ops-flow)"
-						opacity="0.9"
-					>
-						<animateMotion
-							className="hero-flow-smil"
-							dur={`${animDur}s`}
-							repeatCount="indefinite"
-							path={pathD}
-						/>
-					</circle>
-				</>
-			)}
-
-			{/* Flanged joints — bolted plates at both ends and every bend */}
-			{joints.map((j, i) => (
-				<line
-					key={i}
-					x1={j.x}
-					y1={j.y - FLANGE_LEN / 2}
-					x2={j.x}
-					y2={j.y + FLANGE_LEN / 2}
-					transform={`rotate(${j.angleDeg.toFixed(2)} ${j.x} ${j.y})`}
-					stroke="var(--ops-border-strong)"
-					strokeWidth="2.5"
-					strokeLinecap="round"
-				/>
-			))}
-		</g>
-	)
-})
-
-// ============================================================================
-// HERO STATION NODE — clickable, status-ringed
-// ============================================================================
-
-/** Wrap a station name into at most two lines of `maxChars` characters. */
-function wrapName(name: string, maxChars: number): string[] {
-	if (name.length <= maxChars) return [name]
-	const words = name.split(" ")
-	const lines: string[] = []
-	let current = ""
-	for (const word of words) {
-		if (current && `${current} ${word}`.length > maxChars) {
-			lines.push(current)
-			current = word
-		} else {
-			current = current ? `${current} ${word}` : word
-		}
-	}
-	if (current) lines.push(current)
-	return lines
-}
-
-/** Display lines for a station label: pump stations drop their generic prefix. */
-function stationLabelLines(station: Station, role: HeroNodeRole): string[] {
-	if (role === HeroNodeRole.PUMP) {
-		return [shortStationName(station.name)]
-	}
-	return wrapName(shortStationName(station.name), 18)
-}
-
-const LABEL_LINE_H = 17
-
-interface HeroStationNodeProps {
-	spec: HeroNodeSpec
-	station: Station
-	status: NodeStatus
-	isSelected: boolean
-	onClick: (stationId: string) => void
-}
-
-const HeroStationNode = memo(function HeroStationNode({
-	spec,
-	station,
-	status,
-	isSelected,
-	onClick,
-}: HeroStationNodeProps) {
-	const { x, y, role, glyph } = spec
-	const { ringR, halfH } = HERO_GLYPH_METRICS[glyph]
-	const { ring, label: statusLabel } = STATUS_STYLE[status]
-	const lines = stationLabelLines(station, role)
-	const isFacility = role === HeroNodeRole.FACILITY
-	const isStorage = role === HeroNodeRole.STORAGE
-
-	// Stations on the trunk are labelled below the figure (name, then KP);
-	// facilities are labelled above it so the berth/plant stay clear of the pipe.
-	const firstLineY = isFacility
-		? y - halfH - 12 - (lines.length - 1) * LABEL_LINE_H
-		: y + halfH + 26
-	const lastLineY = firstLineY + (lines.length - 1) * LABEL_LINE_H
-	const kpY = lastLineY + LABEL_LINE_H
-	const statusY = isFacility ? y + halfH + 18 : kpY + LABEL_LINE_H + 2
-
-	function handleKeyDown(e: React.KeyboardEvent<SVGGElement>) {
-		if (e.key === "Enter" || e.key === " ") {
-			e.preventDefault()
-			onClick(station.id)
-		}
-	}
-
-	return (
-		<g
-			role="button"
-			tabIndex={0}
-			onClick={() => onClick(station.id)}
-			onKeyDown={handleKeyDown}
-			style={{ cursor: "pointer" }}
-			aria-label={`${station.name} — estado ${STATUS_LABEL_ES[status]}`}
-			data-status={status}
-		>
-			{/* Status ring — non-OK nodes only */}
-			{ring && (
-				<circle
-					cx={x}
-					cy={y}
-					r={ringR}
-					fill="none"
-					stroke={ring}
-					strokeWidth="2.5"
-					data-status-ring
-					data-hero-status-ring
-					className="hero-status-ring animate-[pulse-border_1.5s_ease-in-out_infinite]"
-				/>
-			)}
-
-			{/* The figure itself — one per node kind (HeroGlyph) */}
-			<g transform={`translate(${x} ${y})`}>
-				<HeroNodeGlyph glyph={glyph} isSelected={isSelected} />
-			</g>
-
-			{/* Station name — one tspan per line */}
-			<text
-				x={x}
-				y={firstLineY}
-				textAnchor="middle"
-				fontSize={isStorage ? 15 : 14}
-				fontWeight={isStorage ? 600 : 500}
-				fill={isStorage ? "var(--ops-ink-primary)" : "var(--ops-ink-secondary)"}
-				style={MONO_STYLE}
-			>
-				{lines.map((line, i) => (
-					<tspan key={line} x={x} dy={i === 0 ? 0 : LABEL_LINE_H}>
-						{line}
-					</tspan>
-				))}
-			</text>
-
-			{/* Kilometre point — only stations on the KP axis have one */}
-			{!isFacility && (
-				<text
-					x={x}
-					y={kpY}
-					textAnchor="middle"
-					fontSize={13}
-					fill="var(--ops-ink-tertiary)"
-					style={MONO_STYLE}
-				>
-					PK {formatPk(station.km)}
-				</text>
-			)}
-
-			{/* Status chip text — non-OK only */}
-			{statusLabel && ring && (
-				<text
-					x={x}
-					y={statusY}
-					textAnchor="middle"
-					fontSize={13}
-					fontWeight={600}
-					fill={ring}
-					letterSpacing="0.1em"
-					style={MONO_STYLE}
-				>
-					{statusLabel}
-				</text>
-			)}
-		</g>
-	)
-})
-
-// ============================================================================
-// HERO INLET NODE — a shipper entering the line (not a station, not clickable)
-// ============================================================================
-
-interface HeroInletNodeProps {
-	spec: HeroNodeSpec
-	name: string
-}
-
-const HeroInletNode = memo(function HeroInletNode({ spec, name }: HeroInletNodeProps) {
-	const { x, y, glyph } = spec
-	const { halfH } = HERO_GLYPH_METRICS[glyph]
-	return (
-		<g data-inlet-tag={spec.tag}>
-			<g transform={`translate(${x} ${y})`}>
-				<HeroNodeGlyph glyph={glyph} isSelected={false} />
-			</g>
-			<text
-				x={24}
-				y={y - halfH - 10}
-				textAnchor="start"
-				fontSize={13}
-				fill="var(--ops-ink-secondary)"
-				style={MONO_STYLE}
-			>
-				{name}
-			</text>
-		</g>
-	)
-})
 
 const STATUS_LABEL_ES: Record<NodeStatus, string> = {
 	[NodeStatus.OK]: "normal",
@@ -394,172 +97,266 @@ const STATUS_LABEL_ES: Record<NodeStatus, string> = {
 	[NodeStatus.ALERT]: "en alerta",
 }
 
-// ============================================================================
-// HERO MANIFOLD — custody valve glyph on the boundary
-// ============================================================================
+const M3_FORMAT = new Intl.NumberFormat("es-CL", { maximumFractionDigits: 0 })
+const PCT_FORMAT = new Intl.NumberFormat("es-CL", {
+	minimumFractionDigits: 2,
+	maximumFractionDigits: 2,
+})
 
-interface HeroManifoldProps {
-	x: number
-	y: number
-	equipmentId: string | null
-	isSelected: boolean
-	onClick: (equipmentId: string) => void
+/** Place an HTML label on a world point of the drawing. */
+function at(x: number, y: number, z = 0): CSSProperties {
+	const p = project(x, y, z)
+	return {
+		left: `${((p.x - HERO_VIEW.x) / HERO_VIEW.width) * 100}%`,
+		top: `${((p.y - HERO_VIEW.y) / HERO_VIEW.height) * 100}%`,
+	}
 }
 
-const HeroManifold = memo(function HeroManifold({
-	x,
-	y,
-	equipmentId,
-	isSelected,
-	onClick,
-}: HeroManifoldProps) {
-	const interactive = equipmentId !== null
+const PLACEMENT_CLASS: Record<LabelPlacement, string> = {
+	[LabelPlacement.BELOW]: "-translate-x-1/2 translate-y-1.5 items-center text-center",
+	[LabelPlacement.ABOVE]: "-translate-x-1/2 -translate-y-full items-center text-center",
+	[LabelPlacement.LEFT]: "-translate-x-full -translate-y-1/2 items-end text-right",
+}
 
+/** Line color of a figure: teal when selected, darker when hovered. */
+function lineStyle(isSelected: boolean, isHovered: boolean): CSSProperties | undefined {
+	if (isSelected) return { "--iso-line": "var(--primary)" } as CSSProperties
+	if (isHovered) return { "--iso-line": "var(--ops-ink-secondary)" } as CSSProperties
+	return undefined
+}
+
+// ============================================================================
+// PIPES
+// ============================================================================
+
+/** Screen distance between two flow dashes. */
+const DASH_PITCH = 26
+
+interface PipeProps {
+	pipe: HeroPipe
+	isActive: boolean
+	flowRateM3h: number
+}
+
+/** Pipe casing — drawn for every pipe before any core, so shared runs stay clean. */
+function PipeCasing({ d }: { d: string }) {
 	return (
-		<g
-			{...(interactive
-				? {
-						"role": "button",
-						"tabIndex": 0,
-						"onClick": () => onClick(equipmentId),
-						"onKeyDown": (e: React.KeyboardEvent<SVGGElement>) => {
-							if (e.key === "Enter" || e.key === " ") {
-								e.preventDefault()
-								onClick(equipmentId)
-							}
-						},
-						"style": { cursor: "pointer" },
-						"aria-label": `Válvula de custodia ${CUSTODY_MANIFOLD_TAG}`,
-					}
-				: {})}
-		>
-			<g transform={`translate(${x} ${y})`}>
-				<HeroNodeGlyph glyph={HeroGlyph.MANIFOLD} isSelected={isSelected} />
-			</g>
-			<text
-				x={x}
-				y={y - 36}
-				textAnchor="middle"
-				fontSize={13}
-				fill="var(--ops-ink-tertiary)"
-				style={MONO_STYLE}
-			>
-				{CUSTODY_MANIFOLD_TAG}
-			</text>
+		<path
+			d={d}
+			fill="none"
+			stroke="var(--iso-pipe)"
+			strokeWidth={5.5}
+			strokeLinecap="round"
+			strokeLinejoin="round"
+		/>
+	)
+}
+
+/**
+ * Pipe core: a pale bore when the pipe is still; when crude is moving, teal
+ * dashes travel along it at a pace set by the flow rate.
+ */
+const PipeCore = memo(function PipeCore({ pipe, isActive, flowRateM3h }: PipeProps) {
+	const { d, length } = pipePath(pipe.route, PIPE_Z)
+	if (!isActive) {
+		return (
+			<path
+				d={d}
+				fill="none"
+				stroke="var(--iso-pipe-core)"
+				strokeWidth={2}
+				strokeLinecap="round"
+				strokeLinejoin="round"
+				data-edge-id={pipe.id}
+			/>
+		)
+	}
+	// pathLength normalises the dash pattern to 100 so it tiles without a seam.
+	const dashes = Math.max(2, Math.round(length / DASH_PITCH))
+	const period = 100 / dashes
+	const seconds = flowRateToAnimDur(flowRateM3h) * (length / 160)
+	return (
+		<g data-edge-id={pipe.id} data-hero-flow>
+			<path
+				d={d}
+				fill="none"
+				stroke="color-mix(in oklab, var(--ops-flow) 22%, white)"
+				strokeWidth={3}
+				strokeLinecap="round"
+				strokeLinejoin="round"
+			/>
+			<path
+				d={d}
+				pathLength={100}
+				fill="none"
+				stroke="var(--ops-flow)"
+				strokeWidth={3}
+				strokeLinecap="round"
+				strokeDasharray={`${period * 0.4} ${period * 0.6}`}
+				className="hero-flow-motion"
+				style={{ animation: `flow-dash ${seconds.toFixed(1)}s linear infinite` }}
+			/>
 		</g>
 	)
 })
 
 // ============================================================================
-// HERO TANK CARD — HTML overlay slot, per-tank live level (SR-014 pattern)
+// LABELS — HTML on top of the drawing
 // ============================================================================
 
-interface HeroTankCardProps {
-	tank: Tank
-	slot: HeroTankSlot
+interface NodeLabelProps {
+	node: HeroNode
+	station: Station
+	status: NodeStatus
 	isSelected: boolean
-	onClick: (tankId: string) => void
+	onSelect: (stationId: string) => void
+	onHover: (id: string | null) => void
+}
+
+/** Station label: name over one line with the kilometre point and, only when not normal, its state. */
+const NodeLabel = memo(function NodeLabel({
+	node,
+	station,
+	status,
+	isSelected,
+	onSelect,
+	onHover,
+}: NodeLabelProps) {
+	const shown = NODE_STATUS[status]
+	const onTrunk = node.kind !== HeroNodeKind.PLANT && node.kind !== HeroNodeKind.BERTH
+	return (
+		<button
+			type="button"
+			onClick={() => onSelect(station.id)}
+			onPointerEnter={() => onHover(station.id)}
+			onPointerLeave={() => onHover(null)}
+			onFocus={() => onHover(station.id)}
+			onBlur={() => onHover(null)}
+			aria-label={`${station.name} — estado ${STATUS_LABEL_ES[status]}`}
+			aria-pressed={isSelected}
+			data-status={status}
+			data-node-tag={node.tag}
+			className={cn(
+				"focus-visible:ring-ring absolute flex flex-col rounded-md px-1.5 py-1 leading-tight whitespace-nowrap outline-none focus-visible:ring-2",
+				PLACEMENT_CLASS[node.labelPlacement]
+			)}
+			style={at(...node.labelAt)}
+		>
+			<span
+				className={cn("text-[13px] font-semibold", isSelected ? "text-primary" : "text-foreground")}
+			>
+				{shortStationName(station.name)}
+			</span>
+			{(onTrunk || shown) && (
+				<span className="flex items-center gap-1.5 text-[11px]">
+					{onTrunk && (
+						<span className="text-muted-foreground font-mono tabular-nums">
+							PK {formatPk(station.km)}
+						</span>
+					)}
+					{shown && (
+						<span
+							className={cn(
+								"inline-flex items-center gap-1 font-medium",
+								STATUS_SPEC[shown.kind].color
+							)}
+						>
+							<StatusIcon status={shown.kind} size={12} decorative />
+							{shown.label}
+						</span>
+					)}
+				</span>
+			)}
+		</button>
+	)
+})
+
+interface TankLabelProps {
+	tank: Tank
+	spec: HeroTank
+	isSelected: boolean
+	onSelect: (tankId: string) => void
+	onHover: (id: string | null) => void
 	highlightSequence?: number
 }
 
-const HeroTankCard = memo(function HeroTankCard({
+/** Tank label: tag and live level, hanging off the upper left of the roof. */
+const TankLabel = memo(function TankLabel({
 	tank,
-	slot,
+	spec,
 	isSelected,
-	onClick,
+	onSelect,
+	onHover,
 	highlightSequence,
-}: HeroTankCardProps) {
-	// Fine-grained per-tank subscription — the tank breathes with the sim loop.
+}: TankLabelProps) {
+	// Fine-grained per-tank subscription — only this label re-renders on a new level.
 	const level = useSimulationStore(selectTankLevel(tank.id))
-
 	const ratio = tank.capacityM3 > 0 ? Math.max(0, Math.min(1, level / tank.capacityM3)) : 0
 	const isAlarm = ratio >= TANK_HIGH_LEVEL_ALARM
+	const percent = (ratio * 100).toFixed(0)
+	// The label hangs off the far rim of the roof, on the side free of neighbours.
+	const onLeft = spec.labelSide === "left"
+	const side = onLeft ? -1 : 1
 
 	return (
-		<div
-			role="button"
-			tabIndex={0}
-			onClick={() => onClick(tank.id)}
-			onKeyDown={(e) => {
-				if (e.key === "Enter" || e.key === " ") {
-					e.preventDefault()
-					onClick(tank.id)
-				}
-			}}
-			data-tank-id={tank.id}
-			className="hero-tank-motion absolute flex flex-col items-center gap-1"
-			style={{
-				left: pctX(slot.x),
-				top: pctY(slot.y),
-				width: pctX(slot.w),
-				cursor: "pointer",
-			}}
-			aria-label={`Tanque ${tank.tag} — ${(ratio * 100).toFixed(0)} por ciento${
+		<button
+			type="button"
+			onClick={() => onSelect(tank.id)}
+			onPointerEnter={() => onHover(tank.id)}
+			onPointerLeave={() => onHover(null)}
+			onFocus={() => onHover(tank.id)}
+			onBlur={() => onHover(null)}
+			aria-label={`Tanque ${tank.tag} — ${percent} por ciento${
 				isAlarm ? " — alarma de nivel alto" : ""
 			}`}
+			aria-pressed={isSelected}
+			data-tank-id={tank.id}
+			className={cn(
+				"focus-visible:ring-ring absolute flex -translate-y-full flex-col rounded-md px-1.5 py-1 leading-tight whitespace-nowrap outline-none focus-visible:ring-2",
+				onLeft ? "-translate-x-full items-end text-right" : "items-start text-left"
+			)}
+			style={at(spec.x + side * TANK.r * 0.55, spec.y - side * TANK.r * 0.55, TANK.h + 6)}
 		>
 			{highlightSequence !== undefined && (
 				<span
 					key={highlightSequence}
 					aria-hidden="true"
-					className="capture-propagation-highlight pointer-events-none absolute -inset-2"
+					className="capture-propagation-highlight pointer-events-none absolute inset-0 rounded-md"
 				/>
 			)}
-			{/* Tag above the roof, as on the source diagram */}
-			<span
-				className="text-[13px] font-semibold tracking-wide uppercase"
-				style={{
-					...MONO_STYLE,
-					color: isSelected ? "var(--ops-warning)" : "var(--ops-ink-primary)",
-				}}
-			>
-				{tank.tag}
-			</span>
-
-			<span className="flex items-center gap-2">
-				<HeroTankCylinder
-					ratio={ratio}
-					isAlarm={isAlarm}
-					className={isSelected ? "opacity-100" : undefined}
-				/>
-
-				{/* Readout floats beside the shell — no card frame competing with the glyph */}
-				<span className="flex flex-col gap-0.5">
-					<span className="flex items-center gap-1">
-						<span
-							className="text-[16px] leading-none font-medium tabular-nums"
-							style={{
-								...MONO_STYLE,
-								color: isAlarm ? "var(--ops-warning)" : "var(--ops-ink-primary)",
-							}}
-						>
-							{(ratio * 100).toFixed(0)}%
-						</span>
-						<ValueSourceBadge kind={ValueSourceKind.CALCULATED} compact />
-					</span>
-					<span
-						className="text-foreground/75 text-[12px] font-medium tabular-nums"
-						style={MONO_STYLE}
-					>
-						{M3_FORMAT.format(level)} m³
-					</span>
-					<span
-						className="text-muted-foreground flex flex-wrap items-center gap-1 text-[11px] tabular-nums"
-						style={MONO_STYLE}
-					>
-						{tank.temperatureF.toFixed(0)}°F · {tank.apiGravity.toFixed(0)}°API
-						<ValueSourceBadge kind={ValueSourceKind.ENTERED} compact />
-					</span>
+			<span className="flex items-baseline gap-1.5">
+				<span
+					className={cn(
+						"font-mono text-[11px] font-medium",
+						isSelected ? "text-primary" : "text-muted-foreground"
+					)}
+				>
+					{tank.tag}
+				</span>
+				<span
+					className={cn(
+						"text-[13px] font-semibold tabular-nums",
+						isAlarm ? "text-ops-warning" : "text-foreground"
+					)}
+				>
+					{percent}%
 				</span>
 			</span>
-
-			{/* Selection is carried by an underline rule — a box would re-add the frame */}
-			{isSelected && (
-				<span className="h-px w-2/3" style={{ backgroundColor: "var(--ops-warning)" }} />
-			)}
-		</div>
+			<span className="text-muted-foreground font-mono text-[11px] tabular-nums">
+				{M3_FORMAT.format(level)} m³
+			</span>
+		</button>
 	)
 })
+
+/** Live level for a tank figure — kept apart so only the gauge re-renders. */
+function LiveTank({ tank, spec }: { tank: Tank; spec: HeroTank }) {
+	const level = useSimulationStore(selectTankLevel(tank.id))
+	const ratio = tank.capacityM3 > 0 ? Math.max(0, Math.min(1, level / tank.capacityM3)) : 0
+	return (
+		<IsoTank x={spec.x} y={spec.y} ratio={ratio} isAlarm={ratio >= TANK_HIGH_LEVEL_ALARM} />
+	)
+}
 
 // ============================================================================
 // CUSTODY CHIP — Recepción ↔ Entrega difference at the boundary
@@ -571,73 +368,46 @@ interface CustodyChipData {
 	diffPct: number
 }
 
-interface CustodyChipProps {
+const CUSTODY_TONE = {
+	ok: { kind: StatusKind.OK, label: "Normal · ≤ ±0,5 %" },
+	warning: { kind: StatusKind.WARNING, label: "Advertencia · ≤ ±1 %" },
+	critical: { kind: StatusKind.CRITICAL, label: "Crítico · > ±1 %" },
+} as const
+
+function CustodyChip({
+	data,
+	highlightSequence,
+}: {
 	data: CustodyChipData
 	highlightSequence?: number
-}
+}) {
+	const tone = CUSTODY_TONE[custodyToleranceBand(data.diffPct)]
+	const color = STATUS_SPEC[tone.kind].color
 
-function CustodyChip({ data, highlightSequence }: CustodyChipProps) {
-	const toneByBand = {
-		ok: { color: "var(--ops-ok)", bg: "var(--ops-ok-bg)", label: "Normal · ≤ ±0,5 %" },
-		warning: {
-			color: "var(--ops-warning)",
-			bg: "var(--ops-warning-bg)",
-			label: "Advertencia · ≤ ±1 %",
-		},
-		critical: {
-			color: "var(--ops-critical)",
-			bg: "var(--ops-critical-bg)",
-			label: "Crítico · > ±1 %",
-		},
-	} as const
-	const tone = toneByBand[custodyToleranceBand(data.diffPct)]
-
-	// The chip lands on the custody-difference panel (CustodyDiffPanel)
-	// mounted in the control room analytics deck.
+	// The chip lands on the custody-difference panel (CustodyDiffPanel) further
+	// down the control room page.
 	const href = `${MODULE_PATH.controlRoom}#${CUSTODY_DIFF_ANCHOR}`
 
 	return (
 		<Link
 			href={href}
 			className={cn(
-				"bg-card hover:border-primary absolute flex flex-col items-center gap-0.5 rounded-lg border px-4 py-2 text-center transition-colors",
+				"bg-card hover:border-foreground/30 focus-visible:ring-ring absolute flex -translate-x-1/2 -translate-y-full flex-col gap-0.5 rounded-lg border px-3 py-2 whitespace-nowrap outline-none focus-visible:ring-2",
 				highlightSequence !== undefined && "capture-propagation-highlight"
 			)}
-			style={{
-				left: pctX(HERO_BOUNDARY.chip.x),
-				top: pctY(HERO_BOUNDARY.chip.y),
-				transform: "translate(-50%, -50%)",
-				borderColor: tone.color,
-				backgroundColor: tone.bg,
-			}}
+			style={at(HERO_BOUNDARY.to.x, HERO_BOUNDARY.to.y, 34)}
 		>
-			<span
-				className="text-muted-foreground text-[11px] font-medium tracking-wide uppercase"
-				style={MONO_STYLE}
-			>
+			<span className="text-muted-foreground text-[11px] font-medium tracking-wide uppercase">
 				Diferencia de custodia
 			</span>
-			<span className="text-muted-foreground text-[11px]" style={MONO_STYLE}>
-				Recepción ↔ Entrega
-			</span>
-			<span
-				className="text-[11px] font-medium tracking-wide uppercase"
-				style={{ ...MONO_STYLE, color: tone.color }}
-			>
-				{tone.label}
-			</span>
-			<span
-				className="text-[17px] leading-none font-semibold tabular-nums"
-				style={{ ...MONO_STYLE, color: tone.color }}
-			>
+			<span className={cn("flex items-center gap-1.5 text-[15px] font-semibold tabular-nums", color)}>
+				<StatusIcon status={tone.kind} size={15} decorative />
 				{M3_FORMAT.format(data.diffM3)} m³ · {PCT_FORMAT.format(data.diffPct)}%
 			</span>
-			<span className="text-muted-foreground text-[11px] tabular-nums" style={MONO_STYLE}>
-				{data.month} · GSV 60 °F
+			<span className="text-muted-foreground text-[11px]">
+				{tone.label} · <span className="font-mono tabular-nums">{data.month}</span>
 			</span>
-			<span className="border-primary/30 bg-primary/10 text-primary mt-0.5 rounded border px-1.5 py-0.5 text-[11px] font-medium">
-				Resultado simulado
-			</span>
+			<span className="text-muted-foreground text-[11px]">Resultado simulado · GSV 60 °F</span>
 		</Link>
 	)
 }
@@ -650,20 +420,27 @@ interface CrudeMovementDiagramProps {
 	world: PipelineWorld
 }
 
+/** One figure in the painter's queue. */
+interface Drawable {
+	key: string
+	depth: number
+	node: ReactNode
+}
+
 /**
- * CrudeMovementDiagram renders the fixed canonical topology (heroLayout) fed
- * by live store data. Self-contained: subscribes to simulationStore (levels,
- * flows, sim day) and selectionStore (selection) directly, so MV-14 only has
- * to mount it with the world.
+ * CrudeMovementDiagram renders the fixed scene (heroScene) fed by the ops
+ * stores. Self-contained: subscribes to levels, flows and selection directly,
+ * so the page only has to mount it with the world.
  */
 export function CrudeMovementDiagram({ world }: CrudeMovementDiagramProps) {
 	const activeFlows = useActiveFlows()
 	const selectEntity = useSelectionStore((s) => s.selectEntity)
 	const selectedEntityId = useSelectionStore((s) => s.selectedEntityId)
 	const propagation = useCaptureStore((state) => state.lastPropagation)
+	const [hoveredId, setHoveredId] = useState<string | null>(null)
 
-	// Simulated day (YYYY-MM-DD) — string selector re-renders only on day change.
-	const simDay = useSimulationStore((s) => new Date(s.simulatedTime).toISOString().slice(0, 10))
+	// Reference day of the dataset (YYYY-MM-DD).
+	const dataDay = useSimulationStore((s) => new Date(s.simulatedTime).toISOString().slice(0, 10))
 
 	// ── Canonical lookups ────────────────────────────────────────────────────
 	const stationByTag = useMemo(() => {
@@ -686,22 +463,22 @@ export function CrudeMovementDiagram({ world }: CrudeMovementDiagramProps) {
 		return map
 	}, [world.tanks])
 
-	const manifoldEquipment = useMemo(
+	const valveEquipment = useMemo(
 		() => world.equipment.find((e) => e.tag === CUSTODY_MANIFOLD_TAG) ?? null,
 		[world.equipment]
 	)
 
-	// ── Per-node status (MV-5) ───────────────────────────────────────────────
+	// ── Per-node status ──────────────────────────────────────────────────────
 	const statusByTag = useMemo(() => {
 		const map = new Map<string, NodeStatus>()
 		for (const node of HERO_NODES) {
 			const station = stationByTag.get(node.tag)
-			if (station) map.set(node.tag, resolveNodeStatus(world, station.id, simDay))
+			if (station) map.set(node.tag, resolveNodeStatus(world, station.id, dataDay))
 		}
 		return map
-	}, [world, stationByTag, simDay])
+	}, [world, stationByTag, dataDay])
 
-	// ── Live edge activity ───────────────────────────────────────────────────
+	// ── Pipe activity ────────────────────────────────────────────────────────
 	const groupActivity = useMemo(() => {
 		const flowTags: HeroFlowTags[] = activeFlows.map((f) => ({
 			fromTag: tagByStationId.get(f.fromNodeId) ?? null,
@@ -711,16 +488,16 @@ export function CrudeMovementDiagram({ world }: CrudeMovementDiagramProps) {
 		return computeEdgeGroupActivity(flowTags)
 	}, [activeFlows, tagByStationId])
 
-	// ── Custody-difference chip (MV-1 data) ──────────────────────────────────
+	// ── Custody-difference chip ──────────────────────────────────────────────
 	const custody = useMemo<CustodyChipData | null>(() => {
 		const records = world.custodyDifferences
 		if (records.length === 0) return null
 
-		const simMonth = simDay.slice(0, 7)
-		let pool = records.filter((r) => r.period.slice(0, 7) === simMonth)
-		let month = simMonth
+		const dataMonth = dataDay.slice(0, 7)
+		let pool = records.filter((r) => r.period.slice(0, 7) === dataMonth)
+		let month = dataMonth
 		if (pool.length === 0) {
-			// Fallback: latest month available in the seed
+			// Fallback: latest month available in the dataset
 			month = records.reduce((max, r) => {
 				const m = r.period.slice(0, 7)
 				return m > max ? m : max
@@ -732,216 +509,305 @@ export function CrudeMovementDiagram({ world }: CrudeMovementDiagramProps) {
 		const destVolM3 = pool.reduce((sum, r) => sum + r.destVolM3, 0)
 		const { diffM3, diffPct } = computeCustodyDiff(originVolM3, destVolM3)
 		return { month, diffM3, diffPct }
-	}, [world.custodyDifferences, simDay])
+	}, [world.custodyDifferences, dataDay])
 
 	// ── Handlers ─────────────────────────────────────────────────────────────
-	const handleStationClick = useCallback(
+	const selectStation = useCallback(
 		(stationId: string) => selectEntity(stationId, EntityType.STATION),
 		[selectEntity]
 	)
-	const handleTankClick = useCallback(
+	const selectTank = useCallback(
 		(tankId: string) => selectEntity(tankId, EntityType.TANK),
 		[selectEntity]
 	)
-	const handleManifoldClick = useCallback(
+	const selectEquipment = useCallback(
 		(equipmentId: string) => selectEntity(equipmentId, EntityType.EQUIPMENT),
 		[selectEntity]
 	)
 
-	// ── Farm connectors (tank group → farm node) ─────────────────────────────
-	const farmConnectors = useMemo(() => {
-		const connectors: Array<{ tag: string; x: number; fromY: number; toY: number }> = []
-		for (const node of HERO_NODES) {
-			if (node.role !== HeroNodeRole.STORAGE) continue
-			const slots = HERO_TANK_SLOTS.filter((s) => s.stationTag === node.tag)
-			if (slots.length === 0) continue
-			const bottom = Math.max(...slots.map((s) => s.y + s.h))
-			connectors.push({ tag: node.tag, x: node.x, fromY: bottom + 2, toY: node.y - 18 })
+	/** Wrap a figure so the drawing itself is clickable, like its label. */
+	const interactive = (id: string | null, onSelect: (id: string) => void, figure: ReactNode) =>
+		id === null ? (
+			figure
+		) : (
+			<g
+				onClick={() => onSelect(id)}
+				onPointerEnter={() => setHoveredId(id)}
+				onPointerLeave={() => setHoveredId(null)}
+				style={{ cursor: "pointer", ...lineStyle(selectedEntityId === id, hoveredId === id) }}
+			>
+				{figure}
+			</g>
+		)
+
+	// ── Painter's queue: every figure, back to front ─────────────────────────
+	const drawables: Drawable[] = []
+
+	for (const node of HERO_NODES) {
+		const depth = depthOf(node.x, node.y)
+		if (node.kind === HeroNodeKind.INLET) {
+			drawables.push({ key: node.tag, depth, node: <IsoInlet x={node.x} y={node.y} /> })
+			continue
 		}
-		return connectors
-	}, [])
+		if (node.kind === HeroNodeKind.VALVE) {
+			drawables.push({
+				key: node.tag,
+				depth,
+				node: interactive(
+					valveEquipment?.id ?? null,
+					selectEquipment,
+					<IsoValve x={node.x} y={node.y} />
+				),
+			})
+			continue
+		}
+		const station = stationByTag.get(node.tag)
+		if (!station) continue
+		const pos = { x: node.x, y: node.y }
+		if (node.kind === HeroNodeKind.BERTH) {
+			drawables.push({
+				key: node.tag,
+				depth,
+				node: interactive(
+					station.id,
+					selectStation,
+					<>
+						<IsoPier {...HERO_PIER} />
+						<IsoVessel {...HERO_VESSEL} />
+					</>
+				),
+			})
+			continue
+		}
+		const figure =
+			node.kind === HeroNodeKind.HEAD ? (
+				<IsoHeadStation {...pos} />
+			) : node.kind === HeroNodeKind.TERMINAL ? (
+				<IsoTerminal {...pos} />
+			) : node.kind === HeroNodeKind.PLANT ? (
+				<IsoPlant {...pos} />
+			) : (
+				<IsoPumpStation {...pos} />
+			)
+		drawables.push({ key: node.tag, depth, node: interactive(station.id, selectStation, figure) })
+	}
+
+	for (const spec of HERO_TANKS) {
+		const tank = tankByTag.get(spec.tag)
+		if (!tank) continue
+		drawables.push({
+			key: spec.tag,
+			depth: depthOf(spec.x, spec.y),
+			node: interactive(tank.id, selectTank, <LiveTank tank={tank} spec={spec} />),
+		})
+	}
+
+	drawables.sort((a, b) => a.depth - b.depth)
+
+	const boundaryPath = polygonPath(
+		[
+			project(HERO_BOUNDARY.from.x, HERO_BOUNDARY.from.y),
+			project(HERO_BOUNDARY.to.x, HERO_BOUNDARY.to.y),
+		],
+		false
+	)
 
 	return (
-		<div
-			className="bg-card w-full overflow-hidden rounded-xl border"
-			role="region"
-			aria-label="Diagrama de movimiento de crudo"
+		<InstrumentBezel
+			label="Movimiento de crudo"
+			sublabel={`${activeFlows.length} flujos activos`}
 		>
-			{/* Panel header */}
-			<div className="border-border flex items-center justify-between border-b px-4 py-2">
-				<span
-					className="text-muted-foreground text-[12px] font-medium tracking-wide uppercase"
-					style={MONO_STYLE}
-				>
-					Movimiento de crudo
-				</span>
-				<span className="text-muted-foreground text-[12px]" style={MONO_STYLE}>
-					{activeFlows.length} flujos activos
-				</span>
-			</div>
-
-			{/* Diagram body — ADR-7 sizing: fixed viewBox + aspect-ratio + max-width */}
-			<ScrollHint />
-			<div className="overflow-x-auto">
-				<div
-					className="relative mx-auto w-full"
-					style={{
-						aspectRatio: `${VIEW_W} / ${VIEW_H}`,
-						maxWidth: `${VIEW_MAX_W}px`,
-						minWidth: `${VIEW_MIN_W}px`,
-					}}
-				>
-					<svg
-						viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
-						preserveAspectRatio="xMidYMid meet"
-						className="absolute inset-0 block h-full w-full"
+			<div role="region" aria-label="Diagrama de movimiento de crudo">
+				<ScrollHint />
+				<div className="overflow-x-auto">
+					<div
+						className="relative mx-auto w-full"
+						style={{
+							aspectRatio: `${HERO_VIEW.width} / ${HERO_VIEW.height}`,
+							maxWidth: `${VIEW_MAX_W}px`,
+							minWidth: `${VIEW_MIN_W}px`,
+						}}
 					>
-						{/* Terminal Costa frame — the tank yard, plant and berth live inside it */}
-						<rect
-							x={HERO_TERMINAL_FRAME.x}
-							y={HERO_TERMINAL_FRAME.y}
-							width={HERO_TERMINAL_FRAME.w}
-							height={HERO_TERMINAL_FRAME.h}
-							rx={14}
-							fill="var(--ops-surface-overlay)"
-							fillOpacity={0.45}
-							stroke="var(--ops-border-strong)"
-							strokeWidth="1.25"
-							strokeDasharray="5 5"
-						/>
-						<text
-							x={HERO_TERMINAL_FRAME.x + HERO_TERMINAL_FRAME.w - 14}
-							y={HERO_TERMINAL_FRAME.y + 20}
-							textAnchor="end"
-							fontSize={13}
-							fill="var(--ops-ink-tertiary)"
-							style={MONO_STYLE}
+						<svg
+							viewBox={`${HERO_VIEW.x} ${HERO_VIEW.y} ${HERO_VIEW.width} ${HERO_VIEW.height}`}
+							preserveAspectRatio="xMidYMid meet"
+							className="absolute inset-0 block h-full w-full"
+							aria-hidden="true"
 						>
-							Instalaciones de Terminal Costa
-						</text>
+							<IsoDefs />
 
-						{/* Custody boundary — Recepción 15 °C left / Entrega 60 °F right */}
-						<line
-							x1={HERO_BOUNDARY.x}
-							y1={HERO_BOUNDARY.topY}
-							x2={HERO_BOUNDARY.x}
-							y2={HERO_BOUNDARY.bottomY}
-							stroke="var(--ops-border-strong)"
-							strokeWidth="1.5"
-							strokeDasharray="8 6"
-						/>
-						<text
-							x={HERO_BOUNDARY.x - 16}
-							y={54}
-							textAnchor="end"
-							fontSize={17}
-							fontWeight={600}
-							fill="var(--ops-ink-secondary)"
-							style={MONO_STYLE}
-						>
-							Recepción · 15 °C
-						</text>
-						<text
-							x={HERO_BOUNDARY.x + 16}
-							y={54}
-							textAnchor="start"
-							fontSize={17}
-							fontWeight={600}
-							fill="var(--ops-ink-secondary)"
-							style={MONO_STYLE}
-						>
-							Entrega · 60 °F
-						</text>
+							{/* Ground: water, then the pads the figures stand on */}
+							<IsoWater {...HERO_WATER} />
+							{HERO_PADS.map((pad) => (
+								<IsoPad key={pad.id} {...pad} />
+							))}
 
-						{/* Farm connectors — tank group down to its station node */}
-						{farmConnectors.map((c) => (
-							<line
-								key={c.tag}
-								x1={c.x}
-								y1={c.fromY}
-								x2={c.x}
-								y2={c.toY}
-								stroke="var(--ops-border-mid)"
-								strokeWidth="1.5"
-								strokeDasharray="3 4"
+							{/* Custody boundary — a line across the ground at the valve */}
+							<path
+								d={boundaryPath}
+								fill="none"
+								stroke="var(--ops-ink-muted)"
+								strokeWidth={1.25}
+								strokeDasharray="6 5"
+								strokeLinecap="round"
 							/>
-						))}
 
-						{/* Edges — live activity per group */}
-						{HERO_EDGES.map((edge) => {
-							const activity = groupActivity[edge.group]
-							return (
-								<HeroEdge
-									key={edge.id}
-									edge={edge}
-									isActive={activity.active}
-									flowRateM3h={activity.flowRateM3h || 500}
+							{/* Pipes: every casing first, then the cores that carry the flow */}
+							{HERO_TANK_LINES.map((route, i) => (
+								<PipeCasing key={i} d={pipePath(route, PIPE_Z).d} />
+							))}
+							{HERO_PIPES.map((pipe) => (
+								<PipeCasing key={pipe.id} d={pipePath(pipe.route, PIPE_Z).d} />
+							))}
+							{HERO_TANK_LINES.map((route, i) => (
+								<path
+									key={i}
+									d={pipePath(route, PIPE_Z).d}
+									fill="none"
+									stroke="var(--iso-pipe-core)"
+									strokeWidth={2}
+									strokeLinecap="round"
 								/>
-							)
-						})}
-
-						{/* Nodes */}
-						{HERO_NODES.map((node) => {
-							if (node.role === HeroNodeRole.MANIFOLD) {
+							))}
+							{HERO_PIPES.map((pipe) => {
+								const activity = groupActivity[pipe.group]
 								return (
-									<HeroManifold
-										key={node.tag}
-										x={node.x}
-										y={node.y}
-										equipmentId={manifoldEquipment?.id ?? null}
-										isSelected={selectedEntityId === manifoldEquipment?.id}
-										onClick={handleManifoldClick}
+									<PipeCore
+										key={pipe.id}
+										pipe={pipe}
+										isActive={activity.active}
+										flowRateM3h={activity.flowRateM3h || 500}
 									/>
 								)
-							}
-							if (node.role === HeroNodeRole.SOURCE) {
+							})}
+
+							{/* Figures, back to front */}
+							{drawables.map((drawable) => (
+								<g key={drawable.key}>{drawable.node}</g>
+							))}
+						</svg>
+
+						{/* Custody regimes, either side of the boundary */}
+						<span
+							className="text-foreground/70 absolute -translate-x-full -translate-y-full pr-3 text-[12px] font-medium whitespace-nowrap"
+							style={at(HERO_BOUNDARY.to.x, HERO_BOUNDARY.to.y, 6)}
+						>
+							Recepción · 15 °C
+						</span>
+						<span
+							className="text-foreground/70 absolute -translate-y-full pl-3 text-[12px] font-medium whitespace-nowrap"
+							style={at(HERO_BOUNDARY.to.x, HERO_BOUNDARY.to.y, 6)}
+						>
+							Entrega · 60 °F
+						</span>
+
+						{custody && (
+							<CustodyChip
+								key={propagation?.highlightCustody ? propagation.sequence : 0}
+								data={custody}
+								highlightSequence={propagation?.highlightCustody ? propagation.sequence : undefined}
+							/>
+						)}
+
+						{/* Labels */}
+						{HERO_NODES.map((node) => {
+							if (node.kind === HeroNodeKind.INLET) {
 								const shipper = world.shippers[node.shipperIndex ?? -1]
 								if (!shipper) return null
-								return <HeroInletNode key={node.tag} spec={node} name={shipper.name} />
+								return (
+									<span
+										key={node.tag}
+										data-inlet-tag={node.tag}
+										className={cn(
+											"text-foreground/80 absolute flex text-[12px] whitespace-nowrap",
+											PLACEMENT_CLASS[node.labelPlacement]
+										)}
+										style={at(...node.labelAt)}
+									>
+										{shipper.name}
+									</span>
+								)
+							}
+							if (node.kind === HeroNodeKind.VALVE) {
+								const equipmentId = valveEquipment?.id ?? null
+								const className = cn(
+									"absolute flex flex-col rounded-md px-1.5 py-1 leading-tight whitespace-nowrap",
+									PLACEMENT_CLASS[node.labelPlacement]
+								)
+								const content = (
+									<>
+										<span
+											className={cn(
+												"font-mono text-[11px] font-medium",
+												selectedEntityId === equipmentId && equipmentId !== null
+													? "text-primary"
+													: "text-foreground/80"
+											)}
+										>
+											{CUSTODY_MANIFOLD_TAG}
+										</span>
+										<span className="text-muted-foreground text-[11px]">Válvula de custodia</span>
+									</>
+								)
+								return equipmentId === null ? (
+									<span key={node.tag} className={className} style={at(...node.labelAt)}>
+										{content}
+									</span>
+								) : (
+									<button
+										key={node.tag}
+										type="button"
+										onClick={() => selectEquipment(equipmentId)}
+										onPointerEnter={() => setHoveredId(equipmentId)}
+										onPointerLeave={() => setHoveredId(null)}
+										onFocus={() => setHoveredId(equipmentId)}
+										onBlur={() => setHoveredId(null)}
+										aria-label={`Válvula de custodia ${CUSTODY_MANIFOLD_TAG}`}
+										aria-pressed={selectedEntityId === equipmentId}
+										className={cn(
+											className,
+											"focus-visible:ring-ring outline-none focus-visible:ring-2"
+										)}
+										style={at(...node.labelAt)}
+									>
+										{content}
+									</button>
+								)
 							}
 							const station = stationByTag.get(node.tag)
 							if (!station) return null
 							return (
-								<HeroStationNode
+								<NodeLabel
 									key={node.tag}
-									spec={node}
+									node={node}
 									station={station}
 									status={statusByTag.get(node.tag) ?? NodeStatus.OK}
 									isSelected={selectedEntityId === station.id}
-									onClick={handleStationClick}
+									onSelect={selectStation}
+									onHover={setHoveredId}
 								/>
 							)
 						})}
-					</svg>
 
-					{/* HTML overlay — live tank cards on their layout slots */}
-					{HERO_TANK_SLOTS.map((slot) => {
-						const tank = tankByTag.get(slot.tag)
-						if (!tank) return null
-						return (
-							<HeroTankCard
-								key={`${slot.tag}-${propagation?.tankIds.includes(tank.id) ? propagation.sequence : 0}`}
-								tank={tank}
-								slot={slot}
-								isSelected={selectedEntityId === tank.id}
-								onClick={handleTankClick}
-								highlightSequence={
-									propagation?.tankIds.includes(tank.id) ? propagation.sequence : undefined
-								}
-							/>
-						)
-					})}
-
-					{/* HTML overlay — custody-difference chip on the boundary */}
-					{custody && (
-						<CustodyChip
-							key={propagation?.highlightCustody ? propagation.sequence : 0}
-							data={custody}
-							highlightSequence={propagation?.highlightCustody ? propagation.sequence : undefined}
-						/>
-					)}
+						{HERO_TANKS.map((spec) => {
+							const tank = tankByTag.get(spec.tag)
+							if (!tank) return null
+							const touched = propagation?.tankIds.includes(tank.id)
+							return (
+								<TankLabel
+									key={`${spec.tag}-${touched ? propagation?.sequence : 0}`}
+									tank={tank}
+									spec={spec}
+									isSelected={selectedEntityId === tank.id}
+									onSelect={selectTank}
+									onHover={setHoveredId}
+									highlightSequence={touched ? propagation?.sequence : undefined}
+								/>
+							)
+						})}
+					</div>
 				</div>
 			</div>
-		</div>
+		</InstrumentBezel>
 	)
 }

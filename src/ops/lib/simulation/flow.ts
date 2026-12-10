@@ -1,11 +1,10 @@
 /**
- * Pure simulation engine.
+ * Pure flow-schedule derivation.
  * SR-001 — No side effects, no store imports, no React dependencies.
  */
 
 import type { PipelineWorld } from "@/ops/lib/domain"
-import type { SimulationState, ActiveFlow, TickResult, TankAlarmEvent } from "./types"
-import { MAX_TICK_MS, TANK_HIGH_LEVEL_ALARM } from "./types"
+import type { ActiveFlow } from "./types"
 
 // ============================================================================
 // INTERNAL HELPERS
@@ -16,75 +15,6 @@ function clampLevel(value: number, min: number, max: number): number {
 	if (value < min) return min
 	if (value > max) return max
 	return value
-}
-
-// ============================================================================
-// tickSimulation
-// ============================================================================
-
-/**
- * Pure tick function: advances the simulation by an effective time step.
- *
- * @param state        Current simulation state.
- * @param deltaMs      Wall-clock elapsed time in ms. Capped internally at MAX_TICK_MS.
- * @param speedMultiplier  Simulation speed (1|10|60|600).
- * @param tankCapacities   Map of tankId → capacityM3 (required for clamping).
- * @returns Partial SimulationState updates + alarm events.
- */
-export function tickSimulation(
-	state: SimulationState,
-	deltaMs: number,
-	speedMultiplier: number,
-	tankCapacities: Record<string, { capacityM3: number }>
-): TickResult {
-	// Cap effective wall-clock delta to avoid tunneling at high speed after tab wake.
-	const effectiveDeltaMs = Math.min(deltaMs, MAX_TICK_MS)
-	const simDeltaMs = effectiveDeltaMs * speedMultiplier
-	const simDeltaH = simDeltaMs / 3_600_000
-
-	// Copy current levels so we can mutate a working copy
-	const newLevels: Record<string, number> = { ...state.tankLevels }
-
-	for (const flow of state.activeFlows) {
-		const deltaV = flow.flowRateM3h * simDeltaH
-
-		// Use resolved tank IDs (fromTankId/toTankId) when available;
-		// fall back to fromNodeId/toNodeId for backward compatibility.
-		const destKey = flow.toTankId ?? flow.toNodeId
-		const srcKey = flow.fromTankId ?? flow.fromNodeId
-
-		// Destination tank receives volume (inflow)
-		if (destKey in newLevels) {
-			const cap = tankCapacities[destKey]?.capacityM3 ?? Infinity
-			newLevels[destKey] = clampLevel(newLevels[destKey] + deltaV, 0, cap)
-		}
-
-		// Source tank loses volume (outflow)
-		if (srcKey in newLevels) {
-			const cap = tankCapacities[srcKey]?.capacityM3 ?? Infinity
-			newLevels[srcKey] = clampLevel(newLevels[srcKey] - deltaV, 0, cap)
-		}
-	}
-
-	// Produce alarm events for tanks at or above TANK_HIGH_LEVEL_ALARM
-	const events: TankAlarmEvent[] = []
-	for (const [tankId, level] of Object.entries(newLevels)) {
-		const cap = tankCapacities[tankId]?.capacityM3
-		if (cap !== undefined && level / cap >= TANK_HIGH_LEVEL_ALARM) {
-			events.push({
-				type: "TANK_HIGH_LEVEL_ALARM",
-				tankId,
-				level,
-				capacity: cap,
-			})
-		}
-	}
-
-	return {
-		tankLevels: newLevels,
-		simulatedTime: state.simulatedTime + simDeltaMs,
-		events,
-	}
 }
 
 // ============================================================================

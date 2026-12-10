@@ -389,7 +389,6 @@ describe("maintenanceStore", () => {
 		// We verify by checking that the store state and actions do not reference
 		// simulation-store state (checked structurally via the shape of getState()).
 		const state = getStore()
-		expect(state).not.toHaveProperty("isRunning")
 		expect(state).not.toHaveProperty("simulatedTime")
 		expect(state).not.toHaveProperty("tankLevels")
 		expect(state).not.toHaveProperty("selectedEntityId")

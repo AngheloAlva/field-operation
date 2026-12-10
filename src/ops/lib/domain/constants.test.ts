@@ -5,7 +5,6 @@ import {
 	BALANCE_TOLERANCE_OK,
 	BALANCE_TOLERANCE_WARN,
 	TANK_HIGH_LEVEL_ALARM,
-	SIM_SPEEDS,
 	PUMP_MAINT_INTERVAL_H,
 	AGITATOR_MAINT_INTERVAL_H,
 	CRITICALITY_WEIGHTS,
@@ -39,16 +38,6 @@ describe("Domain constants", () => {
 	describe("Tank alarm", () => {
 		it("TANK_HIGH_LEVEL_ALARM is 0.95 fraction", () => {
 			expect(TANK_HIGH_LEVEL_ALARM).toBe(0.95)
-		})
-	})
-
-	describe("Simulation speeds", () => {
-		it("SIM_SPEEDS contains [1, 10, 60, 600]", () => {
-			expect(SIM_SPEEDS).toEqual([1, 10, 60, 600])
-		})
-
-		it("SIM_SPEEDS has exactly 4 entries", () => {
-			expect(SIM_SPEEDS).toHaveLength(4)
 		})
 	})
 

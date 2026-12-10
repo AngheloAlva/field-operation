@@ -12,37 +12,42 @@
  */
 
 import { shortStationName } from "@/ops/components/shared/stationName"
-import { useMemo, memo, useCallback, useState, useEffect, useRef } from "react"
+import { useMemo, memo, useCallback } from "react"
 import type { PipelineWorld, Tank, Station } from "@/ops/lib/domain"
 import { useSimulationStore, selectTankLevel, useActiveFlows } from "@/ops/store/simulationStore"
 import { useSelectionStore, EntityType } from "@/ops/store/selectionStore"
-import { buildEdges, buildStationLayout, flowRateToAnimDur } from "@/ops/lib/diagrams/layout"
+import {
+	buildEdges,
+	buildStationLabelLanes,
+	buildStationLayout,
+	DIAGRAM_FONT_MONO,
+	DIAGRAM_FONT_PX,
+	DIAGRAM_LABEL_INLINE_GAP,
+	DIAGRAM_MIN_WIDTH,
+	flowRateToAnimDur,
+} from "@/ops/lib/diagrams/layout"
+import { useElementWidth } from "@/ops/hooks/useElementWidth"
 import type { NodePosition } from "@/ops/lib/diagrams/layout"
 import { formatPk } from "@/ops/lib/format"
 import { TankGauge } from "./TankGauge"
-import {
-	buildCollisionFreeStationLabels,
-	STATION_LABEL_INLINE_GAP as LABEL_INLINE_GAP,
-	type StationLabelPlacement,
-} from "@/ops/lib/diagrams/stationLabels"
+import type { StationLabelLane } from "@/ops/lib/diagrams/layout"
 import { ScrollHint } from "@/ops/components/shared/ScrollHint"
 
 // ============================================================================
 // CONSTANTS
 // ============================================================================
 
-const VIEW_W = 760
+/** Width used until the panel is measured (server render, jsdom). */
+const FALLBACK_WIDTH = 760
 const PADDING = 40
 const LABEL_Y_TOP = 18
 const LABEL_LANE_HEIGHT = 16
 const LABEL_TO_TRACK_GAP = 16
 const SVG_BOTTOM_SPACE = 40
-// Geist Mono advances 0.6 em; labels are 11 px.
+
 // Directional lane offsets from baseline — downstream above, upstream below.
 const DOWNSTREAM_OFFSET = -7
 const UPSTREAM_OFFSET = 7
-// Rendered width cap — avoids letterboxing on ultra-wide panels.
-const VIEW_MAX_W = 1100
 
 // ============================================================================
 // TYPES
@@ -58,7 +63,7 @@ interface FlowDiagramProps {
 
 interface StationNodeProps {
 	station: Station
-	placement: StationLabelPlacement
+	placement: StationLabelLane
 	stationY: number
 	isSelected: boolean
 	onClick: (stationId: string) => void
@@ -111,12 +116,18 @@ const StationNode = memo(function StationNode({
 				x={placement.x}
 				y={LABEL_Y_TOP + placement.lane * LABEL_LANE_HEIGHT}
 				textAnchor={placement.textAnchor}
-				fontSize="11"
+				fontSize={DIAGRAM_FONT_PX.name}
+				fontWeight={500}
 				fill="var(--ops-ink-secondary)"
-				fontFamily="var(--font-geist-mono), monospace"
+				fontFamily={DIAGRAM_FONT_MONO}
 			>
 				{shortStationName(station.name)}
-				<tspan dx={LABEL_INLINE_GAP} fontSize="11" fill="var(--ops-ink-tertiary)">
+				<tspan
+					dx={DIAGRAM_LABEL_INLINE_GAP}
+					fontSize={DIAGRAM_FONT_PX.caption}
+					fontWeight={400}
+					fill="var(--ops-ink-tertiary)"
+				>
 					· PK {formatPk(station.km)}
 				</tspan>
 			</text>
@@ -215,19 +226,10 @@ interface TankCardProps {
 	tank: Tank
 	isActive: boolean
 	isSelected: boolean
-	inflow: boolean
-	outflow: boolean
 	onClick: (tankId: string) => void
 }
 
-const TankCard = memo(function TankCard({
-	tank,
-	isActive,
-	isSelected,
-	inflow,
-	outflow,
-	onClick,
-}: TankCardProps) {
+const TankCard = memo(function TankCard({ tank, isActive, isSelected, onClick }: TankCardProps) {
 	// Per-tank fine-grained selector — SR-014 key constraint
 	const level = useSimulationStore(selectTankLevel(tank.id))
 
@@ -257,8 +259,6 @@ const TankCard = memo(function TankCard({
 				label={tank.tag}
 				temperatureF={tank.temperatureF}
 				apiGravity={tank.apiGravity}
-				inflow={inflow}
-				outflow={outflow}
 			/>
 		</div>
 	)
@@ -282,11 +282,11 @@ const TankCard = memo(function TankCard({
  *
  * Clicking station/tank updates selectionStore.
  */
-const NO_FLOW_DIRS = { inflow: new Set<string>(), outflow: new Set<string>() }
 
 export function FlowDiagram({ world }: FlowDiagramProps) {
 	const activeFlows = useActiveFlows()
-	const isRunning = useSimulationStore((state) => state.isRunning)
+	const [panelRef, panelWidth] = useElementWidth<HTMLDivElement>(FALLBACK_WIDTH)
+	const viewW = Math.max(panelWidth, DIAGRAM_MIN_WIDTH)
 	const selectEntity = useSelectionStore((state) => state.selectEntity)
 	const selectedEntityId = useSelectionStore((state) => state.selectedEntityId)
 
@@ -299,8 +299,8 @@ export function FlowDiagram({ world }: FlowDiagramProps) {
 
 	// Build station x positions from km values — SR-005 req 2
 	const stationLayout = useMemo(
-		() => buildStationLayout(axisStations, VIEW_W, PADDING),
-		[axisStations]
+		() => buildStationLayout(axisStations, viewW, PADDING),
+		[axisStations, viewW]
 	)
 
 	// Map stationId → x
@@ -318,11 +318,11 @@ export function FlowDiagram({ world }: FlowDiagramProps) {
 
 	const stationLabelPlacements = useMemo(
 		() =>
-			buildCollisionFreeStationLabels(axisStations, (station) => stationXMap[station.id] ?? 0, {
+			buildStationLabelLanes(axisStations, (station) => stationXMap[station.id] ?? 0, {
 				left: PADDING,
-				right: VIEW_W - PADDING,
+				right: viewW - PADDING,
 			}),
-		[axisStations, stationXMap]
+		[axisStations, stationXMap, viewW]
 	)
 	const stationLabelById = new Map(
 		stationLabelPlacements.map((placement) => [placement.stationId, placement])
@@ -391,43 +391,6 @@ export function FlowDiagram({ world }: FlowDiagramProps) {
 		return keys
 	}, [activeFlows])
 
-	// Raw per-tick resolution of which tanks are discharging (fromTankId) /
-	// receiving (toTankId) fuel. Gated on isRunning. #3.
-	const rawFlowDirs = useMemo(() => {
-		const inflow = new Set<string>()
-		const outflow = new Set<string>()
-		if (isRunning) {
-			for (const f of activeFlows) {
-				if (f.fromTankId) outflow.add(f.fromTankId)
-				if (f.toTankId) inflow.add(f.toTankId)
-			}
-		}
-		return { inflow, outflow }
-	}, [activeFlows, isRunning])
-
-	// Throttled snapshot. At high sim speeds the resolved source/destination tanks
-	// (highest/lowest level per station) flip every tick, which made the in/out
-	// indicators flicker. Sampling on a fixed ~700ms wall-clock interval decouples
-	// the indicator from sim speed so it stays calm and readable regardless of 1×–600×.
-	const rawFlowDirsRef = useRef(rawFlowDirs)
-	useEffect(() => {
-		rawFlowDirsRef.current = rawFlowDirs
-	}, [rawFlowDirs])
-	const [sampledFlowDirs, setSampledFlowDirs] = useState(rawFlowDirs)
-	useEffect(() => {
-		if (!isRunning) return
-		const sample = () => setSampledFlowDirs(rawFlowDirsRef.current)
-		const first = setTimeout(sample, 0)
-		const id = setInterval(sample, 700)
-		return () => {
-			clearTimeout(first)
-			clearInterval(id)
-		}
-	}, [isRunning])
-	// Paused: no flow indicators at all.
-	const flowDirs = isRunning ? sampledFlowDirs : NO_FLOW_DIRS
-	const { inflow: inflowTankIds, outflow: outflowTankIds } = flowDirs
-
 	// Stations sorted by km ascending — for Part 2 column order
 	const sortedStations = useMemo(
 		() => [...axisStations].sort((a, b) => a.km - b.km),
@@ -471,21 +434,14 @@ export function FlowDiagram({ world }: FlowDiagramProps) {
 			</div>
 
 			{/* ── PART 1: Pipe SVG — stations + directional two-lane pipes ── */}
-			{/* Below sm the SVG keeps a readable minimum width and scrolls sideways. */}
+			{/* Drawn 1:1 with the panel width (11/12 px text stays 11/12 px); scrolls sideways below the minimum. */}
 			<ScrollHint />
-			<div className="overflow-x-auto">
+			<div ref={panelRef} className="overflow-x-auto">
 				<svg
-					viewBox={`0 0 ${VIEW_W} ${viewHeight}`}
-					preserveAspectRatio="xMidYMid meet"
-					className="mx-auto block w-full min-w-(--svg-min-w) sm:min-w-0"
-					style={{
-						// Below sm the SVG is never narrower than its viewBox (11px text stays 11px).
-						["--svg-min-w" as string]: `${VIEW_W}px`,
-						display: "block",
-						aspectRatio: `${VIEW_W} / ${viewHeight}`,
-						maxWidth: `${VIEW_MAX_W}px`,
-						minHeight: "90px",
-					}}
+					width={viewW}
+					height={viewHeight}
+					viewBox={`0 0 ${viewW} ${viewHeight}`}
+					className="block"
 					role="group"
 					aria-labelledby="flow-diagram-svg-title"
 				>
@@ -494,7 +450,7 @@ export function FlowDiagram({ world }: FlowDiagramProps) {
 					<line
 						x1={PADDING}
 						y1={pipeTrackY}
-						x2={VIEW_W - PADDING}
+						x2={viewW - PADDING}
 						y2={pipeTrackY}
 						stroke="var(--ops-border-mid)"
 						strokeWidth="2.5"
@@ -561,8 +517,7 @@ export function FlowDiagram({ world }: FlowDiagramProps) {
 									tank={tank}
 									isActive={stationIsActive}
 									isSelected={selectedEntityId === tank.id}
-									inflow={inflowTankIds.has(tank.id)}
-									outflow={outflowTankIds.has(tank.id)}
+
 									onClick={handleTankClick}
 								/>
 							))}

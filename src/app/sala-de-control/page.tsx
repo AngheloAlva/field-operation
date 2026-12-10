@@ -2,12 +2,12 @@
 
 /**
  * Sala de control page.
- * Composition: header + capture entry point → status rail (clock + transport) →
- * hero (CrudeMovementDiagram) → annunciator → technical schematic + detail →
- * analytics → custody reconciliation.
+ * Composition: header + capture entry point → status rail →
+ * hero (CrudeMovementDiagram) → annunciator → technical schematic →
+ * period analytics → custody reconciliation. The detail of the current
+ * selection docks to the bottom edge (SelectionDock).
  *
  * Data wiring:
- *   - useSimulationLoop mounted once here.
  *   - useFocusSync syncs ?focus= ↔ selectionStore — requires Suspense because it
  *     uses useSearchParams (CSR bailout without a boundary).
  *   - store.init(world) once world is ready. init soft-syncs worlds derived from
@@ -19,7 +19,6 @@ import { selectCurrentPeriodTargets } from "@/ops/components/control-room/curren
 import { Suspense, useEffect, useMemo, useState } from "react"
 import { useWorldData } from "@/ops/hooks/useWorldData"
 import { useSimulationStore } from "@/ops/store/simulationStore"
-import { useSimulationLoop } from "@/ops/hooks/useSimulationLoop"
 import { useSelectionStore } from "@/ops/store/selectionStore"
 import { useFocusSync } from "@/ops/hooks/useFocusSync"
 import { ControlRoomSkeleton } from "@/ops/components/control-room/ControlRoomSkeleton"
@@ -33,7 +32,7 @@ import { FlowDiagram } from "@/ops/components/control-room/FlowDiagram"
 import { CrudeMovementDiagram } from "@/ops/components/control-room/CrudeMovementDiagram"
 import { CaptureDrawer } from "@/ops/components/capture/CaptureDrawer"
 import { BalancePanel } from "@/ops/components/control-room/BalancePanel"
-import { ContextPanel } from "@/ops/components/control-room/ContextPanel"
+import { SelectionDock } from "@/ops/components/control-room/SelectionDock"
 import { WaterfallChart } from "@/ops/components/control-room/WaterfallChart"
 import {
 	CustodyDiffPanel,
@@ -46,9 +45,19 @@ import { ConceptHintBadge } from "@/ops/components/shared/ConceptHintBadge"
 // PAGE BODY (inside Suspense — useFocusSync uses useSearchParams)
 // ============================================================================
 
+/** Names a group of panels so the page reads as a few sections, not a pile. */
+function SectionHeading({ title, description }: { title: string; description: string }) {
+	return (
+		<div className="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-0.5 px-1">
+			<h2 className="text-sm font-semibold">{title}</h2>
+			<p className="text-muted-foreground text-xs">{description}</p>
+		</div>
+	)
+}
+
 /**
  * ControlRoomPageBody — inner body requiring Suspense for useSearchParams.
- * Mounts the simulation loop and the ?focus= ↔ selectionStore sync, then renders
+ * Mounts the ?focus= ↔ selectionStore sync, then renders
  * the command-deck composition wrapped in the `.mc-deck` chrome.
  */
 function ControlRoomPageBody() {
@@ -62,13 +71,10 @@ function ControlRoomPageBody() {
 	// F4-1: bidirectional ?focus= ↔ selectionStore sync — ADR-1
 	useFocusSync()
 
-	// Mount rAF simulation loop once at page level — SR-004
-	useSimulationLoop()
-
 	// Initialize store from world seed once world is ready — SR-003.
 	// Capture commits republish the world (new reference) and re-fire this
 	// effect; init() itself soft-syncs same-seed worlds so live session state
-	// (captured levels, transport, sim clock) is never wiped — MV-14 guard.
+	// (captured levels, reference instant) is never wiped — MV-14 guard.
 	useEffect(() => {
 		if (world) init(world)
 	}, [world, init])
@@ -124,40 +130,40 @@ function ControlRoomPageBody() {
 
 			<AnnunciatorPanel world={world} />
 
-			<div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1fr)_336px]">
-				<InstrumentBezel
-					label="Esquemático técnico por km"
-					sublabel="Progresiva · PK 0 → Terminal Costa"
-				>
-					<div className="space-y-2 p-3">
-						<PkRuler
-							pipeline={world.pipeline}
-							stations={world.stations.filter((station) => !station.parentId)}
-							stationLabelLayout="collision-free"
-						/>
-						<FlowDiagram world={world} />
-					</div>
-				</InstrumentBezel>
-
-				<div className="flex flex-col gap-4">
-					<InstrumentBezel label="Detalle">
-						<ContextPanel world={world} />
-					</InstrumentBezel>
-					<InstrumentBezel label="Conversión">
-						<ConversionWidget key={selectedEntityId ?? "none"} selectedNodeId={selectedEntityId} />
-					</InstrumentBezel>
+			<InstrumentBezel
+				label="Esquemático técnico por km"
+				sublabel="Progresiva · PK 0 → Terminal Costa"
+			>
+				<div className="space-y-2 p-3">
+					<PkRuler
+						pipeline={world.pipeline}
+						stations={world.stations.filter((station) => !station.parentId)}
+						stationLabelLayout="collision-free"
+					/>
+					<FlowDiagram world={world} />
 				</div>
-			</div>
+			</InstrumentBezel>
 
-			<div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+			<SectionHeading
+				title="Análisis del periodo"
+				description="Balance por hora, cumplimiento del programa y conversión de volúmenes"
+			/>
+			<div className="grid grid-cols-1 gap-4 lg:grid-cols-2 2xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_336px]">
 				<InstrumentBezel label="Balance horario">
 					<BalancePanel movements={world.movements} />
 				</InstrumentBezel>
 				<InstrumentBezel label="Cumplimiento por cargador">
 					<WaterfallChart inputs={waterfallInputs} />
 				</InstrumentBezel>
+				<InstrumentBezel label="Conversión" className="lg:col-span-2 2xl:col-span-1">
+					<ConversionWidget key={selectedEntityId ?? "none"} selectedNodeId={selectedEntityId} />
+				</InstrumentBezel>
 			</div>
 
+			<SectionHeading
+				title="Transferencia de custodia"
+				description="Diferencia entre lo recibido en Paso Alto y lo entregado en Terminal Costa"
+			/>
 			{/* Custody reconciliation. The id is the anchor the hero custody chip
           navigates to. */}
 			<div id={CUSTODY_DIFF_ANCHOR} className="scroll-mt-20">
@@ -171,6 +177,10 @@ function ControlRoomPageBody() {
 					/>
 				</InstrumentBezel>
 			</div>
+
+			{/* Detail of the current selection — last in the column so it can stick
+          to the bottom edge at any scroll position. */}
+			<SelectionDock world={world} />
 
 			{/* Capture drawer — the hero stays visible while capturing */}
 			<CaptureDrawer open={captureOpen} onClose={() => setCaptureOpen(false)} />

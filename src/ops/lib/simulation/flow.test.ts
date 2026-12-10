@@ -1,24 +1,11 @@
 import { describe, it, expect } from "vitest"
-import { tickSimulation, deriveFlowSchedule, estimateFillEmptyTime } from "./flow"
-import type { SimulationState } from "./types"
+import { deriveFlowSchedule, estimateFillEmptyTime } from "./flow"
 import type { PipelineWorld } from "@/ops/lib/domain"
 import seedJson from "@/ops/lib/data/seed.json"
 
 // ---------------------------------------------------------------------------
 // Helpers
 // ---------------------------------------------------------------------------
-
-function makeState(
-	overrides: Partial<SimulationState> & { tankLevels: Record<string, number> }
-): SimulationState {
-	return {
-		isRunning: true,
-		speedMultiplier: 1,
-		simulatedTime: 0,
-		activeFlows: [],
-		...overrides,
-	}
-}
 
 function makeTank(id: string, level: number, capacity: number, stationId = "s1") {
 	return {
@@ -90,184 +77,6 @@ function makeWorld(
 		closingComments: [],
 	}
 }
-
-// ---------------------------------------------------------------------------
-// tickSimulation — Scenarios 1–4, 6
-// After Fix 5: tickSimulation uses fromTankId/toTankId for level updates.
-// ---------------------------------------------------------------------------
-
-describe("tickSimulation", () => {
-	// Scenario 1 — Single fill tick
-	it("advances level by Δv = flowRate × min(deltaMs,MAX_TICK_MS) × speed / 3_600_000", () => {
-		const state = makeState({
-			tankLevels: { "T-1": 5000 },
-			activeFlows: [
-				{
-					fromNodeId: "src",
-					toNodeId: "T-1",
-					fromTankId: "src-tank",
-					toTankId: "T-1",
-					flowRateM3h: 18_000_000,
-				},
-			],
-		})
-		// 200ms × 1× = 200ms sim → 200/3600000 h × 18_000_000 m³/h = 1000 m³
-		const result = tickSimulation(state, 200, 1, {
-			"T-1": { capacityM3: 100_000 },
-		})
-		expect(result.tankLevels["T-1"]).toBeCloseTo(6000, 5)
-	})
-
-	// Scenario 2 — Clamp at capacity: ensure overfill is prevented
-	it("clamps level at capacityM3 (no overfill)", () => {
-		const state = makeState({
-			tankLevels: { "T-1": 9900 },
-			activeFlows: [
-				{
-					fromNodeId: "src",
-					toNodeId: "T-1",
-					fromTankId: "src-tank",
-					toTankId: "T-1",
-					flowRateM3h: 18_000_000,
-				},
-			],
-		})
-		// Δv >> remaining space → must clamp at 10000
-		const result = tickSimulation(state, 200, 1, {
-			"T-1": { capacityM3: 10_000 },
-		})
-		expect(result.tankLevels["T-1"]).toBe(10_000)
-	})
-
-	// Scenario 3 — Clamp at zero (no overdrain)
-	it("clamps level at 0 (no overdrain)", () => {
-		// At 600× speed with deltaMs=200ms: Δv = 1000 × (200×600/3600000) = 33.33 m³
-		// Starting level 10 will go to -23.33 → must be clamped to 0
-		const state = makeState({
-			tankLevels: { "T-1": 10 },
-			activeFlows: [
-				{
-					fromNodeId: "T-1",
-					toNodeId: "dst",
-					fromTankId: "T-1",
-					toTankId: "dst-tank",
-					flowRateM3h: 1000,
-				},
-			],
-			speedMultiplier: 600,
-		})
-		const result = tickSimulation(state, 200, 600, {
-			"T-1": { capacityM3: 10_000 },
-		})
-		expect(result.tankLevels["T-1"]).toBe(0)
-	})
-
-	// Scenario 4 — Speed multiplier
-	it("applies speedMultiplier to the simulated Δv (within MAX_TICK_MS cap)", () => {
-		const state = makeState({
-			tankLevels: { "T-1": 5000 },
-			activeFlows: [
-				{
-					fromNodeId: "src",
-					toNodeId: "T-1",
-					fromTankId: "src-tank",
-					toTankId: "T-1",
-					flowRateM3h: 1000,
-				},
-			],
-		})
-		// deltaMs=200ms (at cap) × 60 = 12s sim = 12/3600 h × 1000 m³/h = 3.333 m³
-		const expected = 5000 + 1000 * ((200 * 60) / 3_600_000)
-		const result = tickSimulation(state, 200, 60, {
-			"T-1": { capacityM3: 10_000 },
-		})
-		expect(result.tankLevels["T-1"]).toBeCloseTo(expected, 5)
-	})
-
-	// Scenario 6 — High-level alarm event
-	it("emits TANK_HIGH_LEVEL_ALARM event when level is at or above 95% capacity", () => {
-		// Start at exactly 95% (9500/10000) — should trigger alarm immediately
-		const state = makeState({
-			tankLevels: { "T-1": 9500 },
-			activeFlows: [
-				{
-					fromNodeId: "src",
-					toNodeId: "T-1",
-					fromTankId: "src-tank",
-					toTankId: "T-1",
-					flowRateM3h: 1000,
-				},
-			],
-		})
-		const result = tickSimulation(state, 200, 1, {
-			"T-1": { capacityM3: 10_000 },
-		})
-		const alarm = result.events.find((e) => e.tankId === "T-1")
-		expect(alarm).toBeDefined()
-		expect(alarm?.type).toBe("TANK_HIGH_LEVEL_ALARM")
-	})
-
-	// Ensure simulatedTime advances (deltaMs is capped at MAX_TICK_MS=200 first)
-	it("advances simulatedTime by min(deltaMs,200) × speedMultiplier", () => {
-		const state = makeState({ tankLevels: {} })
-		// deltaMs=100 is under cap → 100 × 60 = 6000
-		const result = tickSimulation(state, 100, 60, {})
-		expect(result.simulatedTime).toBe(6_000)
-	})
-
-	// MAX_TICK_MS clamp: delta capped at 200ms before multiplying
-	it("caps effective deltaMs at MAX_TICK_MS (200) before multiplying by speed", () => {
-		const state = makeState({
-			tankLevels: { "T-1": 0 },
-			activeFlows: [
-				{
-					fromNodeId: "src",
-					toNodeId: "T-1",
-					fromTankId: "src-tank",
-					toTankId: "T-1",
-					flowRateM3h: 1000,
-				},
-			],
-		})
-		// Provide deltaMs = 5000ms, but effective cap = 200ms
-		const uncapped = tickSimulation(state, 5000, 1, {
-			"T-1": { capacityM3: 100_000 },
-		})
-		const capped = tickSimulation(state, 200, 1, {
-			"T-1": { capacityM3: 100_000 },
-		})
-		expect(uncapped.tankLevels["T-1"]).toBeCloseTo(capped.tankLevels["T-1"], 5)
-	})
-
-	// Fix 5 Bug B regression: tickSimulation must use fromTankId/toTankId, not fromNodeId/toNodeId.
-	// If the flow has station IDs as fromNodeId/toNodeId but proper tank IDs in fromTankId/toTankId,
-	// only the tank-keyed levels must change.
-	it("updates fromTankId/toTankId levels, not fromNodeId/toNodeId when they differ", () => {
-		const state = makeState({
-			tankLevels: { "TNK-A": 5000, "TNK-B": 3000 },
-			activeFlows: [
-				{
-					fromNodeId: "STA-001",
-					toNodeId: "STA-002",
-					fromTankId: "TNK-A",
-					toTankId: "TNK-B",
-					flowRateM3h: 18_000_000,
-				},
-			],
-		})
-		const result = tickSimulation(state, 200, 1, {
-			"TNK-A": { capacityM3: 100_000 },
-			"TNK-B": { capacityM3: 100_000 },
-		})
-		// TNK-A should decrease by 1000 m³
-		expect(result.tankLevels["TNK-A"]).toBeCloseTo(4000, 5)
-		// TNK-B should increase by 1000 m³
-		expect(result.tankLevels["TNK-B"]).toBeCloseTo(4000, 5)
-		// Station-keyed levels must NOT appear
-		expect(result.tankLevels["STA-001"]).toBeUndefined()
-		expect(result.tankLevels["STA-002"]).toBeUndefined()
-	})
-})
 
 // ---------------------------------------------------------------------------
 // deriveFlowSchedule — Scenario 5 (invariant), 7 (determinism), and Fix 5 tests
@@ -451,41 +260,6 @@ describe("deriveFlowSchedule", () => {
 		expect(schedule.length).toBeGreaterThan(0)
 	})
 
-	// Scenario 5 — no-overfill / no-overdrain invariant at 600×
-	it("produces a schedule that does not overfill or overdrain any tank over 24 simulated hours at 600×", () => {
-		const tanks = [makeTank("T-A", 5000, 10_000, "s1"), makeTank("T-B", 5000, 10_000, "s2")]
-		const world = makeWorld(tanks, "s1", "s2", 500)
-
-		// Simulate 24h at 600× in small wall-clock steps (10ms each = 6s sim)
-		// 24h sim = 86400s sim / 600 = 144 real seconds = 14400 wall-clock 10ms steps
-		const stepMs = 10 // wall clock
-		const simDuration = 24 * 3600 * 1000 // 24h in ms
-		const speed = 600
-
-		let tankLevels: Record<string, number> = { "T-A": 5000, "T-B": 5000 }
-		let simulatedTime = new Date("2026-06-01T08:00:00Z").getTime() // hour 8 = active
-		let elapsed = 0
-		const capacities: Record<string, { capacityM3: number }> = {
-			"T-A": { capacityM3: 10_000 },
-			"T-B": { capacityM3: 10_000 },
-		}
-
-		while (elapsed < simDuration) {
-			const activeFlows = deriveFlowSchedule(world, simulatedTime, tankLevels)
-			const state = makeState({ tankLevels, activeFlows, speedMultiplier: speed, simulatedTime })
-			const result = tickSimulation(state, stepMs, speed, capacities)
-			tankLevels = result.tankLevels
-			simulatedTime = result.simulatedTime
-			elapsed += stepMs * speed
-
-			for (const [id, level] of Object.entries(tankLevels)) {
-				const cap = capacities[id]?.capacityM3
-				expect(level).toBeGreaterThanOrEqual(0)
-				if (cap !== undefined) expect(level).toBeLessThanOrEqual(cap)
-			}
-		}
-	})
-
 	// Assert schedule is feasible: check the schedule itself does not demand
 	// more outflow than available level over a realistic step
 	it("produces only feasible flows: no flow from a tank with level 0", () => {
@@ -620,61 +394,6 @@ describe("deriveFlowSchedule", () => {
 		const available = srcLevel
 
 		expect(combinedDrainM3).toBeLessThanOrEqual(available)
-	})
-
-	// Strengthened long-run invariant: 24h at 600× near-boundary tanks
-	// Asserts (a) levels in [0, cap] and (b) clamp never engaged
-	it("24h at 600× with tanks near boundaries: levels stay in [0,cap] and clamping never engages", () => {
-		// Start T-A near-full and T-B near-empty to maximize boundary pressure
-		const tanks = [makeTank("T-A", 9_500, 10_000, "s1"), makeTank("T-B", 500, 10_000, "s2")]
-		const world = makeWorld(tanks, "s1", "s2", 500)
-
-		const stepMs = 10
-		const simDuration = 24 * 3600 * 1000
-		const speed = 600
-
-		let tankLevels: Record<string, number> = { "T-A": 9_500, "T-B": 500 }
-		let simulatedTime = new Date("2026-06-01T08:00:00Z").getTime() // hour 8 = active
-		let elapsed = 0
-		const capacities: Record<string, { capacityM3: number }> = {
-			"T-A": { capacityM3: 10_000 },
-			"T-B": { capacityM3: 10_000 },
-		}
-
-		let prevLevels = { ...tankLevels }
-		let clampEngaged = false
-
-		while (elapsed < simDuration) {
-			const activeFlows = deriveFlowSchedule(world, simulatedTime, tankLevels)
-			const state = makeState({ tankLevels, activeFlows, speedMultiplier: speed, simulatedTime })
-			const result = tickSimulation(state, stepMs, speed, capacities)
-
-			// Detect if clamping engaged: a level pinned at exactly 0 or cap while a flow is active
-			if (activeFlows.length > 0) {
-				for (const [id, level] of Object.entries(result.tankLevels)) {
-					const cap = capacities[id]?.capacityM3
-					const prevLevel = prevLevels[id] ?? level
-					if (cap !== undefined) {
-						// Clamping engaged if level sits at boundary AND it was already at boundary last tick
-						if (level === 0 && prevLevel === 0) clampEngaged = true
-						if (level === cap && prevLevel === cap) clampEngaged = true
-					}
-				}
-			}
-
-			prevLevels = { ...result.tankLevels }
-			tankLevels = result.tankLevels
-			simulatedTime = result.simulatedTime
-			elapsed += stepMs * speed
-
-			for (const [id, level] of Object.entries(tankLevels)) {
-				const cap = capacities[id]?.capacityM3
-				expect(level).toBeGreaterThanOrEqual(0)
-				if (cap !== undefined) expect(level).toBeLessThanOrEqual(cap)
-			}
-		}
-
-		expect(clampEngaged).toBe(false)
 	})
 })
 

@@ -7,8 +7,7 @@ import type { PipelineWorld } from "@/ops/lib/domain"
 vi.mock("@/ops/store/simulationStore", () => ({
 	selectTankLevel: () => () => 0,
 	useActiveFlows: () => [],
-	useSimulationStore: (selector: (state: { isRunning: boolean }) => unknown) =>
-		selector({ isRunning: false }),
+	useSimulationStore: (selector: (state: Record<string, never>) => unknown) => selector({}),
 }))
 
 vi.mock("@/ops/store/selectionStore", () => ({
@@ -67,10 +66,30 @@ describe("FlowDiagram dense station labels", () => {
 })
 
 describe("FlowDiagram on phones", () => {
-	it("keeps the pipe SVG at least as wide as its viewBox so 11px text is never scaled down", () => {
+	it("never draws the pipe SVG narrower than its viewBox, so text is never scaled down", () => {
 		const { container } = render(<FlowDiagram world={seedWorld} />)
 		const svg = container.querySelector("svg[viewBox]")!
 		const viewBoxWidth = Number(svg.getAttribute("viewBox")!.split(" ")[2])
-		expect((svg as SVGSVGElement).style.getPropertyValue("--svg-min-w")).toBe(`${viewBoxWidth}px`)
+		expect(viewBoxWidth).toBeGreaterThanOrEqual(700)
+		expect(svg.getAttribute("width")).toBe(String(viewBoxWidth))
+	})
+	it("draws 1:1: viewBox width equals the rendered width and no text is above 13 px or below 11 px", () => {
+		const { container } = render(<FlowDiagram world={seedWorld} />)
+		const svg = container.querySelector("svg[viewBox]")!
+		const viewBoxWidth = Number(svg.getAttribute("viewBox")!.split(" ")[2])
+		expect(svg.getAttribute("width")).toBe(String(viewBoxWidth))
+		expect(svg.getAttribute("preserveAspectRatio")).toBeNull()
+		const sizes = Array.from(svg.querySelectorAll("text, tspan"))
+			.map((node) => node.getAttribute("font-size"))
+			.filter((size): size is string => size !== null)
+			.map(Number)
+		expect(sizes.length).toBeGreaterThan(0)
+		for (const size of sizes) {
+			expect(size).toBeGreaterThanOrEqual(11)
+			expect(size).toBeLessThanOrEqual(13)
+		}
+		for (const text of Array.from(svg.querySelectorAll("text"))) {
+			expect(text.getAttribute("font-size"), text.textContent ?? "").not.toBeNull()
+		}
 	})
 })

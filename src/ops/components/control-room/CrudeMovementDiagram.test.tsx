@@ -3,10 +3,11 @@
  * CrudeMovementDiagram tests — the control room hero over the canonical topology.
  * Covers: canonical nodes render, custody chip coherence + navigation target,
  * per-node status from seed (≥1 non-OK), node/tank click → selectionStore,
- * and live tank levels from simulationStore (the diagram "breathes").
+ * and live tank levels from the ops store.
  */
 
 import { render, screen, fireEvent, act, cleanup } from "@testing-library/react"
+import userEvent from "@testing-library/user-event"
 import { describe, it, expect, beforeEach, afterEach } from "vitest"
 import seedData from "@/ops/lib/data/seed.json"
 import type { PipelineWorld } from "@/ops/lib/domain"
@@ -82,7 +83,8 @@ describe("live tank levels", () => {
 		const card = screen.getByText("TK-R101").closest("[data-tank-id]")!
 		expect(card.textContent).toContain("60%")
 		expect(card.textContent).toContain("18.000 m³")
-		expect(card.textContent).toContain("ƒ calc")
+		// The gauge on the tank drawing fills to the same level.
+		expect(document.querySelectorAll("[data-tank-level]").length).toBe(5)
 	})
 
 	it("coordinates the propagation highlight on the touched tank and custody chip", () => {
@@ -189,12 +191,13 @@ describe("node status", () => {
 		render(<CrudeMovementDiagram world={seedWorld} />)
 		const node = screen.getByRole("button", { name: /Terminal Costa/ })
 		expect(node.getAttribute("data-status")).toBe("LOTO")
-		// Visible badge is Spanish; the acronym stays in the accessible name only.
-		expect(node.textContent).toContain("BLOQUEADO")
+		// Visible label is Spanish; the acronym stays in the accessible name only.
+		expect(node.textContent).toContain("Bloqueado")
 		expect(node.textContent).not.toMatch(/\bLOTO\b/)
-		// Status ring uses the critical semantic token
-		const ring = node.querySelector("[data-status-ring]")
-		expect(ring?.getAttribute("stroke")).toBe("var(--ops-critical)")
+		// The state is an icon in the critical color, not a colored dot.
+		const icon = node.querySelector("svg")
+		expect(icon).toBeTruthy()
+		expect(icon?.parentElement?.className).toContain("text-ops-critical")
 	})
 
 	it("marks at least the seeded non-OK nodes and keeps OK nodes neutral", () => {
@@ -206,15 +209,30 @@ describe("node status", () => {
 		expect(nonOk.length).toBeGreaterThanOrEqual(1)
 	})
 
-	it("exposes stable reduced-motion hooks for status rings and active flow", () => {
+	it("shows no state on a normal node: silence means normal", () => {
+		render(<CrudeMovementDiagram world={seedWorld} />)
+		const normal = screen
+			.getAllByRole("button")
+			.filter((el) => el.getAttribute("data-status") === "OK")
+		expect(normal.length).toBeGreaterThanOrEqual(1)
+		for (const node of normal) expect(node.querySelector("svg")).toBeNull()
+	})
+
+	it("exposes a stable reduced-motion hook on pipes with active flow", () => {
 		const terminal = stationByTag.get(CANONICAL_STATION_TAGS.ENTREGA)!
 		useSimulationStore.setState({
 			activeFlows: [{ fromNodeId: recStation.id, toNodeId: terminal.id, flowRateM3h: 500 }],
 		})
 		const { container } = render(<CrudeMovementDiagram world={seedWorld} />)
 		expect(container.querySelector("[data-hero-flow]")).toBeTruthy()
-		expect(container.querySelector(".hero-flow-smil")).toBeTruthy()
-		expect(container.querySelector("[data-hero-status-ring]")).toBeTruthy()
+		expect(container.querySelector("[data-hero-flow] .hero-flow-motion")).toBeTruthy()
+	})
+
+	it("draws still pipes when nothing is flowing", () => {
+		useSimulationStore.setState({ activeFlows: [] })
+		const { container } = render(<CrudeMovementDiagram world={seedWorld} />)
+		expect(container.querySelector("[data-hero-flow]")).toBeNull()
+		expect(container.querySelector(".hero-flow-motion")).toBeNull()
 	})
 })
 
@@ -239,11 +257,10 @@ describe("selection", () => {
 		expect(state.selectedEntityType).toBe(EntityType.TANK)
 	})
 
-	it("supports keyboard activation on station nodes", () => {
+	it("supports keyboard activation on station nodes", async () => {
 		render(<CrudeMovementDiagram world={seedWorld} />)
-		fireEvent.keyDown(screen.getByRole("button", { name: /Planta de proceso Costa/ }), {
-			key: "Enter",
-		})
+		screen.getByRole("button", { name: /Planta de proceso Costa/ }).focus()
+		await userEvent.setup().keyboard("{Enter}")
 		const refStation = stationByTag.get(CANONICAL_STATION_TAGS.PLANTA_PROCESO)!
 		expect(useSelectionStore.getState().selectedEntityId).toBe(refStation.id)
 	})

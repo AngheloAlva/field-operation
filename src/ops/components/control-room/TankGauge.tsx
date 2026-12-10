@@ -23,32 +23,6 @@ export interface TankGaugeProps {
 	className?: string
 	temperatureF?: number
 	apiGravity?: number
-	/** Receiving fuel this tick (simulation running) — shows ▲ IN indicator. */
-	inflow?: boolean
-	/** Discharging fuel this tick (simulation running) — shows ▼ OUT indicator. */
-	outflow?: boolean
-}
-
-/**
- * FlowIndicator — small steady in/out chip shown on a tank card while the
- * simulation is moving fuel. ▲ IN = receiving (telemetry blue), ▼ OUT =
- * discharging (phosphor green). Steady (no pulse); the parent throttles the
- * in/out signal to ~700ms so it stays calm even at high sim speed.
- */
-function FlowIndicator({ dir }: { dir: "in" | "out" }) {
-	const isIn = dir === "in"
-	return (
-		<span
-			className="inline-flex items-center text-[11px] leading-none font-medium tabular-nums"
-			style={{
-				fontFamily: "var(--font-geist-mono), monospace",
-				color: isIn ? "var(--ops-flow)" : "var(--primary)",
-			}}
-			aria-label={isIn ? "Recibiendo combustible" : "Descargando combustible"}
-		>
-			{isIn ? "▲ IN" : "▼ OUT"}
-		</span>
-	)
 }
 
 // ============================================================================
@@ -77,8 +51,6 @@ export function TankGauge({
 	className,
 	temperatureF,
 	apiGravity,
-	inflow,
-	outflow,
 }: TankGaugeProps) {
 	const ratio = capacity > 0 ? Math.max(0, Math.min(1, level / capacity)) : 0
 	const fillPercent = ratio * 100
@@ -175,8 +147,6 @@ export function TankGauge({
 					>
 						{fillPercent.toFixed(0)}%
 					</span>
-					{outflow && <FlowIndicator dir="out" />}
-					{inflow && <FlowIndicator dir="in" />}
 					<ValueSourceBadge kind={ValueSourceKind.CALCULATED} compact />
 				</span>
 

@@ -173,6 +173,19 @@
 	--ops-surface-raised: var(--card);
 	--ops-surface-overlay: oklch(0.955 0.002 90);
 	--ops-surface-base: var(--background);
+
+	/* Isometric hero: three face tones lit from the upper left, one line color. */
+	--iso-top: oklch(0.995 0.001 90);
+	--iso-left: oklch(0.955 0.003 85);
+	--iso-right: oklch(0.9 0.006 80);
+	--iso-line: oklch(0.6 0.01 60);
+	--iso-glass: color-mix(in oklab, var(--primary) 16%, oklch(0.88 0.004 85));
+	--iso-pad: oklch(0.972 0.002 90);
+	--iso-pad-side: oklch(0.925 0.004 85);
+	--iso-water: color-mix(in oklab, var(--primary) 8%, white);
+	--iso-water-line: color-mix(in oklab, var(--primary) 30%, white);
+	--iso-pipe: oklch(0.56 0.012 60);
+	--iso-pipe-core: oklch(0.93 0.004 85);
 }
 
 @theme inline {
@@ -226,16 +239,12 @@
 
 	/* Flow, status rings and tank fills stay informative but still. */
 	.hero-flow-motion,
-	.hero-status-ring,
 	.tank-gauge-alarm-pulse,
-	.hero-tank-motion * {
+	.hero-tank-level {
 		animation: none !important;
 		transition: none !important;
 	}
 
-	.hero-flow-smil {
-		display: none;
-	}
 
 	.tank-gauge-fill-motion {
 		transition: none !important;
