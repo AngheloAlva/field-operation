@@ -121,7 +121,7 @@ function TankDetail({ tank, station }: { tank: Tank; station: Station | undefine
 	const isAlarm = ratio >= TANK_HIGH_LEVEL_ALARM
 	return (
 		<>
-			<Cell label="Tanque" className="@2xl:w-52">
+			<Cell label="Tanque" className="@2xl:max-w-sm @2xl:shrink-0">
 				<span className="text-foreground truncate text-base leading-tight font-semibold">
 					{tank.tag}
 				</span>
@@ -161,11 +161,17 @@ function TankDetail({ tank, station }: { tank: Tank; station: Station | undefine
 	)
 }
 
-function StationTankRow({ tank }: { tank: Tank }) {
+/** `tagWidthCh` is the longest tag of the list, so every bar starts at the same x. */
+function StationTankRow({ tank, tagWidthCh }: { tank: Tank; tagWidthCh: number }) {
 	const { ratio } = useTankRatio(tank)
 	return (
-		<span className="flex items-center gap-2">
-			<span className="text-foreground/80 w-16 shrink-0 font-mono text-xs">{tank.tag}</span>
+		<span className="flex items-center gap-3">
+			<span
+				className="text-foreground/80 shrink-0 font-mono text-xs whitespace-nowrap"
+				style={{ minWidth: `${tagWidthCh}ch` }}
+			>
+				{tank.tag}
+			</span>
 			<LevelBar ratio={ratio} className="w-24" />
 			<span className="text-foreground w-9 text-right text-xs font-medium tabular-nums">
 				{(ratio * 100).toFixed(0)}%
@@ -187,9 +193,10 @@ function StationDetail({
 	const status = NODE_STATUS[resolveNodeStatus(world, station.id, dataDay)]
 	// Facilities inside the terminal have no kilometre point of their own.
 	const onTrunk = !station.parentId
+	const tagWidthCh = Math.max(0, ...tanks.map((tank) => tank.tag.length))
 	return (
 		<>
-			<Cell label={NODE_KIND_LABEL[station.kind]} className="@2xl:w-64">
+			<Cell label={NODE_KIND_LABEL[station.kind]} className="@2xl:max-w-sm @2xl:shrink-0">
 				<span className="text-foreground truncate text-base leading-tight font-semibold">
 					{station.name}
 				</span>
@@ -203,9 +210,13 @@ function StationDetail({
 			</Cell>
 			{tanks.length > 0 && (
 				<Cell label={`Tanques (${tanks.length})`}>
-					<span className="flex flex-col gap-1.5">
+					{/* Up to three rows per column: a station with six tanks grows sideways, not down. */}
+					<span
+						className="grid grid-flow-col gap-x-8 gap-y-1.5"
+						style={{ gridTemplateRows: `repeat(${Math.min(tanks.length, 3)}, auto)` }}
+					>
 						{tanks.map((tank) => (
-							<StationTankRow key={tank.id} tank={tank} />
+							<StationTankRow key={tank.id} tank={tank} tagWidthCh={tagWidthCh} />
 						))}
 					</span>
 				</Cell>
@@ -224,7 +235,7 @@ function EquipmentDetail({
 	const isCustodyValve = equipment.tag === CUSTODY_MANIFOLD_TAG
 	return (
 		<>
-			<Cell label={isCustodyValve ? "Válvula de custodia" : "Equipo"} className="@2xl:w-64">
+			<Cell label={isCustodyValve ? "Válvula de custodia" : "Equipo"} className="@2xl:max-w-sm @2xl:shrink-0">
 				<span className="text-foreground truncate text-base leading-tight font-semibold">
 					{equipment.name}
 				</span>
