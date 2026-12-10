@@ -6,7 +6,7 @@
 import type { ReactNode } from "react"
 import type { AlertLevel } from "@/ops/lib/domain"
 import { cn } from "@/ops/lib/cn"
-import { StatusLamp } from "./StatusLamp"
+import { StatusIcon } from "./StatusIcon"
 
 interface InstrumentBezelProps {
 	label: string
@@ -36,7 +36,7 @@ export function InstrumentBezel({
 						{sublabel && (
 							<span className="tracking-normal normal-case tabular-nums">{sublabel}</span>
 						)}
-						{status && <StatusLamp status={status} />}
+						{status && <StatusIcon status={status} size={12} />}
 					</span>
 				)}
 			</div>

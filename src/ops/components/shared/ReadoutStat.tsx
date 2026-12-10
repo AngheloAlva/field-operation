@@ -4,7 +4,7 @@
  */
 
 import type { AlertLevel } from "@/ops/lib/domain"
-import { StatusLamp } from "./StatusLamp"
+import { StatusIcon } from "./StatusIcon"
 
 interface ReadoutStatProps {
 	label?: string
@@ -28,7 +28,7 @@ export function ReadoutStat({ label, value, unit, secondary, status }: ReadoutSt
 				</div>
 			)}
 			<div className="flex items-baseline gap-1.5">
-				{status && <StatusLamp status={status} className="self-center" />}
+				{status && <StatusIcon status={status} size={14} className="self-center" />}
 				<span className="text-foreground font-mono text-base font-semibold tabular-nums">
 					{value}
 				</span>

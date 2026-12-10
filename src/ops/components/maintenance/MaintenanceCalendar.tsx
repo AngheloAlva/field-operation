@@ -6,7 +6,7 @@
  * Month navigation via maintenanceStore.prevMonth / nextMonth; tasks placed
  * from bucketTasksByMonth. Clicking a task selects its equipment in
  * selectionStore. Task status is computed against the demo date (`now`).
- * Below `sm` the grid shows colored dots only and an agenda list below it
+ * Below `sm` the grid shows status icons only and an agenda list below it
  * carries the task names (the cells are too narrow for text).
  */
 
@@ -17,6 +17,7 @@ import type { CalendarBucket } from "@/ops/lib/maintenance/selectors"
 import { useMaintenanceStore } from "@/ops/store/maintenanceStore"
 import { useSelectionStore, EntityType } from "@/ops/store/selectionStore"
 import { MaintenanceFrequency } from "@/ops/lib/domain"
+import { StatusIcon, StatusKind } from "@/ops/components/shared/StatusIcon"
 import { InstrumentBezel } from "@/ops/components/shared/InstrumentBezel"
 import { cn } from "@/ops/lib/cn"
 import { monthLabel } from "./labels"
@@ -40,18 +41,29 @@ function buildMonthGrid(year: number, month: number): DayCell[] {
 	return cells
 }
 
-function describeBucket(bucket: CalendarBucket): { dotClass: string; title: string } {
+interface BucketDescription {
+	status: StatusKind
+	/** Tailwind color override for the icon (completed tasks read as muted). */
+	iconClass?: string
+	title: string
+}
+
+function describeBucket(bucket: CalendarBucket): BucketDescription {
 	if (bucket.isCompleted) {
-		return { dotClass: "bg-muted-foreground/50", title: `${bucket.taskName} (completada)` }
+		return {
+			status: StatusKind.OK,
+			iconClass: "text-muted-foreground",
+			title: `${bucket.taskName} (completada)`,
+		}
 	}
 	if (bucket.taskStatus === TaskStatus.OVERDUE) {
-		return { dotClass: "bg-ops-critical", title: `${bucket.taskName} — vencida` }
+		return { status: StatusKind.CRITICAL, title: `${bucket.taskName} — vencida` }
 	}
 	if (bucket.frequency === MaintenanceFrequency.BY_HOURS) {
-		return { dotClass: "bg-primary", title: `${bucket.taskName} — por horas` }
+		return { status: StatusKind.IN_PROGRESS, title: `${bucket.taskName} — por horas` }
 	}
 	return {
-		dotClass: "bg-ops-ok",
+		status: bucket.taskStatus === TaskStatus.UPCOMING ? StatusKind.WARNING : StatusKind.OK,
 		title: `${bucket.taskName} — ${bucket.taskStatus === TaskStatus.UPCOMING ? "próxima" : "al día"}`,
 	}
 }
@@ -59,12 +71,12 @@ function describeBucket(bucket: CalendarBucket): { dotClass: string; title: stri
 interface TaskDotProps {
 	bucket: CalendarBucket
 	onClickTask: (bucket: CalendarBucket) => void
-	/** Hide the name below `sm` (dot only). */
+	/** Hide the name below `sm` (icon only). */
 	compact?: boolean
 }
 
 function TaskDot({ bucket, onClickTask, compact = false }: TaskDotProps) {
-	const { dotClass, title } = describeBucket(bucket)
+	const { status, iconClass, title } = describeBucket(bucket)
 	const canClick = !!bucket.equipmentId
 
 	return (
@@ -80,10 +92,7 @@ function TaskDot({ bucket, onClickTask, compact = false }: TaskDotProps) {
 				canClick ? "hover:bg-muted cursor-pointer" : "cursor-default"
 			)}
 		>
-			<span
-				className={cn("inline-block size-2 shrink-0 rounded-full", dotClass)}
-				aria-hidden="true"
-			/>
+			<StatusIcon status={status} size={12} className={iconClass} decorative />
 			<span
 				className={cn(
 					"truncate",
@@ -227,7 +236,7 @@ export function MaintenanceCalendar({ world, now }: MaintenanceCalendarProps) {
 				{agenda.length > 0 && (
 					<ul className="divide-y border-t sm:hidden" aria-label={`Tareas de ${label}`}>
 						{agenda.map((b) => {
-							const { dotClass, title } = describeBucket(b)
+							const { status, iconClass, title } = describeBucket(b)
 							return (
 								<li key={`${b.planId}:${b.taskId}`}>
 									<button
@@ -239,10 +248,7 @@ export function MaintenanceCalendar({ world, now }: MaintenanceCalendarProps) {
 										<span className="text-muted-foreground w-6 shrink-0 text-right font-mono tabular-nums">
 											{b.day}
 										</span>
-										<span
-											className={cn("inline-block size-2 shrink-0 rounded-full", dotClass)}
-											aria-hidden="true"
-										/>
+										<StatusIcon status={status} size={12} className={iconClass} decorative />
 										<span
 											className={cn(
 												"min-w-0",

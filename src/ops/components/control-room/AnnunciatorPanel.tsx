@@ -22,7 +22,7 @@ import { useSelectionStore, EntityType } from "@/ops/store/selectionStore"
 import { AlertLevel } from "@/ops/lib/domain"
 import type { PipelineWorld, Station, Tank } from "@/ops/lib/domain"
 import { tankRatioToLevel } from "@/ops/lib/simulation/tankLevel"
-import { StatusLamp } from "@/ops/components/shared/StatusLamp"
+import { StatusIcon } from "@/ops/components/shared/StatusIcon"
 import { cn } from "@/ops/lib/cn"
 
 // ============================================================================
@@ -94,7 +94,7 @@ function AnnunciatorCell({ stationStatus, isSelected, onSelect }: AnnunciatorCel
 				<span className="text-muted-foreground truncate text-[11px] font-medium">
 					{shortStationName(station.name)}
 				</span>
-				<StatusLamp status={status} decorative />
+				<StatusIcon status={status} size={12} decorative />
 			</div>
 
 			<div className="flex items-baseline justify-between gap-1.5">
@@ -193,7 +193,7 @@ export function AnnunciatorPanel({ world }: AnnunciatorPanelProps) {
 						className="text-foreground/75 flex items-center gap-1.5 font-mono text-[11px] font-medium uppercase tabular-nums"
 						aria-live="polite"
 					>
-						<StatusLamp status={tallyStatus} decorative />
+						<StatusIcon status={tallyStatus} size={12} decorative />
 						{tallyLabel}
 					</span>
 				</span>

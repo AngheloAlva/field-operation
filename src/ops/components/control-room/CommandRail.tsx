@@ -2,7 +2,7 @@
 
 /**
  * CommandRail — full-width top telemetry strip.
- * Master status (global alarm state) | global readouts | sim clock + transport.
+ * Master status (global alarm state) | global readouts | data-as-of readout.
  */
 
 import { lineTotalTargets, selectCurrentPeriodTargets } from "./currentTargets"
@@ -11,11 +11,9 @@ import { useShallow } from "zustand/react/shallow"
 import {
 	useSimulationStore,
 	useActiveFlows,
-	useIsRunning,
-	useSpeedMultiplier,
-	useSimulatedTimeSeconds,
+	useSimulatedTime,
 } from "@/ops/store/simulationStore"
-import { SIM_SPEEDS, AlertLevel } from "@/ops/lib/domain"
+import { AlertLevel } from "@/ops/lib/domain"
 import { computeCompliance } from "@/ops/lib/volumetrics/compliance"
 import type { ComplianceBand } from "@/ops/lib/volumetrics/compliance"
 import { computeBalance } from "@/ops/lib/volumetrics/balance"
@@ -23,7 +21,7 @@ import { MovementType } from "@/ops/lib/domain"
 import type { PipelineWorld } from "@/ops/lib/domain"
 import { tankRatioToLevel } from "@/ops/lib/simulation/tankLevel"
 import { ReadoutStat } from "@/ops/components/shared/ReadoutStat"
-import { StatusLamp } from "@/ops/components/shared/StatusLamp"
+import { StatusIcon } from "@/ops/components/shared/StatusIcon"
 import { cn } from "@/ops/lib/cn"
 
 // ============================================================================
@@ -54,16 +52,16 @@ const MONTHS_ES = [
 	"DIC",
 ] as const
 
-function formatSimTime(epochMs: number): string {
-	if (epochMs === 0) return "-- --- ---- · --:--:--"
+/** "31 JUL 2026 · 18:00" in UTC, no seconds. */
+function formatDataTime(epochMs: number): string {
+	if (epochMs === 0) return "-- --- ---- · --:--"
 	const d = new Date(epochMs)
 	const dd = String(d.getUTCDate()).padStart(2, "0")
 	const mmm = MONTHS_ES[d.getUTCMonth()]
 	const yyyy = d.getUTCFullYear()
 	const hh = String(d.getUTCHours()).padStart(2, "0")
 	const mm = String(d.getUTCMinutes()).padStart(2, "0")
-	const ss = String(d.getUTCSeconds()).padStart(2, "0")
-	return `${dd} ${mmm} ${yyyy} · ${hh}:${mm}:${ss}`
+	return `${dd} ${mmm} ${yyyy} · ${hh}:${mm}`
 }
 
 function formatNumber(value: number, fractionDigits: number): string {
@@ -141,7 +139,7 @@ function MasterStatus({ world }: MasterStatusProps) {
 
 	return (
 		<div className="flex min-w-0 items-center gap-3">
-			<StatusLamp status={globalStatus} decorative />
+			<StatusIcon status={globalStatus} size={18} decorative />
 			<span
 				className={cn(
 					"font-mono text-lg font-bold tracking-wide uppercase tabular-nums sm:text-xl",
@@ -157,66 +155,12 @@ function MasterStatus({ world }: MasterStatusProps) {
 }
 
 // ============================================================================
-// SIM CLOCK + TRANSPORT
+// DATA AS-OF READOUT
 // ============================================================================
 
-function SimTransport() {
-	const simulatedTimeSeconds = useSimulatedTimeSeconds()
-	const simulatedTimeMs = simulatedTimeSeconds * 1000
-	const display = formatSimTime(simulatedTimeMs)
-
-	const isRunning = useIsRunning()
-	const speedMultiplier = useSpeedMultiplier()
-	const start = useSimulationStore((s) => s.start)
-	const pause = useSimulationStore((s) => s.pause)
-	const setSpeed = useSimulationStore((s) => s.setSpeed)
-
-	return (
-		<div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-			{/* Clock — full row on phones so the date never wraps */}
-			<time
-				dateTime={simulatedTimeMs > 0 ? new Date(simulatedTimeMs).toISOString() : undefined}
-				className="text-foreground/75 w-full font-mono text-[13px] whitespace-nowrap tabular-nums sm:w-auto"
-				aria-label={`Tiempo simulado: ${display}`}
-			>
-				{display}
-			</time>
-
-			<Divider className="hidden h-6 sm:block" />
-
-			{/* Play/pause */}
-			<button
-				onClick={() => (isRunning ? pause() : start())}
-				className="text-foreground/75 hover:border-foreground/25 hover:text-foreground flex size-11 items-center justify-center rounded-md border font-mono text-sm transition-colors sm:size-9"
-				aria-label={isRunning ? "Pausar simulación" : "Iniciar simulación"}
-				title={isRunning ? "Pausar" : "Iniciar"}
-			>
-				{isRunning ? "⏸" : "▶"}
-			</button>
-
-			{/* Speed buttons */}
-			<div className="flex items-center gap-1">
-				{SIM_SPEEDS.map((speed) => {
-					const isActive = speedMultiplier === speed
-					return (
-						<button
-							key={speed}
-							onClick={() => setSpeed(speed)}
-							className={
-								isActive
-									? "border-primary bg-primary/10 text-primary min-h-11 rounded-md border px-2.5 py-0.5 font-mono text-[11px] sm:min-h-9"
-									: "text-muted-foreground hover:border-foreground/25 hover:text-foreground/75 min-h-11 rounded-md border px-2.5 py-0.5 font-mono text-[11px] transition-colors sm:min-h-9"
-							}
-							aria-label={`Velocidad ${speed}×`}
-							aria-pressed={isActive}
-						>
-							{speed}×
-						</button>
-					)
-				})}
-			</div>
-		</div>
-	)
+function DataAsOf() {
+	const referenceTime = useSimulatedTime()
+	return <ReadoutStat label="Datos al" value={formatDataTime(referenceTime)} />
 }
 
 // ============================================================================
@@ -325,7 +269,7 @@ function GlobalReadouts({ world }: GlobalReadoutsProps) {
 
 /**
  * CommandRail — full-width sticky top strip.
- * Left: master status (alarm anchor). Center: global readouts. Right: sim clock + transport.
+ * Left: master status (alarm anchor). Center: global readouts. Right: data-as-of readout.
  */
 export function CommandRail({ world }: CommandRailProps) {
 	return (
@@ -335,7 +279,7 @@ export function CommandRail({ world }: CommandRailProps) {
 					<span className="text-muted-foreground text-[11px] font-medium tracking-wide uppercase">
 						Estado de la línea
 					</span>
-					<StatusLamp status="FLOW" decorative />
+					<StatusIcon status="FLOW" size={12} decorative />
 				</div>
 				<div className="flex flex-wrap items-center justify-between gap-4">
 					{/* Left — master status */}
@@ -344,8 +288,8 @@ export function CommandRail({ world }: CommandRailProps) {
 					{/* Center — global readouts */}
 					<GlobalReadouts world={world} />
 
-					{/* Right — sim clock + transport */}
-					<SimTransport />
+					{/* Right — data as of the dataset reference instant */}
+					<DataAsOf />
 				</div>
 			</div>
 		</div>

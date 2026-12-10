@@ -4,6 +4,8 @@ import Link from "next/link"
 import { useMemo } from "react"
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { HugeiconsIcon } from "@hugeicons/react"
+import { Alert02Icon, AlertDiamondIcon } from "@hugeicons/core-free-icons"
 import { cn } from "@/lib/utils"
 import { isSevereFlag } from "@/lib/domain/stats"
 import { FLAG_TYPE_LABEL, formatDayTime } from "@/lib/labels"
@@ -89,12 +91,15 @@ export function AnomalyTray({ className }: { className?: string }) {
 											</span>
 										)}
 										<div className="flex items-baseline gap-2">
-											<span
+											<HugeiconsIcon
+												icon={isSevereFlag(flag.type) ? AlertDiamondIcon : Alert02Icon}
+												size={12}
 												aria-hidden
-												className={cn(
-													"size-1.5 shrink-0 translate-y-[-1px] rounded-full",
-													isSevereFlag(flag.type) ? "bg-red-500" : "bg-amber-500"
-												)}
+												className={
+													isSevereFlag(flag.type)
+														? "shrink-0 self-center text-red-600 dark:text-red-400"
+														: "shrink-0 self-center text-amber-600 dark:text-amber-400"
+												}
 											/>
 											<span className="text-xs font-medium">{FLAG_TYPE_LABEL[flag.type]}</span>
 											<span className="text-muted-foreground ml-auto text-[11px] tabular-nums">

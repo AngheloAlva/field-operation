@@ -16,7 +16,7 @@ import { DEMO_TODAY } from "@/lib/seed/random"
 import { useWorldData } from "@/ops/hooks/useWorldData"
 import { InstrumentBezel } from "@/ops/components/shared/InstrumentBezel"
 import { ReadoutStat } from "@/ops/components/shared/ReadoutStat"
-import { StatusLamp } from "@/ops/components/shared/StatusLamp"
+import { StatusIcon } from "@/ops/components/shared/StatusIcon"
 import { PkRuler } from "@/ops/components/ui/PkRuler"
 import { formatDate, formatKm, formatPotential } from "@/ops/components/cathodic/labels"
 import { WORK_ORDER_STATUS_LABELS } from "@/ops/components/maintenance/labels"
@@ -107,7 +107,7 @@ function StationList({ rows }: { rows: StationRow[] }) {
 				<li key={station.id} className="py-2 first:pt-0 last:pb-0">
 					<div className="flex items-center justify-between gap-3">
 						<span className="flex min-w-0 items-center gap-2">
-							<StatusLamp status={NODE_STATUS_LEVEL[status]} decorative />
+							<StatusIcon status={NODE_STATUS_LEVEL[status]} size={14} decorative />
 							<Link
 								href={`${MODULE_PATH.controlRoom}?focus=${station.id}`}
 								className="hover:text-primary truncate text-sm font-medium underline-offset-4 hover:underline"
@@ -189,7 +189,7 @@ export default function LineaPage() {
 					</p>
 				</div>
 				<span className="inline-flex items-center gap-2 text-xs">
-					<StatusLamp status={lineLevel} decorative />
+					<StatusIcon status={lineLevel} size={14} decorative />
 					<span>
 						{attentionCount === 0
 							? "Todas las estaciones en operación normal"

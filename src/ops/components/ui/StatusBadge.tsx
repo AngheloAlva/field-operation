@@ -8,6 +8,7 @@
  */
 
 import { cn } from "@/ops/lib/cn"
+import { StatusIcon, StatusKind } from "@/ops/components/shared/StatusIcon"
 
 // ---------------------------------------------------------------------------
 // Variant union (const-object + typeof — TypeScript SKILL, SR-201 §2)
@@ -46,26 +47,23 @@ const DEFAULT_LABELS: Record<StatusBadgeVariant, string> = {
 }
 
 // ---------------------------------------------------------------------------
-// Color mapping — dot and background (SR-201 §3)
+// Icon and background mapping (SR-201 §3)
 // Uses Tailwind semantic utility classes derived from globals.css @theme inline.
 // No var() in className (tailwind-4 SKILL).
 // ---------------------------------------------------------------------------
 
-/**
- * Dot class: the small filled circle inside the pill.
- * Maps to Tailwind color utilities backed by CSS custom properties.
- */
-const DOT_CLASSES: Record<StatusBadgeVariant, string> = {
-	ok: "bg-ops-ok",
-	warning: "bg-ops-warning",
-	critical: "bg-ops-critical",
-	overdue: "bg-ops-critical",
-	upcoming: "bg-ops-warning",
-	planned: "bg-primary",
-	in_progress: "bg-primary",
-	on_hold: "bg-muted-foreground/60",
-	completed: "bg-ops-ok",
-	cancelled: "bg-muted-foreground/30",
+/** Status icon shown at the start of the pill, per variant. */
+const ICON_KIND: Record<StatusBadgeVariant, StatusKind> = {
+	ok: StatusKind.OK,
+	warning: StatusKind.WARNING,
+	critical: StatusKind.CRITICAL,
+	overdue: StatusKind.CRITICAL,
+	upcoming: StatusKind.WARNING,
+	planned: StatusKind.PLANNED,
+	in_progress: StatusKind.IN_PROGRESS,
+	on_hold: StatusKind.ON_HOLD,
+	completed: StatusKind.OK,
+	cancelled: StatusKind.CANCELLED,
 }
 
 /**
@@ -100,7 +98,7 @@ export interface StatusBadgeProps {
 /**
  * Pill-shaped semantic badge.
  *
- * Renders a colored dot + text label. Pure RSC — no state, no store.
+ * Renders a status icon + text label. Pure RSC — no state, no store.
  * No rounded softness beyond full pill (rounded-full on the badge itself).
  *
  * Accessible: uses semantic color + text (not color alone).
@@ -121,11 +119,8 @@ export function StatusBadge({ variant, label, className }: StatusBadgeProps) {
 				className
 			)}
 		>
-			{/* Colored dot indicator */}
-			<span
-				className={cn("inline-block h-1.5 w-1.5 flex-shrink-0 rounded-full", DOT_CLASSES[variant])}
-				aria-hidden="true"
-			/>
+			{/* Status icon — inherits the pill's text color */}
+			<StatusIcon status={ICON_KIND[variant]} size={12} className="text-current" decorative />
 			{/* Text label — uppercase, 10px, letter-spacing (SR-201 §5) */}
 			<span className="text-[12px] leading-none font-medium tracking-wide uppercase">
 				{displayLabel}
