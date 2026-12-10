@@ -131,6 +131,12 @@ function lineStyle(isSelected: boolean, isHovered: boolean): CSSProperties | und
 
 /** Screen distance between two flow dashes. */
 const DASH_PITCH = 26
+/**
+ * Screen distance a dash travels per second of the flow-rate tempo
+ * (flowRateToAnimDur, 1–6 s). Low on purpose: the crude should drift, so the
+ * eye reads direction without the pipes pulling attention from the numbers.
+ */
+const FLOW_PACE = 45
 
 interface PipeProps {
 	pipe: HeroPipe
@@ -174,7 +180,7 @@ const PipeCore = memo(function PipeCore({ pipe, isActive, flowRateM3h }: PipePro
 	// pathLength normalises the dash pattern to 100 so it tiles without a seam.
 	const dashes = Math.max(2, Math.round(length / DASH_PITCH))
 	const period = 100 / dashes
-	const seconds = flowRateToAnimDur(flowRateM3h) * (length / 160)
+	const seconds = flowRateToAnimDur(flowRateM3h) * (length / FLOW_PACE)
 	return (
 		<g data-edge-id={pipe.id} data-hero-flow>
 			<path

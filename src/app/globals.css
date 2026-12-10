@@ -184,6 +184,8 @@
 	--iso-pad-side: oklch(0.925 0.004 85);
 	--iso-water: color-mix(in oklab, var(--primary) 8%, white);
 	--iso-water-line: color-mix(in oklab, var(--primary) 30%, white);
+	/* Selection dock: an opaque teal-tinted surface, so it never blends into the white page. */
+	--ops-dock: color-mix(in oklab, var(--primary) 9%, var(--card));
 	--iso-pipe: oklch(0.56 0.012 60);
 	--iso-pipe-core: oklch(0.93 0.004 85);
 }
@@ -196,6 +198,7 @@
 	--color-ops-critical: var(--ops-critical);
 	--color-ops-critical-bg: var(--ops-critical-bg);
 	--color-ops-flow: var(--ops-flow);
+	--color-ops-dock: var(--ops-dock);
 }
 
 @keyframes flow-dash {

@@ -94,7 +94,7 @@ function StatusLine({ kind, label }: { kind: StatusKind; label: string }) {
 /** Level bar: teal while normal, amber from the high-level alarm up. */
 function LevelBar({ ratio, className }: { ratio: number; className?: string }) {
 	return (
-		<span className={cn("bg-muted block h-1.5 overflow-hidden rounded-full", className)}>
+		<span className={cn("bg-foreground/10 block h-1.5 overflow-hidden rounded-full", className)}>
 			<span
 				className={cn(
 					"block h-full rounded-full",
@@ -308,9 +308,11 @@ export function SelectionDock({ world }: { world: PipelineWorld }) {
 			<div
 				// Re-keyed per selection so each new detail eases in.
 				key={selectedEntityId}
-				className="bg-card motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2 pointer-events-auto flex max-h-[60vh] flex-col overflow-y-auto rounded-xl border shadow-lg motion-safe:duration-200 @5xl:flex-row @5xl:items-stretch"
+				// Tinted surface, teal edge and a deep shadow: the page behind is white
+				// cards on white, so a white dock would pass unnoticed.
+				className="bg-ops-dock border-primary/45 divide-primary/15 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2 pointer-events-auto flex max-h-[60vh] flex-col overflow-y-auto rounded-xl border-[1.5px] shadow-[0_16px_40px_-12px_rgb(0_0_0/0.35),0_2px_6px_rgb(0_0_0/0.08)] motion-safe:duration-200 @5xl:flex-row @5xl:items-stretch"
 			>
-				<div className="flex min-w-0 flex-1 flex-col divide-y @2xl:flex-row @2xl:divide-x @2xl:divide-y-0">
+				<div className="divide-primary/15 flex min-w-0 flex-1 flex-col divide-y @2xl:flex-row @2xl:divide-x @2xl:divide-y-0">
 					{tank && <TankDetail tank={tank} station={stationById(tank.stationId)} />}
 					{station && <StationDetail station={station} world={world} dataDay={dataDay} />}
 					{equipment && (
@@ -325,7 +327,7 @@ export function SelectionDock({ world }: { world: PipelineWorld }) {
 					)}
 				</div>
 
-				<div className="flex items-center gap-2 border-t px-3 py-2 @5xl:border-t-0 @5xl:border-l">
+				<div className="border-primary/15 flex items-center gap-2 border-t px-3 py-2 @5xl:border-t-0 @5xl:border-l">
 					{/* CrossNavLinks ships its own divider for stacked panels; the dock lays it inline. */}
 					<div className="[&>nav]:mt-0 [&>nav]:border-0 [&>nav]:pt-0">
 						<CrossNavLinks entity={entity} exclude={["controlRoom"]} />
@@ -334,7 +336,7 @@ export function SelectionDock({ world }: { world: PipelineWorld }) {
 						type="button"
 						onClick={clearSelection}
 						aria-label="Cerrar detalle"
-						className="text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:ring-ring ml-auto flex size-9 shrink-0 items-center justify-center rounded-md outline-none focus-visible:ring-2"
+						className="text-muted-foreground hover:bg-foreground/10 hover:text-foreground focus-visible:ring-ring ml-auto flex size-9 shrink-0 items-center justify-center rounded-md outline-none focus-visible:ring-2"
 					>
 						<HugeiconsIcon icon={Cancel01Icon} size={16} strokeWidth={2} />
 					</button>
