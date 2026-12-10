@@ -125,10 +125,10 @@ function MasterStatus({ world }: MasterStatusProps) {
 
 	const statusLabel =
 		globalStatus === AlertLevel.CRITICAL
-			? `ALARMA · ${criticalCount} TANQUE${criticalCount !== 1 ? "S" : ""}`
+			? `Alarma · ${criticalCount} ${criticalCount === 1 ? "tanque" : "tanques"} en nivel crítico`
 			: globalStatus === AlertLevel.WARNING
-				? `PRECAUCIÓN · ${warningCount} TANQUE${warningCount !== 1 ? "S" : ""}`
-				: "SISTEMA NOMINAL"
+				? `Precaución · ${warningCount} ${warningCount === 1 ? "tanque" : "tanques"} en nivel alto`
+				: "Operación normal"
 
 	const statusColor =
 		globalStatus === AlertLevel.CRITICAL
@@ -142,7 +142,7 @@ function MasterStatus({ world }: MasterStatusProps) {
 			<StatusIcon status={globalStatus} size={18} decorative />
 			<span
 				className={cn(
-					"font-mono text-lg font-bold tracking-wide uppercase tabular-nums sm:text-xl",
+					"text-lg leading-tight font-semibold tabular-nums",
 					statusColor
 				)}
 				aria-live="polite"
@@ -160,7 +160,15 @@ function MasterStatus({ world }: MasterStatusProps) {
 
 function DataAsOf() {
 	const referenceTime = useSimulatedTime()
-	return <ReadoutStat label="Datos al" value={formatDataTime(referenceTime)} />
+	// A caption, not a readout: the date frames the numbers, it is not one of them.
+	return (
+		<span className="text-muted-foreground text-[11px] whitespace-nowrap">
+			Datos al{" "}
+			<span className="text-foreground/75 font-mono tabular-nums">
+				{formatDataTime(referenceTime)}
+			</span>
+		</span>
+	)
 }
 
 // ============================================================================
@@ -269,27 +277,27 @@ function GlobalReadouts({ world }: GlobalReadoutsProps) {
 
 /**
  * CommandRail — full-width sticky top strip.
- * Left: master status (alarm anchor). Center: global readouts. Right: data-as-of readout.
+ * Header: panel label and the date of the data. Left: master status. Right: global readouts.
  */
 export function CommandRail({ world }: CommandRailProps) {
 	return (
 		<div className="bg-card rounded-xl border">
 			<div className="px-4 pt-2.5 pb-3 sm:px-5">
-				<div className="mb-1.5 flex items-center gap-2">
-					<span className="text-muted-foreground text-[11px] font-medium tracking-wide uppercase">
-						Estado de la línea
+				<div className="mb-1.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+					<span className="flex items-center gap-2">
+						<span className="text-muted-foreground text-[11px] font-medium tracking-wide uppercase">
+							Estado de la línea
+						</span>
+						<StatusIcon status="FLOW" size={12} decorative />
 					</span>
-					<StatusIcon status="FLOW" size={12} decorative />
+					<DataAsOf />
 				</div>
 				<div className="flex flex-wrap items-center justify-between gap-4">
 					{/* Left — master status */}
 					<MasterStatus world={world} />
 
-					{/* Center — global readouts */}
+					{/* Right — global readouts */}
 					<GlobalReadouts world={world} />
-
-					{/* Right — data as of the dataset reference instant */}
-					<DataAsOf />
 				</div>
 			</div>
 		</div>

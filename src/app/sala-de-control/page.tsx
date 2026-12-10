@@ -153,7 +153,7 @@ function ControlRoomPageBody() {
 					<BalancePanel movements={world.movements} />
 				</InstrumentBezel>
 				<InstrumentBezel label="Cumplimiento por cargador">
-					<WaterfallChart inputs={waterfallInputs} />
+					<WaterfallChart inputs={waterfallInputs} hideTitle />
 				</InstrumentBezel>
 				<InstrumentBezel label="Conversión" className="lg:col-span-2 2xl:col-span-1">
 					<ConversionWidget key={selectedEntityId ?? "none"} selectedNodeId={selectedEntityId} />

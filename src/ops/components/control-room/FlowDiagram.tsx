@@ -30,6 +30,7 @@ import { useElementWidth } from "@/ops/hooks/useElementWidth"
 import type { NodePosition } from "@/ops/lib/diagrams/layout"
 import { formatPk } from "@/ops/lib/format"
 import { TankGauge } from "./TankGauge"
+import { cn } from "@/ops/lib/cn"
 import type { StationLabelLane } from "@/ops/lib/diagrams/layout"
 import { ScrollHint } from "@/ops/components/shared/ScrollHint"
 
@@ -495,13 +496,19 @@ export function FlowDiagram({ world }: FlowDiagramProps) {
 			</div>
 
 			{/* ── PART 2: Station-grouped tank cards (HTML) ── */}
-			<div className="flex flex-wrap gap-3 px-4 pt-3 pb-4">
+			<div className="grid grid-cols-1 gap-3 px-4 pt-3 pb-4 sm:grid-cols-2 lg:grid-cols-4 2xl:grid-cols-6">
 				{sortedStations.map((station) => {
 					const tanks = tanksByStation[station.id] ?? []
 					if (tanks.length === 0) return null
 					const stationIsActive = activeNodeIds.has(station.id)
+					// A station with many tanks takes two columns, so its group is not
+					// a tall strip next to short neighbours with empty space under them.
+					const wide = tanks.length > 3
 					return (
-						<div key={station.id} className="flex min-w-[200px] flex-1 flex-col gap-2">
+						<div
+							key={station.id}
+							className={cn("flex min-w-0 flex-col gap-2", wide && "sm:col-span-2")}
+						>
 							{/* Station group header */}
 							<div
 								className="text-muted-foreground border-b pb-1 text-[12px] uppercase"
@@ -511,16 +518,17 @@ export function FlowDiagram({ world }: FlowDiagramProps) {
 								<span className="text-muted-foreground"> · PK {formatPk(station.km)}</span>
 							</div>
 							{/* Tank cards */}
-							{tanks.map((tank) => (
-								<TankCard
-									key={tank.id}
-									tank={tank}
-									isActive={stationIsActive}
-									isSelected={selectedEntityId === tank.id}
-
-									onClick={handleTankClick}
-								/>
-							))}
+							<div className={cn("grid gap-2", wide && "sm:grid-cols-2")}>
+								{tanks.map((tank) => (
+									<TankCard
+										key={tank.id}
+										tank={tank}
+										isActive={stationIsActive}
+										isSelected={selectedEntityId === tank.id}
+										onClick={handleTankClick}
+									/>
+								))}
+							</div>
 						</div>
 					)
 				})}

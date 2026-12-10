@@ -131,6 +131,8 @@ export interface WaterfallChartProps {
 	entries?: WaterfallEntry[]
 	/** Panel heading (also the section's accessible name). */
 	title?: string
+	/** Keep the title for assistive tech only, when a panel frame already shows it. */
+	hideTitle?: boolean
 	/** Unit legend at the right of the header. */
 	unitLabel?: string
 	/** ConceptInfo affordances next to the heading. */
@@ -174,6 +176,7 @@ export function WaterfallChart({
 	inputs,
 	entries: prebuiltEntries,
 	title = "Cumplimiento por cargador",
+	hideTitle = false,
 	unitLabel = "Δreal − programa · m³",
 	concepts = DEFAULT_CONCEPTS,
 }: WaterfallChartProps) {
@@ -201,7 +204,11 @@ export function WaterfallChart({
 			<header className="flex items-center justify-between">
 				<div className="flex items-center gap-1.5">
 					<h2
-						className="text-muted-foreground text-[12px] font-medium tracking-wide uppercase"
+						className={
+							hideTitle
+								? "sr-only"
+								: "text-muted-foreground text-[12px] font-medium tracking-wide uppercase"
+						}
 						style={{ fontFamily: "var(--font-geist-mono), monospace" }}
 					>
 						{title}

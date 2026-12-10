@@ -8,9 +8,9 @@ export function ConceptHintBadge() {
 		<span className="bg-card inline-flex shrink-0 items-center gap-2 rounded-lg border px-2.5 py-1.5">
 			<span
 				aria-hidden="true"
-				className="bg-primary text-primary-foreground inline-flex size-[18px] items-center justify-center rounded-full"
+				className="text-muted-foreground/70 inline-flex size-4 items-center justify-center rounded-full border border-current"
 			>
-				<svg width="11" height="11" viewBox="0 0 16 16" fill="currentColor" focusable="false">
+				<svg width="10" height="10" viewBox="0 0 16 16" fill="currentColor" focusable="false">
 					<circle cx="8" cy="4" r="1.6" />
 					<rect x="6.7" y="6.7" width="2.6" height="6.3" rx="1.3" />
 				</svg>

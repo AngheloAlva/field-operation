@@ -254,7 +254,7 @@ export const HERO_NODES: readonly HeroNode[] = [
 		kind: HeroNodeKind.TERMINAL,
 		x: TERMINAL.x,
 		y: TERMINAL.y,
-		labelAt: [SHORE_X - 6, TERMINAL.y + 52, 0],
+		labelAt: [SHORE_X - 16, TERMINAL.y + 66, 0],
 		labelPlacement: LabelPlacement.BELOW,
 	},
 	{

@@ -124,12 +124,8 @@ export function CustodyDiffPanel({ custodyDifferences, shippers }: CustodyDiffPa
 			{/* Panel header */}
 			<header className="flex flex-wrap items-center justify-between gap-2">
 				<div className="flex items-center gap-1.5">
-					<h2
-						className="text-muted-foreground text-[12px] font-medium tracking-wide uppercase"
-						style={MONO_STYLE}
-					>
-						Diferencia de custodia
-					</h2>
+					{/* The panel frame already shows this title. */}
+					<h2 className="sr-only">Diferencia de custodia</h2>
 					<ConceptInfo term="cargador" label="Cargador" />
 				</div>
 				<span className="flex flex-wrap items-center gap-3">

@@ -122,12 +122,8 @@ export function BalancePanel({ movements }: BalancePanelProps) {
 			{/* Panel header */}
 			<header className="flex items-center justify-between">
 				<div className="flex items-center gap-1.5">
-					<h2
-						className="text-muted-foreground text-[12px] font-medium tracking-wide uppercase"
-						style={{ fontFamily: "var(--font-geist-mono), monospace" }}
-					>
-						Balance horario
-					</h2>
+					{/* The panel frame already shows this title. */}
+					<h2 className="sr-only">Balance horario</h2>
 					<ConceptInfo term="balance-volumetrico" label="Balance horario" />
 				</div>
 				<span

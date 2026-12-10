@@ -100,10 +100,9 @@ export function ConversionWidget({ selectedNodeId }: ConversionWidgetProps) {
 		<section className="flex flex-col gap-3 p-4" aria-label="Conversión volumétrica">
 			{/* Panel header */}
 			<header>
-				<h2 className={labelClass} style={monoStyle}>
-					Conversión volumétrica
-				</h2>
-				<p className="text-muted-foreground mt-0.5 text-[12px]" style={monoStyle}>
+				{/* The panel frame already shows this title. */}
+				<h2 className="sr-only">Conversión volumétrica</h2>
+				<p className="text-muted-foreground text-[12px]" style={monoStyle}>
 					Corrección lineal — α fijo 0.0007/°C
 				</p>
 				{selectedNodeId ? (

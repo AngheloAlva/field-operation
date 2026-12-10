@@ -28,6 +28,7 @@ import { useSimulationStore, selectTankLevel } from "@/ops/store/simulationStore
 import { CrossNavLinks } from "@/ops/components/shared/CrossNavLinks"
 import { StatusIcon, StatusKind, STATUS_SPEC } from "@/ops/components/shared/StatusIcon"
 import { cn } from "@/ops/lib/cn"
+import { useTourStore } from "@/components/tour/tour-store"
 
 // ============================================================================
 // FORMAT
@@ -120,7 +121,7 @@ function TankDetail({ tank, station }: { tank: Tank; station: Station | undefine
 	const isAlarm = ratio >= TANK_HIGH_LEVEL_ALARM
 	return (
 		<>
-			<Cell label="Tanque" className="sm:w-56">
+			<Cell label="Tanque" className="@2xl:w-52">
 				<span className="text-foreground truncate text-base leading-tight font-semibold">
 					{tank.tag}
 				</span>
@@ -129,7 +130,7 @@ function TankDetail({ tank, station }: { tank: Tank; station: Station | undefine
 					{station ? ` · ${station.name}` : ""}
 				</span>
 			</Cell>
-			<Cell label="Nivel" className="sm:w-64">
+			<Cell label="Nivel" className="@2xl:w-64">
 				<span className="flex items-baseline gap-2">
 					<span
 						className={cn(
@@ -188,7 +189,7 @@ function StationDetail({
 	const onTrunk = !station.parentId
 	return (
 		<>
-			<Cell label={NODE_KIND_LABEL[station.kind]} className="sm:w-72">
+			<Cell label={NODE_KIND_LABEL[station.kind]} className="@2xl:w-64">
 				<span className="text-foreground truncate text-base leading-tight font-semibold">
 					{station.name}
 				</span>
@@ -223,7 +224,7 @@ function EquipmentDetail({
 	const isCustodyValve = equipment.tag === CUSTODY_MANIFOLD_TAG
 	return (
 		<>
-			<Cell label={isCustodyValve ? "Válvula de custodia" : "Equipo"} className="sm:w-72">
+			<Cell label={isCustodyValve ? "Válvula de custodia" : "Equipo"} className="@2xl:w-64">
 				<span className="text-foreground truncate text-base leading-tight font-semibold">
 					{equipment.name}
 				</span>
@@ -258,6 +259,8 @@ export function SelectionDock({ world }: { world: PipelineWorld }) {
 	const selectedEntityType = useSelectionStore((state) => state.selectedEntityType)
 	const clearSelection = useSelectionStore((state) => state.clearSelection)
 	const dataDay = useSimulationStore((s) => new Date(s.simulatedTime).toISOString().slice(0, 10))
+	// The guided tour card floats in the bottom-right corner; make room for it.
+	const tourOpen = useTourStore((state) => state.open)
 
 	useEffect(() => {
 		if (!selectedEntityId) return
@@ -295,14 +298,19 @@ export function SelectionDock({ world }: { world: PipelineWorld }) {
 		<aside
 			aria-label="Detalle de la selección"
 			aria-live="polite"
-			className="pointer-events-none sticky bottom-3 z-30"
+			// Container queries, not viewport ones: the dock gets narrower when the
+			// tour card is open, and its layout has to follow its own width.
+			className={cn(
+				"pointer-events-none @container sticky bottom-3 z-30",
+				tourOpen && "sm:mr-[380px]"
+			)}
 		>
 			<div
 				// Re-keyed per selection so each new detail eases in.
 				key={selectedEntityId}
-				className="bg-card motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2 pointer-events-auto flex max-h-[60vh] flex-col overflow-y-auto rounded-xl border shadow-lg motion-safe:duration-200 sm:flex-row sm:items-stretch sm:overflow-visible"
+				className="bg-card motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2 pointer-events-auto flex max-h-[60vh] flex-col overflow-y-auto rounded-xl border shadow-lg motion-safe:duration-200 @5xl:flex-row @5xl:items-stretch"
 			>
-				<div className="flex min-w-0 flex-1 flex-col divide-y sm:flex-row sm:flex-wrap sm:divide-x sm:divide-y-0">
+				<div className="flex min-w-0 flex-1 flex-col divide-y @2xl:flex-row @2xl:divide-x @2xl:divide-y-0">
 					{tank && <TankDetail tank={tank} station={stationById(tank.stationId)} />}
 					{station && <StationDetail station={station} world={world} dataDay={dataDay} />}
 					{equipment && (
@@ -317,7 +325,7 @@ export function SelectionDock({ world }: { world: PipelineWorld }) {
 					)}
 				</div>
 
-				<div className="flex items-center gap-2 border-t px-3 py-2 sm:border-t-0 sm:border-l">
+				<div className="flex items-center gap-2 border-t px-3 py-2 @5xl:border-t-0 @5xl:border-l">
 					{/* CrossNavLinks ships its own divider for stacked panels; the dock lays it inline. */}
 					<div className="[&>nav]:mt-0 [&>nav]:border-0 [&>nav]:pt-0">
 						<CrossNavLinks entity={entity} exclude={["controlRoom"]} />

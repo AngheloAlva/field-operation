@@ -80,16 +80,17 @@ export function ConceptInfo({ term, className, label }: ConceptInfoProps) {
 				title={`Qué es ${buttonLabel}`}
 				onClick={() => setOpen(true)}
 				className={cn(
-					"relative inline-flex size-[18px] shrink-0 cursor-pointer items-center justify-center rounded-full align-middle",
-					"bg-primary text-primary-foreground hover:bg-primary/85 transition-colors",
+					// Quiet by default: definitions are a help layer, not content.
+					"relative inline-flex size-4 shrink-0 cursor-pointer items-center justify-center rounded-full border border-current align-middle",
+					"text-muted-foreground/70 hover:text-primary transition-colors",
 					"before:absolute before:-inset-[13px] before:content-['']",
 					"focus-visible:ring-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-1",
 					className
 				)}
 			>
 				<svg
-					width="11"
-					height="11"
+					width="10"
+					height="10"
 					viewBox="0 0 16 16"
 					fill="currentColor"
 					aria-hidden="true"
