@@ -16,7 +16,8 @@ import { DEMO_TODAY } from "@/lib/seed/random"
 import { useWorldData } from "@/ops/hooks/useWorldData"
 import { InstrumentBezel } from "@/ops/components/shared/InstrumentBezel"
 import { ReadoutStat } from "@/ops/components/shared/ReadoutStat"
-import { StatusIcon } from "@/ops/components/shared/StatusIcon"
+import { StatusIcon, StatusKind, STATUS_SPEC } from "@/ops/components/shared/StatusIcon"
+import { cn } from "@/ops/lib/cn"
 import { PkRuler } from "@/ops/components/ui/PkRuler"
 import { formatDate, formatKm, formatPotential } from "@/ops/components/cathodic/labels"
 import { WORK_ORDER_STATUS_LABELS } from "@/ops/components/maintenance/labels"
@@ -87,55 +88,71 @@ function buildStationRows(world: PipelineWorld): StationRow[] {
 		}))
 }
 
-function DefinitionRows({ rows }: { rows: { label: string; value: string }[] }) {
-	return (
-		<dl className="space-y-2">
-			{rows.map(({ label, value }) => (
-				<div key={label} className="flex items-baseline justify-between gap-4">
-					<dt className="text-muted-foreground shrink-0 text-xs">{label}</dt>
-					<dd className="truncate font-mono text-sm tabular-nums">{value}</dd>
-				</div>
-			))}
-		</dl>
-	)
+/** Icon and color of a node state — the same pairs the control room hero uses. */
+const NODE_STATUS_KIND: Record<NodeStatus, StatusKind> = {
+	[NodeStatus.OK]: StatusKind.OK,
+	[NodeStatus.PERMIT]: StatusKind.PERMIT,
+	[NodeStatus.LOTO]: StatusKind.LOCKED,
+	[NodeStatus.ALERT]: StatusKind.CATHODIC,
+}
+
+const WORK_ORDER_KIND: Record<(typeof WORK_ORDER_ROWS)[number], StatusKind> = {
+	[WorkOrderStatus.IN_PROGRESS]: StatusKind.IN_PROGRESS,
+	[WorkOrderStatus.PLANNED]: StatusKind.PLANNED,
+	[WorkOrderStatus.ON_HOLD]: StatusKind.ON_HOLD,
+	[WorkOrderStatus.COMPLETED]: StatusKind.OK,
 }
 
 function StationList({ rows }: { rows: StationRow[] }) {
 	return (
 		<ul className="divide-y">
-			{rows.map(({ station, status, facilities }) => (
-				<li key={station.id} className="py-2 first:pt-0 last:pb-0">
-					<div className="flex items-center justify-between gap-3">
-						<span className="flex min-w-0 items-center gap-2">
-							<StatusIcon status={NODE_STATUS_LEVEL[status]} size={14} decorative />
+			{rows.map(({ station, status, facilities }) => {
+				const kind = NODE_STATUS_KIND[status]
+				return (
+					<li
+						key={station.id}
+						className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-0.5 px-4 py-2.5 sm:grid-cols-[4.5rem_minmax(0,1fr)_auto]"
+					>
+						<span className="text-muted-foreground hidden font-mono text-xs tabular-nums sm:block">
+							PK {formatPk(station.km)}
+						</span>
+						<div className="min-w-0">
 							<Link
 								href={`${MODULE_PATH.controlRoom}?focus=${station.id}`}
-								className="hover:text-primary truncate text-sm font-medium underline-offset-4 hover:underline"
+								className="hover:text-primary block truncate text-sm font-medium underline-offset-4 hover:underline"
 							>
 								{station.name}
 							</Link>
+							<p className="text-muted-foreground truncate text-xs">
+								<span className="sm:hidden">PK {formatPk(station.km)} · </span>
+								{KIND_LABELS[station.kind]}
+								{station.tag && <span className="font-mono"> · {station.tag}</span>}
+							</p>
+							{facilities.length > 0 && (
+								<ul
+									aria-label={`Instalaciones de ${station.name}`}
+									className="text-muted-foreground mt-1 flex flex-wrap gap-x-1.5 gap-y-1 text-xs"
+								>
+									{facilities.map((facility) => (
+										<li key={facility.id} className="bg-muted rounded-md px-1.5 py-0.5">
+											{facility.name}
+										</li>
+									))}
+								</ul>
+							)}
+						</div>
+						<span
+							className={cn(
+								"inline-flex items-center gap-1.5 justify-self-end text-xs font-medium whitespace-nowrap",
+								STATUS_SPEC[kind].color
+							)}
+						>
+							<StatusIcon status={kind} size={14} decorative />
+							{NODE_STATUS_LABELS[status]}
 						</span>
-						<span className="text-muted-foreground shrink-0 font-mono text-xs tabular-nums">
-							PK {formatPk(station.km)}
-						</span>
-					</div>
-					<p className="text-muted-foreground mt-0.5 pl-4 text-xs">
-						{KIND_LABELS[station.kind]}
-						{station.tag && <span className="font-mono"> · {station.tag}</span>} ·{" "}
-						{NODE_STATUS_LABELS[status]}
-					</p>
-					{facilities.length > 0 && (
-						<ul aria-label={`Instalaciones de ${station.name}`} className="mt-1 space-y-0.5 pl-4">
-							{facilities.map((facility) => (
-								<li key={facility.id} className="text-muted-foreground text-xs">
-									<span aria-hidden>└ </span>
-									{facility.name}
-								</li>
-							))}
-						</ul>
-					)}
-				</li>
-			))}
+					</li>
+				)
+			})}
 		</ul>
 	)
 }
@@ -168,8 +185,6 @@ export default function LineaPage() {
 		world.workOrders.filter((order) => order.status === status).length
 	const openOrders =
 		countByStatus(WorkOrderStatus.IN_PROGRESS) + countByStatus(WorkOrderStatus.PLANNED)
-	// Open orders are an attention signal, never a critical alarm.
-	const openOrderStatus: AlertLevel = openOrders > 0 ? "WARNING" : "OK"
 
 	const stationRows = buildStationRows(world)
 	const lineLevel = stationRows.reduce<AlertLevel>((worst, row) => {
@@ -252,46 +267,44 @@ export default function LineaPage() {
 				</InstrumentBezel>
 			</section>
 
-			<section aria-label="Estado de la línea" className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-				<InstrumentBezel label="Ducto">
-					<div className="p-4">
-						<DefinitionRows
-							rows={[
-								{ label: "Nombre", value: pipeline.name },
-								{ label: "Longitud", value: `${pipeline.totalLengthKm} km` },
-								{ label: "Diámetro", value: `${pipeline.diameterInches}"` },
-								{ label: "Estaciones", value: String(stationRows.length) },
-								{ label: "Tramos", value: String(pipeline.segments.length) },
-							]}
-						/>
-					</div>
+			{/* Each card is as tall as its own content (items-start): no card is
+          stretched to match a taller neighbour and left half empty. */}
+			<section
+				aria-label="Estado de la línea"
+				className="grid grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]"
+			>
+				<InstrumentBezel
+					label="Estaciones"
+					sublabel={`${stationRows.length} estaciones · ${pipeline.segments.length} tramos`}
+				>
+					<StationList rows={stationRows} />
 				</InstrumentBezel>
 
-				<InstrumentBezel label="Estaciones" status={lineLevel}>
+				<InstrumentBezel label="Órdenes de trabajo">
 					<div className="p-4">
-						<StationList rows={stationRows} />
-					</div>
-				</InstrumentBezel>
-
-				<InstrumentBezel label="Órdenes de trabajo" status={openOrderStatus}>
-					<div className="p-4">
-						<DefinitionRows
-							rows={[
-								...WORK_ORDER_ROWS.map((status) => ({
-									label: WORK_ORDER_STATUS_LABELS[status],
-									value: String(countByStatus(status)),
-								})),
-								{ label: "Activas (en progreso + planificadas)", value: String(openOrders) },
-							]}
-						/>
-						<div className="mt-4 border-t pt-3">
-							<Link
-								href={MODULE_PATH.maintenance}
-								className="bg-background text-foreground/75 hover:border-primary hover:text-foreground inline-flex min-h-11 items-center rounded-md border px-3 py-1.5 text-[12px] font-medium transition-colors"
-							>
-								Ver en Mantenimiento
-							</Link>
-						</div>
+						<p className="flex items-baseline gap-2">
+							<span className="text-2xl font-semibold tabular-nums">{openOrders}</span>
+							<span className="text-muted-foreground text-xs">
+								Activas (en progreso + planificadas)
+							</span>
+						</p>
+						<dl className="mt-3 divide-y border-y">
+							{WORK_ORDER_ROWS.map((status) => (
+								<div key={status} className="flex items-center justify-between gap-4 py-2">
+									<dt className="flex items-center gap-2 text-sm">
+										<StatusIcon status={WORK_ORDER_KIND[status]} size={14} decorative />
+										{WORK_ORDER_STATUS_LABELS[status]}
+									</dt>
+									<dd className="text-sm font-medium tabular-nums">{countByStatus(status)}</dd>
+								</div>
+							))}
+						</dl>
+						<Link
+							href={MODULE_PATH.maintenance}
+							className="bg-background text-foreground/75 hover:border-primary hover:text-foreground mt-3 inline-flex min-h-11 items-center rounded-md border px-3 py-1.5 text-[12px] font-medium transition-colors"
+						>
+							Ver en Mantenimiento
+						</Link>
 					</div>
 				</InstrumentBezel>
 			</section>
