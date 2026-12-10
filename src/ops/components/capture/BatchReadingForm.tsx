@@ -21,6 +21,7 @@ import { DerivedPreview } from "./DerivedPreview"
 import { IssueList } from "./IssueList"
 import { PinPrompt } from "./PinPrompt"
 import { ValueSourceBadge, ValueSourceKind } from "./ValueSourceBadge"
+import { CaptureSelect } from "./CaptureSelect"
 import {
 	FIELD_INPUT_CLASS,
 	FIELD_LABEL_CLASS,
@@ -151,11 +152,10 @@ export function BatchReadingForm({ onCommitted }: BatchReadingFormProps) {
 	}
 
 	const enteredBadge = <ValueSourceBadge kind={ValueSourceKind.ENTERED} />
-	const tankOptions = world.tanks.map((tank) => (
-		<option key={tank.id} value={tank.id}>
-			{tank.tag} · {tank.product}
-		</option>
-	))
+	const tankItems = world.tanks.map((tank) => ({
+		value: tank.id,
+		label: `${tank.tag} · ${tank.product}`,
+	}))
 
 	return (
 		<form
@@ -180,18 +180,15 @@ export function BatchReadingForm({ onCommitted }: BatchReadingFormProps) {
 						</label>
 						{enteredBadge}
 					</div>
-					<select
+					<CaptureSelect
 						id={fromFieldId}
 						value={fromTankId}
-						onChange={(event) => {
-							setFromTankId(event.target.value)
+						onValueChange={(next) => {
+							setFromTankId(next)
 							clearFeedback()
 						}}
-						className={FIELD_INPUT_CLASS}
-						style={MONO_STYLE}
-					>
-						{tankOptions}
-					</select>
+						items={tankItems}
+					/>
 				</div>
 				<div className="flex flex-col gap-1">
 					<div className="flex items-center justify-between gap-2">
@@ -200,18 +197,15 @@ export function BatchReadingForm({ onCommitted }: BatchReadingFormProps) {
 						</label>
 						{enteredBadge}
 					</div>
-					<select
+					<CaptureSelect
 						id={toFieldId}
 						value={toTankId}
-						onChange={(event) => {
-							setToTankId(event.target.value)
+						onValueChange={(next) => {
+							setToTankId(next)
 							clearFeedback()
 						}}
-						className={FIELD_INPUT_CLASS}
-						style={MONO_STYLE}
-					>
-						{tankOptions}
-					</select>
+						items={tankItems}
+					/>
 				</div>
 			</div>
 
@@ -285,20 +279,15 @@ export function BatchReadingForm({ onCommitted }: BatchReadingFormProps) {
 				<label htmlFor={shipperFieldId} className={FIELD_LABEL_CLASS} style={MONO_STYLE}>
 					Remitente — opcional
 				</label>
-				<select
+				<CaptureSelect
 					id={shipperFieldId}
 					value={shipperId}
-					onChange={(event) => setShipperId(event.target.value)}
-					className={FIELD_INPUT_CLASS}
-					style={MONO_STYLE}
-				>
-					<option value="">Sin remitente</option>
-					{world.shippers.map((shipper) => (
-						<option key={shipper.id} value={shipper.id}>
-							{shipper.name}
-						</option>
-					))}
-				</select>
+					onValueChange={setShipperId}
+					items={[
+						{ value: "", label: "Sin remitente" },
+						...world.shippers.map((shipper) => ({ value: shipper.id, label: shipper.name })),
+					]}
+				/>
 			</div>
 
 			{preview && (

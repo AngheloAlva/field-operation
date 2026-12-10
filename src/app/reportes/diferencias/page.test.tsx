@@ -7,6 +7,7 @@
 
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest"
 import { render, screen, fireEvent, cleanup, within } from "@testing-library/react"
+import userEvent from "@testing-library/user-event"
 
 vi.mock("next/navigation", () => ({
 	useSearchParams: vi.fn(() => new URLSearchParams()),
@@ -80,7 +81,7 @@ describe("DiferenciasReportPage with a fixture world", () => {
 	it("defaults to the latest month with coherent numbers and totals", () => {
 		render(<DiferenciasReportPage />)
 
-		expect((screen.getByLabelText("Mes") as HTMLSelectElement).value).toBe("2026-06")
+		expect(screen.getByLabelText("Mes").textContent).toBe("junio de 2026")
 
 		const table = screen.getByRole("table")
 		expect(within(table).getByText("39.800")).toBeTruthy()
@@ -107,10 +108,12 @@ describe("DiferenciasReportPage with a fixture world", () => {
 		)
 	})
 
-	it("switches the view when another month is selected", () => {
+	it("switches the view when another month is selected", async () => {
 		render(<DiferenciasReportPage />)
 
-		fireEvent.change(screen.getByLabelText("Mes"), { target: { value: "2026-05" } })
+		const user = userEvent.setup()
+		await user.click(screen.getByLabelText("Mes"))
+		await user.click(await screen.findByRole("option", { name: "mayo de 2026" }))
 
 		const table = screen.getByRole("table")
 		expect(within(table).getByText("Carga Norte")).toBeTruthy()
@@ -156,7 +159,7 @@ describe("DiferenciasReportPage with the seeded world", () => {
 
 	it("opens on the reference month and shows es-CL numbers with comma decimals", () => {
 		render(<DiferenciasReportPage />)
-		expect((screen.getByLabelText("Mes") as HTMLSelectElement).value).toBe("2026-07")
+		expect(screen.getByLabelText("Mes").textContent).toBe("julio de 2026")
 		const table = screen.getByRole("table")
 		expect(within(table).getAllByText(/^-?\d,\d{2}%$/).length).toBeGreaterThan(0)
 		expect(within(table).getAllByText(/^\d{1,3}(\.\d{3})+$/).length).toBeGreaterThan(0)

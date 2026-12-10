@@ -6,7 +6,7 @@
 import { render, screen, fireEvent, cleanup } from "@testing-library/react"
 import { describe, it, expect, beforeEach, afterEach } from "vitest"
 import { MovementForm } from "./MovementForm"
-import { resetCaptureStores, declareStandardRoster, MARIA } from "./captureTestFixtures"
+import { resetCaptureStores, declareStandardRoster, chooseOption, MARIA } from "./captureTestFixtures"
 import { useOpsStore } from "@/ops/store/worldStore"
 
 afterEach(cleanup)
@@ -27,8 +27,8 @@ describe("MovementForm", () => {
 
 	it("defaults origin and destination to the first two tanks", () => {
 		render(<MovementForm />)
-		expect((screen.getByLabelText("Origen") as HTMLSelectElement).value).toBe("TNK-1")
-		expect((screen.getByLabelText("Destino") as HTMLSelectElement).value).toBe("TNK-2")
+		expect(screen.getByLabelText("Origen").textContent).toMatch(/TK-R101/)
+		expect(screen.getByLabelText("Destino").textContent).toMatch(/TK-E201/)
 	})
 
 	it("recalculates standard volumes, stocks and mismatch before confirmation", () => {
@@ -52,9 +52,9 @@ describe("MovementForm", () => {
 		expect(confirmButton().disabled).toBe(true)
 	})
 
-	it("hard-blocks origin equal to destination", () => {
+	it("hard-blocks origin equal to destination", async () => {
 		render(<MovementForm />)
-		fireEvent.change(screen.getByLabelText("Destino"), { target: { value: "TNK-1" } })
+		await chooseOption("Destino", /TK-R101/)
 		fireEvent.change(volumeInput(), { target: { value: "1000" } })
 
 		expect(screen.getByText(/no pueden ser el mismo nodo/i)).toBeTruthy()

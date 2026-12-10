@@ -10,6 +10,9 @@ export default defineConfig({
 		environment: "node",
 		include: ["src/**/*.test.ts", "src/**/*.test.tsx"],
 		setupFiles: ["./vitest.setup.ts"],
+		// Component tests that open a real select or drawer with userEvent take
+		// several seconds when the whole suite runs in parallel.
+		testTimeout: 20_000,
 	},
 	resolve: {
 		alias: {

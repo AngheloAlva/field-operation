@@ -31,6 +31,7 @@ import { PinPrompt } from "./PinPrompt"
 import { IssueList } from "./IssueList"
 import { DerivedPreview } from "./DerivedPreview"
 import { ValueSourceBadge, ValueSourceKind } from "./ValueSourceBadge"
+import { CaptureSelect } from "./CaptureSelect"
 import {
 	FIELD_INPUT_CLASS,
 	FIELD_LABEL_CLASS,
@@ -149,7 +150,7 @@ export function MovementForm({ amendRecordId, onCommitted }: MovementFormProps) 
 		)
 	}
 
-	const nodeOptions = buildNodeOptions(world)
+	const nodeItems = buildNodeOptions(world).map((n) => ({ value: n.id, label: n.label }))
 
 	function handleResolved(operator: Operator, credential: OperatorCredential) {
 		setPinOpen(false)
@@ -201,19 +202,15 @@ export function MovementForm({ amendRecordId, onCommitted }: MovementFormProps) 
 					</label>
 					<ValueSourceBadge kind={ValueSourceKind.ENTERED} />
 				</div>
-				<select
+				<CaptureSelect
 					id={typeFieldId}
 					value={type}
-					onChange={(e) => setType(e.target.value as MovementType)}
-					className={FIELD_INPUT_CLASS}
-					style={MONO_STYLE}
-				>
-					{Object.values(MovementType).map((mt) => (
-						<option key={mt} value={mt}>
-							{MOVEMENT_TYPE_LABELS[mt]}
-						</option>
-					))}
-				</select>
+					onValueChange={(next) => setType(next as MovementType)}
+					items={Object.values(MovementType).map((mt) => ({
+						value: mt,
+						label: MOVEMENT_TYPE_LABELS[mt],
+					}))}
+				/>
 			</div>
 
 			<div className="flex flex-col gap-1">
@@ -223,19 +220,12 @@ export function MovementForm({ amendRecordId, onCommitted }: MovementFormProps) 
 					</label>
 					<ValueSourceBadge kind={ValueSourceKind.ENTERED} />
 				</div>
-				<select
+				<CaptureSelect
 					id={fromFieldId}
 					value={fromNodeId}
-					onChange={(e) => setFromNodeId(e.target.value)}
-					className={FIELD_INPUT_CLASS}
-					style={MONO_STYLE}
-				>
-					{nodeOptions.map((n) => (
-						<option key={n.id} value={n.id}>
-							{n.label}
-						</option>
-					))}
-				</select>
+					onValueChange={setFromNodeId}
+					items={nodeItems}
+				/>
 			</div>
 
 			<div className="flex flex-col gap-1">
@@ -245,19 +235,12 @@ export function MovementForm({ amendRecordId, onCommitted }: MovementFormProps) 
 					</label>
 					<ValueSourceBadge kind={ValueSourceKind.ENTERED} />
 				</div>
-				<select
+				<CaptureSelect
 					id={toFieldId}
 					value={toNodeId}
-					onChange={(e) => setToNodeId(e.target.value)}
-					className={FIELD_INPUT_CLASS}
-					style={MONO_STYLE}
-				>
-					{nodeOptions.map((n) => (
-						<option key={n.id} value={n.id}>
-							{n.label}
-						</option>
-					))}
-				</select>
+					onValueChange={setToNodeId}
+					items={nodeItems}
+				/>
 			</div>
 
 			<div className="flex flex-col gap-1">
@@ -306,20 +289,15 @@ export function MovementForm({ amendRecordId, onCommitted }: MovementFormProps) 
 				<label htmlFor={shipperFieldId} className={FIELD_LABEL_CLASS} style={MONO_STYLE}>
 					Remitente — opcional
 				</label>
-				<select
+				<CaptureSelect
 					id={shipperFieldId}
 					value={shipperId}
-					onChange={(e) => setShipperId(e.target.value)}
-					className={FIELD_INPUT_CLASS}
-					style={MONO_STYLE}
-				>
-					<option value="">Sin remitente</option>
-					{world.shippers.map((s) => (
-						<option key={s.id} value={s.id}>
-							{s.name}
-						</option>
-					))}
-				</select>
+					onValueChange={setShipperId}
+					items={[
+						{ value: "", label: "Sin remitente" },
+						...world.shippers.map((s) => ({ value: s.id, label: s.name })),
+					]}
+				/>
 			</div>
 
 			{preview && (

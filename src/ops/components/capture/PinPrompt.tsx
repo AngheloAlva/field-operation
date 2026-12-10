@@ -20,8 +20,8 @@ import { resolveActor } from "@/ops/lib/capture/identity"
 import type { OperatorCredential } from "@/ops/lib/capture/identity"
 import { useOpsStore } from "@/ops/store/worldStore"
 import { useCaptureStore } from "@/ops/store/captureStore"
+import { CaptureSelect } from "./CaptureSelect"
 import {
-	FIELD_INPUT_CLASS,
 	FIELD_LABEL_CLASS,
 	GHOST_BUTTON_CLASS,
 	MONO_STYLE,
@@ -140,19 +140,15 @@ function PinPromptDialog({ title, summary, onCancel, onResolved }: PinPromptDial
 							<label htmlFor={operatorFieldId} className={FIELD_LABEL_CLASS} style={MONO_STYLE}>
 								Operador (dotación del turno)
 							</label>
-							<select
+							<CaptureSelect
 								id={operatorFieldId}
 								value={operatorId}
-								onChange={(e) => setOperatorId(e.target.value)}
-								className={FIELD_INPUT_CLASS}
-								style={MONO_STYLE}
-							>
-								{rosterOperators.map((op) => (
-									<option key={op.id} value={op.id}>
-										{op.initials} — {op.name}
-									</option>
-								))}
-							</select>
+								onValueChange={setOperatorId}
+								items={rosterOperators.map((op) => ({
+									value: op.id,
+									label: `${op.initials} — ${op.name}`,
+								}))}
+							/>
 						</div>
 
 						<div className="flex flex-col gap-1">

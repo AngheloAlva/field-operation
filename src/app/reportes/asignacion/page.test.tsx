@@ -6,7 +6,8 @@
  */
 
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest"
-import { render, screen, fireEvent, cleanup, within } from "@testing-library/react"
+import { render, screen, cleanup, within } from "@testing-library/react"
+import userEvent from "@testing-library/user-event"
 
 vi.mock("next/navigation", () => ({
 	useSearchParams: vi.fn(() => new URLSearchParams()),
@@ -82,8 +83,7 @@ describe("AsignacionReportPage with a fixture world", () => {
 	it("defaults to the latest month and shows coherent per-cargador numbers", () => {
 		render(<AsignacionReportPage />)
 
-		const select = screen.getByLabelText("Mes") as HTMLSelectElement
-		expect(select.value).toBe("2026-06")
+		expect(screen.getByLabelText("Mes").textContent).toBe("junio de 2026")
 
 		const table = screen.getByRole("table")
 		expect(within(table).getByText("39.800")).toBeTruthy()
@@ -108,10 +108,12 @@ describe("AsignacionReportPage with a fixture world", () => {
 		expect(within(rowB as HTMLElement).getByText("Crítico")).toBeTruthy()
 	})
 
-	it("switches the view when another month is selected", () => {
+	it("switches the view when another month is selected", async () => {
 		render(<AsignacionReportPage />)
 
-		fireEvent.change(screen.getByLabelText("Mes"), { target: { value: "2026-05" } })
+		const user = userEvent.setup()
+		await user.click(screen.getByLabelText("Mes"))
+		await user.click(await screen.findByRole("option", { name: "mayo de 2026" }))
 
 		const table = screen.getByRole("table")
 		expect(within(table).getByText("Carga Norte")).toBeTruthy()
@@ -144,7 +146,7 @@ describe("AsignacionReportPage with the seeded world", () => {
 
 	it("opens on the reference month, never the real clock", () => {
 		render(<AsignacionReportPage />)
-		expect((screen.getByLabelText("Mes") as HTMLSelectElement).value).toBe("2026-07")
+		expect(screen.getByLabelText("Mes").textContent).toBe("julio de 2026")
 		expect(screen.getAllByText("julio de 2026").length).toBeGreaterThan(0)
 	})
 

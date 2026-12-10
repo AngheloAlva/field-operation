@@ -5,9 +5,10 @@
  */
 
 import { render, screen, fireEvent, cleanup } from "@testing-library/react"
+import userEvent from "@testing-library/user-event"
 import { describe, it, expect, beforeEach, vi, afterEach } from "vitest"
 import { PinPrompt } from "./PinPrompt"
-import { declareStandardRoster, resetCaptureStores, MARIA } from "./captureTestFixtures"
+import { declareStandardRoster, resetCaptureStores, chooseOption, MARIA } from "./captureTestFixtures"
 
 afterEach(cleanup)
 
@@ -29,23 +30,23 @@ describe("PinPrompt", () => {
 		expect(screen.getByText(/declare la dotación del turno/i)).toBeTruthy()
 	})
 
-	it("offers only the declared roster operators in the selector", () => {
+	it("offers only the declared roster operators in the selector", async () => {
 		declareStandardRoster()
 		render(<PinPrompt open title="Confirmar" onCancel={() => {}} onResolved={() => {}} />)
-		const select = screen.getByLabelText(/operador/i) as HTMLSelectElement
-		const names = Array.from(select.options).map((o) => o.textContent)
+		await userEvent.setup().click(screen.getByLabelText(/operador/i))
+		const names = (await screen.findAllByRole("option")).map((o) => o.textContent)
 		// Rosa Fuentes exists in the world but is NOT on the declared roster.
 		expect(names.some((n) => n?.includes("María Soto"))).toBe(true)
 		expect(names.some((n) => n?.includes("Juan Pérez"))).toBe(true)
 		expect(names.some((n) => n?.includes("Rosa Fuentes"))).toBe(false)
 	})
 
-	it("accepts any non-empty PIN in the demo and resolves the actor", () => {
+	it("accepts any non-empty PIN in the demo and resolves the actor", async () => {
 		declareStandardRoster()
 		const onResolved = vi.fn()
 		render(<PinPrompt open title="Confirmar" onCancel={() => {}} onResolved={onResolved} />)
 
-		fireEvent.change(screen.getByLabelText(/operador/i), { target: { value: MARIA.id } })
+		await chooseOption(/operador/i, /María Soto/)
 		fireEvent.change(screen.getByLabelText("PIN"), { target: { value: "0000" } })
 		fireEvent.click(screen.getByRole("button", { name: "Confirmar" }))
 
@@ -54,12 +55,12 @@ describe("PinPrompt", () => {
 		expect(operator.id).toBe(MARIA.id)
 	})
 
-	it("resolves the actor on a correct PIN and returns it to the caller", () => {
+	it("resolves the actor on a correct PIN and returns it to the caller", async () => {
 		declareStandardRoster()
 		const onResolved = vi.fn()
 		render(<PinPrompt open title="Confirmar" onCancel={() => {}} onResolved={onResolved} />)
 
-		fireEvent.change(screen.getByLabelText(/operador/i), { target: { value: MARIA.id } })
+		await chooseOption(/operador/i, /María Soto/)
 		fireEvent.change(screen.getByLabelText("PIN"), { target: { value: MARIA.pin } })
 		fireEvent.click(screen.getByRole("button", { name: "Confirmar" }))
 

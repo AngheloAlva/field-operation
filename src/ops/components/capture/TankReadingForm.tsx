@@ -32,6 +32,7 @@ import { PinPrompt } from "./PinPrompt"
 import { IssueList } from "./IssueList"
 import { DerivedPreview } from "./DerivedPreview"
 import { ValueSourceBadge, ValueSourceKind } from "./ValueSourceBadge"
+import { CaptureSelect } from "./CaptureSelect"
 import {
 	FIELD_INPUT_CLASS,
 	FIELD_LABEL_CLASS,
@@ -164,23 +165,15 @@ export function TankReadingForm({ amendRecordId, onCommitted }: TankReadingFormP
 					</label>
 					<ValueSourceBadge kind={ValueSourceKind.ENTERED} />
 				</div>
-				<select
+				<CaptureSelect
 					id={tankFieldId}
 					value={tankId}
-					onChange={(e) => setTankId(e.target.value)}
-					className={FIELD_INPUT_CLASS}
-					style={MONO_STYLE}
-				>
-					{world.tanks.map((t) => {
+					onValueChange={setTankId}
+					items={world.tanks.map((t) => {
 						const station = world.stations.find((s) => s.id === t.stationId)
-						return (
-							<option key={t.id} value={t.id}>
-								{t.tag}
-								{station ? ` · ${station.name}` : ""}
-							</option>
-						)
+						return { value: t.id, label: `${t.tag}${station ? ` · ${station.name}` : ""}` }
 					})}
-				</select>
+				/>
 				{tank && (
 					<p className="text-muted-foreground text-[12px]" style={MONO_STYLE}>
 						Stock vivo: {formatM3(liveLevel ?? tank.currentLevelM3)} · Capacidad:{" "}

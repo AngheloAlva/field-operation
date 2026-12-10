@@ -6,6 +6,8 @@
  * identical write path: two tanks, one workstation, three known operators.
  */
 
+import { screen } from "@testing-library/react"
+import userEvent from "@testing-library/user-event"
 import { useCaptureStore, INITIAL_CAPTURE_SLICE } from "@/ops/store/captureStore"
 import { useOpsStore } from "@/ops/store/worldStore"
 import { useSimulationStore, INITIAL_SLICE } from "@/ops/store/simulationStore"
@@ -139,4 +141,14 @@ export function declareStandardRoster() {
 	})
 	if (!result.ok) throw new Error(`fixture roster declaration failed: ${result.message}`)
 	return { operatorId: MARIA.id, pin: MARIA.pin }
+}
+
+/**
+ * Drives a shadcn Select through its public interaction: open the trigger
+ * found by its label, then pick the option by accessible name.
+ */
+export async function chooseOption(label: string | RegExp, option: string | RegExp): Promise<void> {
+	const user = userEvent.setup()
+	await user.click(screen.getByLabelText(label))
+	await user.click(await screen.findByRole("option", { name: option }))
 }

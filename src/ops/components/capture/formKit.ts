@@ -31,6 +31,10 @@ export const FIELD_LABEL_CLASS =
 export const FIELD_INPUT_CLASS =
 	"min-h-11 w-full rounded-md border bg-background px-3 py-2.5 text-[16px] text-foreground tabular-nums focus-visible:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30 disabled:bg-muted/40 disabled:text-muted-foreground"
 
+/** shadcn SelectTrigger sized like FIELD_INPUT_CLASS (same height, full width, same type). */
+export const SELECT_TRIGGER_CLASS =
+	"w-full rounded-md border border-input bg-background px-3 py-2.5 text-[16px] text-foreground data-[size=default]:h-11 data-[size=default]:min-h-11 focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/30"
+
 export const PRIMARY_BUTTON_CLASS =
 	"min-h-11 w-full rounded-lg border border-primary bg-primary/10 px-4 py-2.5 text-[13px] font-medium uppercase tracking-wide text-primary transition-colors hover:bg-primary hover:text-primary-foreground disabled:cursor-not-allowed disabled:border-border disabled:bg-muted/40 disabled:text-muted-foreground"
 

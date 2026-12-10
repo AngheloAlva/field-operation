@@ -31,6 +31,7 @@ import { useCaptureStore, CommitStatus, CaptureRecordKind } from "@/ops/store/ca
 import type { CaptureRecord } from "@/ops/store/captureStore"
 import { PinPrompt } from "./PinPrompt"
 import { IssueList } from "./IssueList"
+import { CaptureSelect } from "./CaptureSelect"
 import {
 	FIELD_INPUT_CLASS,
 	FIELD_LABEL_CLASS,
@@ -175,23 +176,18 @@ export function PumpRunForm({ amendRecordId, onCommitted }: PumpRunFormProps) {
 				<label htmlFor={equipmentFieldId} className={FIELD_LABEL_CLASS} style={MONO_STYLE}>
 					Equipo
 				</label>
-				<select
+				<CaptureSelect
 					id={equipmentFieldId}
 					value={equipmentId}
-					onChange={(e) => setEquipmentId(e.target.value)}
-					className={FIELD_INPUT_CLASS}
-					style={MONO_STYLE}
-				>
-					{rotating.map((item) => {
+					onValueChange={setEquipmentId}
+					items={rotating.map((item) => {
 						const station = world.stations.find((s) => s.id === item.stationId)
-						return (
-							<option key={item.id} value={item.id}>
-								{item.tag} — {item.name}
-								{station ? ` · ${station.name}` : ""}
-							</option>
-						)
+						return {
+							value: item.id,
+							label: `${item.tag} — ${item.name}${station ? ` · ${station.name}` : ""}`,
+						}
 					})}
-				</select>
+				/>
 				{equipment && outlook && (
 					<div className="flex flex-col gap-0.5">
 						<p className="text-muted-foreground text-[12px]" style={MONO_STYLE}>

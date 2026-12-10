@@ -1,5 +1,14 @@
+"use client"
+
 /** Month selector shared by the custody reports (values "YYYY-MM", labels in Spanish). */
 
+import {
+	Select,
+	SelectContent,
+	SelectItem,
+	SelectTrigger,
+	SelectValue,
+} from "@/components/ui/select"
 import { monthLabel } from "./reportFormat"
 
 interface MonthSelectProps {
@@ -10,23 +19,30 @@ interface MonthSelectProps {
 }
 
 export function MonthSelect({ id, months, value, onChange }: MonthSelectProps) {
+	const items = months.map((m) => ({ value: m, label: monthLabel(m) }))
 	return (
 		<div className="flex items-center gap-2">
 			<label htmlFor={id} className="text-muted-foreground text-xs font-medium">
 				Mes
 			</label>
-			<select
-				id={id}
+			<Select
 				value={value ?? ""}
-				onChange={(e) => onChange(e.target.value)}
-				className="bg-card focus-visible:ring-ring/50 min-h-11 rounded-lg border px-3 text-sm focus-visible:ring-2 focus-visible:outline-none"
+				onValueChange={(next) => {
+					if (next !== null) onChange(next)
+				}}
+				items={items}
 			>
-				{months.map((m) => (
-					<option key={m} value={m}>
-						{monthLabel(m)}
-					</option>
-				))}
-			</select>
+				<SelectTrigger id={id} className="min-h-11 rounded-lg bg-card">
+					<SelectValue />
+				</SelectTrigger>
+				<SelectContent alignItemWithTrigger={false}>
+					{items.map((item) => (
+						<SelectItem key={item.value} value={item.value}>
+							{item.label}
+						</SelectItem>
+					))}
+				</SelectContent>
+			</Select>
 		</div>
 	)
 }

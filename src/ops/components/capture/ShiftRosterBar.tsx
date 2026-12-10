@@ -14,8 +14,8 @@ import { useId, useState } from "react"
 import { useOpsStore } from "@/ops/store/worldStore"
 import { useCaptureStore } from "@/ops/store/captureStore"
 import { cn } from "@/ops/lib/cn"
+import { CaptureSelect } from "./CaptureSelect"
 import {
-	FIELD_INPUT_CLASS,
 	FIELD_LABEL_CLASS,
 	GHOST_BUTTON_CLASS,
 	MONO_STYLE,
@@ -147,19 +147,12 @@ export function ShiftRosterBar() {
 					<label htmlFor={workstationFieldId} className={FIELD_LABEL_CLASS} style={MONO_STYLE}>
 						Estación de trabajo
 					</label>
-					<select
+					<CaptureSelect
 						id={workstationFieldId}
 						value={effectiveWorkstationId}
-						onChange={(e) => setWorkstationId(e.target.value)}
-						className={FIELD_INPUT_CLASS}
-						style={MONO_STYLE}
-					>
-						{world.workstations.map((w) => (
-							<option key={w.id} value={w.id}>
-								{w.label}
-							</option>
-						))}
-					</select>
+						onValueChange={setWorkstationId}
+						items={world.workstations.map((w) => ({ value: w.id, label: w.label }))}
+					/>
 				</div>
 
 				<fieldset className="flex flex-col gap-1">

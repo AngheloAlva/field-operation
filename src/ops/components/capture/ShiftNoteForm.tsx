@@ -22,8 +22,8 @@ import { useCaptureStore, CommitStatus, CaptureRecordKind } from "@/ops/store/ca
 import type { CaptureRecord } from "@/ops/store/captureStore"
 import { PinPrompt } from "./PinPrompt"
 import { IssueList } from "./IssueList"
+import { CaptureSelect } from "./CaptureSelect"
 import {
-	FIELD_INPUT_CLASS,
 	FIELD_LABEL_CLASS,
 	MONO_STYLE,
 	PRIMARY_BUTTON_CLASS,
@@ -141,19 +141,12 @@ export function ShiftNoteForm({ amendRecordId, onCommitted }: ShiftNoteFormProps
 				<label htmlFor={typeFieldId} className={FIELD_LABEL_CLASS} style={MONO_STYLE}>
 					Tipo de novedad
 				</label>
-				<select
+				<CaptureSelect
 					id={typeFieldId}
 					value={type}
-					onChange={(e) => setType(e.target.value)}
-					className={FIELD_INPUT_CLASS}
-					style={MONO_STYLE}
-				>
-					{SHIFT_NOTE_TYPE_OPTIONS.map((opt) => (
-						<option key={opt.value} value={opt.value}>
-							{opt.label}
-						</option>
-					))}
-				</select>
+					onValueChange={setType}
+					items={SHIFT_NOTE_TYPE_OPTIONS}
+				/>
 			</div>
 
 			<div className="flex flex-col gap-1">
@@ -178,20 +171,15 @@ export function ShiftNoteForm({ amendRecordId, onCommitted }: ShiftNoteFormProps
 				<label htmlFor={stationFieldId} className={FIELD_LABEL_CLASS} style={MONO_STYLE}>
 					Estación asociada — opcional
 				</label>
-				<select
+				<CaptureSelect
 					id={stationFieldId}
 					value={stationId}
-					onChange={(e) => setStationId(e.target.value)}
-					className={FIELD_INPUT_CLASS}
-					style={MONO_STYLE}
-				>
-					<option value="">Sin estación asociada</option>
-					{world.stations.map((s) => (
-						<option key={s.id} value={s.id}>
-							{s.name}
-						</option>
-					))}
-				</select>
+					onValueChange={setStationId}
+					items={[
+						{ value: "", label: "Sin estación asociada" },
+						...world.stations.map((s) => ({ value: s.id, label: s.name })),
+					]}
+				/>
 			</div>
 
 			<IssueList issues={[...entryIssues, ...commitIssues]} />
