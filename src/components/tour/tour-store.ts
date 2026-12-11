@@ -72,6 +72,11 @@ export const OPERATION_TOUR_STEPS: readonly TourStep[] = [
 		href: "/sala-de-control",
 	},
 	{
+		title: "Informe diario",
+		body: "Lo que pasó en las últimas 24 horas: resumen del día, lo que requiere atención y el stock al cierre. «Ver como documento» muestra el formato formal que se imprime y se archiva.",
+		href: "/informe-diario",
+	},
+	{
 		title: "Mantenimiento",
 		body: "Las órdenes de trabajo por estado y prioridad, con el equipo y la estación a los que pertenece cada una.",
 		href: "/mantenimiento?tab=ordenes",

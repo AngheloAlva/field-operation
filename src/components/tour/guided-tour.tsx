@@ -61,12 +61,12 @@ export function GuidedTour() {
 	return (
 		<>
 			{/* Phones: room below the page so the bottom sheet never hides its last rows. */}
-			<div aria-hidden className="h-56 shrink-0 sm:hidden" />
+			<div aria-hidden className="h-56 shrink-0 sm:hidden print:hidden" />
 			<section
 				role="dialog"
 				aria-modal="false"
 				aria-labelledby={titleId}
-				className="bg-card fixed inset-x-3 bottom-3 z-40 rounded-xl border p-4 shadow-lg sm:inset-x-auto sm:right-4 sm:bottom-4 sm:w-[360px]"
+				className="bg-card fixed inset-x-3 bottom-3 z-40 rounded-xl border p-4 shadow-lg sm:inset-x-auto sm:right-4 sm:bottom-4 sm:w-[360px] print:hidden"
 			>
 				<div className="flex items-start gap-3">
 					<div className="min-w-0 flex-1">

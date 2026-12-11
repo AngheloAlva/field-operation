@@ -15,6 +15,7 @@ import {
 	Route01Icon,
 	ShieldEnergyIcon,
 	SmartPhone01Icon,
+	TaskDaily01Icon,
 	Wrench01Icon,
 } from "@hugeicons/core-free-icons"
 import Link from "next/link"
@@ -58,6 +59,7 @@ const ALL_NAV_SECTIONS = [
 		items: [
 			{ title: "Vista de la línea", href: "/linea", icon: PipelineIcon },
 			{ title: "Sala de control", href: "/sala-de-control", icon: DashboardSquare02Icon },
+			{ title: "Informe diario", href: "/informe-diario", icon: TaskDaily01Icon },
 			{ title: "Mantenimiento", href: "/mantenimiento", icon: RepairIcon },
 			{ title: "Protección catódica", href: "/proteccion-catodica", icon: FlashIcon },
 			{ title: "Reportes", href: "/reportes", icon: FileChartColumnIcon },
@@ -193,7 +195,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 				</SidebarFooter>
 			</Sidebar>
 			<SidebarInset className="min-w-0">
-				<header className="bg-background/95 sticky top-0 z-20 flex h-14 shrink-0 items-center gap-2 border-b px-3 backdrop-blur sm:gap-3 sm:px-4">
+				<header className="bg-background/95 sticky top-0 z-20 flex h-14 shrink-0 items-center gap-2 border-b px-3 backdrop-blur sm:gap-3 sm:px-4 print:hidden">
 					<SidebarTrigger className="-ml-1" />
 					<Separator orientation="vertical" className="h-5! max-sm:hidden" />
 					<div className="sm:hidden" title={OPERATOR.name}>

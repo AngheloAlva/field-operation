@@ -256,3 +256,45 @@
 	}
 }
 /* ======================= END OPS MODULES ================================= */
+
+/* ======================= PRINT ============================================
+ * Only the daily report's formal document is meant for paper: the app chrome
+ * (sidebar, header, tour) steps aside and the sheet prints on letter or A4,
+ * whichever the printer is set to.
+ * ======================================================================== */
+@page {
+	margin: 10mm 12mm;
+}
+
+@media print {
+	[data-slot="sidebar"],
+	[data-slot="sidebar-gap"],
+	[data-slot="sidebar-container"] {
+		display: none !important;
+	}
+
+	html,
+	body {
+		background: #fff !important;
+	}
+
+	.daily-report-document {
+		max-width: none;
+		border: 0;
+		border-radius: 0;
+		padding: 0;
+		overflow: visible;
+		font-size: 8.5pt;
+		line-height: 1.25;
+	}
+
+	.daily-report-document tr,
+	.daily-report-document li {
+		break-inside: avoid;
+	}
+
+	.daily-report-document h2,
+	.daily-report-document h3 {
+		break-after: avoid;
+	}
+}
