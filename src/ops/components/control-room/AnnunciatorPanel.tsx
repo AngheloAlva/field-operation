@@ -81,7 +81,8 @@ function AnnunciatorCell({ stationStatus, isSelected, onSelect }: AnnunciatorCel
 		<button
 			type="button"
 			className={cn(
-				"flex min-h-14 min-w-0 flex-col justify-between gap-1.5 px-3 py-2.5 text-left transition-colors",
+				// Cells grow to fill their row, so an odd count leaves no empty tile.
+				"flex min-h-14 min-w-0 grow basis-[calc(50%-1px)] flex-col justify-between gap-1.5 px-3 py-2.5 text-left transition-colors sm:basis-[calc(33.333%-1px)] lg:basis-[calc(20%-1px)]",
 				"focus-visible:outline-primary focus-visible:z-10 focus-visible:outline-2 focus-visible:-outline-offset-2",
 				CELL_TONE[status],
 				isSelected && "ring-primary ring-2 ring-inset"
@@ -135,10 +136,14 @@ export function AnnunciatorPanel({ world }: AnnunciatorPanelProps) {
 		let warn = 0
 		let crit = 0
 
+		// A facility inside a station (the tank yard of Terminal Costa) reports
+		// through its parent cell, so every tank of the line counts exactly once.
+		const cellStationId = new Map(world.stations.map((s) => [s.id, s.parentId ?? s.id]))
+
 		const statuses: StationStatus[] = world.stations
 			.filter((station) => !station.parentId)
 			.map((station) => {
-				const tanks = world.tanks.filter((t) => t.stationId === station.id)
+				const tanks = world.tanks.filter((t) => cellStationId.get(t.stationId) === station.id)
 
 				if (tanks.length === 0) {
 					return { station, tanks: [], status: AlertLevel.OK, maxFillPct: null }
@@ -199,7 +204,7 @@ export function AnnunciatorPanel({ world }: AnnunciatorPanelProps) {
 				</span>
 			</div>
 
-			<div className="bg-border grid grid-cols-2 gap-px sm:grid-cols-3 lg:grid-cols-5">
+			<div className="bg-border flex flex-wrap gap-px">
 				{stationStatuses.map((ss) => (
 					<AnnunciatorCell
 						key={ss.station.id}

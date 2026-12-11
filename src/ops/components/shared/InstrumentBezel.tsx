@@ -38,7 +38,15 @@ export function InstrumentBezel({
 					<span className="flex items-center gap-3">
 						{actions && <span className="tracking-normal normal-case">{actions}</span>}
 						{sublabel && (
-							<span className="tracking-normal normal-case tabular-nums">{sublabel}</span>
+							// On a phone the header only has room for the title and the controls.
+							<span
+								className={cn(
+									"tracking-normal normal-case tabular-nums",
+									actions && "max-sm:hidden"
+								)}
+							>
+								{sublabel}
+							</span>
 						)}
 						{status && <StatusIcon status={status} size={12} />}
 					</span>
