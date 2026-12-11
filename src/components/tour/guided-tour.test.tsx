@@ -10,7 +10,14 @@ vi.mock("next/navigation", () => ({
 }))
 
 import { GuidedTour, TourButton } from "./guided-tour"
-import { TOUR_SEEN_KEY, TOUR_STEPS, useTourStore } from "./tour-store"
+import { isPatrolPath } from "@/lib/features"
+import {
+	OPERATION_TOUR_STEPS,
+	PATROL_TOUR_STEPS,
+	TOUR_SEEN_KEY,
+	TOUR_STEPS,
+	useTourStore,
+} from "./tour-store"
 
 beforeEach(() => {
 	window.localStorage.clear()
@@ -65,8 +72,19 @@ describe("GuidedTour", () => {
 })
 
 describe("TOUR_STEPS", () => {
+	it("skips every patrol route while patrol is hidden", () => {
+		expect(TOUR_STEPS).toBe(OPERATION_TOUR_STEPS)
+		expect(TOUR_STEPS[0].href).toBe("/linea")
+		for (const step of TOUR_STEPS) {
+			expect(isPatrolPath(step.href.split("?")[0])).toBe(false)
+			expect(`${step.title} ${step.body}`).not.toMatch(/patrull|ronda|hallazgo|torre de control/i)
+		}
+	})
+})
+
+describe("PATROL_TOUR_STEPS", () => {
 	it("follows the README script on the patrol side", () => {
-		const hrefs = TOUR_STEPS.map((step) => step.href)
+		const hrefs = PATROL_TOUR_STEPS.map((step) => step.href)
 		expect(hrefs).toContain("/torre-de-control")
 		expect(hrefs).toContain("/ejecuciones/exe-0278")
 		expect(hrefs).toContain("/integridad")
@@ -74,7 +92,7 @@ describe("TOUR_STEPS", () => {
 	})
 
 	it("covers the operations side and ends with the finding becoming a work order", () => {
-		const hrefs = TOUR_STEPS.map((step) => step.href)
+		const hrefs = PATROL_TOUR_STEPS.map((step) => step.href)
 		expect(hrefs[0]).toBe("/linea")
 		expect(hrefs.indexOf("/solicitudes")).toBeGreaterThan(hrefs.indexOf("/ejecuciones/exe-0293"))
 		expect(hrefs.at(-1)).toBe("/mantenimiento?tab=ordenes")

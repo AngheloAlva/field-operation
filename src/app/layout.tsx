@@ -27,7 +27,7 @@ export const metadata: Metadata = {
 		template: TITLE_TEMPLATE,
 	},
 	description: PRODUCT_DESCRIPTION,
-	// The shared image is the torre de control: app/opengraph-image.png and
+	// The shared image is the daily report of the control room: app/opengraph-image.png and
 	// app/twitter-image.png (file conventions, inherited by every route).
 	openGraph: {
 		type: "website",

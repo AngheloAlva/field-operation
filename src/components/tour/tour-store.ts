@@ -1,15 +1,18 @@
 "use client"
 
 /**
- * Guided tour: the presenter script as in-app steps. It follows one story
- * across both halves of the demo: the corridor, the patrol evidence, and a
- * field finding that becomes a maintenance work order.
+ * Guided tour: the presenter script as in-app steps. With patrol enabled it
+ * follows one story across both halves of the demo: the corridor, the patrol
+ * evidence, and a field finding that becomes a maintenance work order. With
+ * patrol hidden (see `@/lib/features`) it walks the pipeline operation only.
  *
  * The execution ids are stable because the dataset comes from a fixed seed.
  * Only the "already seen" flag is kept in localStorage; the step lives in memory.
  */
 
 import { create } from "zustand"
+
+import { PATRULLAJE_HABILITADO } from "@/lib/features"
 
 /** The impossible-speed round the tour starts from (planted case, day -5). */
 export const TOUR_START_EXECUTION_ID = "exe-0278"
@@ -22,7 +25,7 @@ export interface TourStep {
 	href: string
 }
 
-export const TOUR_STEPS: readonly TourStep[] = [
+export const PATROL_TOUR_STEPS: readonly TourStep[] = [
 	{
 		title: "La línea completa",
 		body: "Ducto Andino opera 204 km entre la cordillera y la costa. Aquí ve las estaciones, el stock y las órdenes de trabajo de un vistazo.",
@@ -59,6 +62,30 @@ export const TOUR_STEPS: readonly TourStep[] = [
 		href: "/mantenimiento?tab=ordenes",
 	},
 ]
+
+/** The tour while patrol is hidden: the pipeline operation, start to finish. */
+export const OPERATION_TOUR_STEPS: readonly TourStep[] = [
+	PATROL_TOUR_STEPS[0],
+	{
+		title: "Sala de control",
+		body: "El movimiento de crudo en curso, el nivel de cada estanque y el balance del día, tal como los sigue el operador de turno.",
+		href: "/sala-de-control",
+	},
+	{
+		title: "Mantenimiento",
+		body: "Las órdenes de trabajo por estado y prioridad, con el equipo y la estación a los que pertenece cada una.",
+		href: "/mantenimiento?tab=ordenes",
+	},
+	{
+		title: "Reportes",
+		body: "Presupuesto contra real, diferencias de medición, detenciones y asignación por cargador, listos para revisar el mes.",
+		href: "/reportes",
+	},
+]
+
+export const TOUR_STEPS: readonly TourStep[] = PATRULLAJE_HABILITADO
+	? PATROL_TOUR_STEPS
+	: OPERATION_TOUR_STEPS
 
 interface TourState {
 	open: boolean

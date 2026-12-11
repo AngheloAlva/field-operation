@@ -4,8 +4,15 @@
  * came from and link back to the round and the work request.
  */
 
-import { afterEach, describe, expect, it } from "vitest"
+import { afterEach, describe, expect, it, vi } from "vitest"
 import { cleanup, render, screen } from "@testing-library/react"
+
+// These cases describe the demo with patrol enabled; the hidden state is
+// covered in src/integration/patrol-hidden.test.tsx.
+vi.mock("@/lib/features", async (importOriginal) => ({
+	...(await importOriginal<typeof import("@/lib/features")>()),
+	PATRULLAJE_HABILITADO: true,
+}))
 
 import seedData from "@/ops/lib/data/seed.json"
 import type { PipelineWorld, WorkOrder } from "@/ops/lib/domain"

@@ -5,6 +5,7 @@
  * a one-line change. The operator itself (Ducto Andino S.A.) lives in
  * `seed/corridor.ts` with the rest of the fictional geography.
  */
+import { PATRULLAJE_HABILITADO } from "@/lib/features"
 import { OPERATOR } from "@/lib/seed/corridor"
 
 export const PRODUCT_NAME = "Operación en terreno"
@@ -12,7 +13,13 @@ export const PRODUCT_NAME = "Operación en terreno"
 /** Monogram of the fictional operator, used in the sidebar mark and favicon. */
 export const OPERATOR_MONOGRAM = "DA"
 
-export const PRODUCT_DESCRIPTION = `${OPERATOR.name} opera la ${OPERATOR.line} y verifica las rondas de patrullaje de ${OPERATOR.contractor}: presencia comprobada, evidencia en terreno y hallazgos que llegan a mantenimiento como órdenes de trabajo.`
+const PATROL_DESCRIPTION = `${OPERATOR.name} opera la ${OPERATOR.line} y verifica las rondas de patrullaje de ${OPERATOR.contractor}: presencia comprobada, evidencia en terreno y hallazgos que llegan a mantenimiento como órdenes de trabajo.`
+
+const OPERATION_DESCRIPTION = `${OPERATOR.name} opera la ${OPERATOR.line}: estado de la línea y de los estanques, sala de control con su informe diario, mantenimiento, protección catódica y reportes de la operación.`
+
+export const PRODUCT_DESCRIPTION = PATRULLAJE_HABILITADO
+	? PATROL_DESCRIPTION
+	: OPERATION_DESCRIPTION
 
 /** Public address of the demo; link previews resolve their image against it. */
 export const SITE_URL = "https://field-operation.vercel.app"

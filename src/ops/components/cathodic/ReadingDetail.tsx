@@ -37,6 +37,7 @@ import { evaluatePotential } from "@/ops/lib/integrity/thresholds"
 import { INK_TERTIARY, CHART_FONT_MONO } from "@/ops/lib/charts/palette"
 import { useSelection, EntityType } from "@/ops/store/selectionStore"
 import { useAppStore } from "@/lib/store"
+import { PATRULLAJE_HABILITADO } from "@/lib/features"
 import { cathodicAttentionPoints, nearestCheckpointForKm } from "@/integration/cathodic-attention"
 import { CrossNavLinks } from "@/ops/components/shared/CrossNavLinks"
 import { ConceptInfo } from "@/ops/components/shared/ConceptInfo"
@@ -214,7 +215,7 @@ export function ReadingDetail({ world }: ReadingDetailProps) {
 				</p>
 			</div>
 
-			{attentionPoint && (
+			{PATRULLAJE_HABILITADO && attentionPoint && (
 				<div className="bg-ops-warning-bg mx-4 mb-4 rounded-md px-3 py-2 text-[12px]">
 					<p className="font-semibold">Punto de atención para la próxima ronda</p>
 					{nearCheckpoint ? (

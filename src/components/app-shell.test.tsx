@@ -33,3 +33,29 @@ describe("AppShell «Reiniciar demo»", () => {
 		expect(resetDemo).toHaveBeenCalledTimes(1)
 	})
 })
+
+describe("AppShell with patrol hidden", () => {
+	it("shows the operation entries and none of the patrol ones", () => {
+		window.localStorage.setItem("field-operation:tour-seen", "1")
+		render(
+			<AppShell>
+				<p>contenido</p>
+			</AppShell>
+		)
+		expect(screen.getByRole("link", { name: "Sala de control" })).toBeTruthy()
+		expect(screen.getByRole("link", { name: "Glosario" })).toBeTruthy()
+		for (const hidden of [
+			"Torre de control",
+			"Ejecuciones",
+			"Integridad de rondas",
+			"Solicitudes",
+			"Terreno",
+			"Formularios",
+			"Puntos y rutas",
+		]) {
+			expect(screen.queryByRole("link", { name: hidden })).toBeNull()
+		}
+		expect(screen.queryByText("Patrullaje")).toBeNull()
+		expect(screen.queryByText(/Rondas contratadas/)).toBeNull()
+	})
+})

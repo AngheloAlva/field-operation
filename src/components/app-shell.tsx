@@ -50,8 +50,9 @@ import { formatLongDate } from "@/lib/labels"
 import { OPERATOR } from "@/lib/seed/corridor"
 import { resetDemo } from "@/lib/reset-demo"
 import { DEMO_TODAY } from "@/lib/seed/random"
+import { isPatrolPath, PATRULLAJE_HABILITADO } from "@/lib/features"
 
-const NAV_SECTIONS = [
+const ALL_NAV_SECTIONS = [
 	{
 		label: "Operación del ducto",
 		items: [
@@ -81,6 +82,12 @@ const NAV_SECTIONS = [
 		],
 	},
 ] as const
+
+/** Sidebar groups; patrol entries (and a group left empty) drop out with the switch off. */
+const NAV_SECTIONS = ALL_NAV_SECTIONS.map((section) => ({
+	label: section.label,
+	items: section.items.filter((item) => PATRULLAJE_HABILITADO || !isPatrolPath(item.href)),
+})).filter((section) => section.items.length > 0)
 
 function OperatorMark() {
 	return (
@@ -171,7 +178,9 @@ export function AppShell({ children }: { children: ReactNode }) {
 						</SidebarMenuItem>
 					</SidebarMenu>
 					<div className="grid gap-1 px-2 pb-1 text-[11px] leading-snug group-data-[collapsible=icon]:hidden">
-						<p className="text-muted-foreground">Rondas contratadas a {OPERATOR.contractor}</p>
+						{PATRULLAJE_HABILITADO && (
+							<p className="text-muted-foreground">Rondas contratadas a {OPERATOR.contractor}</p>
+						)}
 						<a
 							href={STUDIO_URL}
 							target="_blank"

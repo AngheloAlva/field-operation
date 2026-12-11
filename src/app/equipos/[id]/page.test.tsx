@@ -8,6 +8,13 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest"
 import { render, screen, act, cleanup, within } from "@testing-library/react"
 
+// These cases describe the demo with patrol enabled; the hidden state is
+// covered in src/integration/patrol-hidden.test.tsx.
+vi.mock("@/lib/features", async (importOriginal) => ({
+	...(await importOriginal<typeof import("@/lib/features")>()),
+	PATRULLAJE_HABILITADO: true,
+}))
+
 vi.mock("next/navigation", () => ({
 	useParams: vi.fn(),
 	useSearchParams: vi.fn(() => new URLSearchParams()),

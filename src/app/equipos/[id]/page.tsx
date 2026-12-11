@@ -18,6 +18,7 @@ import { useMemo } from "react"
 import { notFound, useParams } from "next/navigation"
 import { DEMO_TODAY } from "@/lib/seed/random"
 import { useAppStore } from "@/lib/store"
+import { PATRULLAJE_HABILITADO } from "@/lib/features"
 import { latestRoundsAtStation } from "@/integration/rounds"
 import { topLevelStations } from "@/integration/places"
 import { useWorldData } from "@/ops/hooks/useWorldData"
@@ -314,11 +315,13 @@ function EquipmentPageBody() {
 				</div>
 			</InstrumentBezel>
 
-			<LatestRounds
-				stationName={shortStationName((corridorStation ?? station)?.name ?? stationName)}
-				rounds={rounds}
-				people={people}
-			/>
+			{PATRULLAJE_HABILITADO && (
+				<LatestRounds
+					stationName={shortStationName((corridorStation ?? station)?.name ?? stationName)}
+					rounds={rounds}
+					people={people}
+				/>
+			)}
 
 			<InstrumentBezel
 				label="Flujo de la estación"

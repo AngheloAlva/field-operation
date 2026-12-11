@@ -22,6 +22,7 @@ import type { StatusBadgeVariant } from "@/ops/components/ui/StatusBadge"
 import { InstrumentBezel } from "@/ops/components/shared/InstrumentBezel"
 import { ConceptInfo } from "@/ops/components/shared/ConceptInfo"
 import { cn } from "@/ops/lib/cn"
+import { PATRULLAJE_HABILITADO } from "@/lib/features"
 import {
 	MAINTENANCE_TYPE_LABELS,
 	PRIORITY_LABELS,
@@ -214,7 +215,7 @@ export function WorkOrderList({ world }: WorkOrderListProps) {
 												/>
 											)}
 										</span>
-										{wo.origin && (
+										{PATRULLAJE_HABILITADO && wo.origin && (
 											<span className="text-muted-foreground text-[13px]">
 												Origen: hallazgo de ronda{" "}
 												<Link
