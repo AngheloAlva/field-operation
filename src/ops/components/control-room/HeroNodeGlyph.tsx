@@ -9,8 +9,8 @@
  *
  * Where a standard figure exists, it is used rather than invented: a pump is
  * the P&ID circle-and-impeller, a manifold is the gate-valve bowtie. The rest
- * (process plant, jetty, vessel) are reduced silhouettes of the source diagram —
- * enough to tell apart at a glance, not enough to become illustration.
+ * (process plant, berth, vessel) are reduced silhouettes built from pieces of
+ * different shape, so each one reads at a glance without becoming illustration.
  *
  * Presentational and pure: no store access, no data, no state.
  */
@@ -38,8 +38,8 @@ export const HERO_GLYPH_METRICS: Record<HeroGlyph, HeroGlyphMetrics> = {
 	[HeroGlyph.INLET]: { ringR: 17, halfH: 12 },
 	[HeroGlyph.PUMP_STATION]: { ringR: 22, halfH: 16 },
 	[HeroGlyph.MANIFOLD]: { ringR: 20, halfH: 18 },
-	[HeroGlyph.REFINERY]: { ringR: 26, halfH: 19 },
-	[HeroGlyph.JETTY]: { ringR: 26, halfH: 17 },
+	[HeroGlyph.REFINERY]: { ringR: 28, halfH: 20 },
+	[HeroGlyph.JETTY]: { ringR: 28, halfH: 17 },
 	[HeroGlyph.VESSEL]: { ringR: 26, halfH: 18 },
 }
 
@@ -107,61 +107,74 @@ export const HeroNodeGlyph = memo(function HeroNodeGlyph({
 				</g>
 			)
 
-		// ── Process plant: two fractionating columns and a flare stack ───────────────
-		// The columns are domed and tied by a pipe rack on purpose: bare rectangles
-		// of differing height plus a triangle read as a bar chart with a trend
-		// arrow, which is the one thing this node must not be mistaken for.
+		// ── Process plant: a fractionating column, a storage sphere and a flare ──
+		// Three different silhouettes on one grade line. Two columns side by side
+		// read as letters or as a bar chart, so each piece has its own shape.
 		case HeroGlyph.REFINERY:
 			return (
 				<g>
-					{/* Tall column — domed head */}
+					{/* Fractionating column — domed head, tray rings */}
 					<path
-						d="M -17 14 L -17 -12 A 5.5 5.5 0 0 1 -6 -12 L -6 14 Z"
+						d="M -21 16 L -21 -13 A 5.5 5.5 0 0 1 -10 -13 L -10 16 Z"
 						fill={fill}
 						stroke={stroke}
 						strokeWidth={2}
 						strokeLinejoin="round"
 					/>
-					{/* Tray rings */}
-					<line x1={-17} y1={-4} x2={-6} y2={-4} {...line} strokeWidth={1} />
-					<line x1={-17} y1={4} x2={-6} y2={4} {...line} strokeWidth={1} />
-					{/* Short column — domed head */}
-					<path
-						d="M -1 14 L -1 -3 A 5 5 0 0 1 9 -3 L 9 14 Z"
-						fill={fill}
-						stroke={stroke}
-						strokeWidth={2}
-						strokeLinejoin="round"
-					/>
-					<line x1={-1} y1={6} x2={9} y2={6} {...line} strokeWidth={1} />
-					{/* Pipe rack tying the columns together — plant, not chart */}
-					<line x1={-11.5} y1={-16} x2={4} y2={-16} {...line} strokeWidth={1.5} />
-					<line x1={-11.5} y1={-16} x2={-11.5} y2={-12} {...line} strokeWidth={1.5} />
-					<line x1={4} y1={-16} x2={4} y2={-3} {...line} strokeWidth={1.5} />
-					{/* Flare stack with a flame, not an arrowhead */}
-					<line x1={16} y1={14} x2={16} y2={-10} {...line} strokeWidth={1.75} />
-					<path d="M 16 -19 q 4.5 4.5 2.5 7.5 q -2.5 3.5 -5 0 q -2 -3 2.5 -7.5 Z" fill={solid} />
+					<line x1={-21} y1={-6} x2={-10} y2={-6} {...line} strokeWidth={1.25} />
+					<line x1={-21} y1={2} x2={-10} y2={2} {...line} strokeWidth={1.25} />
+					<line x1={-21} y1={10} x2={-10} y2={10} {...line} strokeWidth={1.25} />
+					{/* Run-down line from the column into the sphere */}
+					<path d="M -10 -10 H 3 V -2" {...line} strokeWidth={1.5} />
+					{/* Storage sphere on its legs */}
+					<line x1={-2} y1={12} x2={-3} y2={16} {...line} strokeWidth={1.5} />
+					<line x1={8} y1={12} x2={9} y2={16} {...line} strokeWidth={1.5} />
+					<circle cx={3} cy={6} r={8} fill={fill} stroke={stroke} strokeWidth={2} />
+					<path d="M -5 6 q 8 3.5 16 0" {...line} strokeWidth={1.25} />
+					{/* Flare stack with its flame */}
+					<line x1={19} y1={16} x2={19} y2={-7} {...line} />
+					<path d="M 19 -20 q 5.5 5.5 3.5 9.5 q -3.5 4.5 -7 0 q -2 -4 3.5 -9.5 Z" fill={solid} />
 					{/* Grade */}
-					<line x1={-21} y1={14} x2={21} y2={14} {...line} />
+					<line x1={-24} y1={16} x2={24} y2={16} {...line} />
 				</g>
 			)
 
-		// ── Loading berth: a jetty on piles reaching over the water ───────────
+		// ── Loading berth: a tanker moored at the pier, loading arm over its deck ──
+		// The ship carries the meaning: a pier alone is a table on three legs.
 		case HeroGlyph.JETTY:
 			return (
 				<g>
-					{/* Deck */}
-					<line x1={-18} y1={-2} x2={18} y2={-2} {...line} />
-					{/* Piles */}
-					<line x1={-12} y1={-2} x2={-12} y2={10} {...line} />
-					<line x1={0} y1={-2} x2={0} y2={10} {...line} />
-					<line x1={12} y1={-2} x2={12} y2={10} {...line} />
-					{/* Loading arm on the deck */}
-					<line x1={-4} y1={-2} x2={-4} y2={-16} {...line} />
-					<line x1={-4} y1={-16} x2={7} y2={-16} {...line} />
-					<line x1={7} y1={-16} x2={7} y2={-9} {...line} />
+					{/* Pier — deck on two piles, where the line arrives */}
+					<line x1={-21} y1={2} x2={-21} y2={13} {...line} />
+					<line x1={-15} y1={2} x2={-15} y2={13} {...line} />
+					<rect x={-24} y={-1} width={12} height={3.5} rx={1} fill={solid} />
+					{/* Loading arm reaching over the tanker */}
+					<path d="M -17 -1 V -12 L -6 -5" {...line} strokeWidth={1.75} />
+					{/* Tanker — bridge and funnel aft, cargo deck forward */}
+					<rect x={15.5} y={-13} width={3} height={6} fill={solid} />
+					<rect
+						x={12}
+						y={-7}
+						width={9}
+						height={9}
+						fill={fill}
+						stroke={stroke}
+						strokeWidth={1.75}
+						strokeLinejoin="round"
+					/>
+					<path
+						d="M -9 2 L 24 2 L 20 11 L -5 11 Z"
+						fill={solid}
+						stroke={stroke}
+						strokeWidth={1.5}
+						strokeLinejoin="round"
+					/>
 					{/* Water */}
-					<path d="M -20 14 q 5 -4 10 0 q 5 4 10 0 q 5 -4 10 0" {...line} strokeWidth={1.5} />
+					<path
+						d="M -24 15.5 q 4 -3 8 0 q 4 3 8 0 q 4 -3 8 0 q 4 3 8 0 q 4 -3 8 0 q 4 3 8 0"
+						{...line}
+						strokeWidth={1.5}
+					/>
 				</g>
 			)
 
