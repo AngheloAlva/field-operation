@@ -12,6 +12,7 @@
 import { useMemo } from "react"
 import { DEMO_TODAY } from "@/lib/seed/random"
 import { useWorldData } from "@/ops/hooks/useWorldData"
+import { dailyReportStoppages } from "@/ops/lib/daily-report/build"
 import type { StoppageResponsible } from "@/ops/lib/domain"
 import {
 	buildStoppageMonthlySeries,
@@ -56,7 +57,11 @@ const TH_BASE = "px-2 py-2 font-medium whitespace-nowrap"
 export default function DetencionesPage() {
 	const { world } = useWorldData()
 
-	const stoppages = useMemo(() => world?.pipelineStoppages ?? [], [world])
+	// The stoppages of the current month come from the daily reports of the control room.
+	const stoppages = useMemo(
+		() => (world ? [...world.pipelineStoppages, ...dailyReportStoppages(world)] : []),
+		[world]
+	)
 	const monthly = useMemo(() => buildStoppageMonthlySeries(stoppages), [stoppages])
 	const byResponsible = useMemo(() => summarizeStoppagesByResponsible(stoppages), [stoppages])
 	const events = useMemo(() => sortStoppagesByStartDesc(stoppages), [stoppages])

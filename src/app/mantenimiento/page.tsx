@@ -38,7 +38,10 @@ const TAB_IDS: readonly string[] = TABS.map((tab) => tab.id)
 function MaintenancePageBody() {
 	const { world } = useWorldData()
 	// ?tab=ordenes opens a tab directly (links from Solicitudes and the guided tour).
-	const tabParam = useSearchParams().get("tab")
+	const searchParams = useSearchParams()
+	const tabParam = searchParams.get("tab")
+	// ?ot=<N.º de OT> marks one order of the list (links from Informe diario).
+	const otParam = searchParams.get("ot")
 
 	const activeTab = useMaintenanceStore((s) => s.activeTab)
 	const setActiveTab = useMaintenanceStore((s) => s.setActiveTab)
@@ -90,7 +93,7 @@ function MaintenancePageBody() {
 			>
 				{activeTab === "tablero" && <MaintenanceBoard world={world} now={DEMO_TODAY} />}
 				{activeTab === "calendario" && <MaintenanceCalendar world={world} now={DEMO_TODAY} />}
-				{activeTab === "ordenes" && <WorkOrderList world={world} />}
+				{activeTab === "ordenes" && <WorkOrderList world={world} highlightOt={otParam} />}
 			</section>
 		</div>
 	)

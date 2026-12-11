@@ -11,6 +11,19 @@ export interface ReportCard {
 	scope: string
 }
 
+/**
+ * The daily report of the control room has its own place in the sidebar; the
+ * index links to it next to the monthly reports. It is not part of
+ * REPORT_CARDS, so the previous/next stepper stays inside /reportes.
+ */
+export const DAILY_REPORT_CARD: ReportCard = {
+	href: "/informe-diario",
+	title: "Informe diario",
+	description:
+		"Lo que pasó en la Sala de Control en las últimas 24 horas: resumen del día, lo que requiere atención, stock al cierre, novedades, trabajos y personal en planta. Incluye el documento formal para imprimir.",
+	scope: "Diario · 07:00 a 07:00",
+}
+
 export const REPORT_CARDS: ReportCard[] = [
 	{
 		href: "/reportes/asignacion",

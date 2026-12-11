@@ -5,7 +5,7 @@
 import Link from "next/link"
 import { DEMO_TODAY } from "@/lib/seed/random"
 import { formatDate } from "@/ops/components/cathodic/labels"
-import { REPORT_CARDS } from "@/ops/components/reports/reportCatalog"
+import { DAILY_REPORT_CARD, REPORT_CARDS } from "@/ops/components/reports/reportCatalog"
 
 export default function ReportesPage() {
 	return (
@@ -20,8 +20,11 @@ export default function ReportesPage() {
 
 			<nav aria-label="Páginas de reporte">
 				<ul className="grid grid-cols-1 gap-3 md:grid-cols-2">
-					{REPORT_CARDS.map((card) => (
-						<li key={card.href}>
+					{[DAILY_REPORT_CARD, ...REPORT_CARDS].map((card) => (
+						<li
+							key={card.href}
+							className={card === DAILY_REPORT_CARD ? "md:col-span-2" : undefined}
+						>
 							<Link
 								href={card.href}
 								className="group bg-card hover:border-primary flex h-full flex-col gap-2 rounded-xl border p-4 transition-colors"
@@ -35,7 +38,9 @@ export default function ReportesPage() {
 									</span>
 								</div>
 								<p className="text-muted-foreground text-xs leading-relaxed">{card.description}</p>
-								<span className="text-primary mt-auto text-xs font-medium">Abrir reporte →</span>
+								<span className="text-primary mt-auto text-xs font-medium">
+									{card === DAILY_REPORT_CARD ? "Abrir informe →" : "Abrir reporte →"}
+								</span>
 							</Link>
 						</li>
 					))}

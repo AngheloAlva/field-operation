@@ -3,7 +3,13 @@ import { describe, expect, it } from "vitest"
 import { DEMO_TODAY } from "@/lib/seed/random"
 import seedData from "@/ops/lib/data/seed.json"
 import { BALANCE_TOLERANCE_OK, type PipelineWorld } from "@/ops/lib/domain"
-import { buildDailyReports, nextDate, reportForDate, weekTrend } from "./build"
+import {
+	buildDailyReports,
+	dailyReportStoppages,
+	nextDate,
+	reportForDate,
+	weekTrend,
+} from "./build"
 import { ReportCategory, ReportStatus, type DailyReport } from "./types"
 
 const world = seedData as unknown as PipelineWorld
@@ -255,5 +261,24 @@ describe("daily reports — ties to the rest of the demo", () => {
 			for (const material of report.materials) expect(material.remaining).toBeGreaterThan(0)
 		}
 		expect(JSON.stringify(reports)).not.toMatch(/patrull|ronda|hallazgo/i)
+	})
+})
+
+describe("daily reports — other worlds and other reports", () => {
+	it("hands its stoppages to the «Detenciones» report, in its month", () => {
+		const stoppages = dailyReportStoppages(world)
+		expect(stoppages.map((s) => [s.period, s.durationHours])).toEqual([
+			["2026-07", 3.7],
+			["2026-07", 2],
+		])
+		const reported = reports.reduce((sum, r) => sum + r.summary.stoppageHours, 0)
+		expect(stoppages.reduce((sum, s) => sum + s.durationHours, 0)).toBeCloseTo(reported, 5)
+	})
+
+	it("builds nothing for a world that lacks the tanks the week was scripted for", () => {
+		const other = { ...world, tanks: world.tanks.slice(0, 3) }
+		expect(buildDailyReports(other)).toEqual([])
+		expect(dailyReportStoppages(other)).toEqual([])
+		expect(buildDailyReports({ pipelineStoppages: [] } as unknown as PipelineWorld)).toEqual([])
 	})
 })

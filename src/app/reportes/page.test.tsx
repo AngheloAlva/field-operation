@@ -17,11 +17,13 @@ describe("ReportesPage", () => {
 		expect(screen.getByText(/datos al 31-07-2026/)).toBeTruthy()
 	})
 
-	it("links every catalog report in order", () => {
+	it("links the daily report first, then every catalog report in order", () => {
 		render(<ReportesPage />)
 		const nav = screen.getByRole("navigation", { name: "Páginas de reporte" })
 		const hrefs = Array.from(nav.querySelectorAll("a")).map((a) => a.getAttribute("href"))
+		expect(screen.getByRole("heading", { level: 2, name: "Informe diario" })).toBeTruthy()
 		expect(hrefs).toEqual([
+			"/informe-diario",
 			"/reportes/asignacion",
 			"/reportes/presupuesto",
 			"/reportes/diferencias",

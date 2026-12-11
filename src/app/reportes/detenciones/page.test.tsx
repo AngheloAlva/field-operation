@@ -132,15 +132,26 @@ describe("DetencionesPage — committed seed", () => {
 		useOpsStore.setState({ world: seedWorld, loaded: true })
 	})
 
-	it("lists every seeded stoppage with Spanish responsible labels and no source words", () => {
+	it("lists every seeded stoppage, plus the two of the daily reports, with Spanish labels and no source words", () => {
 		render(<DetencionesPage />)
 		const events = screen.getByRole("table", { name: /eventos de detención/i })
 		const rows = within(events).getAllByRole("row").slice(1)
-		expect(rows).toHaveLength(seedWorld.pipelineStoppages.length)
+		expect(rows).toHaveLength(seedWorld.pipelineStoppages.length + 2)
 		const text = document.body.textContent ?? ""
 		expect(text).not.toMatch(/\b(OPERADOR|CARGADOR|AMBOS|BOTH)\b/)
 		expect(text).not.toMatch(new RegExp("\\bO" + "TA\\b"))
 		expect(text).not.toMatch(new RegExp("\\bO" + "TC\\b"))
 		expect(text).not.toMatch(new RegExp("Mission " + "Control", "i"))
+	})
+})
+
+describe("DetencionesPage — demo world", () => {
+	it("counts in July the stoppages of the daily reports", () => {
+		useOpsStore.setState({ world: seedWorld, loaded: true })
+		render(<DetencionesPage />)
+		const monthly = screen.getByRole("table", { name: /detenciones por mes/i })
+		const july = within(monthly).getByText("jul 2026").closest("tr")
+		expect(within(july as HTMLElement).getByText("2")).toBeTruthy()
+		expect(within(july as HTMLElement).getByText("5,7")).toBeTruthy()
 	})
 })

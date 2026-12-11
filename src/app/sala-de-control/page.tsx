@@ -15,6 +15,7 @@
  * Route metadata lives in layout.tsx because this page is a client component.
  */
 
+import Link from "next/link"
 import { selectCurrentPeriodTargets } from "@/ops/components/control-room/currentTargets"
 import { Suspense, useEffect, useMemo, useState } from "react"
 import { useWorldData } from "@/ops/hooks/useWorldData"
@@ -114,6 +115,12 @@ function ControlRoomPageBody() {
 				</div>
 				<div className="flex flex-wrap items-center gap-3">
 					<ConceptHintBadge />
+					<Link
+						href="/informe-diario"
+						className="hover:border-primary hover:text-primary focus-visible:outline-primary inline-flex min-h-11 items-center rounded-lg border px-4 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+					>
+						Ver informe del día
+					</Link>
 					<button
 						type="button"
 						onClick={() => setCaptureOpen(true)}

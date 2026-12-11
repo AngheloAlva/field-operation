@@ -13,7 +13,7 @@
  */
 
 import Link from "next/link"
-import { useCallback, useMemo, useState } from "react"
+import { useCallback, useEffect, useMemo, useState } from "react"
 import type { PipelineWorld, WorkOrder } from "@/ops/lib/domain"
 import { WorkOrderStatus, WorkOrderPriority, MaintenanceType } from "@/ops/lib/domain"
 import { useMaintenanceStore } from "@/ops/store/maintenanceStore"
@@ -103,13 +103,20 @@ function sortWorkOrders(wos: WorkOrder[], effective: Record<string, string>): Wo
 
 interface WorkOrderListProps {
 	world: PipelineWorld
+	/** OT number to bring into view and mark, e.g. when arriving from the daily report. */
+	highlightOt?: string | null
 }
 
-export function WorkOrderList({ world }: WorkOrderListProps) {
+export function WorkOrderList({ world, highlightOt = null }: WorkOrderListProps) {
 	const overrides = useMaintenanceStore((s) => s.overrides)
 	const transitionWorkOrder = useMaintenanceStore((s) => s.transitionWorkOrder)
 
 	const [activeFilters, setActiveFilters] = useState<string[]>([])
+
+	useEffect(() => {
+		if (!highlightOt) return
+		document.getElementById(`ot-${highlightOt}`)?.scrollIntoView?.({ block: "center" })
+	}, [highlightOt])
 
 	function toggleFilter(status: string) {
 		setActiveFilters((prev) =>
@@ -195,7 +202,15 @@ export function WorkOrderList({ world }: WorkOrderListProps) {
 									: wo.progress
 
 						return (
-							<li key={wo.id} className="hover:bg-muted/40 flex flex-col gap-3 px-4 py-4">
+							<li
+								key={wo.id}
+								id={`ot-${wo.otNumber}`}
+								aria-current={wo.otNumber === highlightOt ? "true" : undefined}
+								className={cn(
+									"hover:bg-muted/40 flex scroll-mt-20 flex-col gap-3 px-4 py-4",
+									wo.otNumber === highlightOt && "bg-primary/5 ring-primary/40 ring-1 ring-inset"
+								)}
+							>
 								<div className="flex flex-wrap items-start justify-between gap-2">
 									<div className="flex min-w-0 flex-col gap-1">
 										<span className="text-muted-foreground font-mono text-[13px] font-medium tracking-wide tabular-nums">

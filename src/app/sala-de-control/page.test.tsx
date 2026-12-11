@@ -66,6 +66,13 @@ describe("ControlRoomPage — hero + capture", () => {
 		expect(position & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
 	})
 
+	it("links to the daily report of the day", () => {
+		render(<ControlRoomPage />)
+		expect(screen.getByRole("link", { name: "Ver informe del día" }).getAttribute("href")).toBe(
+			"/informe-diario"
+		)
+	})
+
 	it("opens and closes the capture drawer from the page action", () => {
 		render(<ControlRoomPage />)
 

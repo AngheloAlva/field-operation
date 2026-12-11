@@ -15,6 +15,8 @@
 import {
 	BALANCE_TOLERANCE_OK,
 	BALANCE_TOLERANCE_WARN,
+	StoppageResponsible,
+	type PipelineStoppage,
 	type PipelineWorld,
 	type Tank,
 } from "@/ops/lib/domain"
@@ -399,10 +401,28 @@ function buildAttention(
 
 const cache = new WeakMap<PipelineWorld, DailyReport[]>()
 
-/** The navigable reports, oldest first. The last one is the demo day. */
+/** The week is scripted for the demo dataset: it needs every tank it names. */
+function planFitsWorld(world: PipelineWorld): boolean {
+	const tags = new Set((world.tanks ?? []).map((tank) => tank.tag))
+	return DAY_PLANS.every((plan) =>
+		plan.moves.every((move) =>
+			move.kind === "REC"
+				? tags.has(move.to)
+				: move.kind === "OUT"
+					? tags.has(move.from)
+					: tags.has(move.from) && tags.has(move.to)
+		)
+	)
+}
+
+/**
+ * The navigable reports, oldest first. The last one is the demo day.
+ * Empty for a world the week was not scripted for.
+ */
 export function buildDailyReports(world: PipelineWorld): DailyReport[] {
 	const cached = cache.get(world)
 	if (cached) return cached
+	if (!planFitsWorld(world)) return []
 
 	const tanks = orderedTanks(world)
 	const lastIndex = DAY_PLANS.length - 1
@@ -591,6 +611,23 @@ export function buildDailyReports(world: PipelineWorld): DailyReport[] {
 		.slice(FIRST_VISIBLE_INDEX)
 	cache.set(world, reports)
 	return reports
+}
+
+/**
+ * The stoppages of the daily reports in the shape of the «Detenciones» report,
+ * so the month there counts the same hours the daily reports show.
+ */
+export function dailyReportStoppages(world: PipelineWorld): PipelineStoppage[] {
+	return buildDailyReports(world).flatMap((report) =>
+		report.stoppages.map((stoppage) => ({
+			id: `STP-ID-${stoppage.id}`,
+			period: stoppage.startedAt.slice(0, 7),
+			startedAt: stoppage.startedAt,
+			durationHours: stoppage.hours,
+			responsible: StoppageResponsible.OPERADOR,
+			cause: stoppage.cause,
+		}))
+	)
 }
 
 /** Received against programmed volume and the custody difference, day by day. */
