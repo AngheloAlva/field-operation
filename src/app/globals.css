@@ -242,8 +242,10 @@
 
 	/* Flow, status rings and tank fills stay informative but still. */
 	.hero-flow-motion,
+	.hero-status-ring,
 	.tank-gauge-alarm-pulse,
-	.hero-tank-level {
+	.hero-tank-level,
+	.hero-tank-motion * {
 		animation: none !important;
 		transition: none !important;
 	}

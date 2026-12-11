@@ -12,6 +12,8 @@ interface InstrumentBezelProps {
 	label: string
 	sublabel?: string
 	status?: AlertLevel
+	/** Controls for the panel (a view switch, a filter), shown in the header strip. */
+	actions?: ReactNode
 	children: ReactNode
 	className?: string
 }
@@ -24,6 +26,7 @@ export function InstrumentBezel({
 	label,
 	sublabel,
 	status,
+	actions,
 	children,
 	className,
 }: InstrumentBezelProps) {
@@ -31,8 +34,9 @@ export function InstrumentBezel({
 		<div className={cn("bg-card relative overflow-hidden rounded-xl border", className)}>
 			<div className="bg-muted/40 text-muted-foreground flex items-center justify-between gap-3 border-b px-4 py-2 font-mono text-[11px] font-medium tracking-wide uppercase">
 				<span>{label}</span>
-				{(sublabel ?? status) && (
-					<span className="flex items-center gap-2">
+				{(sublabel ?? status ?? actions) && (
+					<span className="flex items-center gap-3">
+						{actions && <span className="tracking-normal normal-case">{actions}</span>}
 						{sublabel && (
 							<span className="tracking-normal normal-case tabular-nums">{sublabel}</span>
 						)}

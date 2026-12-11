@@ -30,7 +30,7 @@ import { useSimulationStore, selectTankLevel, useActiveFlows } from "@/ops/store
 import { useSelectionStore, EntityType } from "@/ops/store/selectionStore"
 import { useCaptureStore } from "@/ops/store/captureStore"
 import { cn } from "@/ops/lib/cn"
-import { flowRateToAnimDur } from "@/ops/lib/diagrams/layout"
+import { FLOW_PACE, flowRateToAnimDur } from "@/ops/lib/diagrams/layout"
 import { depthOf, pipePath, polygonPath, project } from "@/ops/lib/diagrams/iso"
 import {
 	HERO_BOUNDARY,
@@ -131,12 +131,6 @@ function lineStyle(isSelected: boolean, isHovered: boolean): CSSProperties | und
 
 /** Screen distance between two flow dashes. */
 const DASH_PITCH = 26
-/**
- * Screen distance a dash travels per second of the flow-rate tempo
- * (flowRateToAnimDur, 1–6 s). Low on purpose: the crude should drift, so the
- * eye reads direction without the pipes pulling attention from the numbers.
- */
-const FLOW_PACE = 45
 
 interface PipeProps {
 	pipe: HeroPipe
@@ -359,9 +353,7 @@ const TankLabel = memo(function TankLabel({
 function LiveTank({ tank, spec }: { tank: Tank; spec: HeroTank }) {
 	const level = useSimulationStore(selectTankLevel(tank.id))
 	const ratio = tank.capacityM3 > 0 ? Math.max(0, Math.min(1, level / tank.capacityM3)) : 0
-	return (
-		<IsoTank x={spec.x} y={spec.y} ratio={ratio} isAlarm={ratio >= TANK_HIGH_LEVEL_ALARM} />
-	)
+	return <IsoTank x={spec.x} y={spec.y} ratio={ratio} isAlarm={ratio >= TANK_HIGH_LEVEL_ALARM} />
 }
 
 // ============================================================================
@@ -406,7 +398,9 @@ function CustodyChip({
 			<span className="text-muted-foreground text-[11px] font-medium tracking-wide uppercase">
 				Diferencia de custodia
 			</span>
-			<span className={cn("flex items-center gap-1.5 text-[15px] font-semibold tabular-nums", color)}>
+			<span
+				className={cn("flex items-center gap-1.5 text-[15px] font-semibold tabular-nums", color)}
+			>
 				<StatusIcon status={tone.kind} size={15} decorative />
 				{M3_FORMAT.format(data.diffM3)} m³ · {PCT_FORMAT.format(data.diffPct)}%
 			</span>
@@ -424,6 +418,8 @@ function CustodyChip({
 
 interface CrudeMovementDiagramProps {
 	world: PipelineWorld
+	/** Controls shown in the panel header (the view switch). */
+	headerActions?: ReactNode
 }
 
 /** One figure in the painter's queue. */
@@ -438,7 +434,7 @@ interface Drawable {
  * stores. Self-contained: subscribes to levels, flows and selection directly,
  * so the page only has to mount it with the world.
  */
-export function CrudeMovementDiagram({ world }: CrudeMovementDiagramProps) {
+export function CrudeMovementDiagram({ world, headerActions }: CrudeMovementDiagramProps) {
 	const activeFlows = useActiveFlows()
 	const selectEntity = useSelectionStore((s) => s.selectEntity)
 	const selectedEntityId = useSelectionStore((s) => s.selectedEntityId)
@@ -622,6 +618,7 @@ export function CrudeMovementDiagram({ world }: CrudeMovementDiagramProps) {
 		<InstrumentBezel
 			label="Movimiento de crudo"
 			sublabel={`${activeFlows.length} flujos activos`}
+			actions={headerActions}
 		>
 			<div role="region" aria-label="Diagrama de movimiento de crudo">
 				<ScrollHint />

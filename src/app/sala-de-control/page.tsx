@@ -3,7 +3,7 @@
 /**
  * Sala de control page.
  * Composition: header + capture entry point → status rail →
- * hero (CrudeMovementDiagram) → annunciator → technical schematic →
+ * hero (CrudeMovementHero: isometric / technical view) → annunciator → technical schematic →
  * period analytics → custody reconciliation. The detail of the current
  * selection docks to the bottom edge (SelectionDock).
  *
@@ -29,7 +29,7 @@ import { InstrumentBezel } from "@/ops/components/shared/InstrumentBezel"
 
 import { PkRuler } from "@/ops/components/ui/PkRuler"
 import { FlowDiagram } from "@/ops/components/control-room/FlowDiagram"
-import { CrudeMovementDiagram } from "@/ops/components/control-room/CrudeMovementDiagram"
+import { CrudeMovementHero } from "@/ops/components/control-room/CrudeMovementHero"
 import { CaptureDrawer } from "@/ops/components/capture/CaptureDrawer"
 import { BalancePanel } from "@/ops/components/control-room/BalancePanel"
 import { SelectionDock } from "@/ops/components/control-room/SelectionDock"
@@ -126,7 +126,7 @@ function ControlRoomPageBody() {
 
 			<CommandRail world={world} />
 
-			<CrudeMovementDiagram world={world} />
+			<CrudeMovementHero world={world} />
 
 			<AnnunciatorPanel world={world} />
 

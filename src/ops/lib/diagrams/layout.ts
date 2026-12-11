@@ -174,6 +174,12 @@ interface ActiveFlowLike {
 	flowRateM3h: number
 }
 
+/**
+ * Pixels a flow dash travels per second of `flowRateToAnimDur` tempo. Low on
+ * purpose: the flow reads as a steady drift along the pipe, not a ticker.
+ */
+export const FLOW_PACE = 45
+
 // ============================================================================
 // flowRateToAnimDur — map flow rate to animateMotion duration
 // ============================================================================
