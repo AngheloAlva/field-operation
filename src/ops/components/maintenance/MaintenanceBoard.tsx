@@ -26,7 +26,6 @@ import { StatusBadge } from "@/ops/components/ui/StatusBadge"
 import { InstrumentBezel } from "@/ops/components/shared/InstrumentBezel"
 import { ConceptInfo } from "@/ops/components/shared/ConceptInfo"
 import { CrossNavLinks } from "@/ops/components/shared/CrossNavLinks"
-import { shortStationName } from "@/ops/components/shared/stationName"
 import { cn } from "@/ops/lib/cn"
 import type { ResolvedEntity } from "@/ops/lib/domain/resolveEntity"
 import { DataTable, TableScrollHint } from "./DataTable"
@@ -38,6 +37,11 @@ function taskLabel(taskName: string, equipmentName: string): string {
 	return taskName.startsWith(prefix) ? taskName.slice(prefix.length) : taskName
 }
 
+/**
+ * Columns sized to fit beside the equipment rail on a laptop without sideways
+ * scroll. No station column: the rail groups by station and every equipment
+ * name carries it. The due date follows the status it explains.
+ */
 const COLUMNS: DataTableColumn<MaintenanceBoardRow>[] = [
 	{
 		key: "equipmentTag",
@@ -50,15 +54,6 @@ const COLUMNS: DataTableColumn<MaintenanceBoardRow>[] = [
 				<span className="text-muted-foreground text-[12px] whitespace-nowrap">
 					{row.equipmentName}
 				</span>
-			</span>
-		),
-	},
-	{
-		key: "stationName",
-		label: "Estación",
-		render: (row) => (
-			<span className="text-muted-foreground text-[13px] whitespace-nowrap">
-				{shortStationName(row.stationName)}
 			</span>
 		),
 	},
@@ -91,6 +86,15 @@ const COLUMNS: DataTableColumn<MaintenanceBoardRow>[] = [
 		),
 	},
 	{
+		key: "nextDueDate",
+		label: "Vence",
+		render: (row) => (
+			<span className="text-muted-foreground font-mono text-[13px] whitespace-nowrap tabular-nums">
+				{row.nextDueDate || "—"}
+			</span>
+		),
+	},
+	{
 		key: "frequency",
 		label: "Frecuencia",
 		render: (row) => (
@@ -111,20 +115,11 @@ const COLUMNS: DataTableColumn<MaintenanceBoardRow>[] = [
 	},
 	{
 		key: "operatingHours",
-		label: "Horas de operación",
+		label: "Horas op.",
 		sortable: true,
 		render: (row) => (
 			<span className="text-foreground font-mono text-[13px] tabular-nums">
 				{row.operatingHours.toLocaleString(LOCALE)}
-			</span>
-		),
-	},
-	{
-		key: "nextDueDate",
-		label: "Próxima fecha",
-		render: (row) => (
-			<span className="text-muted-foreground font-mono text-[13px] whitespace-nowrap tabular-nums">
-				{row.nextDueDate || "—"}
 			</span>
 		),
 	},

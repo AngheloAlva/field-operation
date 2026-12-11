@@ -19,6 +19,7 @@ import type { PipelineWorld } from "@/ops/lib/domain"
 import { useOpsStore } from "@/ops/store/worldStore"
 import { useMaintenanceStore, MAINTENANCE_TAB } from "@/ops/store/maintenanceStore"
 import MantenimientoPage from "./page"
+import MantenimientoLayout from "./layout"
 
 const seedWorld = seedData as unknown as PipelineWorld
 
@@ -67,9 +68,20 @@ describe("MantenimientoPage", () => {
 		expect(useMaintenanceStore.getState().activeTab).toBe(MAINTENANCE_TAB.TABLERO)
 	})
 
-	it("renders the Spanish title and the three tabs", () => {
+	it("renders the Spanish title in the layout, above the equipment rail", () => {
+		render(
+			<MantenimientoLayout>
+				<MantenimientoPage />
+			</MantenimientoLayout>
+		)
+		const title = screen.getByRole("heading", { level: 1, name: "Mantenimiento" })
+		const rail = screen.getByRole("complementary", { name: "Panel de equipos" })
+		expect(title.compareDocumentPosition(rail) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+		expect(rail.contains(title)).toBe(false)
+	})
+
+	it("renders the three tabs", () => {
 		render(<MantenimientoPage />)
-		expect(screen.getByRole("heading", { level: 1, name: "Mantenimiento" })).toBeTruthy()
 		for (const name of ["Tablero", "Calendario", "Órdenes"]) {
 			expect(screen.getByRole("tab", { name })).toBeTruthy()
 		}

@@ -85,7 +85,7 @@ export function DataTable<T extends object>({
 									key={String(col.key)}
 									scope="col"
 									aria-sort={ariaSort}
-									className="bg-muted/40 text-muted-foreground px-3 py-2.5 text-left text-[11px] font-medium tracking-wide whitespace-nowrap uppercase"
+									className="bg-muted/40 text-muted-foreground px-2.5 py-2.5 text-left text-[11px] font-medium tracking-wide whitespace-nowrap uppercase"
 								>
 									{col.sortable ? (
 										<button
@@ -121,7 +121,7 @@ export function DataTable<T extends object>({
 								)}
 							>
 								{columns.map((col) => (
-									<td key={String(col.key)} className="text-foreground px-3 py-2.5 text-sm">
+									<td key={String(col.key)} className="text-foreground px-2.5 py-2.5 text-sm">
 										{col.render ? col.render(row) : String(row[col.key] ?? "")}
 									</td>
 								))}

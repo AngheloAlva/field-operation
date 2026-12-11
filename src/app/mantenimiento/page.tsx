@@ -21,7 +21,6 @@ import { useWorldData } from "@/ops/hooks/useWorldData"
 import { useFocusSync } from "@/ops/hooks/useFocusSync"
 import { useMaintenanceStore } from "@/ops/store/maintenanceStore"
 import { Tabs } from "@/ops/components/ui/Tabs"
-import { ConceptHintBadge } from "@/ops/components/shared/ConceptHintBadge"
 import { MaintenanceSkeleton } from "@/ops/components/maintenance/MaintenanceSkeleton"
 import { MaintenanceKpis } from "@/ops/components/maintenance/MaintenanceKpis"
 import { MaintenanceBoard } from "@/ops/components/maintenance/MaintenanceBoard"
@@ -74,16 +73,6 @@ function MaintenancePageBody() {
 
 	return (
 		<div className="flex flex-col gap-4">
-			<header className="flex flex-wrap items-center justify-between gap-3 px-1">
-				<div>
-					<h1 className="text-base font-semibold">Mantenimiento</h1>
-					<p className="text-muted-foreground text-xs">
-						Planes preventivos, órdenes de trabajo y calendario de los equipos de la línea
-					</p>
-				</div>
-				<ConceptHintBadge />
-			</header>
-
 			<MaintenanceKpis world={world} now={DEMO_TODAY} />
 
 			<Tabs
