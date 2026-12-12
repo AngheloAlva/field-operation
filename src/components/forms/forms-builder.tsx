@@ -26,15 +26,7 @@ import { selectFormUsage } from "@/lib/store/selectors"
 
 const ITEM_TYPES = Object.keys(FORM_ITEM_TYPE_LABEL) as FormItemType[]
 
-function ItemEditor({
-	item,
-	first,
-	last,
-}: {
-	item: FormItem
-	first: boolean
-	last: boolean
-}) {
+function ItemEditor({ item, first, last }: { item: FormItem; first: boolean; last: boolean }) {
 	const updateFormItem = useAppStore((s) => s.updateFormItem)
 	const removeFormItem = useAppStore((s) => s.removeFormItem)
 	const moveFormItem = useAppStore((s) => s.moveFormItem)
@@ -160,8 +152,8 @@ export function FormsBuilder() {
 	const items = selectedForm ? itemsOfForm(formItems, selectedForm.id) : []
 
 	return (
-		<div className="grid items-start gap-4 xl:grid-cols-[minmax(0,1fr)_auto]">
-			<div className="flex min-w-0 flex-col gap-4">
+		<div className="gap-y-page grid items-start gap-x-4 xl:grid-cols-[minmax(0,1fr)_auto]">
+			<div className="gap-page flex min-w-0 flex-col">
 				<div className="grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-3">
 					{forms.map((form) => {
 						const formUsage = usage.get(form.id)
@@ -210,8 +202,8 @@ export function FormsBuilder() {
 									Ítems de «{selectedForm.name}» · versión {selectedForm.version}
 								</CardTitle>
 								<p className="text-muted-foreground mt-1 text-xs">
-									Los ítems críticos exigen levantar un hallazgo cuando fallan. La primera
-									edición crea una nueva versión del formulario.
+									Los ítems críticos exigen levantar un hallazgo cuando fallan. La primera edición
+									crea una nueva versión del formulario.
 								</p>
 							</div>
 							<Button size="sm" variant="outline" onClick={() => addFormItem(selectedForm.id)}>

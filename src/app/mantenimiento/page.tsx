@@ -75,7 +75,7 @@ function MaintenancePageBody() {
 	}
 
 	return (
-		<div className="flex flex-col gap-4">
+		<div className="gap-page flex flex-col">
 			<MaintenanceKpis world={world} now={DEMO_TODAY} />
 
 			<Tabs

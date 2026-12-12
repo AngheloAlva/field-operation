@@ -194,7 +194,7 @@ export default function LineaPage() {
 	const attentionCount = stationRows.filter((row) => row.status !== NodeStatus.OK).length
 
 	return (
-		<div className="flex flex-col gap-4">
+		<div className="gap-page flex flex-col">
 			<header className="flex flex-wrap items-center justify-between gap-3 px-1">
 				<div>
 					<h1 className="text-base font-semibold">Vista de la línea</h1>
@@ -271,7 +271,7 @@ export default function LineaPage() {
           stretched to match a taller neighbour and left half empty. */}
 			<section
 				aria-label="Estado de la línea"
-				className="grid grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]"
+				className="gap-y-page grid grid-cols-1 items-start gap-x-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]"
 			>
 				<InstrumentBezel
 					label="Estaciones"

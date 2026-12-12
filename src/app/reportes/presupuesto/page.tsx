@@ -67,7 +67,7 @@ export default function PresupuestoPage() {
 	}
 
 	return (
-		<div className="flex flex-col gap-4">
+		<div className="gap-page flex flex-col">
 			<header className="flex flex-wrap items-start justify-between gap-3 px-1">
 				<div>
 					<div className="flex items-center gap-1.5">

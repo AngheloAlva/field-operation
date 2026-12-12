@@ -74,7 +74,7 @@ export default function AsignacionReportPage() {
 	const totalBand = view ? custodyToleranceBand(view.totalDiffPct) : "ok"
 
 	return (
-		<div className="flex flex-col gap-4">
+		<div className="gap-page flex flex-col">
 			<ReportHeader title="Asignación por cargador" />
 
 			<MonthSelect id="asignacion-mes" months={months} value={month} onChange={setSelectedMonth} />
@@ -84,7 +84,7 @@ export default function AsignacionReportPage() {
 					Sin datos de asignación para el período
 				</div>
 			) : (
-				<div className="flex flex-col gap-4">
+				<div className="gap-page flex flex-col">
 					<InstrumentBezel label="Asignación mensual" sublabel={monthLabel(view.month)}>
 						<div className="overflow-x-auto p-3">
 							<table className="w-full border-collapse font-mono text-[13px] tabular-nums">
@@ -170,7 +170,7 @@ export default function AsignacionReportPage() {
 						</div>
 					</InstrumentBezel>
 
-					<div className="grid min-w-0 grid-cols-1 gap-4 lg:grid-cols-2">
+					<div className="gap-y-page grid min-w-0 grid-cols-1 gap-x-4 lg:grid-cols-2">
 						<InstrumentBezel label="Participación entregada" sublabel="% del total entregado">
 							<ul
 								className="flex flex-col gap-2 p-3"

@@ -8,7 +8,7 @@ import { Skeleton } from "@/components/ui/skeleton"
 
 export function ControlRoomSkeleton() {
 	return (
-		<div className="flex flex-1 flex-col gap-4 p-4" aria-hidden="true">
+		<div className="gap-page flex flex-1 flex-col p-4" aria-hidden="true">
 			<Skeleton className="h-10 w-64" />
 			<Skeleton className="h-24 w-full rounded-xl" />
 			<Skeleton className="h-80 w-full rounded-xl" />

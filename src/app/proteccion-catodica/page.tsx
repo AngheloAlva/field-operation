@@ -45,7 +45,7 @@ function CathodicPageBody() {
 		selectedEntityType === EntityType.CATHODIC_POINT ? selectedEntityId : null
 
 	return (
-		<div className="flex flex-col gap-4">
+		<div className="gap-page flex flex-col">
 			<header className="flex flex-wrap items-center justify-between gap-3 px-1">
 				<div>
 					<h1 className="text-base font-semibold">Protección catódica</h1>
@@ -61,7 +61,7 @@ function CathodicPageBody() {
 
 			<PipelineMap world={world} selectedPointKey={selectedPointKey} />
 
-			<section className="grid min-w-0 grid-cols-1 gap-4 lg:grid-cols-5">
+			<section className="gap-y-page grid min-w-0 grid-cols-1 gap-x-4 lg:grid-cols-5">
 				<div className="min-w-0 lg:col-span-3">
 					<ReadingsTable world={world} />
 				</div>

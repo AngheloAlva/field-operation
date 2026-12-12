@@ -44,10 +44,10 @@ export default function OperacionReportPage() {
 	if (!world) return null
 
 	return (
-		<div className="flex flex-col gap-4">
+		<div className="gap-page flex flex-col">
 			<ReportHeader title="Balance y custodia del período" />
 
-			<div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+			<div className="gap-y-page grid grid-cols-1 gap-x-4 lg:grid-cols-2">
 				<InstrumentBezel label="Balance horario">
 					<BalancePanel movements={world.movements} />
 				</InstrumentBezel>

@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function ReportesLayout({ children }: { children: ReactNode }) {
 	return (
-		<div className="flex min-w-0 flex-1 flex-col gap-4 p-4">
+		<div className="gap-page flex min-w-0 flex-1 flex-col p-4">
 			{/* Back to index + prev/next stepper (renders nothing on the index). */}
 			<ReportNav />
 			{children}

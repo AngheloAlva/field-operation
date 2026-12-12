@@ -9,7 +9,7 @@ export const metadata = { title: { absolute: pageTitle("Torre de control") } }
 
 export default function TorreDeControlPage() {
 	return (
-		<div className="flex flex-1 flex-col gap-4 p-4">
+		<div className="gap-page flex flex-1 flex-col p-4">
 			<TowerLiveDriver />
 			<header className="px-1">
 				<h1 className="text-base font-semibold">Torre de control</h1>
@@ -20,7 +20,7 @@ export default function TorreDeControlPage() {
 
 			<KpiRow />
 
-			<div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_340px]">
+			<div className="gap-y-page grid gap-x-4 lg:grid-cols-[minmax(0,1fr)_340px]">
 				{/* Stacked (below lg) the anomaly tray, where the tour starts, comes before the map;
 				    on phones the map is shorter so the tray and KPIs are not pushed off screen. */}
 				<ControlMap className="h-[320px] sm:h-[420px] lg:h-[520px]" />

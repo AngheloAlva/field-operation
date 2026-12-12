@@ -10,6 +10,8 @@
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --font-heading: var(--font-sans);
+  /* Vertical distance between the blocks of a page (`gap-page`, `gap-y-page`): one value to tune. */
+  --spacing-page: 1.5rem;
   /* Nothing in the interface is set under 13 px: the smallest step of the scale is 13 px. */
   --text-xs: 0.8125rem;
   --text-xs--line-height: calc(1.125 / 0.8125);

@@ -17,5 +17,5 @@ export function generateStaticParams() {
 }
 
 export default function EquipoLayout({ children }: { children: ReactNode }) {
-	return <div className="flex min-w-0 flex-1 flex-col gap-4 p-4">{children}</div>
+	return <div className="gap-page flex min-w-0 flex-1 flex-col p-4">{children}</div>
 }

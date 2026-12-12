@@ -9,7 +9,7 @@ import { DAILY_REPORT_CARD, REPORT_CARDS } from "@/ops/components/reports/report
 
 export default function ReportesPage() {
 	return (
-		<div className="flex flex-col gap-4">
+		<div className="gap-page flex flex-col">
 			<header className="px-1">
 				<h1 className="text-base font-semibold">Reportes</h1>
 				<p className="text-muted-foreground max-w-2xl text-xs">

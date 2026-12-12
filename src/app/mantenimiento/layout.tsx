@@ -18,7 +18,7 @@ export const metadata: Metadata = {
  */
 export default function MantenimientoLayout({ children }: { children: ReactNode }) {
 	return (
-		<div className="flex flex-1 flex-col gap-4 p-4">
+		<div className="gap-page flex flex-1 flex-col p-4">
 			<header className="flex flex-wrap items-center justify-between gap-3 px-1">
 				<div>
 					<h1 className="text-base font-semibold">Mantenimiento</h1>
@@ -29,7 +29,7 @@ export default function MantenimientoLayout({ children }: { children: ReactNode 
 				<ConceptHintBadge />
 			</header>
 
-			<div className="flex flex-col gap-4 md:flex-row md:items-start">
+			<div className="gap-y-page flex flex-col gap-x-4 md:flex-row md:items-start">
 				<aside
 					aria-label="Panel de equipos"
 					className="bg-card hidden shrink-0 overflow-hidden rounded-xl border md:block md:w-72"
@@ -40,7 +40,7 @@ export default function MantenimientoLayout({ children }: { children: ReactNode 
 					<EquipmentTree />
 				</aside>
 
-				<div className="flex min-w-0 flex-1 flex-col gap-4">
+				<div className="gap-page flex min-w-0 flex-1 flex-col">
 					<EquipmentTreeDrawer />
 					{children}
 				</div>

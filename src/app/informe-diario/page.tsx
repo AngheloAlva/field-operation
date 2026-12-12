@@ -150,7 +150,7 @@ function InformeDiarioBody() {
 
 	if (documentView) {
 		return (
-			<div className="flex flex-1 flex-col gap-4 p-4 print:p-0">
+			<div className="gap-page flex flex-1 flex-col p-4 print:p-0">
 				<div className="flex flex-wrap items-center justify-between gap-3 px-1 print:hidden">
 					<div>
 						<h1 className="text-base font-semibold">Informe diario · documento</h1>
@@ -180,7 +180,7 @@ function InformeDiarioBody() {
 	}
 
 	return (
-		<div className="flex min-w-0 flex-1 flex-col gap-4 p-4">
+		<div className="gap-page flex min-w-0 flex-1 flex-col p-4">
 			{role === ReportRole.OPERATOR && <OperatorClosePanel />}
 
 			<ReportHeader
@@ -220,7 +220,7 @@ function InformeDiarioBody() {
 
 			<VisitsTable visits={report.visits} externalPeople={report.externalPeople} />
 
-			<div className="grid items-start gap-4 lg:grid-cols-2">
+			<div className="gap-y-page grid items-start gap-x-4 lg:grid-cols-2">
 				<MaterialsTable materials={report.materials} />
 				<ObservationsList observations={report.observations} />
 			</div>

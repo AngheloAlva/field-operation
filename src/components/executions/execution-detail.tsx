@@ -132,7 +132,7 @@ export function ExecutionDetail({ executionId }: { executionId: string }) {
 	}, 0)
 
 	return (
-		<div className="flex flex-1 flex-col gap-4 p-4">
+		<div className="gap-page flex flex-1 flex-col p-4">
 			<header className="flex flex-wrap items-start justify-between gap-2 px-1">
 				<div>
 					<p className="text-muted-foreground text-xs">
@@ -188,8 +188,8 @@ export function ExecutionDetail({ executionId }: { executionId: string }) {
 				/>
 			</section>
 
-			<div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_400px]">
-				<div className="flex min-w-0 flex-col gap-4">
+			<div className="gap-y-page grid gap-x-4 lg:grid-cols-[minmax(0,1fr)_400px]">
+				<div className="gap-page flex min-w-0 flex-col">
 					<ExecutionTraceMap detail={detail} className="h-[380px] lg:h-[440px]" />
 
 					{profile && (

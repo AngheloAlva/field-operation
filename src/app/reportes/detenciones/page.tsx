@@ -76,7 +76,7 @@ export default function DetencionesPage() {
 	}
 
 	return (
-		<div className="flex flex-col gap-4">
+		<div className="gap-page flex flex-col">
 			<header className="px-1">
 				<h1 className="text-base font-semibold">Detenciones de línea</h1>
 				<p className="text-muted-foreground text-xs">
@@ -93,7 +93,7 @@ export default function DetencionesPage() {
 				</div>
 			) : (
 				<>
-					<div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
+					<div className="gap-y-page grid grid-cols-1 gap-x-4 xl:grid-cols-2">
 						<InstrumentBezel
 							label="Detenciones por mes"
 							sublabel={`${monthly.length} meses con eventos`}

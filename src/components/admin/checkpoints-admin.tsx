@@ -179,7 +179,7 @@ export function CheckpointsAdmin() {
 	}
 
 	return (
-		<div className="flex flex-col gap-4">
+		<div className="gap-page flex flex-col">
 			<div className="flex flex-wrap items-center gap-2">
 				<Button
 					variant={createMode ? "destructive" : "default"}

@@ -99,7 +99,7 @@ export default function DiferenciasReportPage() {
 			: `Enero–${monthLabel(month).split(" de ")[0]} ${month.slice(0, 4)}`
 
 	return (
-		<div className="flex flex-col gap-4">
+		<div className="gap-page flex flex-col">
 			<ReportHeader title="Diferencias de custodia" />
 
 			<div className="flex flex-wrap items-center justify-between gap-3">
@@ -137,7 +137,7 @@ export default function DiferenciasReportPage() {
 					Sin datos de custodia para el período
 				</div>
 			) : (
-				<div className="flex flex-col gap-4">
+				<div className="gap-page flex flex-col">
 					<InstrumentBezel label="Diferencias por cargador" sublabel={periodCaption}>
 						<div className="overflow-x-auto p-3">
 							<table className="w-full border-collapse font-mono text-[13px] tabular-nums">

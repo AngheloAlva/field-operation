@@ -89,7 +89,7 @@ export function RoutesAdmin() {
 	}, [stops])
 
 	return (
-		<div className="grid items-start gap-4 lg:grid-cols-[300px_minmax(0,1fr)]">
+		<div className="gap-y-page grid items-start gap-x-4 lg:grid-cols-[300px_minmax(0,1fr)]">
 			<div className="flex flex-col gap-2">
 				{routes.map((route) => {
 					const selected = route.id === selectedRouteId
@@ -123,7 +123,7 @@ export function RoutesAdmin() {
 			</div>
 
 			{selectedRoute && (
-				<div className="flex min-w-0 flex-col gap-4">
+				<div className="gap-page flex min-w-0 flex-col">
 					<div className="relative h-[300px] overflow-hidden rounded-xl border">
 						{/* bounds is constructor-only in MapLibre: remount per route to refit. */}
 						<MapCanvas key={selectedRoute.id} bounds={bounds} fitBoundsOptions={{ padding: 40 }}>
