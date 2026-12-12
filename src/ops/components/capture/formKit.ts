@@ -16,6 +16,9 @@ import type {
 	TankReadingInput,
 } from "@/ops/lib/capture/validate"
 import { CaptureRecordKind } from "@/ops/store/captureStore"
+import type { CaptureValues } from "@/ops/store/captureStore"
+import { HourlyField, formatHourlyCell } from "@/ops/lib/turno/hourly"
+import type { HourlyControlInput } from "@/ops/lib/turno/hourly"
 import { formatDay, formatTime } from "@/lib/labels"
 
 // ---------------------------------------------------------------------------
@@ -67,6 +70,7 @@ export const CAPTURE_KIND_LABELS: Record<CaptureRecordKind, string> = {
 	[CaptureRecordKind.MOVEMENT]: "Movimiento",
 	[CaptureRecordKind.SHIFT_NOTE]: "Novedad de turno",
 	[CaptureRecordKind.PUMP_RUN]: "Horas de bomba",
+	[CaptureRecordKind.HOURLY_CONTROL]: "Control horario",
 }
 
 // ---------------------------------------------------------------------------
@@ -115,7 +119,7 @@ export function workstationLabel(world: PipelineWorld | null, workstationId: str
  */
 export function describeCaptureValues(
 	kind: CaptureRecordKind,
-	values: TankReadingInput | MovementInput | ShiftNoteInput | PumpRunInput,
+	values: CaptureValues,
 	world: PipelineWorld | null
 ): string {
 	switch (kind) {
@@ -135,6 +139,10 @@ export function describeCaptureValues(
 		case CaptureRecordKind.PUMP_RUN: {
 			const v = values as PumpRunInput
 			return `${equipmentLabel(world, v.equipmentId)}: +${formatHours(v.hoursRun)} de operación`
+		}
+		case CaptureRecordKind.HOURLY_CONTROL: {
+			const v = values as HourlyControlInput
+			return `${formatTime(v.hourIso)} · origen ${formatHourlyCell(HourlyField.ORIGIN, v.originM3)} m³, destino ${formatHourlyCell(HourlyField.DESTINATION, v.destinationM3)} m³, ${nodeName(world, v.tankId)} a ${formatHourlyCell(HourlyField.LEVEL, v.levelMm)} mm, ${formatHourlyCell(HourlyField.TEMPERATURE, v.temperatureF)} °F, ${formatHourlyCell(HourlyField.API, v.apiGravity)} °API`
 		}
 	}
 }

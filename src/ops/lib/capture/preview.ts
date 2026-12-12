@@ -47,16 +47,6 @@ export interface MovementPreviewInput {
 	shipperId?: string
 }
 
-export interface BatchReadingInput {
-	fromTankId: string
-	toTankId: string
-	meterStartM3: number
-	meterEndM3: number
-	temperatureF: number
-	apiGravity: number
-	shipperId?: string
-}
-
 /** Parse a decimal field while accepting either comma or dot as decimal separator. */
 export function parseDecimalInput(raw: string): number | null {
 	const trimmed = raw.trim().replace(/\s/g, "")
@@ -182,8 +172,4 @@ export function deriveMovementPreview(
 		volumes: deriveVolumeDerivations(input.volumeM3, temperatureF),
 		mismatch: estimateMismatch(world.custodyDifferences, systemStockDeltaM3),
 	}
-}
-
-export function batchVolumeM3(input: BatchReadingInput): number {
-	return input.meterEndM3 - input.meterStartM3
 }

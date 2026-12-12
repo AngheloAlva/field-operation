@@ -16,6 +16,8 @@
 
 import { BALANCE_TOLERANCE_WARN, TANK_HIGH_LEVEL_ALARM } from "@/ops/lib/domain"
 import type { MovementType, PipelineWorld, Tank } from "@/ops/lib/domain"
+import { hourlyRowWarnings } from "@/ops/lib/turno/hourly"
+import type { HourlyControlInput } from "@/ops/lib/turno/hourly"
 
 // ============================================================================
 // CONST OBJECTS + DERIVED TYPES (ADR-3)
@@ -56,6 +58,10 @@ export const CaptureIssueCode = {
 	HOURS_ABOVE_SHIFT_MAX: "HOURS_ABOVE_SHIFT_MAX",
 	HOURS_BEYOND_TYPICAL_SHIFT: "HOURS_BEYOND_TYPICAL_SHIFT",
 	EQUIPMENT_NOT_RUNNING: "EQUIPMENT_NOT_RUNNING",
+	// Hourly control
+	HOUR_ALREADY_SAVED: "HOUR_ALREADY_SAVED",
+	HOUR_NOT_STARTED: "HOUR_NOT_STARTED",
+	HOURLY_VALUE_UNUSUAL: "HOURLY_VALUE_UNUSUAL",
 	// Ledger / amendment (issued by captureStore, vocabulary owned here)
 	RECORD_NOT_FOUND: "RECORD_NOT_FOUND",
 	RECORD_SUPERSEDED: "RECORD_SUPERSEDED",
@@ -82,6 +88,8 @@ export interface TankReadingInput {
 	levelM3: number
 	/** Observed temperature in °F (optional — defaults to the tank's current). */
 	temperatureF?: number
+	/** ISO 8601 time the reading was taken (defaults to the moment it is saved). */
+	at?: string
 }
 
 /** Operator input for a crude movement between two nodes. */
@@ -97,6 +105,10 @@ export interface MovementInput {
 	/** Observed temperature in °F (optional — defaults to 60°F). */
 	temperatureF?: number
 	apiGravity?: number
+	/** ISO 8601 start of the movement (defaults to `at`). */
+	startedAt?: string
+	/** ISO 8601 time the movement ended (defaults to the moment it is saved). */
+	at?: string
 }
 
 /** Operator input for a structured shift log note. */
@@ -105,6 +117,8 @@ export interface ShiftNoteInput {
 	type: string
 	description: string
 	stationId?: string
+	/** ISO 8601 time of the event (defaults to the moment it is saved). */
+	at?: string
 }
 
 /**
@@ -115,6 +129,8 @@ export interface PumpRunInput {
 	equipmentId: string
 	/** Hours the equipment ran during the shift. */
 	hoursRun: number
+	/** ISO 8601 time the hours were read (defaults to the moment they are saved). */
+	at?: string
 }
 
 // ============================================================================
@@ -462,4 +478,27 @@ export function validateShiftNote(input: ShiftNoteInput): CaptureIssue[] {
 	}
 
 	return issues
+}
+
+// ============================================================================
+// validateHourlyControl
+// ============================================================================
+
+/**
+ * Validate one row of the hourly control. Only an unknown tank blocks; values
+ * out of range or identical to the hour before are warnings, so the operator
+ * can still save what the instrument shows.
+ */
+export function validateHourlyControl(
+	world: PipelineWorld,
+	input: HourlyControlInput,
+	previous: HourlyControlInput | undefined
+): CaptureIssue[] {
+	const tank = findTank(world, input.tankId)
+	if (!tank) {
+		return [block(CaptureIssueCode.TANK_NOT_FOUND, `El estanque "${input.tankId}" no existe.`)]
+	}
+	return Object.values(hourlyRowWarnings(input, tank, previous)).map((message) =>
+		warn(CaptureIssueCode.HOURLY_VALUE_UNUSUAL, message)
+	)
 }

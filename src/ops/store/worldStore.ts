@@ -1,6 +1,7 @@
 import { create } from "zustand"
 import seedData from "@/ops/lib/data/seed.json"
 import type { PipelineWorld, WorkOrder } from "@/ops/lib/domain"
+import { withDemoShift } from "@/ops/lib/turno/demoShift"
 
 // ---------------------------------------------------------------------------
 // State shape
@@ -31,7 +32,8 @@ type WorldStore = WorldState & WorldActions
 // ---------------------------------------------------------------------------
 
 export const useOpsStore = create<WorldStore>((set) => ({
-	world: seedData as unknown as PipelineWorld,
+	// The seed plus the roster of the shift in course when the demo opens.
+	world: withDemoShift(seedData as unknown as PipelineWorld),
 	loaded: true,
 
 	loadWorld: (world) => set({ world, loaded: true }),

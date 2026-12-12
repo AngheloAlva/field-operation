@@ -44,6 +44,8 @@ import {
 export interface TankReadingFormProps {
 	/** When set, the form amends this ledger record instead of creating a fresh one. */
 	amendRecordId?: string
+	/** Tank the form opens on (ignored when amending). */
+	initialTankId?: string
 	onCommitted?: (record: CaptureRecord) => void
 }
 
@@ -52,7 +54,11 @@ interface FeedbackMessage {
 	text: string
 }
 
-export function TankReadingForm({ amendRecordId, onCommitted }: TankReadingFormProps) {
+export function TankReadingForm({
+	amendRecordId,
+	initialTankId,
+	onCommitted,
+}: TankReadingFormProps) {
 	const world: PipelineWorld | null = useOpsStore((s) => s.world)
 	const records = useCaptureStore((s) => s.records)
 
@@ -60,7 +66,7 @@ export function TankReadingForm({ amendRecordId, onCommitted }: TankReadingFormP
 	const originalReading = original?.kind === CaptureRecordKind.TANK_READING ? original : undefined
 
 	const [tankId, setTankId] = useState<string>(
-		() => originalReading?.values.tankId ?? world?.tanks[0]?.id ?? ""
+		() => originalReading?.values.tankId ?? initialTankId ?? world?.tanks[0]?.id ?? ""
 	)
 	const [level, setLevel] = useState<string>(() =>
 		originalReading ? String(originalReading.values.levelM3) : ""

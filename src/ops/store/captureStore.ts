@@ -39,6 +39,7 @@ import type {
 	Tank,
 } from "@/ops/lib/domain"
 import {
+	validateHourlyControl,
 	validateMovement,
 	validatePumpRun,
 	validateShiftNote,
@@ -64,7 +65,10 @@ import {
 import { toGsv, toVolume15C, toVolume60F } from "@/ops/lib/volumetrics/conversions"
 import { useOpsStore } from "./worldStore"
 import { useSimulationStore } from "./simulationStore"
-import { demoNowIso } from "@/ops/lib/clock"
+import { demoNowIso, hourStartIso } from "@/ops/lib/clock"
+import { levelMmToM3 } from "@/ops/lib/turno/hourly"
+import type { HourlyControlInput } from "@/ops/lib/turno/hourly"
+import { demoHourlyEntries, demoShiftRoster } from "@/ops/lib/turno/demoShift"
 
 // ---------------------------------------------------------------------------
 // Const objects + derived types (ADR-3)
@@ -76,6 +80,7 @@ export const CaptureRecordKind = {
 	MOVEMENT: "MOVEMENT",
 	SHIFT_NOTE: "SHIFT_NOTE",
 	PUMP_RUN: "PUMP_RUN",
+	HOURLY_CONTROL: "HOURLY_CONTROL",
 } as const
 export type CaptureRecordKind = (typeof CaptureRecordKind)[keyof typeof CaptureRecordKind]
 
@@ -127,12 +132,21 @@ export interface PumpRunRecord extends CaptureRecordBase {
 	values: PumpRunInput
 }
 
-export type CaptureRecord = TankReadingRecord | MovementRecord | ShiftNoteRecord | PumpRunRecord
+/** One row of the hourly control sheet. At most one is in force per hour. */
+export interface HourlyControlRecord extends CaptureRecordBase {
+	kind: typeof CaptureRecordKind.HOURLY_CONTROL
+	values: HourlyControlInput
+}
+
+export type CaptureRecord =
+	TankReadingRecord | MovementRecord | ShiftNoteRecord | PumpRunRecord | HourlyControlRecord
+
+/** Values of any record kind. */
+export type CaptureValues =
+	TankReadingInput | MovementInput | ShiftNoteInput | PumpRunInput | HourlyControlInput
 
 /** Values an amendment may change, depending on the record kind. */
-export type AmendableValues = Partial<
-	TankReadingInput | MovementInput | ShiftNoteInput | PumpRunInput
->
+export type AmendableValues = Partial<CaptureValues>
 
 // ---------------------------------------------------------------------------
 // Action results
@@ -168,6 +182,10 @@ interface CaptureSlice {
 	records: CaptureRecord[]
 	/** Explicit propagation event consumed by hero/balance highlights (MV-24). */
 	lastPropagation: CapturePropagation | null
+	/** How the last write went; the top bar shows it. */
+	saveState: SaveState
+	/** ISO 8601 instant of the last completed save (null until the first one). */
+	lastSavedAt: string | null
 	// Internal sequence counters for deterministic IDs
 	_recordSeq: number
 	_rosterSeq: number
@@ -195,6 +213,8 @@ interface CaptureActions {
 	commitMovement: (input: MovementInput, opts?: CommitOptions) => CommitResult
 	commitShiftNote: (input: ShiftNoteInput, opts?: CommitOptions) => CommitResult
 	commitPumpRun: (input: PumpRunInput, opts?: CommitOptions) => CommitResult
+	/** Save one row of the hourly control. A second save for the same hour must be an amendment. */
+	commitHourlyControl: (input: HourlyControlInput, opts?: CommitOptions) => CommitResult
 	/**
 	 * Ledger amendment: creates a NEW record superseding recordId (MV-8).
 	 * `reason` is mandatory: a correction always says why.
@@ -218,10 +238,39 @@ export const INITIAL_CAPTURE_SLICE: CaptureSlice = {
 	activeRoster: null,
 	records: [],
 	lastPropagation: null,
+	saveState: SaveState.IDLE,
+	lastSavedAt: null,
 	_recordSeq: 1,
 	_rosterSeq: 1,
 	_propagationSeq: 1,
 }
+
+/**
+ * What the capture session holds when the demo opens: the crew of the shift in
+ * course is declared and the hourly control carries the rows entered since
+ * 07:00. Derived from the world, so a reload restores it.
+ */
+export function demoCaptureSlice(world: PipelineWorld | null): Partial<CaptureSlice> {
+	const roster = world ? demoShiftRoster(world) : null
+	if (!world || !roster || !world.shiftRosters.some((existing) => existing.id === roster.id)) {
+		return {}
+	}
+	const records: CaptureRecord[] = demoHourlyEntries(world).map((entry) => ({
+		id: `HOR-${entry.values.hourIso.slice(11, 13)}00`,
+		kind: CaptureRecordKind.HOURLY_CONTROL,
+		values: entry.values,
+		warnings: [],
+		captureMeta: {
+			rosterId: entry.rosterId,
+			enteredAt: entry.enteredAt,
+			workstationId: entry.workstationId,
+		},
+	}))
+	return { workstationId: roster.workstationId, activeRoster: roster, records }
+}
+
+/** How long "Guardando…" stays up before it turns into "Guardado hh:mm". */
+export const SAVE_FEEDBACK_MS = 450
 
 // ---------------------------------------------------------------------------
 // Pure world-application helpers (internal)
@@ -301,8 +350,8 @@ function buildMovement(
 		apiGravity: input.apiGravity ?? originTank?.apiGravity ?? 30,
 		// Captured as an executed operation: visible to both the dispatch (salida)
 		// and receipt (entrada) buckets of the hourly balance.
-		startedAt: captureMeta.enteredAt,
-		endedAt: captureMeta.enteredAt,
+		startedAt: input.startedAt ?? input.at ?? captureMeta.enteredAt,
+		endedAt: input.at ?? captureMeta.enteredAt,
 		captureMeta,
 	}
 }
@@ -315,7 +364,7 @@ function buildShiftLogEntry(
 ): ShiftLogEntry {
 	return {
 		id,
-		timestamp: captureMeta.enteredAt,
+		timestamp: input.at ?? captureMeta.enteredAt,
 		type: input.type,
 		description: input.description,
 		stationId: input.stationId,
@@ -349,14 +398,33 @@ function blockedIssue(code: CaptureIssueCode, message: string): CaptureIssue {
 // Store
 // ---------------------------------------------------------------------------
 
+/** Rows of the hourly control currently in force, oldest hour first. */
+export function effectiveHourlyRows(records: CaptureRecord[]): HourlyControlRecord[] {
+	return getEffectiveRecords(records)
+		.filter(
+			(record): record is HourlyControlRecord => record.kind === CaptureRecordKind.HOURLY_CONTROL
+		)
+		.sort((a, b) => Date.parse(a.values.hourIso) - Date.parse(b.values.hourIso))
+}
+
 export const useCaptureStore = create<CaptureStore>((set, get) => {
+	/** "Guardando…" now, "Guardado hh:mm" a moment later. */
+	function markSaving(): void {
+		set({ saveState: SaveState.SAVING })
+		setTimeout(() => {
+			// A later reset (tests, a new session) must not be overwritten by a stale timer.
+			if (get().saveState !== SaveState.SAVING) return
+			set({ saveState: SaveState.SAVED, lastSavedAt: demoNowIso() })
+		}, SAVE_FEEDBACK_MS)
+	}
+
 	/**
 	 * Shared commit pipeline: session check → MV-6 validation → shift
 	 * attribution → CaptureMeta stamp → ledger append → world application.
 	 */
 	function runCommit(
 		kind: CaptureRecordKind,
-		values: TankReadingInput | MovementInput | ShiftNoteInput | PumpRunInput,
+		values: CaptureValues,
 		opts: CommitOptions | undefined,
 		supersedes?: { originalId: string; reason: string }
 	): CommitResult {
@@ -434,6 +502,31 @@ export const useCaptureStore = create<CaptureStore>((set, get) => {
 			case CaptureRecordKind.PUMP_RUN:
 				issues = validatePumpRun(baseWorld, values as PumpRunInput)
 				break
+			case CaptureRecordKind.HOURLY_CONTROL: {
+				const row = values as HourlyControlInput
+				const hourMs = Date.parse(row.hourIso)
+				const rows = effectiveHourlyRows(get().records).filter(
+					(record) => record.id !== supersedes?.originalId
+				)
+				if (hourMs > Date.parse(hourStartIso(opts?.enteredAt ?? captureTimestamp()))) {
+					issues = [
+						blockedIssue(CaptureIssueCode.HOUR_NOT_STARTED, "Esa hora todavía no comienza."),
+					]
+					break
+				}
+				if (rows.some((record) => record.values.hourIso === row.hourIso)) {
+					issues = [
+						blockedIssue(
+							CaptureIssueCode.HOUR_ALREADY_SAVED,
+							"Esa hora ya está guardada. Para cambiarla, corríjala indicando el motivo."
+						),
+					]
+					break
+				}
+				const previous = rows.filter((record) => Date.parse(record.values.hourIso) < hourMs).at(-1)
+				issues = validateHourlyControl(baseWorld, row, previous?.values)
+				break
+			}
 		}
 		if (hasBlockingIssue(issues)) {
 			return { status: CommitStatus.BLOCKED, issues }
@@ -554,6 +647,36 @@ export const useCaptureStore = create<CaptureStore>((set, get) => {
 				}
 				break
 			}
+			case CaptureRecordKind.HOURLY_CONTROL: {
+				// The gauged level becomes the tank's stock only when the row is the
+				// latest hour on the sheet (correcting an earlier hour rewrites
+				// history, not the present) and the correction actually moved it.
+				const row = record.values
+				const laterRowExists = effectiveHourlyRows(get().records).some(
+					(other) =>
+						other.id !== supersedes?.originalId &&
+						Date.parse(other.values.hourIso) > Date.parse(row.hourIso)
+				)
+				const corrected = supersedes
+					? get().records.find((candidate) => candidate.id === supersedes.originalId)
+					: undefined
+				const levelUntouched =
+					corrected?.kind === CaptureRecordKind.HOURLY_CONTROL &&
+					corrected.values.tankId === row.tankId &&
+					corrected.values.levelMm === row.levelMm
+				const tank = baseWorld.tanks.find((candidate) => candidate.id === row.tankId)
+				if (laterRowExists || levelUntouched || !tank) {
+					nextWorld = baseWorld
+					break
+				}
+				const levelM3 = Math.min(levelMmToM3(tank, row.levelMm), tank.capacityM3)
+				nextWorld = {
+					...baseWorld,
+					tanks: withTankLevel(baseWorld.tanks, row.tankId, levelM3, row.temperatureF),
+				}
+				touchedTankIds.push(row.tankId)
+				break
+			}
 		}
 
 		propagate(nextWorld, touchedTankIds)
@@ -572,12 +695,14 @@ export const useCaptureStore = create<CaptureStore>((set, get) => {
 			_recordSeq: state._recordSeq + 1,
 			_propagationSeq: state._propagationSeq + 1,
 		}))
+		markSaving()
 
 		return { status: CommitStatus.COMMITTED, record, warnings }
 	}
 
 	return {
 		...INITIAL_CAPTURE_SLICE,
+		...demoCaptureSlice(useOpsStore.getState().world),
 
 		// -------------------------------------------------------------------
 		// declareRoster — the crew every record of the shift is attributed to
@@ -624,6 +749,7 @@ export const useCaptureStore = create<CaptureStore>((set, get) => {
 				activeRoster: roster,
 				_rosterSeq: state._rosterSeq + 1,
 			}))
+			markSaving()
 
 			return { ok: true, roster }
 		},
@@ -638,6 +764,8 @@ export const useCaptureStore = create<CaptureStore>((set, get) => {
 		commitShiftNote: (input, opts) => runCommit(CaptureRecordKind.SHIFT_NOTE, input, opts),
 
 		commitPumpRun: (input, opts) => runCommit(CaptureRecordKind.PUMP_RUN, input, opts),
+
+		commitHourlyControl: (input, opts) => runCommit(CaptureRecordKind.HOURLY_CONTROL, input, opts),
 
 		// -------------------------------------------------------------------
 		// amendRecord — ledger semantics (MV-8): never overwrite
@@ -681,7 +809,7 @@ export const useCaptureStore = create<CaptureStore>((set, get) => {
 
 			// Merge per kind so the spread stays a single input type, not a
 			// cross-product union.
-			let mergedValues: TankReadingInput | MovementInput | ShiftNoteInput | PumpRunInput
+			let mergedValues: CaptureValues
 			switch (original.kind) {
 				case CaptureRecordKind.TANK_READING:
 					mergedValues = { ...original.values, ...(newValues as Partial<TankReadingInput>) }
@@ -695,6 +823,14 @@ export const useCaptureStore = create<CaptureStore>((set, get) => {
 				case CaptureRecordKind.PUMP_RUN:
 					mergedValues = { ...original.values, ...(newValues as Partial<PumpRunInput>) }
 					break
+				case CaptureRecordKind.HOURLY_CONTROL:
+					// The hour identifies the row: a correction never moves it.
+					mergedValues = {
+						...original.values,
+						...(newValues as Partial<HourlyControlInput>),
+						hourIso: original.values.hourIso,
+					}
+					break
 			}
 			return runCommit(original.kind, mergedValues, opts, {
 				originalId: recordId,
@@ -707,6 +843,11 @@ export const useCaptureStore = create<CaptureStore>((set, get) => {
 // ---------------------------------------------------------------------------
 // Selectors — expose the ledger trail (MV-9 acceptance)
 // ---------------------------------------------------------------------------
+
+/** Rows of the hourly control in force, oldest hour first. */
+export function selectHourlyRows(state: CaptureStore): HourlyControlRecord[] {
+	return effectiveHourlyRows(state.records)
+}
 
 /** Records currently in force (superseded ones excluded). */
 export function selectEffectiveRecords(state: CaptureStore): CaptureRecord[] {

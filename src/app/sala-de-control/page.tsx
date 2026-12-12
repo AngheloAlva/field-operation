@@ -1,11 +1,17 @@
 "use client"
 
 /**
- * Sala de control page.
- * Composition: header + capture entry point → status rail →
- * hero (CrudeMovementHero: isometric / technical view) → annunciator → technical schematic →
- * period analytics → custody reconciliation. The detail of the current
- * selection docks to the bottom edge (SelectionDock).
+ * Sala de control page. Two tabs:
+ *   - Turno (default): the operator's home. Registers of the hour in course,
+ *     hourly sheet, movements in course, shift notes and progress to the close.
+ *   - Panorama: status rail → hero (CrudeMovementHero: isometric / technical
+ *     view) → annunciator → technical schematic → period analytics → custody
+ *     reconciliation. The detail of the current selection docks to the bottom
+ *     edge (SelectionDock).
+ *
+ * A link that carries ?focus= (an entity picked in another module) or
+ * ?vista=panorama opens on Panorama; anything else opens on Turno. Turno stays
+ * mounted while Panorama is shown, so a half-typed row survives the switch.
  *
  * Data wiring:
  *   - useFocusSync syncs ?focus= ↔ selectionStore — requires Suspense because it
@@ -18,7 +24,10 @@
 import Link from "next/link"
 import { selectCurrentPeriodTargets } from "@/ops/components/control-room/currentTargets"
 import { Suspense, useEffect, useMemo, useState } from "react"
+import { useSearchParams } from "next/navigation"
 import { useWorldData } from "@/ops/hooks/useWorldData"
+import type { PipelineWorld } from "@/ops/lib/domain"
+import type { WaterfallInput } from "@/ops/lib/charts/waterfall"
 import { useSimulationStore } from "@/ops/store/simulationStore"
 import { useSelectionStore } from "@/ops/store/selectionStore"
 import { useFocusSync } from "@/ops/hooks/useFocusSync"
@@ -31,7 +40,8 @@ import { InstrumentBezel } from "@/ops/components/shared/InstrumentBezel"
 import { PkRuler } from "@/ops/components/ui/PkRuler"
 import { FlowDiagram } from "@/ops/components/control-room/FlowDiagram"
 import { CrudeMovementHero } from "@/ops/components/control-room/CrudeMovementHero"
-import { CaptureDrawer } from "@/ops/components/capture/CaptureDrawer"
+import { ShiftScreen } from "@/ops/components/turno/ShiftScreen"
+import { Tabs } from "@/ops/components/ui/Tabs"
 import { BalancePanel } from "@/ops/components/control-room/BalancePanel"
 import { SelectionDock } from "@/ops/components/control-room/SelectionDock"
 import { WaterfallChart } from "@/ops/components/control-room/WaterfallChart"
@@ -41,6 +51,14 @@ import {
 } from "@/ops/components/control-room/CustodyDiffPanel"
 import { ConversionWidget } from "@/ops/components/control-room/ConversionWidget"
 import { ConceptHintBadge } from "@/ops/components/shared/ConceptHintBadge"
+
+const ControlRoomTab = { SHIFT: "turno", OVERVIEW: "panorama" } as const
+type ControlRoomTab = (typeof ControlRoomTab)[keyof typeof ControlRoomTab]
+
+const CONTROL_ROOM_TABS = [
+	{ id: ControlRoomTab.SHIFT, label: "Turno" },
+	{ id: ControlRoomTab.OVERVIEW, label: "Panorama" },
+]
 
 // ============================================================================
 // PAGE BODY (inside Suspense — useFocusSync uses useSearchParams)
@@ -65,9 +83,14 @@ function ControlRoomPageBody() {
 	const { world } = useWorldData()
 	const init = useSimulationStore((state) => state.init)
 	const selectedEntityId = useSelectionStore((state) => state.selectedEntityId)
+	const searchParams = useSearchParams()
 
-	// MV-14 — capture drawer visibility (Frente B entry point)
-	const [captureOpen, setCaptureOpen] = useState(false)
+	// Turno is the operator's home; a link to a focused entity lands on Panorama.
+	const [tab, setTab] = useState<ControlRoomTab>(() =>
+		searchParams.get("focus") || searchParams.get("vista") === ControlRoomTab.OVERVIEW
+			? ControlRoomTab.OVERVIEW
+			: ControlRoomTab.SHIFT
+	)
 
 	// F4-1: bidirectional ?focus= ↔ selectionStore sync — ADR-1
 	useFocusSync()
@@ -109,27 +132,64 @@ function ControlRoomPageBody() {
 			<header className="flex flex-wrap items-center justify-between gap-3 px-1">
 				<div>
 					<h1 className="text-base font-semibold">Sala de control</h1>
-					<p className="text-muted-foreground text-xs">
-						Existencias, flujos y bombas de la línea, con captura de datos del turno
+					<p className="text-muted-foreground text-[13px]">
+						Registros del turno y panorama de existencias, flujos y bombas de la línea
 					</p>
 				</div>
-				<div className="flex flex-wrap items-center gap-3">
-					<ConceptHintBadge />
-					<Link
-						href="/informe-diario"
-						className="hover:border-primary hover:text-primary focus-visible:outline-primary inline-flex min-h-11 items-center rounded-lg border px-4 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
-					>
-						Ver informe del día
-					</Link>
-					<button
-						type="button"
-						onClick={() => setCaptureOpen(true)}
-						className="border-primary bg-primary/10 text-primary hover:bg-primary hover:text-primary-foreground focus-visible:outline-primary inline-flex min-h-11 items-center rounded-lg border px-4 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
-					>
-						+ Captura de datos
-					</button>
-				</div>
+				<Tabs
+					tabs={CONTROL_ROOM_TABS}
+					activeTab={tab}
+					onTabChange={(id) => setTab(id as ControlRoomTab)}
+					ariaLabel="Vistas de Sala de control"
+				/>
 			</header>
+
+			<div
+				role="tabpanel"
+				id={`tabpanel-${ControlRoomTab.SHIFT}`}
+				aria-labelledby={`tab-${ControlRoomTab.SHIFT}`}
+				hidden={tab !== ControlRoomTab.SHIFT}
+			>
+				<ShiftScreen />
+			</div>
+
+			{tab === ControlRoomTab.OVERVIEW && (
+				<div
+					role="tabpanel"
+					id={`tabpanel-${ControlRoomTab.OVERVIEW}`}
+					aria-labelledby={`tab-${ControlRoomTab.OVERVIEW}`}
+					className="flex flex-col gap-4"
+				>
+					<OverviewPanels
+						world={world}
+						waterfallInputs={waterfallInputs}
+						selectedEntityId={selectedEntityId}
+					/>
+				</div>
+			)}
+		</div>
+	)
+}
+
+interface OverviewPanelsProps {
+	world: PipelineWorld
+	waterfallInputs: WaterfallInput[]
+	selectedEntityId: string | null
+}
+
+/** The "Panorama" tab: the line at a glance. */
+function OverviewPanels({ world, waterfallInputs, selectedEntityId }: OverviewPanelsProps) {
+	return (
+		<>
+			<div className="flex flex-wrap items-center justify-end gap-3 px-1">
+				<ConceptHintBadge />
+				<Link
+					href="/informe-diario"
+					className="hover:border-primary hover:text-primary focus-visible:outline-primary inline-flex min-h-10 items-center rounded-lg border px-4 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+				>
+					Ver informe del día
+				</Link>
+			</div>
 
 			<CommandRail world={world} />
 
@@ -188,10 +248,7 @@ function ControlRoomPageBody() {
 			{/* Detail of the current selection — last in the column so it can stick
           to the bottom edge at any scroll position. */}
 			<SelectionDock world={world} />
-
-			{/* Capture drawer — the hero stays visible while capturing */}
-			<CaptureDrawer open={captureOpen} onClose={() => setCaptureOpen(false)} />
-		</div>
+		</>
 	)
 }
 

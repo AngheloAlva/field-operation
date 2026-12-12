@@ -1,26 +1,29 @@
 // @vitest-environment jsdom
 /**
- * Integration tests for /sala-de-control (hero + capture mounted in the page).
+ * Integration tests for /sala-de-control.
  *
  * Covers:
- *   1. The CrudeMovementDiagram hero renders ABOVE the technical per-km
- *      schematic (FlowDiagram stays, demoted).
- *   2. The "+ Captura de datos" deck action opens/closes the CaptureDrawer.
- *   3. THE SEAM: a capture commit republishes the world through
+ *   1. With the crew declared, the page opens on the Turno tab and shows the
+ *      registers of the hour in course without opening any panel.
+ *   2. Panorama keeps the hero diagram ABOVE the technical per-km schematic.
+ *   3. A link that carries ?focus= lands on Panorama.
+ *   4. THE SEAM: a capture commit republishes the world through
  *      worldStore.loadWorld, which re-fires the page's init(world) effect.
  *      The init guard must soft-sync (keep captured levels + the
  *      reference instant) instead of wiping the live session.
  */
 
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest"
-import { render, screen, fireEvent, act, cleanup } from "@testing-library/react"
+import { render, screen, fireEvent, act, cleanup, within } from "@testing-library/react"
 
 // ---------------------------------------------------------------------------
 // Mock next/navigation — useFocusSync needs searchParams/router/pathname
 // ---------------------------------------------------------------------------
 
+const searchParams = vi.hoisted(() => ({ current: new URLSearchParams() }))
+
 vi.mock("next/navigation", () => ({
-	useSearchParams: vi.fn(() => new URLSearchParams()),
+	useSearchParams: vi.fn(() => searchParams.current),
 	useRouter: vi.fn(() => ({ replace: vi.fn() })),
 	usePathname: vi.fn(() => "/sala-de-control"),
 }))
@@ -29,31 +32,57 @@ vi.mock("next/navigation", () => ({
 // Imports (after mocks)
 // ---------------------------------------------------------------------------
 
-import seedData from "@/ops/lib/data/seed.json"
-import type { PipelineWorld } from "@/ops/lib/domain"
-import { useOpsStore } from "@/ops/store/worldStore"
-import { useSimulationStore, INITIAL_SLICE } from "@/ops/store/simulationStore"
+import { useSimulationStore } from "@/ops/store/simulationStore"
 import { useCaptureStore, INITIAL_CAPTURE_SLICE, CommitStatus } from "@/ops/store/captureStore"
+import { useOpsStore } from "@/ops/store/worldStore"
+import { resetDemoStores } from "@/ops/components/turno/turnoTestKit"
 import ControlRoomPage from "./page"
 
 afterEach(cleanup)
 
-const seedWorld = seedData as unknown as PipelineWorld
-
-// Real-seed identity + target tank (same data the demo uses)
-const WORKSTATION_ID = "WST-0655" // control room workstation
-const OPERATOR_ID = "OPR-0650" // María Soto
 const TANK_ID = "TNK-0068" // tag TK-E201
 
 beforeEach(() => {
-	useOpsStore.setState({ world: seedWorld, loaded: true })
-	useSimulationStore.setState(INITIAL_SLICE)
-	useCaptureStore.setState(INITIAL_CAPTURE_SLICE)
+	searchParams.current = new URLSearchParams()
+	resetDemoStores()
 })
 
-describe("ControlRoomPage — hero + capture", () => {
+function openPanorama() {
+	fireEvent.click(screen.getByRole("tab", { name: "Panorama" }))
+}
+
+describe("ControlRoomPage — Turno", () => {
+	it("opens on the Turno tab with the registers of the hour in course, no panel to open", () => {
+		render(<ControlRoomPage />)
+
+		expect(screen.getByRole("tab", { name: "Turno" }).getAttribute("aria-selected")).toBe("true")
+		const now = screen.getByRole("region", { name: "Qué toca ahora" })
+		expect(within(now).getByText("Control horario de las 18:00")).toBeTruthy()
+		expect(within(now).getByText("Lectura de estanques de las 18:00")).toBeTruthy()
+		expect(within(now).getByText("Horas de bombas del turno")).toBeTruthy()
+		expect(screen.queryByRole("dialog")).toBeNull()
+		expect(screen.queryByRole("button", { name: /captura de datos/i })).toBeNull()
+		// The diagram of the line is on the other tab
+		expect(screen.queryByRole("region", { name: /diagrama de movimiento de crudo/i })).toBeNull()
+	})
+
+	it("shows the crew declaration, and nothing else, when no roster is declared", () => {
+		useCaptureStore.setState(INITIAL_CAPTURE_SLICE)
+		render(<ControlRoomPage />)
+
+		expect(screen.getByRole("region", { name: "Declarar dotación del turno" })).toBeTruthy()
+		expect(screen.queryByRole("region", { name: "Qué toca ahora" })).toBeNull()
+		expect(screen.queryByRole("table")).toBeNull()
+
+		fireEvent.click(screen.getByRole("button", { name: "Declarar turno" }))
+		expect(screen.getByRole("region", { name: "Qué toca ahora" })).toBeTruthy()
+	})
+})
+
+describe("ControlRoomPage — Panorama", () => {
 	it("renders the hero diagram above the technical per-km schematic", () => {
 		render(<ControlRoomPage />)
+		openPanorama()
 
 		const hero = screen.getByRole("region", { name: /diagrama de movimiento de crudo/i })
 		const schematicLabel = screen.getByText("Esquemático técnico por km")
@@ -67,21 +96,18 @@ describe("ControlRoomPage — hero + capture", () => {
 
 	it("links to the daily report of the day", () => {
 		render(<ControlRoomPage />)
-		expect(screen.getByRole("link", { name: "Ver informe del día" }).getAttribute("href")).toBe(
-			"/informe-diario"
-		)
+		openPanorama()
+		const overview = screen.getByRole("tabpanel", { name: "Panorama" })
+		expect(
+			within(overview).getByRole("link", { name: "Ver informe del día" }).getAttribute("href")
+		).toBe("/informe-diario")
 	})
 
-	it("opens and closes the capture drawer from the page action", () => {
+	it("opens on Panorama when the link carries a focused entity", () => {
+		searchParams.current = new URLSearchParams(`focus=${TANK_ID}`)
 		render(<ControlRoomPage />)
-
-		expect(screen.queryByRole("dialog", { name: /captura de datos/i })).toBeNull()
-
-		fireEvent.click(screen.getByRole("button", { name: /captura de datos/i }))
-		expect(screen.getByRole("dialog", { name: /captura de datos/i })).toBeTruthy()
-
-		fireEvent.click(screen.getByRole("button", { name: /cerrar captura de datos/i }))
-		expect(screen.queryByRole("dialog", { name: /captura de datos/i })).toBeNull()
+		expect(screen.getByRole("tab", { name: "Panorama" }).getAttribute("aria-selected")).toBe("true")
+		expect(screen.getByRole("region", { name: /diagrama de movimiento de crudo/i })).toBeTruthy()
 	})
 
 	it("a capture commit does NOT wipe the live session (init guard seam)", async () => {
@@ -90,16 +116,9 @@ describe("ControlRoomPage — hero + capture", () => {
 		const timeBefore = useSimulationStore.getState().simulatedTime
 		expect(timeBefore).toBeGreaterThan(0)
 
-		// Operator declares the roster and captures a TK-E201 reading.
-		// This republishes the world (new reference) → the page's init effect
-		// re-fires while mounted — the exact seam the page guards.
+		// A TK-E201 reading republishes the world (new reference) → the page's
+		// init effect re-fires while mounted — the exact seam the page guards.
 		await act(async () => {
-			const roster = useCaptureStore.getState().declareRoster({
-				workstationId: WORKSTATION_ID,
-				operatorIds: [OPERATOR_ID],
-			})
-			expect(roster.ok).toBe(true)
-
 			const result = useCaptureStore
 				.getState()
 				.commitTankReading({ tankId: TANK_ID, levelM3: 28_000 })

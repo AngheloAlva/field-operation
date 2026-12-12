@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest"
 import { MovementType, NodeKind, VolumeBasis } from "@/ops/lib/domain"
 import type { PipelineWorld } from "@/ops/lib/domain"
 import {
-	batchVolumeM3,
 	deriveMovementPreview,
 	deriveTankReadingPreview,
 	parseDecimalInput,
@@ -105,18 +104,5 @@ describe("capture previews", () => {
 		expect(preview.destinationNewStockM3).toBe(28500)
 		expect(preview.systemStockDeltaM3).toBe(0)
 		expect(preview.volumes.gsvM3).toBeCloseTo(preview.volumes.volume60FM3, 8)
-	})
-
-	it("derives observed batch volume from the two raw meter readings", () => {
-		expect(
-			batchVolumeM3({
-				fromTankId: "TNK-1",
-				toTankId: "TNK-2",
-				meterStartM3: 120000,
-				meterEndM3: 121250,
-				temperatureF: 70,
-				apiGravity: 35,
-			})
-		).toBe(1250)
 	})
 })

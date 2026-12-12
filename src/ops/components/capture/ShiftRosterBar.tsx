@@ -24,7 +24,15 @@ import {
 	workstationLabel,
 } from "./formKit"
 
-export function ShiftRosterBar() {
+export interface ShiftRosterBarProps {
+	/**
+	 * Show the declaration form even when a roster exists: the one on record
+	 * belongs to a shift that is over, so the new shift has to declare its own.
+	 */
+	forceDeclare?: boolean
+}
+
+export function ShiftRosterBar({ forceDeclare = false }: ShiftRosterBarProps = {}) {
 	const world = useOpsStore((s) => s.world)
 	const activeRoster = useCaptureStore((s) => s.activeRoster)
 	const declareRoster = useCaptureStore((s) => s.declareRoster)
@@ -72,7 +80,7 @@ export function ShiftRosterBar() {
 	// ------------------------------------------------------------------
 	// Declared view — the current crew
 	// ------------------------------------------------------------------
-	if (activeRoster && !editing) {
+	if (activeRoster && !editing && !forceDeclare) {
 		return (
 			<section
 				aria-label="Dotación del turno"
@@ -195,7 +203,7 @@ export function ShiftRosterBar() {
 				)}
 
 				<div className="flex gap-2">
-					{activeRoster && (
+					{activeRoster && !forceDeclare && (
 						<button
 							type="button"
 							onClick={() => {
