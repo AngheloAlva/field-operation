@@ -29,7 +29,8 @@ import type { CaptureRecord } from "@/ops/store/captureStore"
 import { AmendReasonField } from "./AmendReasonField"
 import { IssueList } from "./IssueList"
 import { DerivedPreview } from "./DerivedPreview"
-import { ValueSourceBadge, ValueSourceKind } from "./ValueSourceBadge"
+import { RecordTimeField, useRecordTime } from "./RecordTimeField"
+import { shortStationName } from "@/ops/components/shared/stationName"
 import { CaptureSelect } from "./CaptureSelect"
 import {
 	FIELD_INPUT_CLASS,
@@ -59,7 +60,7 @@ interface NodeOption {
 function buildNodeOptions(world: PipelineWorld): NodeOption[] {
 	const tankOptions = world.tanks.map((t) => {
 		const station = world.stations.find((s) => s.id === t.stationId)
-		return { id: t.id, label: `${t.tag}${station ? ` · ${station.name}` : ""}` }
+		return { id: t.id, label: `${t.tag}${station ? ` · ${shortStationName(station.name)}` : ""}` }
 	})
 	const stationOptions = world.stations.map((s) => ({ id: s.id, label: s.name }))
 	return [...tankOptions, ...stationOptions]
@@ -91,6 +92,8 @@ export function MovementForm({ amendRecordId, onCommitted }: MovementFormProps) 
 			: ""
 	)
 	const [reason, setReason] = useState("")
+	const [time, setTime] = useState<string | null>(null)
+	const recordTime = useRecordTime(time)
 	const [feedback, setFeedback] = useState<FeedbackMessage | null>(null)
 	const [commitIssues, setCommitIssues] = useState<CaptureIssue[]>([])
 
@@ -104,7 +107,7 @@ export function MovementForm({ amendRecordId, onCommitted }: MovementFormProps) 
 	const parsedVolume = parseVolumeInput(volume)
 	const parsedTemperature = parseDecimalInput(temperature)
 	const input: MovementInput | null =
-		parsedVolume !== null && fromNodeId !== "" && toNodeId !== ""
+		parsedVolume !== null && fromNodeId !== "" && toNodeId !== "" && recordTime.at
 			? {
 					type,
 					fromNodeId,
@@ -112,6 +115,7 @@ export function MovementForm({ amendRecordId, onCommitted }: MovementFormProps) 
 					volumeM3: parsedVolume,
 					shipperId: shipperId || undefined,
 					temperatureF: parsedTemperature ?? undefined,
+					at: recordTime.at,
 				}
 			: null
 
@@ -193,12 +197,9 @@ export function MovementForm({ amendRecordId, onCommitted }: MovementFormProps) 
 			noValidate
 		>
 			<div className="flex flex-col gap-1">
-				<div className="flex items-center justify-between gap-2">
-					<label htmlFor={typeFieldId} className={FIELD_LABEL_CLASS} style={MONO_STYLE}>
-						Tipo de movimiento
-					</label>
-					<ValueSourceBadge kind={ValueSourceKind.ENTERED} />
-				</div>
+				<label htmlFor={typeFieldId} className={FIELD_LABEL_CLASS} style={MONO_STYLE}>
+					Tipo de movimiento
+				</label>
 				<CaptureSelect
 					id={typeFieldId}
 					value={type}
@@ -211,12 +212,9 @@ export function MovementForm({ amendRecordId, onCommitted }: MovementFormProps) 
 			</div>
 
 			<div className="flex flex-col gap-1">
-				<div className="flex items-center justify-between gap-2">
-					<label htmlFor={fromFieldId} className={FIELD_LABEL_CLASS} style={MONO_STYLE}>
-						Origen
-					</label>
-					<ValueSourceBadge kind={ValueSourceKind.ENTERED} />
-				</div>
+				<label htmlFor={fromFieldId} className={FIELD_LABEL_CLASS} style={MONO_STYLE}>
+					Origen
+				</label>
 				<CaptureSelect
 					id={fromFieldId}
 					value={fromNodeId}
@@ -226,12 +224,9 @@ export function MovementForm({ amendRecordId, onCommitted }: MovementFormProps) 
 			</div>
 
 			<div className="flex flex-col gap-1">
-				<div className="flex items-center justify-between gap-2">
-					<label htmlFor={toFieldId} className={FIELD_LABEL_CLASS} style={MONO_STYLE}>
-						Destino
-					</label>
-					<ValueSourceBadge kind={ValueSourceKind.ENTERED} />
-				</div>
+				<label htmlFor={toFieldId} className={FIELD_LABEL_CLASS} style={MONO_STYLE}>
+					Destino
+				</label>
 				<CaptureSelect
 					id={toFieldId}
 					value={toNodeId}
@@ -241,12 +236,9 @@ export function MovementForm({ amendRecordId, onCommitted }: MovementFormProps) 
 			</div>
 
 			<div className="flex flex-col gap-1">
-				<div className="flex items-center justify-between gap-2">
-					<label htmlFor={volumeFieldId} className={FIELD_LABEL_CLASS} style={MONO_STYLE}>
-						Volumen observado (m³)
-					</label>
-					<ValueSourceBadge kind={ValueSourceKind.ENTERED} />
-				</div>
+				<label htmlFor={volumeFieldId} className={FIELD_LABEL_CLASS} style={MONO_STYLE}>
+					Volumen observado (m³)
+				</label>
 				<input
 					id={volumeFieldId}
 					type="text"
@@ -264,12 +256,9 @@ export function MovementForm({ amendRecordId, onCommitted }: MovementFormProps) 
 			</div>
 
 			<div className="flex flex-col gap-1">
-				<div className="flex items-center justify-between gap-2">
-					<label htmlFor={temperatureFieldId} className={FIELD_LABEL_CLASS} style={MONO_STYLE}>
-						Temperatura observada (°F) — opcional
-					</label>
-					<ValueSourceBadge kind={ValueSourceKind.ENTERED} />
-				</div>
+				<label htmlFor={temperatureFieldId} className={FIELD_LABEL_CLASS} style={MONO_STYLE}>
+					Temperatura observada (°F) — opcional
+				</label>
 				<input
 					id={temperatureFieldId}
 					type="text"
@@ -297,36 +286,50 @@ export function MovementForm({ amendRecordId, onCommitted }: MovementFormProps) 
 				/>
 			</div>
 
-			{preview && (
-				<DerivedPreview
-					rows={[
-						{ label: "Volumen a 15 °C", value: formatM3(preview.volumes.volume15CM3) },
-						{ label: "Volumen a 60 °F", value: formatM3(preview.volumes.volume60FM3) },
-						{
-							label: "Nuevo stock origen",
-							value:
-								preview.originNewStockM3 === null
-									? "No aplica"
-									: formatM3(preview.originNewStockM3),
-						},
-						{
-							label: "Nuevo stock destino",
-							value:
-								preview.destinationNewStockM3 === null
-									? "No aplica"
-									: formatM3(preview.destinationNewStockM3),
-						},
-						{
-							label: "Δ stock sistema",
-							value: `${preview.systemStockDeltaM3 >= 0 ? "+" : ""}${formatM3(preview.systemStockDeltaM3)}`,
-						},
-						{
-							label: "Descuadre estimado",
-							value: `${formatM3(preview.mismatch.afterM3)} (${preview.mismatch.afterPct.toLocaleString("es-CL", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%)`,
-						},
-					]}
-				/>
-			)}
+			<RecordTimeField value={time} onChange={setTime} />
+
+			<DerivedPreview
+				rows={[
+					{
+						label: "Stock de origen después",
+						value: preview
+							? preview.originNewStockM3 === null
+								? "No aplica"
+								: formatM3(preview.originNewStockM3)
+							: null,
+					},
+					{
+						label: "Stock de destino después",
+						value: preview
+							? preview.destinationNewStockM3 === null
+								? "No aplica"
+								: formatM3(preview.destinationNewStockM3)
+							: null,
+					},
+				]}
+				details={[
+					{
+						label: "Volumen a 15 °C",
+						value: preview ? formatM3(preview.volumes.volume15CM3) : null,
+					},
+					{
+						label: "Volumen a 60 °F",
+						value: preview ? formatM3(preview.volumes.volume60FM3) : null,
+					},
+					{
+						label: "Variación del stock del sistema",
+						value: preview
+							? `${preview.systemStockDeltaM3 >= 0 ? "+" : ""}${formatM3(preview.systemStockDeltaM3)}`
+							: null,
+					},
+					{
+						label: "Descuadre estimado",
+						value: preview
+							? `${formatM3(preview.mismatch.afterM3)} (${preview.mismatch.afterPct.toLocaleString("es-CL", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} %)`
+							: null,
+					},
+				]}
+			/>
 
 			{amendRecordId && <AmendReasonField value={reason} onChange={setReason} />}
 

@@ -19,6 +19,7 @@ import { useOpsStore } from "@/ops/store/worldStore"
 import { useCaptureStore, CommitStatus, CaptureRecordKind } from "@/ops/store/captureStore"
 import type { CaptureRecord } from "@/ops/store/captureStore"
 import { AmendReasonField } from "./AmendReasonField"
+import { RecordTimeField, useRecordTime } from "./RecordTimeField"
 import { IssueList } from "./IssueList"
 import { CaptureSelect } from "./CaptureSelect"
 import {
@@ -56,6 +57,8 @@ export function ShiftNoteForm({ amendRecordId, onCommitted }: ShiftNoteFormProps
 	)
 	const [stationId, setStationId] = useState<string>(() => originalNote?.values.stationId ?? "")
 	const [reason, setReason] = useState("")
+	const [time, setTime] = useState<string | null>(null)
+	const recordTime = useRecordTime(time)
 	const [feedback, setFeedback] = useState<FeedbackMessage | null>(null)
 	const [commitIssues, setCommitIssues] = useState<CaptureIssue[]>([])
 
@@ -67,6 +70,7 @@ export function ShiftNoteForm({ amendRecordId, onCommitted }: ShiftNoteFormProps
 		type,
 		description,
 		stationId: stationId || undefined,
+		at: recordTime.at ?? undefined,
 	}
 
 	// MV-6 — structural validation at entry. Blocks only surface once the
@@ -182,6 +186,8 @@ export function ShiftNoteForm({ amendRecordId, onCommitted }: ShiftNoteFormProps
 					]}
 				/>
 			</div>
+
+			<RecordTimeField value={time} onChange={setTime} />
 
 			{amendRecordId && <AmendReasonField value={reason} onChange={setReason} />}
 

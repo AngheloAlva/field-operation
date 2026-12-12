@@ -6,10 +6,11 @@ import { TankGauge } from "./TankGauge"
 afterEach(cleanup)
 
 describe("TankGauge", () => {
-	it("shows the operational m³ value and marks calculated values", () => {
+	it("shows the operational m³ value without source tags", () => {
 		render(<TankGauge tankId="TNK-1" level={18_000} capacity={30_000} label="TK-R101" />)
 		expect(screen.getByText("18.000 m³")).toBeTruthy()
-		expect(screen.getByLabelText("Calculado por el sistema")).toBeTruthy()
+		expect(screen.queryByLabelText("Calculado por el sistema")).toBeNull()
+		expect(document.body.textContent).not.toMatch(/ƒ calc|ingresado/i)
 	})
 
 	it("exposes stable hooks for fill transition and alarm pulse reduction", () => {

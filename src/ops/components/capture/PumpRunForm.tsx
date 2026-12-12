@@ -29,6 +29,7 @@ import { useOpsStore } from "@/ops/store/worldStore"
 import { useCaptureStore, CommitStatus, CaptureRecordKind } from "@/ops/store/captureStore"
 import type { CaptureRecord } from "@/ops/store/captureStore"
 import { AmendReasonField } from "./AmendReasonField"
+import { RecordTimeField, useRecordTime } from "./RecordTimeField"
 import { IssueList } from "./IssueList"
 import { CaptureSelect } from "./CaptureSelect"
 import {
@@ -80,6 +81,8 @@ export function PumpRunForm({ amendRecordId, onCommitted }: PumpRunFormProps) {
 		originalRun ? String(originalRun.values.hoursRun) : ""
 	)
 	const [reason, setReason] = useState("")
+	const [time, setTime] = useState<string | null>(null)
+	const recordTime = useRecordTime(time)
 	const [feedback, setFeedback] = useState<FeedbackMessage | null>(null)
 	const [commitIssues, setCommitIssues] = useState<CaptureIssue[]>([])
 
@@ -88,7 +91,9 @@ export function PumpRunForm({ amendRecordId, onCommitted }: PumpRunFormProps) {
 
 	const parsedHours = parseNumber(hours)
 	const input: PumpRunInput | null =
-		parsedHours !== null && equipmentId !== "" ? { equipmentId, hoursRun: parsedHours } : null
+		parsedHours !== null && equipmentId !== "" && recordTime.at
+			? { equipmentId, hoursRun: parsedHours, at: recordTime.at }
+			: null
 
 	// MV-6 idiom — validation AT ENTRY, cheap enough to run each render.
 	const entryIssues: CaptureIssue[] = world && input ? validatePumpRun(world, input) : []
@@ -229,6 +234,8 @@ export function PumpRunForm({ amendRecordId, onCommitted }: PumpRunFormProps) {
 					style={MONO_STYLE}
 				/>
 			</div>
+
+			<RecordTimeField value={time} onChange={setTime} />
 
 			{amendRecordId && <AmendReasonField value={reason} onChange={setReason} />}
 

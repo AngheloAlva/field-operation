@@ -82,7 +82,8 @@ describe("live tank levels", () => {
 		const card = screen.getByText("TK-R101").closest("[data-tank-id]")!
 		expect(card.textContent).toContain("60%")
 		expect(card.textContent).toContain("18.000 m³")
-		expect(card.textContent).toContain("ƒ calc")
+		// No "ingresado" / "ƒ calc" tags on the tank cards
+		expect(card.textContent).not.toMatch(/ƒ calc|ingresado/i)
 	})
 
 	it("coordinates the propagation highlight on the touched tank and custody chip", () => {

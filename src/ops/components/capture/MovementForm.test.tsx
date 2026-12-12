@@ -3,7 +3,7 @@
  * MovementForm tests (MV-11) — movement capture with validation at entry.
  */
 
-import { render, screen, fireEvent, cleanup } from "@testing-library/react"
+import { render, screen, fireEvent, cleanup, within } from "@testing-library/react"
 import { describe, it, expect, beforeEach, afterEach } from "vitest"
 import { MovementForm } from "./MovementForm"
 import {
@@ -36,14 +36,24 @@ describe("MovementForm", () => {
 		expect(screen.getByLabelText("Destino").textContent).toMatch(/TK-E201/)
 	})
 
-	it("recalculates standard volumes, stocks and mismatch before confirmation", () => {
+	it("shows the stocks after the movement and keeps the conversions behind «Ver cálculo»", () => {
 		render(<MovementForm />)
+		const preview = within(screen.getByRole("region", { name: "Resultado" }))
+		// Reserved from the start: the rows are there before anything is typed
+		expect(preview.getByText("Stock de origen después").nextElementSibling?.textContent).toBe("—")
+
 		fireEvent.change(volumeInput(), { target: { value: "1.000" } })
 		fireEvent.change(screen.getByLabelText(/temperatura observada/i), { target: { value: "70" } })
-		expect(screen.getByText("Vista previa viva")).toBeTruthy()
-		expect(screen.getByText(/Volumen a 15 °C/i)).toBeTruthy()
-		expect(screen.getByText(/Nuevo stock origen/i)).toBeTruthy()
-		expect(screen.getByText(/Descuadre estimado/i)).toBeTruthy()
+		expect(preview.getByText("Stock de origen después").nextElementSibling?.textContent).toBe(
+			"17.000 m³"
+		)
+		expect(preview.getByText("Stock de destino después").nextElementSibling?.textContent).toBe(
+			"28.500 m³"
+		)
+		const details = screen.getByText("Ver cálculo").closest("details")!
+		expect(details.open).toBe(false)
+		expect(within(details).getByText("Volumen a 15 °C")).toBeTruthy()
+		expect(within(details).getByText("Descuadre estimado")).toBeTruthy()
 	})
 
 	it("hard-blocks a movement that would overfill the destination tank", () => {

@@ -8,7 +8,6 @@
  */
 
 import { cn } from "@/ops/lib/cn"
-import { ValueSourceBadge, ValueSourceKind } from "@/ops/components/capture/ValueSourceBadge"
 import { TANK_HIGH_LEVEL_ALARM } from "@/ops/lib/simulation/types"
 
 // ============================================================================
@@ -147,7 +146,6 @@ export function TankGauge({
 					>
 						{fillPercent.toFixed(0)}%
 					</span>
-					<ValueSourceBadge kind={ValueSourceKind.CALCULATED} compact />
 				</span>
 
 				<span className="text-foreground/75 text-[12px] font-medium tabular-nums" style={monoStyle}>
@@ -161,7 +159,6 @@ export function TankGauge({
 						style={monoStyle}
 					>
 						{tempApiLine}
-						<ValueSourceBadge kind={ValueSourceKind.ENTERED} compact />
 					</span>
 				)}
 			</div>

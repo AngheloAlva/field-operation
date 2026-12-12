@@ -28,8 +28,7 @@ import { formatDay, formatTime } from "@/lib/labels"
 /** Monospace stack — applied via style, matching the existing panels. */
 export const MONO_STYLE = { fontFamily: "var(--font-geist-mono), monospace" } as const
 
-export const FIELD_LABEL_CLASS =
-	"text-[12px] font-medium uppercase tracking-wide text-muted-foreground"
+export const FIELD_LABEL_CLASS = "text-[13px] font-medium text-foreground/80"
 
 /** Large input for 3 AM data entry — bigger type and hit area than the widgets. */
 export const FIELD_INPUT_CLASS =
@@ -40,10 +39,10 @@ export const SELECT_TRIGGER_CLASS =
 	"w-full rounded-md border border-input bg-background px-3 py-2.5 text-[16px] text-foreground data-[size=default]:h-11 data-[size=default]:min-h-11 focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/30"
 
 export const PRIMARY_BUTTON_CLASS =
-	"min-h-11 w-full rounded-lg border border-primary bg-primary/10 px-4 py-2.5 text-[13px] font-medium uppercase tracking-wide text-primary transition-colors hover:bg-primary hover:text-primary-foreground disabled:cursor-not-allowed disabled:border-border disabled:bg-muted/40 disabled:text-muted-foreground"
+	"min-h-11 w-full rounded-lg border border-primary bg-primary/10 px-4 py-2.5 text-[15px] font-medium text-primary transition-colors hover:bg-primary hover:text-primary-foreground disabled:cursor-not-allowed disabled:border-border disabled:bg-muted/40 disabled:text-muted-foreground"
 
 export const GHOST_BUTTON_CLASS =
-	"min-h-11 rounded-lg border bg-card px-3 py-2 text-[12px] font-medium uppercase tracking-wide text-foreground/75 transition-colors hover:bg-muted/60 hover:text-foreground"
+	"min-h-11 rounded-lg border bg-card px-3 py-2 text-[14px] font-medium text-foreground/80 transition-colors hover:bg-muted/60 hover:text-foreground"
 
 // ---------------------------------------------------------------------------
 // Spanish labels for domain unions (UI copy)
@@ -79,6 +78,10 @@ export const CAPTURE_KIND_LABELS: Record<CaptureRecordKind, string> = {
 
 export function formatM3(value: number): string {
 	return `${Math.round(value).toLocaleString("es-CL")} m³`
+}
+
+export function formatMm(value: number): string {
+	return `${Math.round(value).toLocaleString("es-CL")} mm`
 }
 
 /** Operating hours with at most one decimal, e.g. "2.003 h". */
@@ -125,7 +128,9 @@ export function describeCaptureValues(
 	switch (kind) {
 		case CaptureRecordKind.TANK_READING: {
 			const v = values as TankReadingInput
-			return `${nodeName(world, v.tankId)}: nivel ${formatM3(v.levelM3)}`
+			return v.levelMm === undefined
+				? `${nodeName(world, v.tankId)}: nivel ${formatM3(v.levelM3)}`
+				: `${nodeName(world, v.tankId)}: nivel ${formatMm(v.levelMm)}, volumen ${formatM3(v.levelM3)}`
 		}
 		case CaptureRecordKind.MOVEMENT: {
 			const v = values as MovementInput

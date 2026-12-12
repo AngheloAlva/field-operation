@@ -84,8 +84,10 @@ export interface CaptureIssue {
 /** Operator input for a tank level reading. */
 export interface TankReadingInput {
 	tankId: string
-	/** Measured level in m³. */
+	/** Stock at the gauged level, in m³ (what the tank holds). */
 	levelM3: number
+	/** Gauged level in mm, as the operator typed it (absent on records entered as volume). */
+	levelMm?: number
 	/** Observed temperature in °F (optional — defaults to the tank's current). */
 	temperatureF?: number
 	/** ISO 8601 time the reading was taken (defaults to the moment it is saved). */
@@ -271,7 +273,7 @@ export function validateTankReading(
 			issues.push(
 				warn(
 					CaptureIssueCode.DIFF_BEYOND_TOLERANCE,
-					`La lectura difiere ${formatPct(diffPct)} del stock vivo de ${tank.tag} (${formatM3(bookLevel)}); supera la tolerancia de ${BALANCE_TOLERANCE_WARN}%. Verifique antes de confirmar.`
+					`La lectura difiere ${formatPct(diffPct)} del stock vivo de ${tank.tag} (${formatM3(bookLevel)}); supera la tolerancia de ${BALANCE_TOLERANCE_WARN}%. Verifique antes de guardar.`
 				)
 			)
 		}
@@ -434,7 +436,7 @@ export function validatePumpRun(world: PipelineWorld, input: PumpRunInput): Capt
 		issues.push(
 			warn(
 				CaptureIssueCode.HOURS_BEYOND_TYPICAL_SHIFT,
-				`${formatHours(input.hoursRun)} superan un turno típico de ${PUMP_RUN_TYPICAL_SHIFT_HOURS} h. Verifique antes de confirmar.`
+				`${formatHours(input.hoursRun)} superan un turno típico de ${PUMP_RUN_TYPICAL_SHIFT_HOURS} h. Verifique antes de guardar.`
 			)
 		)
 	}
@@ -464,7 +466,7 @@ export function validateShiftNote(input: ShiftNoteInput): CaptureIssue[] {
 
 	if (input.type.trim().length === 0) {
 		issues.push(
-			block(CaptureIssueCode.EMPTY_TYPE, "Seleccione el tipo de novedad antes de confirmar.")
+			block(CaptureIssueCode.EMPTY_TYPE, "Seleccione el tipo de novedad antes de guardar.")
 		)
 	}
 

@@ -75,10 +75,11 @@ describe("AmendmentTrail", () => {
 		fireEvent.click(screen.getByRole("button", { name: /corregir registro vigente/i }))
 
 		// The tank reading form opens prefilled with the effective values
-		const level = screen.getByLabelText(/nivel medido/i) as HTMLInputElement
-		expect(level.value).toBe("20000")
+		// 20 000 m³ on TK-R101 is 6 000 mm; 6 300 mm corrects it to 21 000 m³
+		const level = screen.getByLabelText("Nivel (mm)") as HTMLInputElement
+		expect(level.value).toBe("6.000")
 
-		fireEvent.change(level, { target: { value: "21000" } })
+		fireEvent.change(level, { target: { value: "6300" } })
 		// A correction cannot be saved without a reason
 		const saveButton = screen.getByRole("button", { name: /guardar corrección/i })
 		expect((saveButton as HTMLButtonElement).disabled).toBe(true)
@@ -102,6 +103,6 @@ describe("AmendmentTrail", () => {
 
 		// And the world reflects the corrected level live
 		const tank = useOpsStore.getState().world?.tanks.find((t) => t.id === "TNK-1")
-		expect(tank?.currentLevelM3).toBe(21_000)
+		expect(tank?.currentLevelM3).toBeCloseTo(21_000, 6)
 	})
 })

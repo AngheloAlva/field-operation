@@ -56,7 +56,6 @@ import { ScrollHint } from "@/ops/components/shared/ScrollHint"
 import { TANK_HIGH_LEVEL_ALARM } from "@/ops/lib/simulation/types"
 import { HeroTankCylinder } from "./HeroTankCylinder"
 import { HeroNodeGlyph, HERO_GLYPH_METRICS } from "./HeroNodeGlyph"
-import { ValueSourceBadge, ValueSourceKind } from "@/ops/components/capture/ValueSourceBadge"
 
 // ============================================================================
 // CONSTANTS
@@ -528,7 +527,6 @@ const HeroTankCard = memo(function HeroTankCard({
 						>
 							{(ratio * 100).toFixed(0)}%
 						</span>
-						<ValueSourceBadge kind={ValueSourceKind.CALCULATED} compact />
 					</span>
 					<span
 						className="text-foreground/75 text-[12px] font-medium tabular-nums"
@@ -541,10 +539,6 @@ const HeroTankCard = memo(function HeroTankCard({
 						style={MONO_STYLE}
 					>
 						{tank.temperatureF.toFixed(0)}°F · {tank.apiGravity.toFixed(0)}°API
-						{/* The slot only holds this badge once the panel is 1420 px wide. */}
-						<span className="hidden @[1420px]:inline-flex">
-							<ValueSourceBadge kind={ValueSourceKind.ENTERED} compact />
-						</span>
 					</span>
 				</span>
 			</span>
