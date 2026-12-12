@@ -51,7 +51,7 @@ const COLUMNS: DataTableColumn<MaintenanceBoardRow>[] = [
 				<span className="text-foreground font-mono text-[13px] whitespace-nowrap tabular-nums">
 					{row.equipmentTag}
 				</span>
-				<span className="text-muted-foreground text-[12px] whitespace-nowrap">
+				<span className="text-muted-foreground text-[13px] whitespace-nowrap">
 					{row.equipmentName}
 				</span>
 			</span>
@@ -291,10 +291,10 @@ export function MaintenanceBoard({ world, now }: MaintenanceBoardProps) {
 			<div className="flex flex-col">
 				<div className="flex flex-col gap-2 border-b px-4 py-3">
 					<div className="flex flex-wrap items-center gap-3">
-						<span className="text-muted-foreground flex items-center gap-1 text-[11px] font-medium tracking-wide uppercase">
+						<span className="text-muted-foreground flex items-center gap-1 text-[13px] font-medium tracking-wide uppercase">
 							Criticidad <ConceptInfo term="criticidad" label="Criticidad" />
 						</span>
-						<span className="text-muted-foreground flex items-center gap-1 text-[11px] font-medium tracking-wide uppercase">
+						<span className="text-muted-foreground flex items-center gap-1 text-[13px] font-medium tracking-wide uppercase">
 							Frecuencia <ConceptInfo term="frecuencia-mantenimiento" label="Frecuencia" />
 						</span>
 					</div>
@@ -306,7 +306,7 @@ export function MaintenanceBoard({ world, now }: MaintenanceBoardProps) {
 								onClick={() => toggleStatusChip(status)}
 								aria-pressed={activeStatuses.includes(status)}
 								className={cn(
-									"focus-visible:ring-primary inline-flex min-h-11 items-center rounded-full transition-opacity focus-visible:ring-2 focus-visible:outline-none sm:min-h-8",
+									"focus-visible:ring-primary inline-flex min-h-11 items-center rounded-full transition-opacity focus-visible:ring-2 focus-visible:outline-none sm:min-h-9",
 									activeStatuses.includes(status) ? "opacity-100" : "opacity-50"
 								)}
 							>
@@ -330,7 +330,7 @@ export function MaintenanceBoard({ world, now }: MaintenanceBoardProps) {
 							<button
 								type="button"
 								onClick={resetFilter}
-								className="text-muted-foreground hover:text-foreground min-h-11 px-2 text-[12px] font-medium tracking-wide uppercase sm:min-h-8"
+								className="text-muted-foreground hover:text-foreground min-h-11 px-2 text-[13px] font-medium tracking-wide uppercase sm:min-h-9"
 							>
 								Limpiar
 							</button>

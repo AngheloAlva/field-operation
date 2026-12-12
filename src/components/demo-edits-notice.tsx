@@ -27,7 +27,7 @@ export function DemoEditsNotice({ className }: { className?: string }) {
 				aria-hidden
 			/>
 			<p className="min-w-0 flex-1 basis-60">{DEMO_EDITS_NOTICE}</p>
-			<ResetDemoButton className="min-h-11 shrink-0 sm:min-h-8" />
+			<ResetDemoButton className="min-h-11 shrink-0 sm:min-h-9" />
 		</div>
 	)
 }

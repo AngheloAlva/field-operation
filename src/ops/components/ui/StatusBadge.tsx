@@ -122,7 +122,7 @@ export function StatusBadge({ variant, label, className }: StatusBadgeProps) {
 			{/* Status icon — inherits the pill's text color */}
 			<StatusIcon status={ICON_KIND[variant]} size={12} className="text-current" decorative />
 			{/* Text label — uppercase, 10px, letter-spacing (SR-201 §5) */}
-			<span className="text-[12px] leading-none font-medium tracking-wide uppercase">
+			<span className="text-[13px] leading-none font-medium tracking-wide uppercase">
 				{displayLabel}
 			</span>
 		</span>

@@ -46,10 +46,10 @@ export function InvestigationCases({ className }: { className?: string }) {
 								>
 									<div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
 										<span className="text-xs font-medium">{route?.name ?? "Ruta desconocida"}</span>
-										<span className="text-muted-foreground text-[11px]">
+										<span className="text-muted-foreground text-[13px]">
 											{person?.name ?? "—"}
 										</span>
-										<span className="text-muted-foreground ml-auto text-[11px] tabular-nums">
+										<span className="text-muted-foreground ml-auto text-[13px] tabular-nums">
 											{formatDayTime(execution.startedAt)}
 										</span>
 									</div>
@@ -64,7 +64,7 @@ export function InvestigationCases({ className }: { className?: string }) {
 											</Badge>
 										))}
 										{execution.integrityScore !== null ? (
-											<span className="text-muted-foreground ml-auto text-[11px] tabular-nums">
+											<span className="text-muted-foreground ml-auto text-[13px] tabular-nums">
 												Integridad{" "}
 												<span className="font-medium text-red-600 dark:text-red-400">
 													{execution.integrityScore}

@@ -184,7 +184,7 @@ function Legend({ hasMissed }: { hasMissed: boolean }) {
 	}
 	return (
 		<div className="bg-background/90 absolute top-3 left-3 z-10 rounded-md border px-3 py-2 backdrop-blur-sm">
-			<p className="text-muted-foreground mb-1.5 text-[11px] font-medium tracking-wide uppercase">
+			<p className="text-muted-foreground mb-1.5 text-[13px] font-medium tracking-wide uppercase">
 				Recorrido
 			</p>
 			<ul className="space-y-1">
@@ -429,7 +429,7 @@ export function ExecutionTraceMap({
 				{replay?.jumps.slice(0, jumpsShown).map((jump) => (
 					<MapMarker key={jump.atT} longitude={jump.lng} latitude={jump.lat} offset={[0, -16]}>
 						<MarkerContent>
-							<div className="motion-safe:animate-in motion-safe:duration-300 motion-safe:fade-in motion-safe:zoom-in-95 rounded-md border border-red-600/50 bg-background/95 px-2 py-1 text-[11px] font-semibold whitespace-nowrap text-red-700 backdrop-blur-sm dark:text-red-400">
+							<div className="motion-safe:animate-in motion-safe:duration-300 motion-safe:fade-in motion-safe:zoom-in-95 rounded-md border border-red-600/50 bg-background/95 px-2 py-1 text-[13px] font-semibold whitespace-nowrap text-red-700 backdrop-blur-sm dark:text-red-400">
 								{jump.label}
 							</div>
 						</MarkerContent>

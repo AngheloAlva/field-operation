@@ -421,13 +421,13 @@ export function FlowDiagram({ world }: FlowDiagramProps) {
 			{/* Panel header */}
 			<div className="flex items-center justify-between border-b px-4 py-2">
 				<span
-					className="text-muted-foreground text-[12px] font-medium tracking-wide uppercase"
+					className="text-muted-foreground text-[13px] font-medium tracking-wide uppercase"
 					style={{ fontFamily: "var(--font-geist-mono), monospace" }}
 				>
 					Diagrama de flujo
 				</span>
 				<span
-					className="text-muted-foreground text-[12px]"
+					className="text-muted-foreground text-[13px]"
 					style={{ fontFamily: "var(--font-geist-mono), monospace" }}
 				>
 					{activeFlows.length} flujos activos
@@ -511,7 +511,7 @@ export function FlowDiagram({ world }: FlowDiagramProps) {
 						>
 							{/* Station group header */}
 							<div
-								className="text-muted-foreground border-b pb-1 text-[12px] uppercase"
+								className="text-muted-foreground border-b pb-1 text-[13px] uppercase"
 								style={{ fontFamily: "var(--font-geist-mono), monospace" }}
 							>
 								{shortStationName(station.name)}

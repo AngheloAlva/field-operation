@@ -17,7 +17,7 @@ import {
 	SelectValue,
 } from "@/components/ui/select"
 import { cn } from "@/lib/utils"
-import { MONO_STYLE, SELECT_TRIGGER_CLASS } from "./formKit"
+import { SELECT_TRIGGER_CLASS } from "./formKit"
 
 export interface CaptureSelectItem {
 	value: string
@@ -50,7 +50,7 @@ export function CaptureSelect({
 			items={items}
 			disabled={disabled}
 		>
-			<SelectTrigger id={id} className={cn(SELECT_TRIGGER_CLASS, className)} style={MONO_STYLE}>
+			<SelectTrigger id={id} className={cn(SELECT_TRIGGER_CLASS, className)}>
 				<SelectValue />
 			</SelectTrigger>
 			<SelectContent alignItemWithTrigger={false} className="max-h-72">

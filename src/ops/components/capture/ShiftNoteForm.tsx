@@ -24,7 +24,6 @@ import { IssueList } from "./IssueList"
 import { CaptureSelect } from "./CaptureSelect"
 import {
 	FIELD_LABEL_CLASS,
-	MONO_STYLE,
 	PRIMARY_BUTTON_CLASS,
 	SHIFT_NOTE_TYPE_OPTIONS,
 	formatDateTime,
@@ -86,7 +85,7 @@ export function ShiftNoteForm({ amendRecordId, onCommitted }: ShiftNoteFormProps
 
 	if (!world) {
 		return (
-			<p className="text-muted-foreground text-[13px]" style={MONO_STYLE}>
+			<p className="text-muted-foreground text-[13px]">
 				Los datos del oleoducto aún no están disponibles.
 			</p>
 		)
@@ -143,7 +142,7 @@ export function ShiftNoteForm({ amendRecordId, onCommitted }: ShiftNoteFormProps
 			noValidate
 		>
 			<div className="flex flex-col gap-1">
-				<label htmlFor={typeFieldId} className={FIELD_LABEL_CLASS} style={MONO_STYLE}>
+				<label htmlFor={typeFieldId} className={FIELD_LABEL_CLASS}>
 					Tipo de novedad
 				</label>
 				<CaptureSelect
@@ -155,7 +154,7 @@ export function ShiftNoteForm({ amendRecordId, onCommitted }: ShiftNoteFormProps
 			</div>
 
 			<div className="flex flex-col gap-1">
-				<label htmlFor={descriptionFieldId} className={FIELD_LABEL_CLASS} style={MONO_STYLE}>
+				<label htmlFor={descriptionFieldId} className={FIELD_LABEL_CLASS}>
 					Descripción
 				</label>
 				<textarea
@@ -173,7 +172,7 @@ export function ShiftNoteForm({ amendRecordId, onCommitted }: ShiftNoteFormProps
 			</div>
 
 			<div className="flex flex-col gap-1">
-				<label htmlFor={stationFieldId} className={FIELD_LABEL_CLASS} style={MONO_STYLE}>
+				<label htmlFor={stationFieldId} className={FIELD_LABEL_CLASS}>
 					Estación asociada — opcional
 				</label>
 				<CaptureSelect
@@ -210,7 +209,6 @@ export function ShiftNoteForm({ amendRecordId, onCommitted }: ShiftNoteFormProps
 				type="submit"
 				disabled={!canConfirm}
 				className={PRIMARY_BUTTON_CLASS}
-				style={MONO_STYLE}
 			>
 				{amendRecordId ? "Guardar corrección" : "Guardar"}
 			</button>

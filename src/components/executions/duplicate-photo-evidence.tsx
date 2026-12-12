@@ -26,11 +26,11 @@ export function DuplicatePhotoEvidence({ pair }: { pair: DuplicatePhotoEvidenceP
 							className="aspect-[4/3] w-full rounded-lg border object-cover"
 						/>
 						<p className="mt-1.5 text-xs font-medium">{title}</p>
-						<p className="text-muted-foreground text-[11px] leading-snug">
+						<p className="text-muted-foreground text-[13px] leading-snug">
 							{use.routeName} · {formatDayTime(use.scannedAt)}
 						</p>
 						<p className="mt-1">
-							<code className="rounded bg-red-600/10 px-1.5 py-0.5 font-mono text-[11px] text-red-700 dark:text-red-400">
+							<code className="rounded bg-red-600/10 px-1.5 py-0.5 font-mono text-[13px] text-red-700 dark:text-red-400">
 								{pair.hash.slice(0, 8)}…
 							</code>
 						</p>

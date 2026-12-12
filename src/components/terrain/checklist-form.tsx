@@ -77,7 +77,7 @@ export function ChecklistForm() {
 
 	return (
 		<section aria-label={SIM_FORM_NAME} className="flex flex-col gap-4 px-4 pb-4">
-			<h3 className="text-muted-foreground text-[11px] font-medium tracking-wide uppercase">
+			<h3 className="text-muted-foreground text-[13px] font-medium tracking-wide uppercase">
 				{SIM_FORM_NAME}
 			</h3>
 

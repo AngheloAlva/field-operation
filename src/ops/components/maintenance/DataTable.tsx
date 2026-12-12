@@ -45,7 +45,7 @@ function SortIcon({ dir }: { dir?: SortDir }) {
 	return (
 		<span
 			aria-hidden="true"
-			className={cn("ml-1 text-[12px]", dir ? "text-primary" : "text-muted-foreground")}
+			className={cn("ml-1 text-[13px]", dir ? "text-primary" : "text-muted-foreground")}
 		>
 			{glyph}
 		</span>
@@ -85,13 +85,13 @@ export function DataTable<T extends object>({
 									key={String(col.key)}
 									scope="col"
 									aria-sort={ariaSort}
-									className="bg-muted/40 text-muted-foreground px-2.5 py-2.5 text-left text-[11px] font-medium tracking-wide whitespace-nowrap uppercase"
+									className="bg-muted/40 text-muted-foreground px-2.5 py-2.5 text-left text-[13px] font-medium tracking-wide whitespace-nowrap uppercase"
 								>
 									{col.sortable ? (
 										<button
 											type="button"
 											onClick={() => onSort?.(col.key)}
-											className="hover:text-foreground focus-visible:ring-primary inline-flex min-h-11 items-center uppercase focus-visible:ring-2 focus-visible:outline-none sm:min-h-0"
+											className="hover:text-foreground focus-visible:ring-primary inline-flex min-h-11 items-center uppercase focus-visible:ring-2 focus-visible:outline-none sm:min-h-9"
 										>
 											{col.label}
 											<SortIcon dir={sorted} />
@@ -108,7 +108,7 @@ export function DataTable<T extends object>({
 					{rows.length === 0 ? (
 						<tr>
 							<td colSpan={columns.length} className="text-muted-foreground px-3 py-6 text-center">
-								<span className="text-[12px] tracking-wide uppercase">{emptyLabel}</span>
+								<span className="text-[13px] tracking-wide uppercase">{emptyLabel}</span>
 							</td>
 						</tr>
 					) : (
@@ -137,7 +137,7 @@ export function DataTable<T extends object>({
 /** Hint shown below `sm` above a table that scrolls horizontally. */
 export function TableScrollHint({ className }: { className?: string }) {
 	return (
-		<p className={cn("text-muted-foreground px-4 pt-2 text-[11px] sm:hidden", className)}>
+		<p className={cn("text-muted-foreground px-4 pt-2 text-[13px] sm:hidden", className)}>
 			<span aria-hidden="true">← </span>
 			Desliza para ver todas las columnas
 			<span aria-hidden="true"> →</span>

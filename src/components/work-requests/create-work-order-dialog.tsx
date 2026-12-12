@@ -75,7 +75,7 @@ export function CreateWorkOrderDialog({
 						size="sm"
 						variant="outline"
 						aria-label="Crear orden de trabajo"
-						className="min-h-11 sm:min-h-8"
+						className="min-h-11 sm:min-h-9"
 					/>
 				}
 			>
@@ -109,10 +109,10 @@ export function CreateWorkOrderDialog({
 				</div>
 
 				<DialogFooter>
-					<Button variant="outline" className="min-h-11 sm:min-h-8" onClick={() => setOpen(false)}>
+					<Button variant="outline" className="min-h-11 sm:min-h-9" onClick={() => setOpen(false)}>
 						Cancelar
 					</Button>
-					<Button className="min-h-11 sm:min-h-8" onClick={submit} disabled={selected === ""}>
+					<Button className="min-h-11 sm:min-h-9" onClick={submit} disabled={selected === ""}>
 						Crear orden
 					</Button>
 				</DialogFooter>

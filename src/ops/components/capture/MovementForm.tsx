@@ -35,7 +35,6 @@ import { CaptureSelect } from "./CaptureSelect"
 import {
 	FIELD_INPUT_CLASS,
 	FIELD_LABEL_CLASS,
-	MONO_STYLE,
 	MOVEMENT_TYPE_LABELS,
 	PRIMARY_BUTTON_CLASS,
 	formatM3,
@@ -138,7 +137,7 @@ export function MovementForm({ amendRecordId, onCommitted }: MovementFormProps) 
 
 	if (!world) {
 		return (
-			<p className="text-muted-foreground text-[13px]" style={MONO_STYLE}>
+			<p className="text-muted-foreground text-[13px]">
 				Los datos del oleoducto aún no están disponibles.
 			</p>
 		)
@@ -197,7 +196,7 @@ export function MovementForm({ amendRecordId, onCommitted }: MovementFormProps) 
 			noValidate
 		>
 			<div className="flex flex-col gap-1">
-				<label htmlFor={typeFieldId} className={FIELD_LABEL_CLASS} style={MONO_STYLE}>
+				<label htmlFor={typeFieldId} className={FIELD_LABEL_CLASS}>
 					Tipo de movimiento
 				</label>
 				<CaptureSelect
@@ -212,7 +211,7 @@ export function MovementForm({ amendRecordId, onCommitted }: MovementFormProps) 
 			</div>
 
 			<div className="flex flex-col gap-1">
-				<label htmlFor={fromFieldId} className={FIELD_LABEL_CLASS} style={MONO_STYLE}>
+				<label htmlFor={fromFieldId} className={FIELD_LABEL_CLASS}>
 					Origen
 				</label>
 				<CaptureSelect
@@ -224,7 +223,7 @@ export function MovementForm({ amendRecordId, onCommitted }: MovementFormProps) 
 			</div>
 
 			<div className="flex flex-col gap-1">
-				<label htmlFor={toFieldId} className={FIELD_LABEL_CLASS} style={MONO_STYLE}>
+				<label htmlFor={toFieldId} className={FIELD_LABEL_CLASS}>
 					Destino
 				</label>
 				<CaptureSelect
@@ -236,7 +235,7 @@ export function MovementForm({ amendRecordId, onCommitted }: MovementFormProps) 
 			</div>
 
 			<div className="flex flex-col gap-1">
-				<label htmlFor={volumeFieldId} className={FIELD_LABEL_CLASS} style={MONO_STYLE}>
+				<label htmlFor={volumeFieldId} className={FIELD_LABEL_CLASS}>
 					Volumen observado (m³)
 				</label>
 				<input
@@ -251,12 +250,11 @@ export function MovementForm({ amendRecordId, onCommitted }: MovementFormProps) 
 					}}
 					placeholder="0"
 					className={FIELD_INPUT_CLASS}
-					style={MONO_STYLE}
 				/>
 			</div>
 
 			<div className="flex flex-col gap-1">
-				<label htmlFor={temperatureFieldId} className={FIELD_LABEL_CLASS} style={MONO_STYLE}>
+				<label htmlFor={temperatureFieldId} className={FIELD_LABEL_CLASS}>
 					Temperatura observada (°F) — opcional
 				</label>
 				<input
@@ -267,12 +265,11 @@ export function MovementForm({ amendRecordId, onCommitted }: MovementFormProps) 
 					onChange={(event) => setTemperature(event.target.value)}
 					placeholder="60"
 					className={FIELD_INPUT_CLASS}
-					style={MONO_STYLE}
 				/>
 			</div>
 
 			<div className="flex flex-col gap-1">
-				<label htmlFor={shipperFieldId} className={FIELD_LABEL_CLASS} style={MONO_STYLE}>
+				<label htmlFor={shipperFieldId} className={FIELD_LABEL_CLASS}>
 					Remitente — opcional
 				</label>
 				<CaptureSelect
@@ -352,7 +349,6 @@ export function MovementForm({ amendRecordId, onCommitted }: MovementFormProps) 
 				type="submit"
 				disabled={!canConfirm}
 				className={PRIMARY_BUTTON_CLASS}
-				style={MONO_STYLE}
 			>
 				{amendRecordId ? "Guardar corrección" : "Guardar"}
 			</button>

@@ -43,8 +43,8 @@ export function ReportBlock({
 export const TABLE = {
 	table: "w-full text-sm max-md:block",
 	head: "max-md:hidden",
-	th: "text-muted-foreground px-4 py-2 text-left text-[11px] font-medium tracking-wide uppercase",
+	th: "text-muted-foreground px-4 py-2 text-left text-[13px] font-medium tracking-wide uppercase",
 	body: "max-md:block",
 	row: "border-t first:border-t-0 md:first:border-t max-md:flex max-md:flex-col max-md:gap-1.5 max-md:px-4 max-md:py-3",
-	cell: "px-4 py-2.5 align-top max-md:p-0 max-md:before:text-muted-foreground max-md:before:mr-2 max-md:before:text-[11px] max-md:before:font-medium max-md:before:tracking-wide max-md:before:uppercase max-md:before:content-[attr(data-label)]",
+	cell: "px-4 py-2.5 align-top max-md:p-0 max-md:before:text-muted-foreground max-md:before:mr-2 max-md:before:text-[13px] max-md:before:font-medium max-md:before:tracking-wide max-md:before:uppercase max-md:before:content-[attr(data-label)]",
 } as const

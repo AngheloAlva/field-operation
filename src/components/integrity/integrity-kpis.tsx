@@ -17,7 +17,7 @@ function Kpi({
 }) {
 	return (
 		<div className="flex flex-col gap-1 px-4 py-3">
-			<span className="text-muted-foreground text-[11px] font-medium tracking-wide uppercase">
+			<span className="text-muted-foreground text-[13px] font-medium tracking-wide uppercase">
 				{label}
 			</span>
 			<span className={cn("text-2xl leading-none font-semibold tabular-nums", valueClassName)}>

@@ -96,14 +96,14 @@ export function ElevationProfile({
 						tickLine={false}
 						axisLine={false}
 						tickMargin={8}
-						fontSize={11}
+						fontSize={13}
 					/>
 					<YAxis
 						domain={[0, "dataMax + 100"]}
 						tickLine={false}
 						axisLine={false}
 						width={40}
-						fontSize={11}
+						fontSize={13}
 					/>
 					{hasNoSignal && (
 						<ReferenceArea
@@ -117,7 +117,7 @@ export function ElevationProfile({
 							label={{
 								value: "Sin cobertura",
 								position: "insideTop",
-								fontSize: 10,
+								fontSize: 13,
 								fill: NO_SIGNAL_FILL,
 							}}
 						/>
@@ -170,7 +170,7 @@ export function ElevationProfile({
 				</AreaChart>
 			</ChartContainer>
 
-			<ul className="text-muted-foreground flex flex-wrap items-center gap-x-4 gap-y-1 px-1 text-[11px]">
+			<ul className="text-muted-foreground flex flex-wrap items-center gap-x-4 gap-y-1 px-1 text-[13px]">
 				{hasPlanned && (
 					<li className="flex items-center gap-1.5">
 						<LegendDot className="bg-muted-foreground/55 size-1.5" />

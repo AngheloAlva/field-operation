@@ -119,7 +119,7 @@ export function CrossNavLinks({
 					className={cn(
 						"inline-flex items-center gap-1.5",
 						"bg-background min-h-11 rounded-md border px-3 py-1.5",
-						"text-foreground/75 text-[12px] font-medium",
+						"text-foreground/75 text-[13px] font-medium",
 						"hover:border-primary hover:text-foreground transition-colors"
 					)}
 				>

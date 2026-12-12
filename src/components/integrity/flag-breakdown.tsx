@@ -50,7 +50,7 @@ export function FlagBreakdown({ className }: { className?: string }) {
 										{row.count} · {Math.round(row.share * 100)}%
 									</span>
 								</div>
-								<p className="text-muted-foreground mt-1 text-[11px]">
+								<p className="text-muted-foreground mt-1 text-[13px]">
 									{FLAG_TYPE_LABEL[row.type]}
 								</p>
 								<div className="bg-muted mt-2 h-1 overflow-hidden rounded-full">

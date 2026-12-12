@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation"
 import { REPORT_CARDS } from "./reportCatalog"
 
 const STEP_LINK_CLASS =
-	"bg-background text-foreground/75 hover:border-primary hover:text-foreground inline-flex min-h-11 items-center gap-1.5 rounded-md border px-3 text-[12px] font-medium transition-colors"
+	"bg-background text-foreground/75 hover:border-primary hover:text-foreground inline-flex min-h-11 items-center gap-1.5 rounded-md border px-3 text-[13px] font-medium transition-colors"
 
 /**
  * Reports toolbar. Above every report page:
@@ -44,7 +44,7 @@ export function ReportNav() {
 					<span aria-hidden="true">‹</span>
 					<span className="hidden sm:inline">{prev.title}</span>
 				</Link>
-				<span className="text-muted-foreground font-mono text-[12px] tabular-nums">
+				<span className="text-muted-foreground font-mono text-[13px] tabular-nums">
 					{index + 1}/{total}
 				</span>
 				<Link

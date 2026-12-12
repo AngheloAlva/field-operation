@@ -39,7 +39,7 @@ const TONE_CLASS: Record<Tone, string> = {
 function Cell({ label, value, unit, detail, change, tone = "rest" }: CellProps) {
 	return (
 		<div className="flex min-w-0 flex-col gap-1 px-4 py-3.5">
-			<dt className="text-muted-foreground text-[11px] leading-tight font-medium tracking-wide uppercase">
+			<dt className="text-muted-foreground text-[13px] leading-tight font-medium tracking-wide uppercase">
 				{label}
 			</dt>
 			<dd className="flex min-w-0 flex-col gap-1">
@@ -57,7 +57,7 @@ function Cell({ label, value, unit, detail, change, tone = "rest" }: CellProps) 
 					{unit && <span className="text-muted-foreground text-sm">{unit}</span>}
 				</span>
 				<span className="text-xs tabular-nums">{detail}</span>
-				<span className="text-muted-foreground text-[11px] tabular-nums">
+				<span className="text-muted-foreground text-[13px] tabular-nums">
 					{change} vs. día anterior
 				</span>
 			</dd>

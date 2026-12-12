@@ -45,7 +45,7 @@ function HeroViewSwitch({ view, onChange }: HeroViewSwitchProps) {
 						aria-pressed={isCurrent}
 						onClick={() => onChange(option.view)}
 						className={cn(
-							"focus-visible:outline-primary rounded px-2.5 py-1 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-1",
+							"focus-visible:outline-primary min-h-9 rounded px-3 py-1 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-1",
 							isCurrent
 								? "bg-primary/10 text-primary"
 								: "text-muted-foreground hover:text-foreground"

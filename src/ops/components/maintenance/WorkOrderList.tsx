@@ -165,7 +165,7 @@ export function WorkOrderList({ world, highlightOt = null }: WorkOrderListProps)
 							onClick={() => toggleFilter(status)}
 							aria-pressed={activeFilters.includes(status)}
 							className={cn(
-								"focus-visible:ring-primary inline-flex min-h-11 items-center rounded-full transition-opacity focus-visible:ring-2 focus-visible:outline-none sm:min-h-8",
+								"focus-visible:ring-primary inline-flex min-h-11 items-center rounded-full transition-opacity focus-visible:ring-2 focus-visible:outline-none sm:min-h-9",
 								activeFilters.includes(status) ? "opacity-100" : "opacity-50"
 							)}
 						>
@@ -176,7 +176,7 @@ export function WorkOrderList({ world, highlightOt = null }: WorkOrderListProps)
 						<button
 							type="button"
 							onClick={() => setActiveFilters([])}
-							className="text-muted-foreground hover:text-foreground min-h-11 px-2 text-[12px] font-medium tracking-wide uppercase sm:min-h-8"
+							className="text-muted-foreground hover:text-foreground min-h-11 px-2 text-[13px] font-medium tracking-wide uppercase sm:min-h-9"
 						>
 							Todos
 						</button>
@@ -293,7 +293,7 @@ export function WorkOrderList({ world, highlightOt = null }: WorkOrderListProps)
 												type="button"
 												onClick={() => handleTransition(wo, t.to)}
 												className={cn(
-													"bg-card text-foreground/80 inline-flex min-h-11 items-center rounded-md border px-3.5 text-[12px] font-medium",
+													"bg-card text-foreground/80 inline-flex min-h-11 items-center rounded-md border px-3.5 text-[13px] font-medium",
 													"hover:border-primary hover:text-foreground transition-colors",
 													"focus-visible:ring-primary focus-visible:ring-2 focus-visible:outline-none"
 												)}

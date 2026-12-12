@@ -92,7 +92,7 @@ function AnnunciatorCell({ stationStatus, isSelected, onSelect }: AnnunciatorCel
 			aria-pressed={isSelected}
 		>
 			<div className="flex items-center justify-between gap-1.5">
-				<span className="text-muted-foreground truncate text-[11px] font-medium">
+				<span className="text-muted-foreground truncate text-[13px] font-medium">
 					{shortStationName(station.name)}
 				</span>
 				<StatusIcon status={status} size={12} decorative />
@@ -107,7 +107,7 @@ function AnnunciatorCell({ stationStatus, isSelected, onSelect }: AnnunciatorCel
 				>
 					{fillDisplay}
 				</span>
-				<span className="text-muted-foreground font-mono text-[11px] tabular-nums">
+				<span className="text-muted-foreground font-mono text-[13px] tabular-nums">
 					{tankCount > 0 ? `${tankCount} TK` : "— TK"}
 				</span>
 			</div>
@@ -187,15 +187,15 @@ export function AnnunciatorPanel({ world }: AnnunciatorPanelProps) {
 			aria-label="Anunciador de estaciones"
 		>
 			<div className="bg-muted/40 flex items-center justify-between gap-3 border-b px-4 py-2">
-				<span className="text-muted-foreground text-[11px] font-medium tracking-wide uppercase">
+				<span className="text-muted-foreground text-[13px] font-medium tracking-wide uppercase">
 					Anunciador de estaciones
 				</span>
 				<span className="flex items-center gap-3">
-					<span className="text-muted-foreground font-mono text-[11px] tabular-nums">
+					<span className="text-muted-foreground font-mono text-[13px] tabular-nums">
 						{stationStatuses.length} estaciones
 					</span>
 					<span
-						className="text-foreground/75 flex items-center gap-1.5 font-mono text-[11px] font-medium uppercase tabular-nums"
+						className="text-foreground/75 flex items-center gap-1.5 text-[13px] font-medium uppercase tabular-nums"
 						aria-live="polite"
 					>
 						<StatusIcon status={tallyStatus} size={12} decorative />

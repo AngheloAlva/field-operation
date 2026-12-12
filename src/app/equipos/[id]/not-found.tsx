@@ -4,7 +4,7 @@ import Link from "next/link"
 export default function EquipmentNotFound() {
 	return (
 		<div className="mx-auto flex max-w-md flex-1 flex-col items-center justify-center gap-5 px-4 py-16 text-center">
-			<p className="text-muted-foreground font-mono text-xs tracking-wide uppercase">
+			<p className="text-muted-foreground text-xs tracking-wide uppercase">
 				404 · Equipo no encontrado
 			</p>
 			<p className="text-muted-foreground text-sm">

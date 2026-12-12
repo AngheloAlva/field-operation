@@ -75,7 +75,7 @@ export function ChecklistPreview({ formName, items }: { formName: string; items:
 
 	return (
 		<section aria-label={`Vista previa · ${formName}`} className="flex flex-col gap-4 px-4 py-4">
-			<h3 className="text-muted-foreground text-[11px] font-medium tracking-wide uppercase">
+			<h3 className="text-muted-foreground text-[13px] font-medium tracking-wide uppercase">
 				{formName}
 			</h3>
 

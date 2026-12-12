@@ -260,9 +260,9 @@ export function buildEdges(
  */
 export const DIAGRAM_FONT_PX = {
 	/** Axis numbers, units and secondary captions. */
-	caption: 11,
+	caption: 13,
 	/** Names of things: stations, bands. */
-	name: 12,
+	name: 13,
 } as const
 
 export const DIAGRAM_FONT_MONO = "var(--font-geist-mono), monospace"

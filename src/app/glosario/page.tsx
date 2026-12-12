@@ -30,12 +30,12 @@ function TermCard({ term }: { term: GlossaryTerm }) {
 			{(term.unit || term.threshold) && (
 				<div className="mt-1 flex flex-wrap gap-2">
 					{term.unit && (
-						<span className="text-primary rounded-md border px-1.5 py-0.5 font-mono text-[11px]">
+						<span className="text-primary rounded-md border px-1.5 py-0.5 font-mono text-[13px]">
 							Unidad: {term.unit}
 						</span>
 					)}
 					{term.threshold && (
-						<span className="text-muted-foreground rounded-md border px-1.5 py-0.5 font-mono text-[11px]">
+						<span className="text-muted-foreground rounded-md border px-1.5 py-0.5 font-mono text-[13px]">
 							{term.threshold}
 						</span>
 					)}

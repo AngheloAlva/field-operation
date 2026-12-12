@@ -140,14 +140,14 @@ export function BudgetVsRealChart({ rows }: BudgetVsRealChartProps) {
 								<CartesianGrid strokeDasharray="2 4" stroke={COLORS.grid} vertical={false} />
 								<XAxis
 									dataKey="label"
-									tick={{ fill: COLORS.axis, fontSize: 11, fontFamily: CHART_FONT_MONO }}
+									tick={{ fill: COLORS.axis, fontSize: 13, fontFamily: CHART_FONT_MONO }}
 									axisLine={{ stroke: COLORS.grid }}
 									tickLine={false}
 									interval="preserveStartEnd"
 									minTickGap={8}
 								/>
 								<YAxis
-									tick={{ fill: COLORS.axis, fontSize: 11, fontFamily: CHART_FONT_MONO }}
+									tick={{ fill: COLORS.axis, fontSize: 13, fontFamily: CHART_FONT_MONO }}
 									axisLine={false}
 									tickLine={false}
 									width={56}

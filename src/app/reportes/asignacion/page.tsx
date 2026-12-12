@@ -89,7 +89,7 @@ export default function AsignacionReportPage() {
 						<div className="overflow-x-auto p-3">
 							<table className="w-full border-collapse font-mono text-[13px] tabular-nums">
 								<thead>
-									<tr className="text-muted-foreground border-b text-[11px] uppercase">
+									<tr className="text-muted-foreground border-b text-[13px] uppercase">
 										<th scope="col" className={cn(TH, "text-left")}>
 											Cargador
 										</th>

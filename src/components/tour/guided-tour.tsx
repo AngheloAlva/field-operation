@@ -21,7 +21,7 @@ export function TourButton() {
 			aria-label="Abrir recorrido guiado"
 			title="Recorrido guiado"
 			// 36px on phones with a 44px touch area (after: pseudo-element), 32px from sm.
-			className="relative -mr-1 size-9 after:absolute after:-inset-1 sm:mr-0 sm:size-8 sm:after:hidden"
+			className="relative -mr-1 size-9 after:absolute after:-inset-1 sm:mr-0 sm:size-9 sm:after:hidden"
 			onClick={() => {
 				start()
 				if (pathname !== TOUR_STEPS[0].href) router.push(TOUR_STEPS[0].href)
@@ -70,7 +70,7 @@ export function GuidedTour() {
 			>
 				<div className="flex items-start gap-3">
 					<div className="min-w-0 flex-1">
-						<p className="text-muted-foreground text-[11px] font-medium tracking-wide uppercase">
+						<p className="text-muted-foreground text-[13px] font-medium tracking-wide uppercase">
 							Recorrido guiado · Paso {step + 1} de {TOUR_STEPS.length}
 						</p>
 						<h2 id={titleId} className="mt-1 text-sm font-semibold">
@@ -81,7 +81,7 @@ export function GuidedTour() {
 						variant="ghost"
 						size="icon"
 						aria-label="Cerrar recorrido"
-						className="-mt-1 -mr-1 size-11 shrink-0 sm:size-8"
+						className="-mt-1 -mr-1 size-11 shrink-0 sm:size-9"
 						onClick={close}
 					>
 						<HugeiconsIcon icon={Cancel01Icon} strokeWidth={2} />
@@ -106,7 +106,7 @@ export function GuidedTour() {
 							<Button
 								variant="outline"
 								size="sm"
-								className="min-h-11 sm:min-h-8"
+								className="min-h-11 sm:min-h-9"
 								onClick={() => move(step - 1)}
 							>
 								Anterior
@@ -114,7 +114,7 @@ export function GuidedTour() {
 						)}
 						<Button
 							size="sm"
-							className="min-h-11 sm:min-h-8"
+							className="min-h-11 sm:min-h-9"
 							onClick={isLast ? close : () => move(step + 1)}
 						>
 							{isLast ? "Terminar" : "Siguiente"}

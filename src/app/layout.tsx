@@ -5,6 +5,7 @@ import "./globals.css"
 import { AppShell } from "@/components/app-shell"
 import { PRODUCT_DESCRIPTION, PRODUCT_NAME, SITE_URL, TITLE_TEMPLATE } from "@/lib/brand"
 import { OPERATOR } from "@/lib/seed/corridor"
+import { THEME_INIT_SCRIPT } from "@/lib/theme"
 
 const geistSans = Geist({
 	variable: "--font-geist-sans",
@@ -49,7 +50,15 @@ export default function RootLayout({
 	children: React.ReactNode
 }>) {
 	return (
-		<html lang="es-CL" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
+		// The theme class is set on <html> before hydration, so React must not flag the difference.
+		<html
+			lang="es-CL"
+			className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+			suppressHydrationWarning
+		>
+			<head>
+				<script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+			</head>
 			<body className="min-h-full">
 				<AppShell>{children}</AppShell>
 			</body>

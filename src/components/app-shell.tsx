@@ -24,6 +24,7 @@ import type { ReactNode } from "react"
 
 import { Separator } from "@/components/ui/separator"
 import { RESET_DEMO_LABEL } from "@/components/reset-demo-button"
+import { ThemeToggle } from "@/components/theme-toggle"
 import { GuidedTour, TourButton } from "@/components/tour/guided-tour"
 import {
 	Sidebar,
@@ -50,6 +51,7 @@ import {
 import { OPERATOR } from "@/lib/seed/corridor"
 import { resetDemo } from "@/lib/reset-demo"
 import { isPatrolPath, PATRULLAJE_HABILITADO } from "@/lib/features"
+import { cn } from "@/lib/utils"
 import { TopBarSignals } from "@/ops/components/turno/TopBarSignals"
 
 const ALL_NAV_SECTIONS = [
@@ -94,7 +96,7 @@ function OperatorMark() {
 	return (
 		<div
 			aria-hidden
-			className="bg-primary text-primary-foreground relative flex size-8 shrink-0 items-start justify-center overflow-hidden rounded-lg pt-1 text-[11px] font-bold tracking-wide"
+			className="bg-primary text-primary-foreground relative flex size-8 shrink-0 items-start justify-center overflow-hidden rounded-lg pt-1 text-[13px] font-bold tracking-wide"
 		>
 			{OPERATOR_MONOGRAM}
 			<svg viewBox="0 0 32 32" className="absolute inset-0 size-full" fill="none">
@@ -111,9 +113,14 @@ function OperatorMark() {
 }
 
 /** Standard fiction notice, verbatim at every width. */
-function DemoNotice() {
+function DemoNotice({ className }: { className?: string }) {
 	return (
-		<p className="border-primary/25 bg-primary/5 text-primary rounded-full border px-2.5 py-1 text-[11px] leading-none font-medium whitespace-nowrap">
+		<p
+			className={cn(
+				"border-primary/25 bg-primary/5 text-primary rounded-full border px-2.5 py-1 text-[13px] leading-none font-medium whitespace-nowrap",
+				className
+			)}
+		>
 			{DEMO_NOTICE}
 		</p>
 	)
@@ -135,7 +142,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 						<OperatorMark />
 						<div className="grid leading-tight group-data-[collapsible=icon]:hidden">
 							<span className="text-sm font-semibold">{PRODUCT_NAME}</span>
-							<span className="text-muted-foreground text-[11px]">{OPERATOR.name}</span>
+							<span className="text-muted-foreground text-[13px]">{OPERATOR.name}</span>
 						</div>
 					</div>
 				</SidebarHeader>
@@ -178,7 +185,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 							</SidebarMenuButton>
 						</SidebarMenuItem>
 					</SidebarMenu>
-					<div className="grid gap-1 px-2 pb-1 text-[11px] leading-snug group-data-[collapsible=icon]:hidden">
+					<div className="grid gap-1 px-2 pb-1 text-[13px] leading-snug group-data-[collapsible=icon]:hidden">
 						{PATRULLAJE_HABILITADO && (
 							<p className="text-muted-foreground">Rondas contratadas a {OPERATOR.contractor}</p>
 						)}
@@ -211,12 +218,17 @@ export function AppShell({ children }: { children: ReactNode }) {
 						<div className="ml-auto flex shrink-0 items-center gap-1 sm:gap-3">
 							{/* Time, shift and save status: always in sight on wide screens… */}
 							<TopBarSignals className="max-xl:hidden" />
-							<DemoNotice />
+							<DemoNotice className="max-sm:hidden" />
+							<ThemeToggle />
 							<TourButton />
 						</div>
 					</div>
 					{/* …and on their own row where the bar has no room for them. */}
-					<TopBarSignals className="flex-wrap border-t px-3 py-1.5 sm:px-4 xl:hidden" />
+					<div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 border-t px-3 py-1.5 sm:px-4 xl:hidden">
+						<TopBarSignals className="flex-wrap" />
+						{/* The phone bar has no room for the notice next to the buttons. */}
+						<DemoNotice className="sm:hidden" />
+					</div>
 				</header>
 				<div className="flex flex-1 flex-col">{children}</div>
 				<GuidedTour />

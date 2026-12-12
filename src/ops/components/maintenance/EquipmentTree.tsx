@@ -153,7 +153,7 @@ function TreeNode({
 				<span
 					aria-hidden="true"
 					className={cn(
-						"inline-block w-3 shrink-0 text-[9px] motion-safe:transition-transform",
+						"inline-block w-3 shrink-0 text-[13px] motion-safe:transition-transform",
 						hasChildren && isExpanded && "rotate-90"
 					)}
 				>
@@ -161,8 +161,8 @@ function TreeNode({
 				</span>
 				<span
 					className={cn(
-						"min-w-0 flex-1 truncate text-[12px] font-medium",
-						isLeaf ? "font-mono tabular-nums" : "tracking-wide uppercase"
+						"min-w-0 flex-1 truncate text-[13px] font-medium",
+						isLeaf ? "tabular-nums" : "tracking-wide uppercase"
 					)}
 				>
 					{label}

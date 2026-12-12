@@ -131,7 +131,7 @@ export function WorkRequestsTable() {
 											{world && workOrderForRequest(world, workRequest.id) ? (
 												<WorkOrderLink
 													workRequestId={workRequest.id}
-													className="inline-flex min-h-11 items-center sm:min-h-0"
+													className="inline-flex min-h-11 items-center sm:min-h-9"
 												/>
 											) : finding ? (
 												<CreateWorkOrderDialog request={workRequest} finding={finding} />

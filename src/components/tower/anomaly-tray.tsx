@@ -86,7 +86,7 @@ export function AnomalyTray({ className }: { className?: string }) {
 										)}
 									>
 										{isStart && (
-											<span className="bg-primary text-primary-foreground mb-1.5 inline-block rounded-full px-2 py-0.5 text-[11px] font-medium">
+											<span className="bg-primary text-primary-foreground mb-1.5 inline-block rounded-full px-2 py-0.5 text-[13px] font-medium">
 												Empieza aquí
 											</span>
 										)}
@@ -102,14 +102,14 @@ export function AnomalyTray({ className }: { className?: string }) {
 												}
 											/>
 											<span className="text-xs font-medium">{FLAG_TYPE_LABEL[flag.type]}</span>
-											<span className="text-muted-foreground ml-auto text-[11px] tabular-nums">
+											<span className="text-muted-foreground ml-auto text-[13px] tabular-nums">
 												{formatDayTime(flag.createdAt)}
 											</span>
 										</div>
 										<p className="text-muted-foreground mt-1 line-clamp-2 text-[13px] leading-snug">
 											{flag.detail}
 										</p>
-										<p className="text-muted-foreground/80 mt-1 text-[11px]">
+										<p className="text-muted-foreground/80 mt-1 text-[13px]">
 											{route?.name ?? "Ruta desconocida"}
 											{person ? ` · ${person.name}` : ""}
 										</p>

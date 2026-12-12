@@ -427,7 +427,7 @@ export function PipelineMap({ world, selectedPointKey }: PipelineMapProps) {
 			</div>
 
 			{/* Legend + concept hints: plain HTML so it wraps on phones. */}
-			<div className="text-muted-foreground flex flex-wrap items-center gap-x-4 gap-y-1 border-t px-4 py-2 text-[11px] font-medium tracking-wide uppercase">
+			<div className="text-muted-foreground flex flex-wrap items-center gap-x-4 gap-y-1 border-t px-4 py-2 text-[13px] font-medium tracking-wide uppercase">
 				<span className="flex items-center gap-1.5">
 					<StatusIcon status={StatusKind.OK} size={12} decorative />
 					Protegido ≤ -0,85 V

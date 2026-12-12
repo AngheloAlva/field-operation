@@ -3338,7 +3338,7 @@
       "equipmentId": "EQP-0025",
       "stationId": "STA-0006",
       "taskId": "TSK-0274",
-      "programDate": "2026-07-15",
+      "programDate": "2026-08-02",
       "estimatedHours": 6.281719193328172,
       "startedAt": "2026-07-09"
     },
@@ -3353,7 +3353,7 @@
       "equipmentId": "EQP-0026",
       "stationId": "STA-0006",
       "taskId": "TSK-0277",
-      "programDate": "2026-07-12",
+      "programDate": "2026-08-03",
       "estimatedHours": 5.737517170608044,
       "startedAt": "2026-07-17"
     },
@@ -3430,7 +3430,7 @@
       "equipmentId": "EQP-0044",
       "stationId": "STA-0008",
       "taskId": "TSK-0305",
-      "programDate": "2026-07-24",
+      "programDate": "2026-08-08",
       "estimatedHours": 11.584786012303084,
       "startedAt": "2026-07-30"
     },
@@ -3445,7 +3445,7 @@
       "equipmentId": "EQP-0044",
       "stationId": "STA-0008",
       "taskId": "TSK-0306",
-      "programDate": "2026-07-13",
+      "programDate": "2026-08-09",
       "estimatedHours": 14.76855307770893,
       "startedAt": "2026-07-01"
     },
@@ -3460,7 +3460,7 @@
       "equipmentId": "EQP-0045",
       "stationId": "STA-0008",
       "taskId": "TSK-0308",
-      "programDate": "2026-07-14",
+      "programDate": "2026-08-10",
       "estimatedHours": 10.082224271260202,
       "startedAt": "2026-07-17"
     },
@@ -3505,7 +3505,7 @@
       "equipmentId": "EQP-0053",
       "stationId": "STA-0009",
       "taskId": "TSK-0314",
-      "programDate": "2026-07-01",
+      "programDate": "2026-08-04",
       "estimatedHours": 14.450331097934395,
       "startedAt": "2026-07-29"
     },
@@ -3604,7 +3604,7 @@
       "description": "Permiso de trabajo — prueba de hermeticidad del múltiple de custodia",
       "equipmentId": "EQP-0071",
       "stationId": "STA-0006",
-      "programDate": "2026-07-26",
+      "programDate": "2026-08-02",
       "estimatedHours": 6
     }
   ],

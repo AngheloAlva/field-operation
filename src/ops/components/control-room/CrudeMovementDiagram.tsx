@@ -237,7 +237,7 @@ const NodeLabel = memo(function NodeLabel({
 			data-status={status}
 			data-node-tag={node.tag}
 			className={cn(
-				"focus-visible:ring-ring absolute flex flex-col rounded-md px-1.5 py-1 leading-tight whitespace-nowrap outline-none focus-visible:ring-2",
+				"focus-visible:ring-ring absolute flex min-h-9 flex-col justify-center rounded-md px-1.5 py-1 leading-tight whitespace-nowrap outline-none focus-visible:ring-2",
 				PLACEMENT_CLASS[node.labelPlacement]
 			)}
 			style={at(...node.labelAt)}
@@ -248,7 +248,7 @@ const NodeLabel = memo(function NodeLabel({
 				{shortStationName(station.name)}
 			</span>
 			{(onTrunk || shown) && (
-				<span className="flex items-center gap-1.5 text-[11px]">
+				<span className="flex items-center gap-1.5 text-[13px]">
 					{onTrunk && (
 						<span className="text-muted-foreground font-mono tabular-nums">
 							PK {formatPk(station.km)}
@@ -312,7 +312,7 @@ const TankLabel = memo(function TankLabel({
 			aria-pressed={isSelected}
 			data-tank-id={tank.id}
 			className={cn(
-				"focus-visible:ring-ring absolute flex -translate-y-full flex-col rounded-md px-1.5 py-1 leading-tight whitespace-nowrap outline-none focus-visible:ring-2",
+				"focus-visible:ring-ring absolute flex min-h-9 -translate-y-full flex-col justify-center rounded-md px-1.5 py-1 leading-tight whitespace-nowrap outline-none focus-visible:ring-2",
 				onLeft ? "-translate-x-full items-end text-right" : "items-start text-left"
 			)}
 			style={at(spec.x + side * TANK.r * 0.55, spec.y - side * TANK.r * 0.55, TANK.h + 6)}
@@ -327,7 +327,7 @@ const TankLabel = memo(function TankLabel({
 			<span className="flex items-baseline gap-1.5">
 				<span
 					className={cn(
-						"font-mono text-[11px] font-medium",
+						"font-mono text-[13px] font-medium",
 						isSelected ? "text-primary" : "text-muted-foreground"
 					)}
 				>
@@ -342,7 +342,7 @@ const TankLabel = memo(function TankLabel({
 					{percent}%
 				</span>
 			</span>
-			<span className="text-muted-foreground font-mono text-[11px] tabular-nums">
+			<span className="text-muted-foreground font-mono text-[13px] tabular-nums">
 				{M3_FORMAT.format(level)} m³
 			</span>
 		</button>
@@ -395,7 +395,7 @@ function CustodyChip({
 			)}
 			style={at(HERO_BOUNDARY.to.x, HERO_BOUNDARY.to.y, 34)}
 		>
-			<span className="text-muted-foreground text-[11px] font-medium tracking-wide uppercase">
+			<span className="text-muted-foreground text-[13px] font-medium tracking-wide uppercase">
 				Diferencia de custodia
 			</span>
 			<span
@@ -404,10 +404,10 @@ function CustodyChip({
 				<StatusIcon status={tone.kind} size={15} decorative />
 				{M3_FORMAT.format(data.diffM3)} m³ · {PCT_FORMAT.format(data.diffPct)}%
 			</span>
-			<span className="text-muted-foreground text-[11px]">
+			<span className="text-muted-foreground text-[13px]">
 				{tone.label} · <span className="font-mono tabular-nums">{data.month}</span>
 			</span>
-			<span className="text-muted-foreground text-[11px]">Resultado simulado · GSV 60 °F</span>
+			<span className="text-muted-foreground text-[13px]">Resultado simulado · GSV 60 °F</span>
 		</Link>
 	)
 }
@@ -692,13 +692,13 @@ export function CrudeMovementDiagram({ world, headerActions }: CrudeMovementDiag
 
 						{/* Custody regimes, either side of the boundary */}
 						<span
-							className="text-foreground/70 absolute -translate-x-full -translate-y-full pr-3 text-[12px] font-medium whitespace-nowrap"
+							className="text-foreground/70 absolute -translate-x-full -translate-y-full pr-3 text-[13px] font-medium whitespace-nowrap"
 							style={at(HERO_BOUNDARY.to.x, HERO_BOUNDARY.to.y, 6)}
 						>
 							Recepción · 15 °C
 						</span>
 						<span
-							className="text-foreground/70 absolute -translate-y-full pl-3 text-[12px] font-medium whitespace-nowrap"
+							className="text-foreground/70 absolute -translate-y-full pl-3 text-[13px] font-medium whitespace-nowrap"
 							style={at(HERO_BOUNDARY.to.x, HERO_BOUNDARY.to.y, 6)}
 						>
 							Entrega · 60 °F
@@ -722,7 +722,7 @@ export function CrudeMovementDiagram({ world, headerActions }: CrudeMovementDiag
 										key={node.tag}
 										data-inlet-tag={node.tag}
 										className={cn(
-											"text-foreground/80 absolute flex text-[12px] whitespace-nowrap",
+											"text-foreground/80 absolute flex text-[13px] whitespace-nowrap",
 											PLACEMENT_CLASS[node.labelPlacement]
 										)}
 										style={at(...node.labelAt)}
@@ -741,7 +741,7 @@ export function CrudeMovementDiagram({ world, headerActions }: CrudeMovementDiag
 									<>
 										<span
 											className={cn(
-												"font-mono text-[11px] font-medium",
+												"font-mono text-[13px] font-medium",
 												selectedEntityId === equipmentId && equipmentId !== null
 													? "text-primary"
 													: "text-foreground/80"
@@ -749,7 +749,7 @@ export function CrudeMovementDiagram({ world, headerActions }: CrudeMovementDiag
 										>
 											{CUSTODY_MANIFOLD_TAG}
 										</span>
-										<span className="text-muted-foreground text-[11px]">Válvula de custodia</span>
+										<span className="text-muted-foreground text-[13px]">Válvula de custodia</span>
 									</>
 								)
 								return equipmentId === null ? (

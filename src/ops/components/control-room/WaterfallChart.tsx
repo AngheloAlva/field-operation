@@ -90,11 +90,11 @@ function CustomTooltip({ active, payload, label }: CustomTooltipProps) {
 				backgroundColor: COLORS.tooltip,
 				borderColor: COLORS.tooltipBorder,
 				fontFamily: "var(--font-geist-mono), monospace",
-				fontSize: 12,
+				fontSize: 13,
 			}}
 		>
 			<p
-				className="mb-1.5 text-[12px] font-medium tracking-wide uppercase"
+				className="mb-1.5 text-[13px] font-medium tracking-wide uppercase"
 				style={{ color: INK_TERTIARY }}
 			>
 				{label}
@@ -163,7 +163,7 @@ function AngledTick(props: { x?: number; y?: number; payload?: { value: string }
 				transform="rotate(-30)"
 				textAnchor="end"
 				fill={COLORS.axis}
-				fontSize={11}
+				fontSize={13}
 				fontFamily={CHART_FONT_MONO}
 			>
 				{text}
@@ -207,7 +207,7 @@ export function WaterfallChart({
 						className={
 							hideTitle
 								? "sr-only"
-								: "text-muted-foreground text-[12px] font-medium tracking-wide uppercase"
+								: "text-muted-foreground text-[13px] font-medium tracking-wide uppercase"
 						}
 						style={{ fontFamily: "var(--font-geist-mono), monospace" }}
 					>
@@ -218,7 +218,7 @@ export function WaterfallChart({
 					))}
 				</div>
 				<span
-					className="text-muted-foreground text-[12px]"
+					className="text-muted-foreground text-[13px]"
 					style={{ fontFamily: "var(--font-geist-mono), monospace" }}
 				>
 					{unitLabel}
@@ -230,7 +230,7 @@ export function WaterfallChart({
 				{isEmpty ? (
 					<div className="flex h-full items-center justify-center">
 						<p
-							className="text-muted-foreground text-[12px] tracking-wide uppercase"
+							className="text-muted-foreground text-[13px] tracking-wide uppercase"
 							style={{ fontFamily: "var(--font-geist-mono), monospace" }}
 						>
 							Sin datos de cargadores
@@ -251,7 +251,7 @@ export function WaterfallChart({
 							<YAxis
 								tick={{
 									fill: COLORS.axis,
-									fontSize: 11,
+									fontSize: 13,
 									fontFamily: CHART_FONT_MONO,
 								}}
 								axisLine={false}
@@ -286,7 +286,7 @@ export function WaterfallChart({
 									formatter={(value: unknown) => (typeof value === "number" ? formatM3(value) : "")}
 									style={{
 										fill: INK_TERTIARY,
-										fontSize: 11,
+										fontSize: 13,
 										fontFamily: CHART_FONT_MONO,
 									}}
 								/>

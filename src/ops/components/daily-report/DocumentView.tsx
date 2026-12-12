@@ -16,7 +16,7 @@ import {
 } from "@/ops/lib/daily-report/types"
 
 const SECTION =
-	"mt-5 break-after-avoid border-b border-black/70 pb-0.5 text-[12px] font-bold tracking-wide uppercase"
+	"mt-5 break-after-avoid border-b border-black/70 pb-0.5 text-[13px] font-bold tracking-wide uppercase"
 const TH = "border border-black/40 bg-black/5 px-1.5 py-1 text-left font-semibold print:py-0.5"
 const TD = "border border-black/40 px-1.5 py-1 align-top print:py-0.5"
 
@@ -80,7 +80,7 @@ export function DocumentView({ report }: { report: DailyReport }) {
 	return (
 		<article
 			aria-label="Informe diario en formato documento"
-			className="daily-report-document mx-auto w-full max-w-[216mm] overflow-x-auto rounded-xl border bg-white px-4 py-6 text-[11px] leading-snug text-black sm:px-[14mm] sm:py-[12mm]"
+			className="daily-report-document mx-auto w-full max-w-[216mm] overflow-x-auto rounded-xl border bg-white px-4 py-6 text-[13px] leading-snug text-black sm:px-[14mm] sm:py-[12mm]"
 		>
 			<header className="border-b-2 border-black pb-2">
 				<div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-1">

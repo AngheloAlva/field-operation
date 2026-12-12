@@ -229,14 +229,14 @@ describe("flowRateToAnimDur", () => {
 describe("buildStationLabelLanes", () => {
 	const at = (id: string, name: string, km: number) => ({ id, name, km })
 
-	it("estimates widths from the real px sizes (12 px name + 11 px PK caption)", () => {
+	it("estimates widths from the real px sizes (13 px name and PK caption)", () => {
 		expect(monoTextWidth("abcde", 12)).toBeCloseTo(36)
 		const [placement] = buildStationLabelLanes([at("a", "Estación Alfa", 0)], () => 500, {
 			left: 0,
 			right: 1000,
 		})
-		// "Alfa" (4 × 7.2) + 4 + "· PK 0" (6 × 6.6) = 72.4 wide, gutter 12.
-		expect(placement.right - placement.left).toBeCloseTo(72.4 + 12)
+		// "Alfa" (4 × 7.8) + 4 + "· PK 0" (6 × 7.8) = 82 wide, gutter 12.
+		expect(placement.right - placement.left).toBeCloseTo(82 + 12)
 		expect(placement.stationId).toBe("a")
 	})
 

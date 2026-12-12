@@ -529,13 +529,13 @@ const HeroTankCard = memo(function HeroTankCard({
 						</span>
 					</span>
 					<span
-						className="text-foreground/75 text-[12px] font-medium tabular-nums"
+						className="text-foreground/75 text-[13px] font-medium tabular-nums"
 						style={MONO_STYLE}
 					>
 						{M3_FORMAT.format(level)} m³
 					</span>
 					<span
-						className="text-muted-foreground flex items-center gap-1 text-[11px] whitespace-nowrap tabular-nums"
+						className="text-muted-foreground flex items-center gap-1 text-[13px] whitespace-nowrap tabular-nums"
 						style={MONO_STYLE}
 					>
 						{tank.temperatureF.toFixed(0)}°F · {tank.apiGravity.toFixed(0)}°API
@@ -603,16 +603,15 @@ function CustodyChip({ data, highlightSequence }: CustodyChipProps) {
 			}}
 		>
 			<span
-				className="text-muted-foreground text-[11px] font-medium tracking-wide uppercase"
-				style={MONO_STYLE}
+				className="text-muted-foreground text-[13px] font-medium tracking-wide uppercase"
 			>
 				Diferencia de custodia
 			</span>
-			<span className="text-muted-foreground text-[11px]" style={MONO_STYLE}>
+			<span className="text-muted-foreground text-[13px]" style={MONO_STYLE}>
 				Recepción ↔ Entrega
 			</span>
 			<span
-				className="text-[11px] font-medium tracking-wide uppercase"
+				className="text-[13px] font-medium tracking-wide uppercase"
 				style={{ ...MONO_STYLE, color: tone.color }}
 			>
 				{tone.label}
@@ -623,10 +622,10 @@ function CustodyChip({ data, highlightSequence }: CustodyChipProps) {
 			>
 				{M3_FORMAT.format(data.diffM3)} m³ · {PCT_FORMAT.format(data.diffPct)}%
 			</span>
-			<span className="text-muted-foreground text-[11px] tabular-nums" style={MONO_STYLE}>
+			<span className="text-muted-foreground text-[13px] tabular-nums" style={MONO_STYLE}>
 				{data.month} · GSV 60 °F
 			</span>
-			<span className="border-primary/30 bg-primary/10 text-primary mt-0.5 rounded border px-1.5 py-0.5 text-[11px] font-medium">
+			<span className="border-primary/30 bg-primary/10 text-primary mt-0.5 rounded border px-1.5 py-0.5 text-[13px] font-medium">
 				Resultado simulado
 			</span>
 		</Link>

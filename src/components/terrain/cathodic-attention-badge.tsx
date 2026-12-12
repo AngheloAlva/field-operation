@@ -38,7 +38,7 @@ export function CathodicAttentionBadge({
 			aria-label={`Protección catódica baja: ${formatPotential(point.potentialV)} en PK ${formatKm(point.km)}`}
 			data-level={point.level}
 			className={cn(
-				"inline-flex min-h-11 items-center self-start rounded-md px-2 text-[11px] font-medium",
+				"inline-flex min-h-11 items-center self-start rounded-md px-2 text-[13px] font-medium",
 				critical ? "bg-red-600/10 text-red-800" : "bg-amber-600/10 text-amber-800",
 				className
 			)}

@@ -23,7 +23,7 @@ export function ReadoutStat({ label, value, unit, secondary, status }: ReadoutSt
 	return (
 		<div className="flex min-w-0 flex-col gap-0.5">
 			{label && (
-				<div className="text-muted-foreground text-[11px] leading-none font-medium tracking-wide uppercase">
+				<div className="text-muted-foreground text-[13px] leading-none font-medium tracking-wide uppercase">
 					{label}
 				</div>
 			)}
@@ -32,10 +32,10 @@ export function ReadoutStat({ label, value, unit, secondary, status }: ReadoutSt
 				<span className="text-foreground font-mono text-base font-semibold tabular-nums">
 					{value}
 				</span>
-				{unit && <span className="text-muted-foreground font-mono text-[11px]">{unit}</span>}
+				{unit && <span className="text-muted-foreground text-[13px]">{unit}</span>}
 			</div>
 			{secondary && (
-				<div className="text-muted-foreground font-mono text-[11px] tabular-nums">{secondary}</div>
+				<div className="text-muted-foreground text-[13px] tabular-nums">{secondary}</div>
 			)}
 		</div>
 	)

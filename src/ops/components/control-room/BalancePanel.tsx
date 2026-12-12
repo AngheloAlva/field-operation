@@ -68,11 +68,11 @@ function CustomTooltip({ active, payload, label }: CustomTooltipProps) {
 				backgroundColor: COLORS.tooltip,
 				borderColor: COLORS.tooltipBorder,
 				fontFamily: "var(--font-geist-mono), monospace",
-				fontSize: 12,
+				fontSize: 13,
 			}}
 		>
 			<p
-				className="mb-1.5 text-[12px] font-medium tracking-wide uppercase"
+				className="mb-1.5 text-[13px] font-medium tracking-wide uppercase"
 				style={{ color: INK_TERTIARY }}
 			>
 				Hora {String(label).padStart(2, "0")}:00
@@ -127,7 +127,7 @@ export function BalancePanel({ movements }: BalancePanelProps) {
 					<ConceptInfo term="balance-volumetrico" label="Balance horario" />
 				</div>
 				<span
-					className="text-muted-foreground text-[12px]"
+					className="text-muted-foreground text-[13px]"
 					style={{ fontFamily: "var(--font-geist-mono), monospace" }}
 				>
 					m³ · por hora
@@ -140,7 +140,7 @@ export function BalancePanel({ movements }: BalancePanelProps) {
 				{isEmpty ? (
 					<div className="flex h-full items-center justify-center">
 						<p
-							className="text-muted-foreground text-[12px] tracking-wide uppercase"
+							className="text-muted-foreground text-[13px] tracking-wide uppercase"
 							style={{ fontFamily: "var(--font-geist-mono), monospace" }}
 						>
 							Sin datos de balance horario
@@ -162,7 +162,7 @@ export function BalancePanel({ movements }: BalancePanelProps) {
 								<XAxis
 									dataKey="hour"
 									tickFormatter={formatHour}
-									tick={{ fill: COLORS.axis, fontSize: 11, fontFamily: CHART_FONT_MONO }}
+									tick={{ fill: COLORS.axis, fontSize: 13, fontFamily: CHART_FONT_MONO }}
 									axisLine={{ stroke: COLORS.grid }}
 									tickLine={false}
 									label={{
@@ -170,11 +170,11 @@ export function BalancePanel({ movements }: BalancePanelProps) {
 										position: "insideBottom",
 										offset: -2,
 										fill: COLORS.axis,
-										fontSize: 11,
+										fontSize: 13,
 									}}
 								/>
 								<YAxis
-									tick={{ fill: COLORS.axis, fontSize: 11, fontFamily: CHART_FONT_MONO }}
+									tick={{ fill: COLORS.axis, fontSize: 13, fontFamily: CHART_FONT_MONO }}
 									axisLine={false}
 									tickLine={false}
 									width={60}
@@ -201,7 +201,7 @@ export function BalancePanel({ movements }: BalancePanelProps) {
 				].map((item) => (
 					<li
 						key={item.term}
-						className="flex items-center gap-1.5 text-[11px] tracking-wide uppercase"
+						className="flex items-center gap-1.5 text-[13px] tracking-wide uppercase"
 						style={{
 							fontFamily: "var(--font-geist-mono), monospace",
 							color: "var(--ops-ink-tertiary)",

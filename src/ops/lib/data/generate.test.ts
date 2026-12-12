@@ -563,10 +563,31 @@ describe("generateWorld — seeded non-OK node states (MV-5)", () => {
 		expect([NodeStatus.LOTO, NodeStatus.ALERT]).toContain(status)
 	})
 
-	it("Recepción resolves to a non-OK status (overdue permit work order)", () => {
-		const station = world.stations.find((s) => s.tag === CANONICAL_STATION_TAGS.RECEPCION)
-		const status = resolveNodeStatus(world, station!.id, GENERATOR_REFERENCE_DATE)
-		expect(status).not.toBe(NodeStatus.OK)
+	it("leaves only two stations with a warning, so an alert means something", () => {
+		const flagged = world.stations
+			.filter((station) => !station.parentId)
+			.map((station) => ({
+				tag: station.tag,
+				status: resolveNodeStatus(world, station.id, GENERATOR_REFERENCE_DATE),
+			}))
+			.filter((entry) => entry.status !== NodeStatus.OK)
+		expect(flagged).toEqual([
+			{ tag: "EB-PORTEZUELO", status: NodeStatus.ALERT },
+			{ tag: CANONICAL_STATION_TAGS.ENTREGA, status: NodeStatus.LOTO },
+		])
+	})
+
+	it("keeps overdue open work only where equipment is already out of service", () => {
+		const lockedStations = new Set(
+			world.equipment.filter((item) => !item.isOperational).map((item) => item.stationId)
+		)
+		const overdueOpen = world.workOrders.filter(
+			(order) =>
+				["PLANNED", "IN_PROGRESS", "ON_HOLD"].includes(order.status) &&
+				order.programDate < GENERATOR_REFERENCE_DATE
+		)
+		expect(overdueOpen.length).toBeGreaterThan(0)
+		expect(overdueOpen.every((order) => lockedStations.has(order.stationId!))).toBe(true)
 	})
 })
 
@@ -701,7 +722,9 @@ describe("generateWorld — maintenance story around DEMO_TODAY", () => {
 		const tasks = world.maintenancePlans.flatMap((p) => p.tasks)
 		const overdue = tasks.filter((t) => t.nextDueDate < DEMO_TODAY)
 		const julyOverdue = overdue.filter((t) => t.nextDueDate.startsWith("2026-07"))
-		const upcoming = tasks.filter((t) => t.nextDueDate >= DEMO_TODAY && t.nextDueDate <= "2026-08-07")
+		const upcoming = tasks.filter(
+			(t) => t.nextDueDate >= DEMO_TODAY && t.nextDueDate <= "2026-08-07"
+		)
 		expect(julyOverdue.length).toBeGreaterThan(0)
 		expect(upcoming.length).toBeGreaterThan(0)
 	})

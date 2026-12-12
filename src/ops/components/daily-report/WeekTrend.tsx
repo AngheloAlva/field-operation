@@ -36,7 +36,7 @@ const COLORS = {
 	cursor: "rgba(24,24,27,0.05)",
 } as const
 
-const TICK = { fill: COLORS.axis, fontSize: 11, fontFamily: CHART_FONT_MONO }
+const TICK = { fill: COLORS.axis, fontSize: 13, fontFamily: CHART_FONT_MONO }
 
 interface WeekTrendProps {
 	points: readonly TrendPoint[]
@@ -60,7 +60,7 @@ export function WeekTrend({ points, selectedDate, onSelect }: WeekTrendProps) {
 				<figure className="flex min-w-0 flex-col gap-2">
 					<figcaption className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
 						<span className="text-xs font-medium">Volumen recibido y programado</span>
-						<span className="text-muted-foreground flex items-center gap-3 text-[11px]">
+						<span className="text-muted-foreground flex items-center gap-3 text-[13px]">
 							<span className="flex items-center gap-1.5">
 								<span
 									aria-hidden
@@ -137,7 +137,7 @@ export function WeekTrend({ points, selectedDate, onSelect }: WeekTrendProps) {
 				<figure className="flex min-w-0 flex-col gap-2">
 					<figcaption className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
 						<span className="text-xs font-medium">Diferencia de medición origen-destino</span>
-						<span className="text-muted-foreground flex items-center gap-1.5 text-[11px]">
+						<span className="text-muted-foreground flex items-center gap-1.5 text-[13px]">
 							<span aria-hidden className="bg-ops-ok-bg size-2.5 rounded-sm" />
 							Tolerancia ±{formatPct(BALANCE_TOLERANCE_OK)}
 						</span>

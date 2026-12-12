@@ -91,7 +91,7 @@ export function ConversionWidget({ selectedNodeId }: ConversionWidgetProps) {
 		setError(null)
 	}
 
-	const labelClass = "text-[12px] font-medium uppercase tracking-wide text-muted-foreground"
+	const labelClass = "text-[13px] font-medium uppercase tracking-wide text-muted-foreground"
 	const inputClass =
 		"min-h-11 w-full rounded-md border bg-background px-2.5 py-1.5 text-[13px] text-foreground tabular-nums focus-visible:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30 sm:min-h-9"
 	const monoStyle = { fontFamily: "var(--font-geist-mono), monospace" }
@@ -102,15 +102,15 @@ export function ConversionWidget({ selectedNodeId }: ConversionWidgetProps) {
 			<header>
 				{/* The panel frame already shows this title. */}
 				<h2 className="sr-only">Conversión volumétrica</h2>
-				<p className="text-muted-foreground text-[12px]" style={monoStyle}>
+				<p className="text-muted-foreground text-[13px]" style={monoStyle}>
 					Corrección lineal — α fijo 0.0007/°C
 				</p>
 				{selectedNodeId ? (
-					<p className="text-muted-foreground mt-0.5 text-[12px]" style={monoStyle}>
+					<p className="text-muted-foreground mt-0.5 text-[13px]" style={monoStyle}>
 						Nodo: {selectedNodeId}
 					</p>
 				) : (
-					<p className="text-muted-foreground mt-0.5 text-[12px]" style={monoStyle}>
+					<p className="text-muted-foreground mt-0.5 text-[13px]" style={monoStyle}>
 						Seleccione un nodo en el diagrama
 					</p>
 				)}
@@ -157,7 +157,7 @@ export function ConversionWidget({ selectedNodeId }: ConversionWidgetProps) {
 
 				{/* Error message */}
 				{error && (
-					<p className="text-ops-critical text-[12px]" style={monoStyle}>
+					<p className="text-ops-critical text-[13px]" style={monoStyle}>
 						{error}
 					</p>
 				)}
@@ -166,16 +166,14 @@ export function ConversionWidget({ selectedNodeId }: ConversionWidgetProps) {
 				<div className="flex gap-2 pt-1">
 					<button
 						type="submit"
-						className="bg-muted text-foreground/75 hover:bg-muted/60 hover:text-foreground min-h-11 flex-1 rounded-md border px-3 py-1.5 text-[12px] font-medium tracking-wide uppercase transition-colors"
-						style={monoStyle}
+						className="bg-muted text-foreground/75 hover:bg-muted/60 hover:text-foreground min-h-11 flex-1 rounded-md border px-3 py-1.5 text-[13px] font-medium tracking-wide uppercase transition-colors"
 					>
 						Calcular
 					</button>
 					<button
 						type="button"
 						onClick={handleReset}
-						className="text-muted-foreground hover:border-foreground/25 hover:text-foreground min-h-11 rounded-md border px-3 py-1.5 text-[12px] font-medium tracking-wide uppercase transition-colors"
-						style={monoStyle}
+						className="text-muted-foreground hover:border-foreground/25 hover:text-foreground min-h-11 rounded-md border px-3 py-1.5 text-[13px] font-medium tracking-wide uppercase transition-colors"
 					>
 						Restablecer
 					</button>
@@ -191,8 +189,7 @@ export function ConversionWidget({ selectedNodeId }: ConversionWidgetProps) {
 					<div className="flex flex-col gap-1.5">
 						<div className="flex items-baseline justify-between">
 							<span
-								className="text-muted-foreground text-[12px] tracking-wide uppercase"
-								style={monoStyle}
+								className="text-muted-foreground text-[13px] tracking-wide uppercase"
 							>
 								V@15°C
 							</span>
@@ -202,8 +199,7 @@ export function ConversionWidget({ selectedNodeId }: ConversionWidgetProps) {
 						</div>
 						<div className="flex items-baseline justify-between">
 							<span
-								className="text-muted-foreground text-[12px] tracking-wide uppercase"
-								style={monoStyle}
+								className="text-muted-foreground text-[13px] tracking-wide uppercase"
 							>
 								V@60°F
 							</span>

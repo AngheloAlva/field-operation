@@ -34,7 +34,7 @@ export default function MantenimientoLayout({ children }: { children: ReactNode 
 					aria-label="Panel de equipos"
 					className="bg-card hidden shrink-0 overflow-hidden rounded-xl border md:block md:w-72"
 				>
-					<div className="bg-muted/40 text-muted-foreground border-b px-4 py-2 font-mono text-[11px] font-medium tracking-wide uppercase">
+					<div className="bg-muted/40 text-muted-foreground border-b px-4 py-2 text-[13px] font-medium tracking-wide uppercase">
 						Equipos · Estaciones
 					</div>
 					<EquipmentTree />

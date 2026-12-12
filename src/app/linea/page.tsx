@@ -119,7 +119,7 @@ function StationList({ rows }: { rows: StationRow[] }) {
 						<div className="min-w-0">
 							<Link
 								href={`${MODULE_PATH.controlRoom}?focus=${station.id}`}
-								className="hover:text-primary block truncate text-sm font-medium underline-offset-4 hover:underline"
+								className="hover:text-primary flex min-h-9 items-center truncate text-sm font-medium underline-offset-4 hover:underline"
 							>
 								{station.name}
 							</Link>
@@ -301,7 +301,7 @@ export default function LineaPage() {
 						</dl>
 						<Link
 							href={MODULE_PATH.maintenance}
-							className="bg-background text-foreground/75 hover:border-primary hover:text-foreground mt-3 inline-flex min-h-11 items-center rounded-md border px-3 py-1.5 text-[12px] font-medium transition-colors"
+							className="bg-background text-foreground/75 hover:border-primary hover:text-foreground mt-3 inline-flex min-h-11 items-center rounded-md border px-3 py-1.5 text-[13px] font-medium transition-colors"
 						>
 							Ver en Mantenimiento
 						</Link>

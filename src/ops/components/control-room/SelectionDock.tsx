@@ -72,7 +72,7 @@ function Cell({
 }) {
 	return (
 		<div className={cn("flex min-w-0 flex-col gap-1 px-4 py-3", className)}>
-			<span className="text-muted-foreground text-[11px] font-medium tracking-wide uppercase">
+			<span className="text-muted-foreground text-[13px] font-medium tracking-wide uppercase">
 				{label}
 			</span>
 			{children}

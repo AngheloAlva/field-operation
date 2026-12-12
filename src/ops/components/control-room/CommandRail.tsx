@@ -162,7 +162,7 @@ function DataAsOf() {
 	const referenceTime = useSimulatedTime()
 	// A caption, not a readout: the date frames the numbers, it is not one of them.
 	return (
-		<span className="text-muted-foreground text-[11px] whitespace-nowrap">
+		<span className="text-muted-foreground text-[13px] whitespace-nowrap">
 			Datos al{" "}
 			<span className="text-foreground/75 font-mono tabular-nums">
 				{formatDataTime(referenceTime)}
@@ -285,7 +285,7 @@ export function CommandRail({ world }: CommandRailProps) {
 			<div className="px-4 pt-2.5 pb-3 sm:px-5">
 				<div className="mb-1.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
 					<span className="flex items-center gap-2">
-						<span className="text-muted-foreground text-[11px] font-medium tracking-wide uppercase">
+						<span className="text-muted-foreground text-[13px] font-medium tracking-wide uppercase">
 							Estado de la línea
 						</span>
 						<StatusIcon status="FLOW" size={12} decorative />

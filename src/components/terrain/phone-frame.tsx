@@ -22,14 +22,14 @@ export function PhoneFrame({
 }) {
 	return (
 		<div className="w-full overflow-hidden rounded-xl border sm:w-[360px] sm:shrink-0 sm:rounded-[3rem] sm:border-[7px] sm:border-neutral-900 sm:bg-neutral-900 sm:shadow-2xl dark:sm:border-neutral-600">
-			<div className="bg-background relative flex h-[75dvh] min-h-[560px] flex-col overflow-hidden sm:h-[700px] sm:min-h-0 sm:rounded-[2.6rem]">
+			<div className="bg-background relative flex h-[75dvh] min-h-[560px] flex-col overflow-hidden sm:h-[700px] sm:min-h-9 sm:rounded-[2.6rem]">
 				{/* Notch */}
 				<div
 					aria-hidden
 					className="absolute top-2 left-1/2 z-20 hidden h-5 w-24 -translate-x-1/2 rounded-full bg-neutral-900 sm:block dark:bg-neutral-600"
 				/>
 
-				<div className="flex shrink-0 items-center justify-between border-b px-4 pt-2.5 pb-1.5 text-[11px] font-medium sm:border-b-0 sm:px-6">
+				<div className="flex shrink-0 items-center justify-between border-b px-4 pt-2.5 pb-1.5 text-[13px] font-medium sm:border-b-0 sm:px-6">
 					<span className="tabular-nums">{time}</span>
 					<span className="flex items-center gap-1">
 						{online ? (

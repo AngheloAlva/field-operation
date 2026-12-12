@@ -129,10 +129,10 @@ export function CustodyDiffPanel({ custodyDifferences, shippers }: CustodyDiffPa
 					<ConceptInfo term="cargador" label="Cargador" />
 				</div>
 				<span className="flex flex-wrap items-center gap-3">
-					<span className="text-muted-foreground text-[12px]" style={MONO_STYLE}>
+					<span className="text-muted-foreground text-[13px]" style={MONO_STYLE}>
 						Recepción (Paso Alto) → Entrega (Terminal Costa) · GSV 60 °F
 					</span>
-					<span className="border-primary/30 bg-primary/10 text-primary rounded-md border px-2 py-0.5 text-[11px] font-medium">
+					<span className="border-primary/30 bg-primary/10 text-primary rounded-md border px-2 py-0.5 text-[13px] font-medium">
 						Resultado simulado
 					</span>
 				</span>
@@ -150,7 +150,7 @@ export function CustodyDiffPanel({ custodyDifferences, shippers }: CustodyDiffPa
 								aria-pressed={active}
 								onClick={() => setView(option.view)}
 								className={cn(
-									"min-h-11 rounded-md border px-3 py-1 text-[11px] font-medium tracking-wide uppercase transition-colors sm:min-h-8",
+									"min-h-11 rounded-md border px-3 py-1 text-[13px] font-medium tracking-wide uppercase transition-colors sm:min-h-9",
 									active
 										? "border-primary bg-primary/10 text-primary"
 										: "border-border text-muted-foreground hover:border-primary hover:text-primary"
@@ -163,8 +163,7 @@ export function CustodyDiffPanel({ custodyDifferences, shippers }: CustodyDiffPa
 					})}
 				</div>
 				<span
-					className="text-muted-foreground text-[11px] tracking-wide uppercase"
-					style={MONO_STYLE}
+					className="text-muted-foreground text-[13px] tracking-wide uppercase"
 				>
 					{periodCaption}
 				</span>
@@ -173,8 +172,7 @@ export function CustodyDiffPanel({ custodyDifferences, shippers }: CustodyDiffPa
 			{isEmpty ? (
 				<div className="flex h-32 items-center justify-center">
 					<p
-						className="text-muted-foreground text-[12px] tracking-wide uppercase"
-						style={MONO_STYLE}
+						className="text-muted-foreground text-[13px] tracking-wide uppercase"
 					>
 						Sin datos de custodia
 					</p>
@@ -185,7 +183,7 @@ export function CustodyDiffPanel({ custodyDifferences, shippers }: CustodyDiffPa
 					<div className="overflow-x-auto">
 						<table className="w-full border-collapse text-[13px]" style={MONO_STYLE}>
 							<thead>
-								<tr className="border-border text-muted-foreground border-b text-[11px] tracking-wide uppercase">
+								<tr className="border-border text-muted-foreground border-b text-[13px] tracking-wide uppercase">
 									<th scope="col" className="px-2 py-2 text-left font-medium">
 										Cargador
 									</th>
@@ -260,8 +258,7 @@ export function CustodyDiffPanel({ custodyDifferences, shippers }: CustodyDiffPa
 						</table>
 						{/* Tolerance legend */}
 						<p
-							className="text-muted-foreground mt-2 text-[11px] tracking-wide uppercase"
-							style={MONO_STYLE}
+							className="text-muted-foreground mt-2 text-[13px] tracking-wide uppercase"
 						>
 							Tolerancia: ±{TOL_FORMAT.format(BALANCE_TOLERANCE_OK)} % ok · ±
 							{TOL_FORMAT.format(BALANCE_TOLERANCE_WARN)} % advertencia · mayor crítico

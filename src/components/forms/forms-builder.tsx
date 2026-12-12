@@ -239,7 +239,7 @@ export function FormsBuilder() {
 			</div>
 
 			<div className="mx-auto hidden lg:block">
-				<p className="text-muted-foreground mb-2 text-center text-[11px] font-medium tracking-wide uppercase">
+				<p className="text-muted-foreground mb-2 text-center text-[13px] font-medium tracking-wide uppercase">
 					Vista previa en terreno
 				</p>
 				<PhoneFrame time="09:41" online>

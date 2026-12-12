@@ -6,7 +6,7 @@ import { cn } from "@/ops/lib/cn"
  */
 export function ScrollHint({ className }: { className?: string }) {
 	return (
-		<p className={cn("text-muted-foreground px-4 pt-2 text-[11px] sm:hidden", className)}>
+		<p className={cn("text-muted-foreground px-4 pt-2 text-[13px] sm:hidden", className)}>
 			<span aria-hidden="true">← </span>
 			Desliza para ver la línea completa
 			<span aria-hidden="true"> →</span>

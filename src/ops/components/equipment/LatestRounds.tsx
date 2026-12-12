@@ -37,18 +37,18 @@ export function LatestRounds({ stationName, rounds, people }: LatestRoundsProps)
 								className="hover:bg-muted/40 flex min-h-11 flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 py-2 transition-colors"
 							>
 								<span className="flex min-w-0 flex-col gap-0.5">
-									<span className="font-mono text-[12px] font-medium tabular-nums">
+									<span className="font-mono text-[13px] font-medium tabular-nums">
 										{round.executionId}
 										<span className="text-muted-foreground font-normal">
 											{" · "}
 											{formatDayTime(round.scannedAt)}
 										</span>
 									</span>
-									<span className="text-muted-foreground text-[11px]">
+									<span className="text-muted-foreground text-[13px]">
 										{round.checkpointLabel} · {people.get(round.assigneeId) ?? round.assigneeId}
 									</span>
 								</span>
-								<span className="text-[12px] font-medium">
+								<span className="text-[13px] font-medium">
 									{EXECUTION_STATUS_LABEL[round.status]}
 								</span>
 							</Link>

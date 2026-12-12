@@ -15,7 +15,7 @@ export function ConceptHintBadge() {
 					<rect x="6.7" y="6.7" width="2.6" height="6.3" rx="1.3" />
 				</svg>
 			</span>
-			<span className="text-muted-foreground text-[11px] leading-tight">
+			<span className="text-muted-foreground text-[13px] leading-tight">
 				Toca los íconos para ver definiciones
 			</span>
 		</span>

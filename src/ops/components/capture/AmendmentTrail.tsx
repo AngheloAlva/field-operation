@@ -26,7 +26,6 @@ import { ShiftStamp } from "./ShiftStamp"
 import {
 	CAPTURE_KIND_LABELS,
 	GHOST_BUTTON_CLASS,
-	MONO_STYLE,
 	describeCaptureValues,
 	formatDateTime,
 	workstationLabel,
@@ -57,7 +56,7 @@ export function AmendmentTrail({ recordId }: AmendmentTrailProps) {
 
 	if (trail.length === 0) {
 		return (
-			<p className="text-muted-foreground text-[13px]" style={MONO_STYLE}>
+			<p className="text-muted-foreground text-[13px]">
 				No hay registros en la traza.
 			</p>
 		)
@@ -72,12 +71,11 @@ export function AmendmentTrail({ recordId }: AmendmentTrailProps) {
 		>
 			<header className="flex items-center justify-between gap-2">
 				<h3
-					className="text-muted-foreground text-[12px] font-medium tracking-wide uppercase"
-					style={MONO_STYLE}
+					className="text-muted-foreground text-[13px] font-medium tracking-wide uppercase"
 				>
 					Traza de enmiendas
 				</h3>
-				<span className="text-muted-foreground text-[12px]" style={MONO_STYLE}>
+				<span className="text-muted-foreground text-[13px]">
 					{CAPTURE_KIND_LABELS[effective.kind]}
 				</span>
 			</header>
@@ -89,7 +87,7 @@ export function AmendmentTrail({ recordId }: AmendmentTrailProps) {
 					return (
 						<li key={record.id} className="bg-muted/40 flex flex-col gap-1.5 rounded-lg border p-3">
 							<div className="flex flex-wrap items-center justify-between gap-2">
-								<span className="text-foreground text-[13px] font-medium" style={MONO_STYLE}>
+								<span className="text-foreground text-[13px] font-medium">
 									{record.id}
 								</span>
 								{isEffective ? (
@@ -104,7 +102,7 @@ export function AmendmentTrail({ recordId }: AmendmentTrailProps) {
 							</p>
 
 							{record.captureMeta.supersedesId && (
-								<p className="text-muted-foreground text-[12px] leading-snug" style={MONO_STYLE}>
+								<p className="text-muted-foreground text-[13px] leading-snug">
 									Corrige a {record.captureMeta.supersedesId}
 									{previousValues
 										? ` · antes: ${describeCaptureValues(record.kind, previousValues, world)}`
@@ -145,7 +143,6 @@ export function AmendmentTrail({ recordId }: AmendmentTrailProps) {
 						type="button"
 						onClick={() => setAmending(false)}
 						className={GHOST_BUTTON_CLASS}
-						style={MONO_STYLE}
 					>
 						Cancelar corrección
 					</button>
@@ -156,7 +153,6 @@ export function AmendmentTrail({ recordId }: AmendmentTrailProps) {
 						type="button"
 						onClick={() => setAmending(true)}
 						className={GHOST_BUTTON_CLASS}
-						style={MONO_STYLE}
 					>
 						Corregir registro vigente
 					</button>

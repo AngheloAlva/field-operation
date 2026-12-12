@@ -107,7 +107,10 @@ export function Tabs({
 			role="tablist"
 			aria-label={ariaLabel}
 			aria-orientation="horizontal"
-			className={cn("border-border flex items-end border-b", className)}
+			className={cn(
+				"border-border flex max-w-full [scrollbar-width:thin] items-end overflow-x-auto overflow-y-hidden border-b [&>button]:shrink-0 [&>button]:whitespace-nowrap",
+				className
+			)}
 		>
 			{tabs.map((tab, i) => {
 				const isActive = tab.id === activeTab

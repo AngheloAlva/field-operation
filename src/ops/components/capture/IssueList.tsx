@@ -33,7 +33,7 @@ export function IssueList({ issues, className }: IssueListProps) {
 								: "border-ops-warning bg-ops-warning-bg text-ops-warning"
 						)}
 					>
-						<span className="mr-1.5 text-[11px] font-medium tracking-wide uppercase">
+						<span className="mr-1.5 text-[13px] font-medium tracking-wide uppercase">
 							{isBlock ? "Bloqueado" : "Advertencia"}
 						</span>
 						{issue.message}

@@ -35,7 +35,6 @@ import { CaptureSelect } from "./CaptureSelect"
 import {
 	FIELD_INPUT_CLASS,
 	FIELD_LABEL_CLASS,
-	MONO_STYLE,
 	PRIMARY_BUTTON_CLASS,
 	formatHours,
 } from "./formKit"
@@ -108,7 +107,7 @@ export function PumpRunForm({ amendRecordId, onCommitted }: PumpRunFormProps) {
 
 	if (!world) {
 		return (
-			<p className="text-muted-foreground text-[13px]" style={MONO_STYLE}>
+			<p className="text-muted-foreground text-[13px]">
 				Los datos del oleoducto aún no están disponibles.
 			</p>
 		)
@@ -124,7 +123,7 @@ export function PumpRunForm({ amendRecordId, onCommitted }: PumpRunFormProps) {
 
 	if (rotating.length === 0) {
 		return (
-			<p className="text-muted-foreground text-[13px]" style={MONO_STYLE}>
+			<p className="text-muted-foreground text-[13px]">
 				No hay bombas ni agitadores registrados en la topología.
 			</p>
 		)
@@ -176,7 +175,7 @@ export function PumpRunForm({ amendRecordId, onCommitted }: PumpRunFormProps) {
 			noValidate
 		>
 			<div className="flex flex-col gap-1">
-				<label htmlFor={equipmentFieldId} className={FIELD_LABEL_CLASS} style={MONO_STYLE}>
+				<label htmlFor={equipmentFieldId} className={FIELD_LABEL_CLASS}>
 					Equipo
 				</label>
 				<CaptureSelect
@@ -193,14 +192,13 @@ export function PumpRunForm({ amendRecordId, onCommitted }: PumpRunFormProps) {
 				/>
 				{equipment && outlook && (
 					<div className="flex flex-col gap-0.5">
-						<p className="text-muted-foreground text-[12px]" style={MONO_STYLE}>
+						<p className="text-muted-foreground text-[13px]">
 							Horas acumuladas: {formatHours(outlook.operatingHours)}
 						</p>
 						{outlook.tasks.map((task) => (
 							<p
 								key={`${task.planId}:${task.taskId}`}
-								className="text-muted-foreground text-[12px]"
-								style={MONO_STYLE}
+								className="text-muted-foreground text-[13px]"
 							>
 								Próxima mantención por horas a las {formatHours(task.nextDueAtHours)} ·{" "}
 								{task.remainingHours >= 0
@@ -214,7 +212,7 @@ export function PumpRunForm({ amendRecordId, onCommitted }: PumpRunFormProps) {
 			</div>
 
 			<div className="flex flex-col gap-1">
-				<label htmlFor={hoursFieldId} className={FIELD_LABEL_CLASS} style={MONO_STYLE}>
+				<label htmlFor={hoursFieldId} className={FIELD_LABEL_CLASS}>
 					Horas de operación del turno
 				</label>
 				<input
@@ -231,7 +229,6 @@ export function PumpRunForm({ amendRecordId, onCommitted }: PumpRunFormProps) {
 					}}
 					placeholder="8"
 					className={FIELD_INPUT_CLASS}
-					style={MONO_STYLE}
 				/>
 			</div>
 
@@ -254,8 +251,7 @@ export function PumpRunForm({ amendRecordId, onCommitted }: PumpRunFormProps) {
 					{feedback.tone === "ok" && feedback.equipmentId && (
 						<Link
 							href={`${MODULE_PATH.equipment}/${feedback.equipmentId}`}
-							className="text-primary hover:text-foreground self-start text-[12px] font-medium tracking-wide uppercase transition-colors"
-							style={MONO_STYLE}
+							className="text-primary hover:text-foreground self-start text-[13px] font-medium tracking-wide uppercase transition-colors"
 						>
 							Ver equipo →
 						</Link>
@@ -267,7 +263,6 @@ export function PumpRunForm({ amendRecordId, onCommitted }: PumpRunFormProps) {
 				type="submit"
 				disabled={!canConfirm}
 				className={PRIMARY_BUTTON_CLASS}
-				style={MONO_STYLE}
 			>
 				{amendRecordId ? "Guardar corrección" : "Guardar"}
 			</button>

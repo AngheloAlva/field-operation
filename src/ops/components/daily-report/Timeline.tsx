@@ -141,7 +141,7 @@ function EntryRow({ entry, highlighted }: { entry: TimelineEntry; highlighted: b
 					)}
 				</p>
 				{entry.durationMin !== null && (
-					<p className="text-muted-foreground text-[11px] tabular-nums">
+					<p className="text-muted-foreground text-[13px] tabular-nums">
 						{entry.inProgress
 							? `${formatDuration(entry.durationMin)} al cierre`
 							: formatDuration(entry.durationMin)}
@@ -151,16 +151,16 @@ function EntryRow({ entry, highlighted }: { entry: TimelineEntry; highlighted: b
 
 			<div className="min-w-0">
 				<div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-					<span className="text-muted-foreground rounded-md border px-1.5 py-0.5 text-[11px] font-medium">
+					<span className="text-muted-foreground rounded-md border px-1.5 py-0.5 text-[13px] font-medium">
 						{REPORT_CATEGORY_LABEL[entry.category]}
 					</span>
 					{entry.inProgress && (
-						<span className="bg-primary/10 text-primary rounded-md px-1.5 py-0.5 text-[11px] font-medium">
+						<span className="bg-primary/10 text-primary rounded-md px-1.5 py-0.5 text-[13px] font-medium">
 							En curso al cierre
 						</span>
 					)}
 					{entry.flagged && (
-						<span className="text-ops-warning inline-flex items-center gap-1 text-[11px] font-medium">
+						<span className="text-ops-warning inline-flex items-center gap-1 text-[13px] font-medium">
 							<StatusIcon status={StatusKind.WARNING} size={12} decorative />
 							Requiere atención
 						</span>
@@ -180,7 +180,7 @@ function EntryRow({ entry, highlighted }: { entry: TimelineEntry; highlighted: b
 					<dl className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1.5 md:grid-cols-3 xl:grid-cols-4">
 						{fields.map((field) => (
 							<div key={field.label} className="min-w-0">
-								<dt className="text-muted-foreground text-[11px] leading-tight">{field.label}</dt>
+								<dt className="text-muted-foreground text-[13px] leading-tight">{field.label}</dt>
 								<dd className="text-xs font-medium tabular-nums">{field.value}</dd>
 							</div>
 						))}
@@ -223,7 +223,7 @@ export function Timeline({
 
 	const chip = (active: boolean) =>
 		cn(
-			"focus-visible:ring-primary inline-flex min-h-11 items-center gap-1.5 rounded-full border px-3 text-xs font-medium whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:outline-none sm:min-h-8",
+			"focus-visible:ring-primary inline-flex min-h-11 items-center gap-1.5 rounded-full border px-3 text-xs font-medium whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:outline-none sm:min-h-9",
 			active
 				? "border-primary bg-primary/10 text-primary"
 				: "text-muted-foreground hover:text-foreground"
@@ -302,7 +302,7 @@ export function Timeline({
 			) : (
 				days.map((group) => (
 					<div key={group.day}>
-						<h3 className="bg-muted/40 text-muted-foreground border-b px-4 py-1.5 text-[11px] font-medium tracking-wide uppercase not-first:border-t">
+						<h3 className="bg-muted/40 text-muted-foreground border-b px-4 py-1.5 text-[13px] font-medium tracking-wide uppercase not-first:border-t">
 							{formatWeekday(group.day)}
 						</h3>
 						<ol className="divide-y">

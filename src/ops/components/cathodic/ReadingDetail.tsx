@@ -91,7 +91,7 @@ export function ReadingDetail({ world }: ReadingDetailProps) {
 	if (!selectedPointKey) {
 		return (
 			<InstrumentBezel label="Historial de potencial">
-				<p className="text-muted-foreground flex min-h-56 items-center justify-center px-4 text-center text-[12px] tracking-wide uppercase">
+				<p className="text-muted-foreground flex min-h-56 items-center justify-center px-4 text-center text-[13px] tracking-wide uppercase">
 					Selecciona un punto en el mapa o en la tabla para ver su historial
 				</p>
 			</InstrumentBezel>
@@ -116,7 +116,7 @@ export function ReadingDetail({ world }: ReadingDetailProps) {
 	return (
 		<InstrumentBezel label="Historial de potencial" sublabel={`Punto PK ${formatKm(km)}`}>
 			<div className="p-4">
-				<div className="text-muted-foreground mb-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] font-medium tracking-wide uppercase">
+				<div className="text-muted-foreground mb-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] font-medium tracking-wide uppercase">
 					<span>Potencial catódico (V)</span>
 					<ConceptInfo term="potencial-catodico" label="Potencial catódico" />
 					<span aria-hidden="true">|</span>
@@ -127,7 +127,7 @@ export function ReadingDetail({ world }: ReadingDetailProps) {
 				{latest && (
 					<p className="mb-2 font-mono text-sm tabular-nums">
 						<span className="font-semibold">{formatPotential(latest.potentialV)}</span>{" "}
-						<span className="text-muted-foreground text-[12px]">
+						<span className="text-muted-foreground text-[13px]">
 							{levelLabel(evaluatePotential(latest.potentialV), latest.potentialV)} ·{" "}
 							{formatDate(new Date(latest.timestamp).toISOString())}
 						</span>
@@ -136,7 +136,7 @@ export function ReadingDetail({ world }: ReadingDetailProps) {
 
 				<div className="relative h-56 w-full min-w-0">
 					{data.length === 0 ? (
-						<p className="text-muted-foreground flex h-full items-center justify-center text-[12px] tracking-wide uppercase">
+						<p className="text-muted-foreground flex h-full items-center justify-center text-[13px] tracking-wide uppercase">
 							Sin lecturas para este punto
 						</p>
 					) : (
@@ -174,13 +174,13 @@ export function ReadingDetail({ world }: ReadingDetailProps) {
 										scale="time"
 										domain={["dataMin", "dataMax"]}
 										tickFormatter={formatShortDate}
-										tick={{ fill: INK_TERTIARY, fontSize: 11, fontFamily: CHART_FONT_MONO }}
+										tick={{ fill: INK_TERTIARY, fontSize: 13, fontFamily: CHART_FONT_MONO }}
 										axisLine={{ stroke: COLORS.grid }}
 										tickLine={false}
 									/>
 									<YAxis
 										domain={[yMin, yMax]}
-										tick={{ fill: INK_TERTIARY, fontSize: 11, fontFamily: CHART_FONT_MONO }}
+										tick={{ fill: INK_TERTIARY, fontSize: 13, fontFamily: CHART_FONT_MONO }}
 										axisLine={false}
 										tickLine={false}
 										width={52}
@@ -210,13 +210,13 @@ export function ReadingDetail({ world }: ReadingDetailProps) {
 						</div>
 					)}
 				</div>
-				<p className="text-muted-foreground mt-2 text-[11px]">
+				<p className="text-muted-foreground mt-2 text-[13px]">
 					Línea verde: criterio -0,85 V. Línea roja: límite -0,75 V.
 				</p>
 			</div>
 
 			{PATRULLAJE_HABILITADO && attentionPoint && (
-				<div className="bg-ops-warning-bg mx-4 mb-4 rounded-md px-3 py-2 text-[12px]">
+				<div className="bg-ops-warning-bg mx-4 mb-4 rounded-md px-3 py-2 text-[13px]">
 					<p className="font-semibold">Punto de atención para la próxima ronda</p>
 					{nearCheckpoint ? (
 						<p className="mt-1">

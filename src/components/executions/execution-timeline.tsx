@@ -159,7 +159,7 @@ export function ExecutionTimeline({
 								{entry.visit ? (
 									<VerdictBadge verdict={entry.visit.checkIn.verdict} />
 								) : (
-									<span className="rounded-full border border-dashed border-red-600/60 px-2 py-0.5 text-[11px] text-red-700 dark:text-red-400">
+									<span className="rounded-full border border-dashed border-red-600/60 px-2 py-0.5 text-[13px] text-red-700 dark:text-red-400">
 										Sin registro
 									</span>
 								)}

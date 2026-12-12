@@ -175,7 +175,7 @@ export function ReportHeader({
 					<div
 						role="group"
 						aria-label="Ver como"
-						className="flex items-center gap-2 text-[11px] font-medium"
+						className="flex items-center gap-2 text-[13px] font-medium"
 					>
 						<span className="text-muted-foreground tracking-wide uppercase">Ver como</span>
 						<span className="flex overflow-hidden rounded-lg border">
@@ -186,7 +186,7 @@ export function ReportHeader({
 									aria-pressed={role === option}
 									onClick={() => onRoleChange(option)}
 									className={cn(
-										"focus-visible:ring-primary min-h-11 px-3 text-xs transition-colors focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-inset sm:min-h-8",
+										"focus-visible:ring-primary min-h-11 px-3 text-xs transition-colors focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-inset sm:min-h-9",
 										role === option
 											? "bg-primary/10 text-primary"
 											: "text-muted-foreground hover:text-foreground"
@@ -219,7 +219,7 @@ export function ReportHeader({
 								<span className={cn("text-xs font-medium", !step.done && "text-muted-foreground")}>
 									{REPORT_STATUS_LABEL[step.status]}
 								</span>
-								<span className="text-muted-foreground text-[11px] tabular-nums">
+								<span className="text-muted-foreground text-[13px] tabular-nums">
 									{step.done ? `${step.who} · ${step.when}` : step.when}
 								</span>
 							</span>

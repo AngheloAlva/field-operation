@@ -81,7 +81,7 @@ export function ConceptInfo({ term, className, label }: ConceptInfoProps) {
 				onClick={() => setOpen(true)}
 				className={cn(
 					// Quiet by default: definitions are a help layer, not content.
-					"relative inline-flex size-4 shrink-0 cursor-pointer items-center justify-center rounded-full border border-current align-middle",
+					"relative inline-flex size-4 shrink-0 cursor-pointer items-center justify-center rounded-full border border-current align-middle before:absolute before:-inset-2.5 before:content-['']",
 					"text-muted-foreground/70 hover:text-primary transition-colors",
 					"before:absolute before:-inset-[13px] before:content-['']",
 					"focus-visible:ring-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-1",

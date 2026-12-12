@@ -18,7 +18,6 @@ import { CaptureSelect } from "./CaptureSelect"
 import {
 	FIELD_LABEL_CLASS,
 	GHOST_BUTTON_CLASS,
-	MONO_STYLE,
 	PRIMARY_BUTTON_CLASS,
 	formatDateTime,
 	workstationLabel,
@@ -47,7 +46,7 @@ export function ShiftRosterBar({ forceDeclare = false }: ShiftRosterBarProps = {
 
 	if (!world) {
 		return (
-			<p className="text-muted-foreground text-[13px]" style={MONO_STYLE}>
+			<p className="text-muted-foreground text-[13px]">
 				Los datos del oleoducto aún no están disponibles.
 			</p>
 		)
@@ -87,10 +86,10 @@ export function ShiftRosterBar({ forceDeclare = false }: ShiftRosterBarProps = {
 				className="bg-card flex flex-col gap-2 rounded-lg border p-3"
 			>
 				<header className="flex items-center justify-between gap-2">
-					<h3 className={FIELD_LABEL_CLASS} style={MONO_STYLE}>
+					<h3 className={FIELD_LABEL_CLASS}>
 						Dotación del turno
 					</h3>
-					<span className="text-muted-foreground text-[12px]" style={MONO_STYLE}>
+					<span className="text-muted-foreground text-[13px]">
 						{workstationLabel(world, activeRoster.workstationId)} · desde{" "}
 						{formatDateTime(activeRoster.startedAt)}
 					</span>
@@ -105,9 +104,8 @@ export function ShiftRosterBar({ forceDeclare = false }: ShiftRosterBarProps = {
 								className="bg-muted/40 text-foreground/75 flex items-center gap-1.5 rounded-md border px-2 py-1 text-[13px]"
 							>
 								<span
-									className="bg-primary/10 text-primary inline-flex h-5 w-5 items-center justify-center text-[11px] font-medium"
+									className="bg-primary/10 text-primary inline-flex h-5 w-5 items-center justify-center text-[13px] font-medium"
 									aria-hidden="true"
-									style={MONO_STYLE}
 								>
 									{op?.initials ?? "?"}
 								</span>
@@ -122,7 +120,6 @@ export function ShiftRosterBar({ forceDeclare = false }: ShiftRosterBarProps = {
 						type="button"
 						onClick={() => setEditing(true)}
 						className={GHOST_BUTTON_CLASS}
-						style={MONO_STYLE}
 					>
 						Cambiar dotación
 					</button>
@@ -140,7 +137,7 @@ export function ShiftRosterBar({ forceDeclare = false }: ShiftRosterBarProps = {
 			className="bg-card flex flex-col gap-3 rounded-lg border p-3"
 		>
 			<header>
-				<h3 className={FIELD_LABEL_CLASS} style={MONO_STYLE}>
+				<h3 className={FIELD_LABEL_CLASS}>
 					Declarar dotación del turno
 				</h3>
 				<p className="text-muted-foreground mt-1 text-[13px] leading-snug">
@@ -151,7 +148,7 @@ export function ShiftRosterBar({ forceDeclare = false }: ShiftRosterBarProps = {
 
 			<form onSubmit={handleDeclare} className="flex flex-col gap-3" noValidate>
 				<div className="flex flex-col gap-1">
-					<label htmlFor={workstationFieldId} className={FIELD_LABEL_CLASS} style={MONO_STYLE}>
+					<label htmlFor={workstationFieldId} className={FIELD_LABEL_CLASS}>
 						Estación de trabajo
 					</label>
 					<CaptureSelect
@@ -163,7 +160,7 @@ export function ShiftRosterBar({ forceDeclare = false }: ShiftRosterBarProps = {
 				</div>
 
 				<fieldset className="flex flex-col gap-1">
-					<legend className={FIELD_LABEL_CLASS} style={MONO_STYLE}>
+					<legend className={FIELD_LABEL_CLASS}>
 						Operadores en turno
 					</legend>
 					<ul className="mt-1 flex flex-col gap-1">
@@ -185,7 +182,7 @@ export function ShiftRosterBar({ forceDeclare = false }: ShiftRosterBarProps = {
 											onChange={() => toggleOperator(op.id)}
 											className="accent-primary h-4 w-4"
 										/>
-										<span style={MONO_STYLE} className="text-muted-foreground text-[12px]">
+										<span className="text-muted-foreground text-[13px]">
 											{op.initials}
 										</span>
 										{op.name}
@@ -211,12 +208,11 @@ export function ShiftRosterBar({ forceDeclare = false }: ShiftRosterBarProps = {
 								setError(null)
 							}}
 							className={GHOST_BUTTON_CLASS}
-							style={MONO_STYLE}
 						>
 							Cancelar
 						</button>
 					)}
-					<button type="submit" className={PRIMARY_BUTTON_CLASS} style={MONO_STYLE}>
+					<button type="submit" className={PRIMARY_BUTTON_CLASS}>
 						Declarar turno
 					</button>
 				</div>

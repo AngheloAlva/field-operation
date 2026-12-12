@@ -77,7 +77,7 @@ export function MaintenanceKpis({ world, now }: MaintenanceKpisProps) {
 				{cells.map((cell) => (
 					<div key={cell.label} className="bg-card p-4">
 						<div className="mb-1 flex items-center gap-1.5">
-							<span className="text-muted-foreground text-[11px] font-medium tracking-wide uppercase">
+							<span className="text-muted-foreground text-[13px] font-medium tracking-wide uppercase">
 								{cell.label}
 							</span>
 							<ConceptInfo term={cell.term} label={cell.label} />

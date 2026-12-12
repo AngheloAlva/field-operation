@@ -340,22 +340,22 @@ function SummaryScreen() {
 						{integrity ?? "—"}
 						<span className="text-muted-foreground text-sm">/100</span>
 					</p>
-					<p className="text-muted-foreground text-[11px]">Índice de integridad</p>
+					<p className="text-muted-foreground text-[13px]">Índice de integridad</p>
 				</div>
 				<div className="rounded-xl border p-3 text-center">
 					<p className="text-2xl font-semibold tabular-nums">
 						{verified}
 						<span className="text-muted-foreground text-sm">/{SIM_STOPS.length}</span>
 					</p>
-					<p className="text-muted-foreground text-[11px]">Check-ins verificados</p>
+					<p className="text-muted-foreground text-[13px]">Check-ins verificados</p>
 				</div>
 				<div className="rounded-xl border p-3 text-center">
 					<p className="text-2xl font-semibold tabular-nums">{deferred}</p>
-					<p className="text-muted-foreground text-[11px]">Sincronizados en diferido</p>
+					<p className="text-muted-foreground text-[13px]">Sincronizados en diferido</p>
 				</div>
 				<div className="rounded-xl border p-3 text-center">
 					<p className="text-2xl font-semibold tabular-nums">{findings.length}</p>
-					<p className="text-muted-foreground text-[11px]">Hallazgos levantados</p>
+					<p className="text-muted-foreground text-[13px]">Hallazgos levantados</p>
 				</div>
 			</div>
 
@@ -399,7 +399,7 @@ function SyncQueueCard() {
 					Cola de sincronización
 					<span
 						className={cn(
-							"rounded-full border px-2 py-0.5 text-[11px] font-medium",
+							"rounded-full border px-2 py-0.5 text-[13px] font-medium",
 							online
 								? "border-emerald-600/30 bg-emerald-600/10 text-emerald-700 dark:text-emerald-400"
 								: "border-amber-600/30 bg-amber-600/10 text-amber-700 dark:text-amber-400"
@@ -433,15 +433,15 @@ function SyncQueueCard() {
 										{formatTime(checkIn.scannedAt)}
 									</span>
 									{checkIn.syncedAt === null ? (
-										<span className="shrink-0 rounded-full border border-amber-600/30 bg-amber-600/10 px-2 py-0.5 text-[11px] text-amber-700 dark:text-amber-400">
+										<span className="shrink-0 rounded-full border border-amber-600/30 bg-amber-600/10 px-2 py-0.5 text-[13px] text-amber-700 dark:text-amber-400">
 											En cola
 										</span>
 									) : lagMs !== null && lagMs > DEFERRED_SYNC_MS ? (
-										<span className="shrink-0 rounded-full border border-sky-600/30 bg-sky-600/10 px-2 py-0.5 text-[11px] text-sky-700 dark:text-sky-400">
+										<span className="shrink-0 rounded-full border border-sky-600/30 bg-sky-600/10 px-2 py-0.5 text-[13px] text-sky-700 dark:text-sky-400">
 											Subido {formatTime(checkIn.syncedAt)} (+{Math.round(lagMs / 60_000)} min)
 										</span>
 									) : (
-										<span className="text-muted-foreground shrink-0 text-[11px]">
+										<span className="text-muted-foreground shrink-0 text-[13px]">
 											Subido {formatTime(checkIn.syncedAt)}
 										</span>
 									)}
@@ -484,7 +484,7 @@ function PresenterPanel() {
 					<ol className="space-y-2">
 						{SCRIPT_STEPS.map((step, i) => (
 							<li key={step} className="flex gap-2 text-xs">
-								<span className="bg-muted text-muted-foreground flex size-4 shrink-0 items-center justify-center rounded-full text-[10px] font-semibold">
+								<span className="bg-muted text-muted-foreground flex size-4 shrink-0 items-center justify-center rounded-full text-[13px] font-semibold">
 									{i + 1}
 								</span>
 								<span className="text-muted-foreground">{step}</span>
@@ -509,7 +509,7 @@ function PresenterPanel() {
 					<HugeiconsIcon icon={Refresh01Icon} strokeWidth={2} />
 					Reiniciar simulación
 				</Button>
-				<p className="text-muted-foreground text-[11px] leading-snug">
+				<p className="text-muted-foreground text-[13px] leading-snug">
 					La simulación no altera el histórico: sus registros viven solo en esta pantalla y se
 					descartan al reiniciar.
 				</p>

@@ -41,7 +41,7 @@ export function EquipmentTreeDrawer() {
 			<button
 				type="button"
 				onClick={() => setOpen(true)}
-				className="bg-card text-foreground/80 hover:border-primary focus-visible:ring-primary inline-flex min-h-11 items-center gap-2 rounded-md border px-3.5 text-[12px] font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
+				className="bg-card text-foreground/80 hover:border-primary focus-visible:ring-primary inline-flex min-h-11 items-center gap-2 rounded-md border px-3.5 text-[13px] font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
 			>
 				<HugeiconsIcon icon={GridViewIcon} strokeWidth={1.8} className="size-4" />
 				Equipos

@@ -79,7 +79,7 @@ const LEVEL_TEXT_CLASS: Record<string, string> = {
 /** Uppercase micro-label with an optional glossary hint next to it. */
 function FieldLabel({ children, term }: { children: string; term?: string }) {
 	return (
-		<span className="text-muted-foreground flex items-center gap-1.5 text-[11px] leading-none font-medium tracking-wide uppercase">
+		<span className="text-muted-foreground flex items-center gap-1.5 text-[13px] leading-none font-medium tracking-wide uppercase">
 			{children}
 			{term && <ConceptInfo term={term} label={children} />}
 		</span>
@@ -249,7 +249,7 @@ function EquipmentPageBody() {
 								</p>
 							))}
 							{lastPumpRun && (
-								<p className="text-muted-foreground font-mono text-[11px]">
+								<p className="text-muted-foreground font-mono text-[13px]">
 									Última captura: +{formatHours(lastPumpRun.values.hoursRun)} ·{" "}
 									{shiftLabelOf(world, lastPumpRun.captureMeta.rosterId)} ·{" "}
 									{formatDateTime(lastPumpRun.captureMeta.enteredAt)} ({lastPumpRun.id})
@@ -329,7 +329,7 @@ function EquipmentPageBody() {
 				sublabel={`${stationName} · ${stationTanks.length} tanque(s)`}
 			>
 				<div className="flex flex-col gap-3 p-4">
-					<div className="text-muted-foreground flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px]">
+					<div className="text-muted-foreground flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px]">
 						<span className="tracking-wide uppercase">Conceptos</span>
 						<span className="flex items-center gap-1">
 							Tanque <ConceptInfo term="tanque" label="Tanque" />
@@ -414,7 +414,7 @@ function EquipmentPageBody() {
 
 							{series.length > 1 && firstPointKey && (
 								<div className="flex flex-col gap-2 rounded-lg border p-3">
-									<p className="text-muted-foreground text-[11px] tracking-wide uppercase">
+									<p className="text-muted-foreground text-[13px] tracking-wide uppercase">
 										PK {formatKm(integrityRows[0].km)} · historial de potencial
 									</p>
 									<Sparkline
@@ -437,7 +437,7 @@ function EquipmentPageBody() {
 											<span className={cn("font-medium", LEVEL_TEXT_CLASS[row.level])}>
 												{formatPotential(row.latestPotentialV)}
 											</span>
-											<span className="text-muted-foreground font-sans text-[11px]">
+											<span className="text-muted-foreground font-sans text-[13px]">
 												{levelLabel(row.level, row.latestPotentialV)}
 											</span>
 										</span>

@@ -88,7 +88,7 @@ function TaskDot({ bucket, onClickTask, compact = false }: TaskDotProps) {
 			aria-label={title}
 			className={cn(
 				"focus-visible:ring-primary flex w-full items-center gap-1 rounded px-0.5 py-0.5 text-left focus-visible:ring-2 focus-visible:outline-none max-sm:pointer-events-none",
-				"text-foreground text-[11px] leading-tight",
+				"text-foreground text-[13px] leading-tight",
 				canClick ? "hover:bg-muted cursor-pointer" : "cursor-default"
 			)}
 		>
@@ -160,7 +160,7 @@ export function MaintenanceCalendar({ world, now }: MaintenanceCalendarProps) {
 						type="button"
 						onClick={prevMonth}
 						aria-label="Mes anterior"
-						className="text-muted-foreground hover:text-foreground focus-visible:ring-primary min-h-11 rounded-md px-3 text-[12px] font-medium tracking-wide uppercase focus-visible:ring-2 focus-visible:outline-none"
+						className="text-muted-foreground hover:text-foreground focus-visible:ring-primary min-h-11 rounded-md px-3 text-[13px] font-medium tracking-wide uppercase focus-visible:ring-2 focus-visible:outline-none"
 					>
 						‹ Anterior
 					</button>
@@ -171,7 +171,7 @@ export function MaintenanceCalendar({ world, now }: MaintenanceCalendarProps) {
 						type="button"
 						onClick={nextMonth}
 						aria-label="Mes siguiente"
-						className="text-muted-foreground hover:text-foreground focus-visible:ring-primary min-h-11 rounded-md px-3 text-[12px] font-medium tracking-wide uppercase focus-visible:ring-2 focus-visible:outline-none"
+						className="text-muted-foreground hover:text-foreground focus-visible:ring-primary min-h-11 rounded-md px-3 text-[13px] font-medium tracking-wide uppercase focus-visible:ring-2 focus-visible:outline-none"
 					>
 						Siguiente ›
 					</button>
@@ -181,7 +181,7 @@ export function MaintenanceCalendar({ world, now }: MaintenanceCalendarProps) {
 					{DAY_HEADERS.map((d) => (
 						<div
 							key={d}
-							className="text-muted-foreground px-1 py-1.5 text-center text-[11px] font-medium tracking-wide uppercase"
+							className="text-muted-foreground px-1 py-1.5 text-center text-[13px] font-medium tracking-wide uppercase"
 						>
 							{d}
 						</div>
@@ -203,7 +203,7 @@ export function MaintenanceCalendar({ world, now }: MaintenanceCalendarProps) {
 									>
 										{cell.day !== null && (
 											<>
-												<div className="text-muted-foreground mb-1 text-right font-mono text-[11px] font-medium tabular-nums">
+												<div className="text-muted-foreground mb-1 text-right font-mono text-[13px] font-medium tabular-nums">
 													{cell.day}
 												</div>
 												<div className="flex flex-col gap-0.5 overflow-hidden max-sm:flex-row max-sm:flex-wrap">
@@ -227,7 +227,7 @@ export function MaintenanceCalendar({ world, now }: MaintenanceCalendarProps) {
 
 				{buckets.length === 0 && (
 					<div className="flex items-center justify-center border-t py-6">
-						<p className="text-muted-foreground text-[12px] tracking-wide uppercase">
+						<p className="text-muted-foreground text-[13px] tracking-wide uppercase">
 							Sin tareas en este período.
 						</p>
 					</div>

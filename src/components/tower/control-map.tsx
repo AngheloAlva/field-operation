@@ -63,7 +63,7 @@ function Legend() {
 	]
 	return (
 		<div className="bg-background/90 absolute top-3 left-3 z-10 rounded-md border px-3 py-2 backdrop-blur-sm">
-			<p className="text-muted-foreground mb-1.5 text-[11px] font-medium tracking-wide uppercase">
+			<p className="text-muted-foreground mb-1.5 text-[13px] font-medium tracking-wide uppercase">
 				Recorridos
 			</p>
 			<ul className="space-y-1">

@@ -64,7 +64,7 @@ function Kpi({
 				<HugeiconsIcon icon={icon} strokeWidth={1.8} className="size-4" />
 			</div>
 			<div className="grid min-w-0 gap-0.5">
-				<span className="text-muted-foreground text-[11px] font-medium tracking-wide uppercase">
+				<span className="text-muted-foreground text-[13px] font-medium tracking-wide uppercase">
 					{label}
 				</span>
 				<span

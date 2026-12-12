@@ -119,11 +119,11 @@ export function PkRuler({
 		>
 			{/* Section header */}
 			<div className="flex flex-wrap items-center justify-between gap-x-3 px-4 pt-2.5 pb-1">
-				<span className="text-foreground/75 text-[12px] font-medium tracking-wide uppercase">
+				<span className="text-foreground/75 text-[13px] font-medium tracking-wide uppercase">
 					La progresiva — pk 0 → pk {totalLengthKm}
 				</span>
 				<span
-					className="text-muted-foreground text-[12px]"
+					className="text-muted-foreground text-[13px]"
 					style={{ fontFamily: "var(--font-geist-mono), monospace" }}
 				>
 					{pipeline.name} · ∅{pipeline.diameterInches}&quot; · {sorted.length} estaciones

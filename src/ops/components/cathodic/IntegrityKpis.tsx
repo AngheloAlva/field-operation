@@ -29,7 +29,7 @@ export function IntegrityKpis({ world, now }: IntegrityKpisProps) {
 	if (world.cathodicReadings.length === 0) {
 		return (
 			<InstrumentBezel label="Estado de la protección">
-				<p className="text-muted-foreground px-4 py-8 text-center text-[12px] tracking-wide uppercase">
+				<p className="text-muted-foreground px-4 py-8 text-center text-[13px] tracking-wide uppercase">
 					Sin lecturas catódicas disponibles
 				</p>
 			</InstrumentBezel>
@@ -88,14 +88,14 @@ export function IntegrityKpis({ world, now }: IntegrityKpisProps) {
 				{cells.map((cell) => (
 					<div key={cell.label} className="bg-card p-4">
 						<div className="mb-1 flex items-center gap-1.5">
-							<span className="text-muted-foreground text-[11px] font-medium tracking-wide uppercase">
+							<span className="text-muted-foreground text-[13px] font-medium tracking-wide uppercase">
 								{cell.label}
 							</span>
 							<ConceptInfo term={cell.term} label={cell.label} />
 						</div>
 						<ReadoutStat value={cell.value} secondary={cell.secondary} status={cell.status} />
 						{cell.note && (
-							<p className="text-muted-foreground mt-1 text-[11px] font-medium">{cell.note}</p>
+							<p className="text-muted-foreground mt-1 text-[13px] font-medium">{cell.note}</p>
 						)}
 					</div>
 				))}

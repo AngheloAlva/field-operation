@@ -32,7 +32,7 @@ export function InstrumentBezel({
 }: InstrumentBezelProps) {
 	return (
 		<div className={cn("bg-card relative overflow-hidden rounded-xl border", className)}>
-			<div className="bg-muted/40 text-muted-foreground flex items-center justify-between gap-3 border-b px-4 py-2 font-mono text-[11px] font-medium tracking-wide uppercase">
+			<div className="bg-muted/40 text-muted-foreground flex items-center justify-between gap-3 border-b px-4 py-2 text-[13px] font-medium tracking-wide uppercase">
 				<span>{label}</span>
 				{(sublabel ?? status ?? actions) && (
 					<span className="flex items-center gap-3">

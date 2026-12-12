@@ -80,7 +80,7 @@ export function ReadingsTable({ world }: ReadingsTableProps) {
 						aria-label={`Ver historial del punto PK ${formatKm(row.km)}`}
 						onClick={() => selectEntity(row.pointKey, EntityType.CATHODIC_POINT)}
 						className={cn(
-							"focus-visible:ring-primary -mx-2 inline-flex min-h-11 items-center rounded-md px-2 font-mono tabular-nums focus-visible:ring-2 focus-visible:outline-none sm:min-h-8",
+							"focus-visible:ring-primary -mx-2 inline-flex min-h-11 items-center rounded-md px-2 font-mono tabular-nums focus-visible:ring-2 focus-visible:outline-none sm:min-h-9",
 							isSelected(row)
 								? "bg-primary/10 text-primary font-semibold"
 								: "hover:bg-muted text-foreground"
@@ -128,7 +128,7 @@ export function ReadingsTable({ world }: ReadingsTableProps) {
 				render: (row) => (
 					<span
 						className={cn(
-							"font-mono text-[12px] whitespace-nowrap",
+							"font-mono text-[13px] whitespace-nowrap",
 							row.trend === TrendFlag.DEGRADING ? "text-ops-critical" : "text-muted-foreground"
 						)}
 					>
@@ -145,7 +145,7 @@ export function ReadingsTable({ world }: ReadingsTableProps) {
 			label="Lecturas catódicas"
 			sublabel={`${sortedRows.length} ${sortedRows.length === 1 ? "punto" : "puntos"}`}
 		>
-			<div className="text-muted-foreground flex flex-wrap items-center gap-x-4 gap-y-1 border-b px-4 py-2 text-[11px] font-medium tracking-wide uppercase">
+			<div className="text-muted-foreground flex flex-wrap items-center gap-x-4 gap-y-1 border-b px-4 py-2 text-[13px] font-medium tracking-wide uppercase">
 				<span className="flex items-center gap-1">
 					Potencial catódico
 					<ConceptInfo term="potencial-catodico" label="Potencial catódico" />

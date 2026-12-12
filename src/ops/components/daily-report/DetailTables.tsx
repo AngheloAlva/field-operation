@@ -265,7 +265,7 @@ export function ObservationsList({ observations }: { observations: readonly Repo
 									variant={observation.open ? "warning" : "completed"}
 									label={observation.open ? "Abierta" : "Cerrada"}
 								/>
-								<span className="font-mono text-[12px] font-medium">{observation.id}</span>
+								<span className="font-mono text-[13px] font-medium">{observation.id}</span>
 								<span className="text-muted-foreground text-xs">{observation.area}</span>
 							</div>
 							<p className="text-sm">{observation.text}</p>

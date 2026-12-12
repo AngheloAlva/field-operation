@@ -29,11 +29,11 @@ export default function ReportesPage() {
 								href={card.href}
 								className="group bg-card hover:border-primary flex h-full flex-col gap-2 rounded-xl border p-4 transition-colors"
 							>
-								<div className="flex items-start justify-between gap-2">
+								<div className="flex flex-wrap items-start justify-between gap-2">
 									<h2 className="group-hover:text-primary text-sm font-semibold transition-colors">
 										{card.title}
 									</h2>
-									<span className="text-muted-foreground shrink-0 rounded-md border px-1.5 py-0.5 font-mono text-[11px]">
+									<span className="text-muted-foreground shrink-0 rounded-md border px-1.5 py-0.5 text-[13px]">
 										{card.scope}
 									</span>
 								</div>

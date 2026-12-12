@@ -891,7 +891,40 @@ function generateWorkOrders(
 		})
 	}
 
-	return workOrders
+	return keepOverdueWorkWhereItMatters(workOrders, equipment, today)
+}
+
+/** Statuses of a work order that is still open. */
+const OPEN_WORK_ORDER_STATUSES: readonly string[] = [
+	WorkOrderStatus.PLANNED,
+	WorkOrderStatus.IN_PROGRESS,
+	WorkOrderStatus.ON_HOLD,
+]
+
+/**
+ * An alert has to mean something: a line where every station shows a warning
+ * teaches the operator to ignore them. Overdue open work stays only at the
+ * stations that already have equipment out of service; everywhere else the
+ * open orders are programmed for the coming days. Together with the single
+ * cathodic alert, that leaves two stations with a warning. No RNG is drawn, so
+ * every other value of the dataset stays as it was.
+ */
+function keepOverdueWorkWhereItMatters(
+	workOrders: WorkOrder[],
+	equipment: Equipment[],
+	today: string
+): WorkOrder[] {
+	const stationsWithLockedEquipment = new Set(
+		equipment.filter((item) => !item.isOperational).map((item) => item.stationId)
+	)
+	return workOrders.map((order, index) => {
+		const overdueOpen =
+			OPEN_WORK_ORDER_STATUSES.includes(order.status) && order.programDate < today
+		if (!overdueOpen || !order.stationId || stationsWithLockedEquipment.has(order.stationId)) {
+			return order
+		}
+		return { ...order, programDate: offsetDate(today, 2 + (index % 9)) }
+	})
 }
 
 // ============================================================================

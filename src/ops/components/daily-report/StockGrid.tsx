@@ -39,10 +39,10 @@ export function StockGrid({ tanks, totalM3 }: StockGridProps) {
 							className="flex min-w-0 flex-col gap-1.5 border-r border-b px-4 py-3"
 						>
 							<div className="min-w-0">
-								<p className="truncate font-mono text-[12px] font-semibold" title={tank.tag}>
+								<p className="truncate font-mono text-[13px] font-semibold" title={tank.tag}>
 									{tank.tag}
 								</p>
-								<p className="text-muted-foreground truncate text-[11px]">{tank.stationName}</p>
+								<p className="text-muted-foreground truncate text-[13px]">{tank.stationName}</p>
 							</div>
 							<p className="flex items-baseline justify-between gap-2">
 								<span className="text-lg leading-none font-semibold tabular-nums">
@@ -72,7 +72,7 @@ export function StockGrid({ tanks, totalM3 }: StockGridProps) {
 									style={{ width: `${Math.min(tank.fillPct, 100)}%` }}
 								/>
 							</div>
-							<dl className="grid gap-0.5 text-[11px] tabular-nums">
+							<dl className="grid gap-0.5 text-[13px] tabular-nums">
 								<div className="flex justify-between gap-2">
 									<dt className="text-muted-foreground">Nivel</dt>
 									<dd>{formatMm(tank.levelMm)}</dd>

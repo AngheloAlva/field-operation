@@ -129,8 +129,7 @@ export function TankGauge({
 			<div className="flex min-w-0 flex-col gap-0.5">
 				{/* Tag / label */}
 				<span
-					className="text-foreground/75 truncate text-[12px] font-medium tracking-wide uppercase"
-					style={monoStyle}
+					className="text-foreground/75 truncate text-[13px] font-medium tracking-wide uppercase"
 				>
 					{label}
 				</span>
@@ -148,14 +147,14 @@ export function TankGauge({
 					</span>
 				</span>
 
-				<span className="text-foreground/75 text-[12px] font-medium tabular-nums" style={monoStyle}>
+				<span className="text-foreground/75 text-[13px] font-medium tabular-nums" style={monoStyle}>
 					{Math.round(level).toLocaleString("es-CL")} m³
 				</span>
 
 				{/* Temp · API line */}
 				{tempApiLine !== null && (
 					<span
-						className="text-muted-foreground flex items-center gap-1 text-[11px] tabular-nums"
+						className="text-muted-foreground flex items-center gap-1 text-[13px] tabular-nums"
 						style={monoStyle}
 					>
 						{tempApiLine}
