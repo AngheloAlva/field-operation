@@ -40,6 +40,7 @@ import type { HourlyControlInput, HourlyDraft, NumericHourlyField } from "@/ops/
 import { useDemoNow } from "@/ops/hooks/useDemoNow"
 import { useOpsStore } from "@/ops/store/worldStore"
 import { CommitStatus, effectiveHourlyRows, useCaptureStore } from "@/ops/store/captureStore"
+import { CaptureSelect } from "@/ops/components/capture/CaptureSelect"
 import { shortStationName } from "@/ops/components/shared/stationName"
 
 // ---------------------------------------------------------------------------
@@ -63,6 +64,9 @@ const COLUMN_UNIT: Record<HourlyField, string> = {
 	temperatureF: "°F",
 	apiGravity: "°API",
 }
+
+/** Keys the sheet handles on the tank cell instead of letting them open its list. */
+const GRID_KEYS = new Set(["Enter", "ArrowUp", "ArrowDown"])
 
 const KEYBOARD_HINT =
 	"Tab avanza · Enter baja a la hora siguiente · las flechas mueven entre celdas"
@@ -135,6 +139,8 @@ export function HourlyGrid({ autoFocus = true }: HourlyGridProps) {
 	const reasonRef = useRef<HTMLInputElement>(null)
 	/** Set before focus is moved by code, so the blur it causes does not save the row twice. */
 	const skipBlurRef = useRef(false)
+	// The tank list is a popup: focus leaving the cell for it is not leaving the row.
+	const tankListOpenRef = useRef(false)
 	const focusedOnceRef = useRef(false)
 
 	const savedRows = useMemo(() => effectiveHourlyRows(records), [records])
@@ -146,6 +152,17 @@ export function HourlyGrid({ autoFocus = true }: HourlyGridProps) {
 	const currentHour = hourStartIso(nowIso)
 	const hours = useMemo(() => operationalDayHours(operationalDayStart(nowIso)), [nowIso])
 	const tanks: Tank[] = world?.tanks ?? []
+	const tankItems = useMemo(
+		() =>
+			(world?.tanks ?? []).map((tank) => {
+				const station = world?.stations.find((candidate) => candidate.id === tank.stationId)
+				return {
+					value: tank.id,
+					label: `${tank.tag}${station ? ` · ${shortStationName(station.name)}` : ""}`,
+				}
+			}),
+		[world]
+	)
 	const fallbackTankId = world ? (demoReceivingTank(world)?.id ?? "") : ""
 
 	/** What a row holds before the operator touches it: its saved values, or blank with the usual tank. */
@@ -546,28 +563,27 @@ export function HourlyGrid({ autoFocus = true }: HourlyGridProps) {
 										if (!isNumericField(field)) {
 											return (
 												<td key={field} className={cn("border-b p-0.5", rowTone)}>
-													<select
+													<CaptureSelect
 														id={id}
-														aria-label={label}
+														ariaLabel={label}
 														value={draft.tankId}
-														onChange={(event) => updateCell(hourIso, field, event.target.value)}
-														onFocus={() => setActive({ hourIso, field })}
-														onBlur={(event) => handleBlur(event, hourIso, field)}
-														onKeyDown={(event) => handleKeyDown(event, hourIso, field)}
-														className="focus-visible:border-primary focus-visible:ring-primary/30 h-9 w-full min-w-36 rounded-md border border-transparent bg-transparent px-1.5 text-[14px] focus-visible:ring-2 focus-visible:outline-none"
-													>
-														{tanks.map((tank) => {
-															const station = world.stations.find(
-																(candidate) => candidate.id === tank.stationId
-															)
-															return (
-																<option key={tank.id} value={tank.id}>
-																	{tank.tag}
-																	{station ? ` · ${shortStationName(station.name)}` : ""}
-																</option>
-															)
-														})}
-													</select>
+														onValueChange={(next) => updateCell(hourIso, field, next)}
+														items={tankItems}
+														onOpenChange={(open) => {
+															tankListOpenRef.current = open
+														}}
+														onTriggerFocus={() => setActive({ hourIso, field })}
+														onTriggerBlur={(event) => {
+															// Focus moves into the open list: the cell is still being edited.
+															if (!tankListOpenRef.current) handleBlur(event, hourIso, field)
+														}}
+														onTriggerKeyDown={(event) => {
+															// Enter and the arrows move through the sheet; Space opens the list.
+															if (GRID_KEYS.has(event.key)) event.preventBaseUIHandler()
+															handleKeyDown(event, hourIso, field)
+														}}
+														triggerClassName="focus-visible:border-primary focus-visible:ring-primary/30 w-full min-w-36 rounded-md bg-transparent px-1.5 text-[14px] focus-visible:ring-2 data-[size=default]:h-9"
+													/>
 												</td>
 											)
 										}

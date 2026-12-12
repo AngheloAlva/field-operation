@@ -10,12 +10,16 @@ import { HugeiconsIcon } from "@hugeicons/react"
 import {
 	ArrowLeft01Icon,
 	ArrowRight01Icon,
+	CheckmarkBadge01Icon,
 	CheckmarkCircle02Icon,
+	Clock01Icon,
 	Download01Icon,
 	File01Icon,
+	SquareLock02Icon,
 } from "@hugeicons/core-free-icons"
 
 import { Button } from "@/components/ui/button"
+import { CaptureSelect } from "@/ops/components/capture/CaptureSelect"
 import { StatusBadge } from "@/ops/components/ui/StatusBadge"
 import { cn } from "@/ops/lib/cn"
 import { formatFullDate, formatPeriod, formatStamp } from "@/ops/lib/daily-report/format"
@@ -40,6 +44,13 @@ interface Step {
 	who: string
 	when: string
 }
+
+/** What each step of the report's life looks like: in progress, closed, reviewed. */
+const STEP_ICON = {
+	[ReportStatus.IN_PROGRESS]: Clock01Icon,
+	[ReportStatus.CLOSED]: SquareLock02Icon,
+	[ReportStatus.REVIEWED]: CheckmarkBadge01Icon,
+} as const satisfies Record<ReportStatus, typeof Clock01Icon>
 
 function steps(report: DailyReport): Step[] {
 	const operator = report.closed?.name ?? "Operador de turno"
@@ -148,18 +159,13 @@ export function ReportHeader({
 						<label className="sr-only" htmlFor="informe-fecha">
 							Fecha del informe
 						</label>
-						<select
+						<CaptureSelect
 							id="informe-fecha"
 							value={report.date}
-							onChange={(event) => onDateChange(event.target.value)}
-							className="bg-background focus-visible:ring-primary h-11 min-w-0 rounded-lg border px-3 text-sm font-medium focus-visible:ring-2 focus-visible:outline-none sm:h-9"
-						>
-							{dates.map((date) => (
-								<option key={date} value={date}>
-									{formatFullDate(date)}
-								</option>
-							))}
-						</select>
+							onValueChange={onDateChange}
+							items={dates.map((date) => ({ value: date, label: formatFullDate(date) }))}
+							triggerClassName="bg-background border-border focus-visible:ring-primary w-auto rounded-lg px-3 text-sm font-medium focus-visible:ring-2 data-[size=default]:h-11 sm:data-[size=default]:h-9"
+						/>
 						<Button
 							variant="outline"
 							size="icon"
@@ -206,13 +212,15 @@ export function ReportHeader({
 						<li
 							key={step.status}
 							aria-current={step.status === report.status ? "step" : undefined}
-							className="flex items-start gap-2"
+							className="flex items-start gap-2.5"
 						>
-							<span
+							<HugeiconsIcon
+								icon={STEP_ICON[step.status]}
+								strokeWidth={2}
 								aria-hidden
 								className={cn(
-									"mt-1 size-2.5 shrink-0 rounded-full border",
-									step.done ? "border-primary bg-primary" : "border-muted-foreground/50"
+									"mt-px size-[18px] shrink-0",
+									step.done ? "text-primary" : "text-muted-foreground/60"
 								)}
 							/>
 							<span className="grid leading-tight">

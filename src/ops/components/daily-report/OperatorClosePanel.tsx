@@ -15,6 +15,7 @@ import { useMemo, useState } from "react"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { Alert02Icon, CheckmarkCircle02Icon } from "@hugeicons/core-free-icons"
 import { formatTime } from "@/lib/labels"
+import { CaptureSelect } from "@/ops/components/capture/CaptureSelect"
 import { cn } from "@/ops/lib/cn"
 import { addHoursIso } from "@/ops/lib/clock"
 import { rosterNames, shiftWindowAt } from "@/ops/lib/capture/shift"
@@ -117,19 +118,14 @@ export function OperatorClosePanel() {
 							<label htmlFor="cierre-firma" className="text-foreground/80 text-[13px] font-medium">
 								Cierra el informe
 							</label>
-							<select
+							<CaptureSelect
 								id="cierre-firma"
 								value={signer}
-								onChange={(event) => setSigner(event.target.value)}
-								className="bg-background focus-visible:ring-primary/30 focus-visible:border-primary h-10 min-w-52 rounded-md border px-2.5 text-sm focus-visible:ring-2 focus-visible:outline-none"
-							>
-								<option value="">Elija quién firma</option>
-								{crew.map((name) => (
-									<option key={name} value={name}>
-										{name}
-									</option>
-								))}
-							</select>
+								onValueChange={setSigner}
+								items={crew.map((name) => ({ value: name, label: name }))}
+								placeholder="Elija quién firma"
+								triggerClassName="bg-background border-border focus-visible:border-primary focus-visible:ring-primary/30 min-w-52 rounded-md px-2.5 text-sm focus-visible:ring-2 data-[size=default]:h-10"
+							/>
 						</div>
 						<button
 							type="button"

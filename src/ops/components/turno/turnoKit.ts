@@ -12,6 +12,10 @@ export const PANEL_NOTE_CLASS = "text-muted-foreground text-[13px] leading-snug"
 export const INLINE_INPUT_CLASS =
 	"bg-background focus-visible:border-primary focus-visible:ring-primary/30 h-10 min-w-0 rounded-md border px-2.5 text-[14px] focus-visible:ring-2 focus-visible:outline-none"
 
+/** CaptureSelect trigger that sits in a row next to INLINE_INPUT_CLASS inputs. */
+export const INLINE_SELECT_TRIGGER_CLASS =
+	"bg-background border-border focus-visible:border-primary focus-visible:ring-primary/30 w-full rounded-md px-2.5 text-[14px] focus-visible:ring-2 data-[size=default]:h-10"
+
 export const INLINE_LABEL_CLASS = "text-foreground/80 text-[13px] font-medium"
 
 /** The one main action of a form or panel: filled, so it never reads as content. */

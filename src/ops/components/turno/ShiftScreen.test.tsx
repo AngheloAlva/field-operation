@@ -104,7 +104,6 @@ describe("ShiftScreen", () => {
 			"Novedades del turno",
 			"Avance hacia el cierre",
 			"Registros del turno",
-			"Dotación del turno",
 		]) {
 			const block = region(name)
 			const strip = block.firstElementChild?.firstElementChild
@@ -162,7 +161,8 @@ describe("ShiftScreen", () => {
 		expect(notes.getByText(/Alineación de múltiple para despacho desde TK-R101/)).toBeTruthy()
 
 		fireEvent.change(notes.getByLabelText("Hora de la novedad"), { target: { value: "17:40" } })
-		await user.selectOptions(notes.getByLabelText("Tipo de novedad"), "Incidente")
+		await user.click(notes.getByLabelText("Tipo de novedad"))
+		await user.click(await screen.findByRole("option", { name: "Incidente" }))
 		await user.type(
 			notes.getByLabelText("Descripción de la novedad"),
 			"Alarma de nivel alto en TK-E201, reconocida{Enter}"

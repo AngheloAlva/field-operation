@@ -6,11 +6,16 @@
  * Every record of the shift is attributed to this crew: no record carries an
  * individual author, so the roster is declared once and can be changed later.
  * When no roster is declared it shows the declaration form (workstation +
- * operators on duty, all pre-checked as the sensible default); once declared
- * it shows the current crew with the option to re-declare.
+ * operators on duty, all pre-checked as the sensible default), which opens the
+ * shift on the shift screen. Once declared it is the compact crew block at the
+ * bottom of the sidebar, in sight on every screen, with the option to
+ * re-declare; it has to be rendered inside the app sidebar.
  */
 
 import { useId, useState } from "react"
+import { HugeiconsIcon } from "@hugeicons/react"
+import { UserGroupIcon } from "@hugeicons/core-free-icons"
+import { SidebarMenu, SidebarMenuButton, SidebarMenuItem } from "@/components/ui/sidebar"
 import { useOpsStore } from "@/ops/store/worldStore"
 import { useCaptureStore } from "@/ops/store/captureStore"
 import { cn } from "@/ops/lib/cn"
@@ -155,46 +160,50 @@ export function ShiftRosterBar({ forceDeclare = false }: ShiftRosterBarProps = {
 	// Declared view — the current crew
 	// ------------------------------------------------------------------
 	if (activeRoster && !forceDeclare) {
+		const names = activeRoster.operatorIds.map(
+			(id) => world.operators.find((o) => o.id === id)?.name ?? id
+		)
 		return (
 			<section aria-label="Dotación del turno" className="min-w-0">
-				<InstrumentBezel
-					label="Dotación del turno"
-					sublabel={`${activeRoster.operatorIds.length} en turno`}
-					actions={
-						<button
-							type="button"
-							onClick={() => setEditing(true)}
-							className="bg-primary/12 text-primary hover:bg-primary/20 focus-visible:ring-primary/40 inline-flex min-h-9 items-center rounded-lg px-3 text-[14px] font-medium whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:outline-none"
-						>
-							Cambiar dotación
-						</button>
-					}
-					className="h-full"
-				>
-					<p className="text-muted-foreground px-4 pt-3 text-[13px]">
-						{workstationLabel(world, activeRoster.workstationId)} · desde{" "}
-						{formatDateTime(activeRoster.startedAt)}
-					</p>
-					<ul className="flex flex-wrap gap-2 p-4 pt-2.5">
-						{activeRoster.operatorIds.map((id) => {
+				<div className="grid gap-1.5 px-2 pb-1 group-data-[collapsible=icon]:hidden">
+					<div className="leading-snug">
+						<h2 className="text-sidebar-foreground/70 text-[13px] font-medium">
+							Dotación del turno
+						</h2>
+						<p className="text-muted-foreground text-[13px]">
+							{workstationLabel(world, activeRoster.workstationId)} · desde{" "}
+							{formatDateTime(activeRoster.startedAt)}
+						</p>
+					</div>
+					<ul className="grid gap-1">
+						{activeRoster.operatorIds.map((id, index) => {
 							const op = world.operators.find((o) => o.id === id)
 							return (
-								<li
-									key={id}
-									className="bg-muted/60 flex items-center gap-2 rounded-full py-1 pr-3 pl-1 text-[14px]"
-								>
+								<li key={id} className="flex min-w-0 items-center gap-2 text-[13px]">
 									<span
-										className="bg-primary/15 text-primary inline-flex size-7 items-center justify-center rounded-full font-mono text-[13px] font-medium"
+										className="bg-primary/15 text-primary inline-flex size-6 shrink-0 items-center justify-center rounded-full font-mono text-[11px] font-medium"
 										aria-hidden="true"
 									>
 										{op?.initials ?? "?"}
 									</span>
-									{op?.name ?? id}
+									<span className="truncate">{names[index]}</span>
 								</li>
 							)
 						})}
 					</ul>
-				</InstrumentBezel>
+				</div>
+				<SidebarMenu>
+					<SidebarMenuItem>
+						<SidebarMenuButton
+							tooltip={`Dotación del turno: ${names.join(", ")}`}
+							className="text-sidebar-foreground/70 [&_svg]:text-sidebar-foreground/60 hover:text-sidebar-foreground font-medium"
+							onClick={() => setEditing(true)}
+						>
+							<HugeiconsIcon icon={UserGroupIcon} strokeWidth={1.8} />
+							<span>Cambiar dotación</span>
+						</SidebarMenuButton>
+					</SidebarMenuItem>
+				</SidebarMenu>
 
 				<TurnoDialog
 					open={editing}

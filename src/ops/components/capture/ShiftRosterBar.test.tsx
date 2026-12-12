@@ -8,6 +8,20 @@ import { describe, it, expect, beforeEach, afterEach } from "vitest"
 import { ShiftRosterBar } from "./ShiftRosterBar"
 import { resetCaptureStores, declareStandardRoster } from "./captureTestFixtures"
 import { useCaptureStore } from "@/ops/store/captureStore"
+import { SidebarProvider } from "@/components/ui/sidebar"
+
+// jsdom has no matchMedia; the sidebar uses it to detect phones.
+window.matchMedia = ((query: string) => ({
+	matches: false,
+	media: query,
+	addEventListener: () => {},
+	removeEventListener: () => {},
+})) as unknown as typeof window.matchMedia
+
+/** The declared crew is a block of the app sidebar, so it renders inside one. */
+function renderInSidebar() {
+	return render(<ShiftRosterBar />, { wrapper: SidebarProvider })
+}
 
 afterEach(cleanup)
 
@@ -17,7 +31,7 @@ describe("ShiftRosterBar", () => {
 	})
 
 	it("shows the declaration form with every operator pre-checked when no roster exists", () => {
-		render(<ShiftRosterBar />)
+		renderInSidebar()
 		expect(screen.getByLabelText(/estación de trabajo/i)).toBeTruthy()
 		const checkboxes = screen.getAllByRole("checkbox") as HTMLInputElement[]
 		expect(checkboxes.length).toBe(3)
@@ -25,7 +39,7 @@ describe("ShiftRosterBar", () => {
 	})
 
 	it("declares the roster through the store and shows the declared crew", () => {
-		render(<ShiftRosterBar />)
+		renderInSidebar()
 		fireEvent.click(screen.getByRole("button", { name: /declarar turno/i }))
 
 		const roster = useCaptureStore.getState().activeRoster
@@ -33,14 +47,14 @@ describe("ShiftRosterBar", () => {
 		expect(roster?.workstationId).toBe("WST-0585")
 		expect(roster?.operatorIds).toEqual(["OPR-0580", "OPR-0581", "OPR-0599"])
 
-		// Declared view: workstation label + crew chips
+		// Declared view: workstation label + crew list
 		expect(screen.getByText(/SALA-OPS-PC1/)).toBeTruthy()
 		expect(screen.getByText("María Soto")).toBeTruthy()
 		expect(screen.getByText("Rosa Fuentes")).toBeTruthy()
 	})
 
 	it("excludes unchecked operators from the declared roster", () => {
-		render(<ShiftRosterBar />)
+		renderInSidebar()
 		// Uncheck Rosa Fuentes
 		const rosaCheckbox = screen
 			.getAllByRole("checkbox")
@@ -54,7 +68,7 @@ describe("ShiftRosterBar", () => {
 	})
 
 	it("rejects an empty crew with the store's message", () => {
-		render(<ShiftRosterBar />)
+		renderInSidebar()
 		for (const checkbox of screen.getAllByRole("checkbox")) {
 			fireEvent.click(checkbox)
 		}
@@ -65,7 +79,7 @@ describe("ShiftRosterBar", () => {
 
 	it("allows re-declaring the crew from the declared view", () => {
 		declareStandardRoster()
-		render(<ShiftRosterBar />)
+		renderInSidebar()
 		// Declared view first (María + Juan), then reopen the form
 		fireEvent.click(screen.getByRole("button", { name: /cambiar dotación/i }))
 		expect(screen.getByRole("button", { name: /declarar turno/i })).toBeTruthy()

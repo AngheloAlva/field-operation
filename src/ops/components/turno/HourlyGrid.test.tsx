@@ -124,6 +124,24 @@ describe("HourlyGrid", () => {
 		expect(document.activeElement).toBe(cell(HOUR_18, HourlyField.DESTINATION))
 	})
 
+	it("picks the receiving tank from a list, without leaving the row or saving it half-filled", async () => {
+		const user = userEvent.setup()
+		render(<HourlyGrid />)
+		const tankCell = cell(HOUR_18, HourlyField.TANK)
+		const before = tankCell.textContent
+
+		await user.click(tankCell)
+		const options = await screen.findAllByRole("option")
+		const other = options.find((option) => option.textContent !== before)!
+		const chosen = other.textContent
+		await user.click(other)
+
+		expect(tankCell.textContent).toBe(chosen)
+		// Focus went to the list and came back: the row was not taken as left
+		expect(savedRow(HOUR_18)).toBeUndefined()
+		expect(screen.queryByRole("alert")).toBeNull()
+	})
+
 	it("does not accept a value in the wrong format and says why, keeping the cell as it was", async () => {
 		const user = userEvent.setup()
 		render(<HourlyGrid />)

@@ -11,10 +11,12 @@ import { operationalDayStart } from "@/ops/lib/turno/hourly"
 import { shiftLabelOf } from "@/ops/lib/capture/shift"
 import { CommitStatus, useCaptureStore } from "@/ops/store/captureStore"
 import { useOpsStore } from "@/ops/store/worldStore"
+import { CaptureSelect } from "@/ops/components/capture/CaptureSelect"
 import { SHIFT_NOTE_TYPE_OPTIONS } from "@/ops/components/capture/formKit"
 import { InstrumentBezel } from "@/ops/components/shared/InstrumentBezel"
 import {
 	INLINE_INPUT_CLASS,
+	INLINE_SELECT_TRIGGER_CLASS,
 	PANEL_NOTE_CLASS,
 	TIME_INPUT_PROPS,
 	instantFromTime,
@@ -86,18 +88,13 @@ export function ShiftNotesPanel({ nowIso }: ShiftNotesPanelProps) {
 						onChange={(event) => setTime(event.target.value)}
 						className={`${INLINE_INPUT_CLASS} px-2 font-mono tabular-nums`}
 					/>
-					<select
-						aria-label="Tipo de novedad"
+					<CaptureSelect
+						ariaLabel="Tipo de novedad"
 						value={type}
-						onChange={(event) => setType(event.target.value)}
-						className={INLINE_INPUT_CLASS}
-					>
-						{SHIFT_NOTE_TYPE_OPTIONS.map((option) => (
-							<option key={option.value} value={option.value}>
-								{option.label}
-							</option>
-						))}
-					</select>
+						onValueChange={setType}
+						items={SHIFT_NOTE_TYPE_OPTIONS}
+						triggerClassName={INLINE_SELECT_TRIGGER_CLASS}
+					/>
 					<input
 						type="text"
 						aria-label="Descripción de la novedad"

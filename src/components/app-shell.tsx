@@ -45,6 +45,7 @@ import { OPERATOR_MONOGRAM, PRODUCT_NAME, STUDIO_CREDIT, STUDIO_URL } from "@/li
 import { OPERATOR } from "@/lib/seed/corridor"
 import { resetDemo } from "@/lib/reset-demo"
 import { isPatrolPath, PATRULLAJE_HABILITADO } from "@/lib/features"
+import { SidebarRoster } from "@/ops/components/turno/SidebarRoster"
 import { TopBarSignals } from "@/ops/components/turno/TopBarSignals"
 
 const ALL_NAV_SECTIONS = [
@@ -152,6 +153,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 					))}
 				</SidebarContent>
 				<SidebarFooter>
+					<SidebarRoster />
 					<SidebarMenu>
 						<SidebarMenuItem>
 							<SidebarMenuButton

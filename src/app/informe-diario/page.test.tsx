@@ -6,6 +6,7 @@
  */
 
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react"
+import userEvent from "@testing-library/user-event"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 
 let search = new URLSearchParams()
@@ -56,8 +57,8 @@ describe("/informe-diario on the demo day", () => {
 		render(<InformeDiarioPage />)
 		expect(screen.getByRole("heading", { level: 1, name: "Informe diario" })).toBeTruthy()
 		expect(screen.getByText("30 jul 07:00 a 31 jul 07:00")).toBeTruthy()
-		expect((screen.getByLabelText("Fecha del informe") as HTMLSelectElement).value).toBe(
-			"2026-07-31"
+		expect(screen.getByLabelText("Fecha del informe").textContent).toBe(
+			"viernes 31 de julio de 2026"
 		)
 		for (const block of BLOCKS) expect(screen.getByRole("region", { name: block })).toBeTruthy()
 	})
@@ -204,7 +205,7 @@ describe("/informe-diario date navigation", () => {
 		expect(screen.queryByRole("button", { name: "Marcar como revisado" })).toBeNull()
 	})
 
-	it("has no later day than the demo day and no earlier day than the first", () => {
+	it("has no later day than the demo day and no earlier day than the first", async () => {
 		render(<InformeDiarioPage />)
 		expect(
 			(screen.getByRole("button", { name: "Día siguiente" }) as HTMLButtonElement).disabled
@@ -215,9 +216,8 @@ describe("/informe-diario date navigation", () => {
 		expect(
 			(screen.getByRole("button", { name: "Día anterior" }) as HTMLButtonElement).disabled
 		).toBe(true)
-		expect((screen.getByLabelText("Fecha del informe") as HTMLSelectElement).options).toHaveLength(
-			7
-		)
+		await userEvent.setup().click(screen.getByLabelText("Fecha del informe"))
+		expect(await screen.findAllByRole("option")).toHaveLength(7)
 	})
 
 	it("says so when a day has nothing to call out", () => {
@@ -361,7 +361,7 @@ describe("/informe-diario operator view", () => {
 		)
 	})
 
-	it("closes the report in the name of a member of the crew, without any PIN", () => {
+	it("closes the report in the name of a member of the crew, without any PIN", async () => {
 		// Nothing pending: the late hour is filled and both movements are finished
 		act(() => {
 			useCaptureStore.getState().commitHourlyControl({
@@ -388,16 +388,19 @@ describe("/informe-diario operator view", () => {
 		const button = close.getByRole("button", { name: "Cerrar informe" }) as HTMLButtonElement
 		// Still off: the signed document needs a name
 		expect(button.disabled).toBe(true)
-		const signer = close.getByLabelText("Cierra el informe") as HTMLSelectElement
+		const user = userEvent.setup()
+		const signer = close.getByLabelText("Cierra el informe")
+		expect(signer.textContent).toBe("Elija quién firma")
+		await user.click(signer)
 		// Only the crew of the shift can sign
-		expect(Array.from(signer.options).map((option) => option.textContent)).toEqual([
-			"Elija quién firma",
+		const options = await screen.findAllByRole("option")
+		expect(options.map((option) => option.textContent)).toEqual([
 			"María Soto",
 			"Juan Pérez",
 			"Carla Muñoz",
 			"Diego Herrera",
 		])
-		fireEvent.change(signer, { target: { value: "Carla Muñoz" } })
+		await user.click(options[2])
 		fireEvent.click(button)
 
 		expect(close.getByRole("status").textContent).toMatch(/Cerrado por Carla Muñoz · 31 jul 18:0\d/)

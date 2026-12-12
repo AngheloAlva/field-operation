@@ -108,8 +108,8 @@ export function ShiftScreen() {
 	}
 
 	return (
-		<div className="flex flex-col gap-4">
-			<div className="grid gap-4 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+		<div className="gap-page flex flex-col">
+			<div className="gap-y-page grid gap-x-4 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
 				<NowPanel hourIso={currentHour} tasks={tasks} onOpen={openTask} />
 				<OverduePanel hours={overdue} onComplete={focusHourlyRow} />
 			</div>
@@ -120,16 +120,14 @@ export function ShiftScreen() {
 				</InstrumentBezel>
 			</section>
 
-			<div className="grid gap-4 lg:grid-cols-3">
+			<div className="gap-y-page grid gap-x-4 lg:grid-cols-3">
 				<OpenMovementsPanel nowIso={nowIso} />
 				<ShiftNotesPanel nowIso={nowIso} />
 				<CloseProgressPanel progress={progress} pumpHoursSaved={pumpHoursSaved} />
 			</div>
 
-			<div className="grid gap-4 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-				<ShiftRecords onNewEntry={() => setOpenKind(EntryKind.TANK_READING)} />
-				<ShiftRosterBar />
-			</div>
+			{/* The crew of the shift lives at the bottom of the sidebar (SidebarRoster). */}
+			<ShiftRecords onNewEntry={() => setOpenKind(EntryKind.TANK_READING)} />
 
 			<EntryDialog kind={openKind} onKindChange={setOpenKind} tankId={pendingTankId} />
 		</div>

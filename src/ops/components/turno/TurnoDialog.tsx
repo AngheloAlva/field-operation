@@ -32,7 +32,8 @@ export function TurnoDialog({ open, onClose, title, description, children }: Tur
 					<DialogTitle>{title}</DialogTitle>
 					{description && <DialogDescription>{description}</DialogDescription>}
 				</DialogHeader>
-				{children}
+				{/* min-w-0: a long value is cut inside its field, never widening the dialog. */}
+				<div className="min-w-0">{children}</div>
 			</DialogContent>
 		</Dialog>
 	)
