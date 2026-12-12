@@ -47,11 +47,10 @@ import {
 	STUDIO_CREDIT,
 	STUDIO_URL,
 } from "@/lib/brand"
-import { formatLongDate } from "@/lib/labels"
 import { OPERATOR } from "@/lib/seed/corridor"
 import { resetDemo } from "@/lib/reset-demo"
-import { DEMO_TODAY } from "@/lib/seed/random"
 import { isPatrolPath, PATRULLAJE_HABILITADO } from "@/lib/features"
+import { TopBarSignals } from "@/ops/components/turno/TopBarSignals"
 
 const ALL_NAV_SECTIONS = [
 	{
@@ -195,26 +194,29 @@ export function AppShell({ children }: { children: ReactNode }) {
 				</SidebarFooter>
 			</Sidebar>
 			<SidebarInset className="min-w-0">
-				<header className="bg-background/95 sticky top-0 z-20 flex h-14 shrink-0 items-center gap-2 border-b px-3 backdrop-blur sm:gap-3 sm:px-4 print:hidden">
-					<SidebarTrigger className="-ml-1" />
-					<Separator orientation="vertical" className="h-5! max-sm:hidden" />
-					<div className="sm:hidden" title={OPERATOR.name}>
-						<OperatorMark />
-						<span className="sr-only">{OPERATOR.name}</span>
+				<header className="bg-background/95 sticky top-0 z-20 border-b backdrop-blur print:hidden">
+					<div className="flex h-14 shrink-0 items-center gap-2 px-3 sm:gap-3 sm:px-4">
+						<SidebarTrigger className="-ml-1" />
+						<Separator orientation="vertical" className="h-5! max-sm:hidden" />
+						<div className="sm:hidden" title={OPERATOR.name}>
+							<OperatorMark />
+							<span className="sr-only">{OPERATOR.name}</span>
+						</div>
+						<div className="min-w-0 leading-tight max-sm:hidden">
+							<p className="truncate text-sm font-medium">
+								{OPERATOR.name}
+								<span className="max-2xl:hidden"> — {OPERATOR.line}</span>
+							</p>
+						</div>
+						<div className="ml-auto flex shrink-0 items-center gap-1 sm:gap-3">
+							{/* Time, shift and save status: always in sight on wide screens… */}
+							<TopBarSignals className="max-xl:hidden" />
+							<DemoNotice />
+							<TourButton />
+						</div>
 					</div>
-					<div className="min-w-0 leading-tight max-sm:hidden">
-						<p className="truncate text-sm font-medium">
-							{OPERATOR.name}
-							<span className="max-md:hidden"> — {OPERATOR.line}</span>
-						</p>
-					</div>
-					<div className="ml-auto flex shrink-0 items-center gap-1 sm:gap-3">
-						<p className="text-muted-foreground hidden text-xs tabular-nums lg:block">
-							{formatLongDate(DEMO_TODAY)}
-						</p>
-						<DemoNotice />
-						<TourButton />
-					</div>
+					{/* …and on their own row where the bar has no room for them. */}
+					<TopBarSignals className="flex-wrap border-t px-3 py-1.5 sm:px-4 xl:hidden" />
 				</header>
 				<div className="flex flex-1 flex-col">{children}</div>
 				<GuidedTour />
