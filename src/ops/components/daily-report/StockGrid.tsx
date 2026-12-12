@@ -1,6 +1,7 @@
 /**
- * Stock at the close: one cell per tank with its level, temperature, volume,
- * a fill bar and the change since the previous close.
+ * Stock at the close: one row per tank with its station, level, temperature,
+ * volume, fill (bar plus figure) and the change since the previous close.
+ * A compact table reads faster than a wall of cards and fits one screen.
  */
 
 import { cn } from "@/ops/lib/cn"
@@ -13,7 +14,7 @@ import {
 	formatTempF,
 } from "@/ops/lib/daily-report/format"
 import type { TankClose } from "@/ops/lib/daily-report/types"
-import { ReportBlock } from "./parts"
+import { ReportBlock, TABLE } from "./parts"
 
 /** Fill above this share of the capacity reads as a high level. */
 const HIGH_FILL_PCT = 85
@@ -23,6 +24,9 @@ interface StockGridProps {
 	totalM3: number
 }
 
+const NUMERIC_TH = cn(TABLE.th, "text-right")
+const NUMERIC_CELL = cn(TABLE.cell, "tabular-nums md:text-right")
+
 export function StockGrid({ tanks, totalM3 }: StockGridProps) {
 	return (
 		<ReportBlock
@@ -30,68 +34,100 @@ export function StockGrid({ tanks, totalM3 }: StockGridProps) {
 			label="Stock al cierre"
 			sublabel={`${tanks.length} estanques · ${formatM3(totalM3)} · variación contra el cierre anterior`}
 		>
-			<ul className="-mr-px -mb-px grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 xl:grid-cols-7">
-				{tanks.map((tank) => {
-					const high = tank.fillPct >= HIGH_FILL_PCT
-					return (
-						<li
-							key={tank.tankId}
-							className="flex min-w-0 flex-col gap-1.5 border-r border-b px-4 py-3"
-						>
-							<div className="min-w-0">
-								<p className="truncate font-mono text-[13px] font-semibold" title={tank.tag}>
+			<table className={TABLE.table}>
+				<thead className={TABLE.head}>
+					<tr>
+						<th scope="col" className={TABLE.th}>
+							Estanque
+						</th>
+						<th scope="col" className={TABLE.th}>
+							Estación
+						</th>
+						<th scope="col" className={NUMERIC_TH}>
+							Nivel
+						</th>
+						<th scope="col" className={NUMERIC_TH}>
+							Temperatura
+						</th>
+						<th scope="col" className={NUMERIC_TH}>
+							Volumen
+						</th>
+						<th scope="col" className={TABLE.th}>
+							Llenado
+						</th>
+						<th scope="col" className={NUMERIC_TH}>
+							Variación
+						</th>
+					</tr>
+				</thead>
+				<tbody className={TABLE.body}>
+					{tanks.map((tank) => {
+						const high = tank.fillPct >= HIGH_FILL_PCT
+						return (
+							<tr key={tank.tankId} className={TABLE.row}>
+								<th
+									scope="row"
+									data-label="Estanque"
+									className={cn(TABLE.cell, "text-left font-mono font-semibold whitespace-nowrap")}
+								>
 									{tank.tag}
-								</p>
-								<p className="text-muted-foreground truncate text-[13px]">{tank.stationName}</p>
-							</div>
-							<p className="flex items-baseline justify-between gap-2">
-								<span className="text-lg leading-none font-semibold tabular-nums">
-									{formatNumber(tank.closingM3)}
-									<span className="text-muted-foreground ml-1 text-xs font-normal">m³</span>
-								</span>
-								<span
+								</th>
+								<td data-label="Estación" className={TABLE.cell}>
+									{tank.stationName}
+								</td>
+								<td data-label="Nivel" className={NUMERIC_CELL}>
+									{formatMm(tank.levelMm)}
+								</td>
+								<td data-label="Temperatura" className={NUMERIC_CELL}>
+									{formatTempF(tank.temperatureF)}
+								</td>
+								<td data-label="Volumen" className={cn(NUMERIC_CELL, "font-medium")}>
+									{formatNumber(tank.closingM3)} m³
+								</td>
+								<td data-label="Llenado" className={TABLE.cell}>
+									<span className="inline-flex items-center gap-2 align-middle">
+										<span
+											role="meter"
+											aria-label={`Llenado de ${tank.tag}`}
+											aria-valuemin={0}
+											aria-valuemax={100}
+											aria-valuenow={Math.round(tank.fillPct)}
+											aria-valuetext={formatPct(tank.fillPct, 0)}
+											className="bg-muted inline-block h-2 w-24 overflow-hidden rounded-full"
+										>
+											<span
+												className={cn(
+													"block h-full rounded-full",
+													high ? "bg-ops-warning" : "bg-primary"
+												)}
+												style={{ width: `${Math.min(tank.fillPct, 100)}%` }}
+											/>
+										</span>
+										<span
+											className={cn(
+												"w-24 whitespace-nowrap tabular-nums",
+												high && "text-ops-warning font-medium"
+											)}
+										>
+											{formatPct(tank.fillPct, 0)}
+											{high && " · nivel alto"}
+										</span>
+									</span>
+								</td>
+								<td
+									data-label="Variación"
 									className={cn(
-										"text-xs font-medium tabular-nums",
-										high ? "text-ops-warning" : "text-muted-foreground"
+										NUMERIC_CELL,
+										tank.deltaM3 === 0 ? "text-muted-foreground" : "font-medium"
 									)}
 								>
-									{formatPct(tank.fillPct, 0)}
-								</span>
-							</p>
-							<div
-								role="meter"
-								aria-label={`Llenado de ${tank.tag}`}
-								aria-valuemin={0}
-								aria-valuemax={100}
-								aria-valuenow={Math.round(tank.fillPct)}
-								aria-valuetext={formatPct(tank.fillPct, 0)}
-								className="bg-muted h-1.5 overflow-hidden rounded-full"
-							>
-								<div
-									className={cn("h-full rounded-full", high ? "bg-ops-warning" : "bg-primary")}
-									style={{ width: `${Math.min(tank.fillPct, 100)}%` }}
-								/>
-							</div>
-							<dl className="grid gap-0.5 text-[13px] tabular-nums">
-								<div className="flex justify-between gap-2">
-									<dt className="text-muted-foreground">Nivel</dt>
-									<dd>{formatMm(tank.levelMm)}</dd>
-								</div>
-								<div className="flex justify-between gap-2">
-									<dt className="text-muted-foreground">Temperatura</dt>
-									<dd>{formatTempF(tank.temperatureF)}</dd>
-								</div>
-								<div className="flex justify-between gap-2">
-									<dt className="text-muted-foreground">Variación</dt>
-									<dd className={tank.deltaM3 === 0 ? "text-muted-foreground" : "font-medium"}>
-										{tank.deltaM3 === 0 ? "Sin variación" : `${formatSigned(tank.deltaM3)} m³`}
-									</dd>
-								</div>
-							</dl>
-						</li>
-					)
-				})}
-			</ul>
+									{tank.deltaM3 === 0 ? "Sin variación" : `${formatSigned(tank.deltaM3)} m³`}
+								</td>
+							</tr>
+						)
+					})}
+				</tbody>
+			</table>
 		</ReportBlock>
 	)
 }

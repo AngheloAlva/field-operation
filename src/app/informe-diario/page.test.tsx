@@ -22,6 +22,9 @@ import seedData from "@/ops/lib/data/seed.json"
 import type { PipelineWorld } from "@/ops/lib/domain"
 import { ReportRole, useDailyReportStore } from "@/ops/store/dailyReportStore"
 import { useOpsStore } from "@/ops/store/worldStore"
+import { useCaptureStore } from "@/ops/store/captureStore"
+import { useTurnoStore } from "@/ops/store/turnoStore"
+import { HOUR_16, resetDemoStores } from "@/ops/components/turno/turnoTestKit"
 import InformeDiarioPage from "./page"
 
 const world = seedData as unknown as PipelineWorld
@@ -76,7 +79,9 @@ describe("/informe-diario on the demo day", () => {
 		expect(summary.getByText("12.339")).toBeTruthy()
 		expect(summary.getByText("100,6 %")).toBeTruthy()
 		expect(summary.getByText("357.063")).toBeTruthy()
-		expect(summary.getByText("-113,3 m³")).toBeTruthy()
+		// The measurement difference keeps its secondary text to one short line
+		const secondary = summary.getByText("-11 m³ · mes -0,10 %")
+		expect(secondary.className).toContain("whitespace-nowrap")
 		expect(summary.getByText("+74 m³ vs. día anterior")).toBeTruthy()
 	})
 
@@ -93,14 +98,61 @@ describe("/informe-diario on the demo day", () => {
 		}
 	})
 
-	it("shows one stock cell per tank and one single entry per movement", () => {
+	it("shows the stock at the close as one compact table, a row per tank", () => {
 		render(<InformeDiarioPage />)
 		const stock = within(screen.getByRole("region", { name: "Stock al cierre" }))
+		expect(stock.getAllByRole("columnheader").map((th) => th.textContent)).toEqual([
+			"Estanque",
+			"Estación",
+			"Nivel",
+			"Temperatura",
+			"Volumen",
+			"Llenado",
+			"Variación",
+		])
+		expect(stock.getAllByRole("rowheader")).toHaveLength(world.tanks.length)
 		expect(stock.getAllByRole("meter")).toHaveLength(world.tanks.length)
+		const row = within(stock.getByRole("rowheader", { name: "TK-R101" }).closest("tr")!)
+		expect(row.getAllByRole("cell").map((cell) => cell.textContent)).toEqual([
+			"Paso Alto",
+			"12.000 mm",
+			"59,0 °F",
+			"18.000 m³",
+			"60 %",
+			"+6.333 m³",
+		])
+	})
+
+	it("collapses each log entry to one line and shows the detail on opening it", () => {
+		render(<InformeDiarioPage />)
 		const log = within(screen.getByRole("region", { name: "Novedades operacionales" }))
 		expect(log.getAllByText("Recepción desde Cargador Norte S.A.")).toHaveLength(1)
-		expect(log.getByText("En curso al cierre")).toBeTruthy()
-		expect(log.getAllByText("Nivel inicial").length).toBeGreaterThan(0)
+
+		const entry = log.getByText("Recepción desde Cargador Norte S.A.").closest("details")!
+		expect(entry.open).toBe(false)
+		// The line carries time, category, title and the main figure
+		const line = entry.querySelector("summary")!.textContent ?? ""
+		expect(line).toMatch(/^\d{2}:\d{2}/)
+		expect(line).toContain("Recepción")
+		expect(line).toMatch(/[\d.]+ m³/)
+
+		fireEvent.click(entry.querySelector("summary")!)
+		entry.open = true
+		fireEvent(entry, new Event("toggle"))
+		expect(within(entry).getAllByText("Nivel inicial").length).toBeGreaterThan(0)
+	})
+
+	it("opens the entries that need attention and keeps the rest collapsed", () => {
+		search = new URLSearchParams("fecha=2026-07-27")
+		render(<InformeDiarioPage />)
+		const log = screen.getByRole("region", { name: "Novedades operacionales" })
+		const entries = Array.from(log.querySelectorAll("details"))
+		const flagged = entries.filter((entry) => entry.textContent?.includes("Requiere atención"))
+		expect(flagged.length).toBeGreaterThan(0)
+		expect(flagged.every((entry) => entry.open)).toBe(true)
+		const rest = entries.filter((entry) => !flagged.includes(entry))
+		expect(rest.length).toBeGreaterThan(0)
+		expect(rest.every((entry) => !entry.open)).toBe(true)
 	})
 
 	it("links each work order to Mantenimiento", () => {
@@ -267,5 +319,97 @@ describe("/informe-diario formal document", () => {
 		render(<InformeDiarioPage />)
 		expect(within(screen.getByRole("article")).getByText("Patricia Lagos")).toBeTruthy()
 		expect(useDailyReportStore.getState().role).toBe(ReportRole.HEAD)
+	})
+})
+
+describe("/informe-diario operator view", () => {
+	beforeEach(() => {
+		resetDemoStores()
+	})
+
+	it("opens in the operator's view when the link says so, and as jefatura otherwise", () => {
+		render(<InformeDiarioPage />)
+		expect(screen.queryByRole("region", { name: /qué falta para cerrarlo/ })).toBeNull()
+		cleanup()
+
+		search = new URLSearchParams("rol=operador")
+		render(<InformeDiarioPage />)
+		expect(screen.getByRole("button", { name: "Operador" }).getAttribute("aria-pressed")).toBe(
+			"true"
+		)
+		expect(screen.getByRole("region", { name: /qué falta para cerrarlo/ })).toBeTruthy()
+	})
+
+	it("shows, above the report, what is missing to close it and keeps «Cerrar informe» off", () => {
+		search = new URLSearchParams("rol=operador")
+		render(<InformeDiarioPage />)
+		const panel = screen.getByRole("region", { name: /qué falta para cerrarlo/ })
+		// Above everything else on the page
+		expect(
+			panel.compareDocumentPosition(screen.getByRole("heading", { level: 1 })) &
+				Node.DOCUMENT_POSITION_FOLLOWING
+		).toBeTruthy()
+		const close = within(panel)
+		expect(close.getByText(/Período 31 jul 07:00 a 1 ago 07:00/)).toBeTruthy()
+		expect(close.getByText(/1 hora sin registrar/).textContent).toContain("16:00")
+		expect(close.getByText("2 movimientos sin término")).toBeTruthy()
+		expect(
+			(close.getByRole("button", { name: "Cerrar informe" }) as HTMLButtonElement).disabled
+		).toBe(true)
+		expect(close.getByRole("link", { name: "Completar en Turno" }).getAttribute("href")).toBe(
+			"/sala-de-control"
+		)
+	})
+
+	it("closes the report in the name of a member of the crew, without any PIN", () => {
+		// Nothing pending: the late hour is filled and both movements are finished
+		act(() => {
+			useCaptureStore.getState().commitHourlyControl({
+				hourIso: HOUR_16,
+				originM3: 521,
+				destinationM3: 522,
+				tankId: "TNK-0068",
+				levelMm: 5822,
+				temperatureF: 60.3,
+				apiGravity: 34,
+			})
+			for (const movement of useTurnoStore.getState().openMovements) {
+				useTurnoStore
+					.getState()
+					.finishMovement(movement.id, { endedAt: "2026-07-31T17:50:00.000Z", volumeM3: 900 })
+			}
+		})
+		search = new URLSearchParams("rol=operador")
+		render(<InformeDiarioPage />)
+		const close = within(screen.getByRole("region", { name: /qué falta para cerrarlo/ }))
+		expect(close.getByText("Todas las horas transcurridas están registradas")).toBeTruthy()
+		expect(close.getByText("Sin movimientos abiertos")).toBeTruthy()
+
+		const button = close.getByRole("button", { name: "Cerrar informe" }) as HTMLButtonElement
+		// Still off: the signed document needs a name
+		expect(button.disabled).toBe(true)
+		const signer = close.getByLabelText("Cierra el informe") as HTMLSelectElement
+		// Only the crew of the shift can sign
+		expect(Array.from(signer.options).map((option) => option.textContent)).toEqual([
+			"Elija quién firma",
+			"María Soto",
+			"Juan Pérez",
+			"Carla Muñoz",
+			"Diego Herrera",
+		])
+		fireEvent.change(signer, { target: { value: "Carla Muñoz" } })
+		fireEvent.click(button)
+
+		expect(close.getByRole("status").textContent).toMatch(/Cerrado por Carla Muñoz · 31 jul 18:0\d/)
+		expect(useDailyReportStore.getState().currentClose?.name).toBe("Carla Muñoz")
+		expect(document.body.textContent).not.toMatch(/\bPIN\b/)
+		expect(screen.queryByRole("dialog")).toBeNull()
+	})
+
+	it("goes back to open when the stores are rebuilt, as «Reiniciar demo» does", () => {
+		act(() => useDailyReportStore.getState().closeCurrentReport("Carla Muñoz"))
+		expect(useDailyReportStore.getState().currentClose).not.toBeNull()
+		useDailyReportStore.setState(initialStore, true)
+		expect(useDailyReportStore.getState().currentClose).toBeNull()
 	})
 })

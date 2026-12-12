@@ -12,6 +12,7 @@ import { Alert02Icon, CheckmarkCircle02Icon, Clock01Icon } from "@hugeicons/core
 import { formatDay, formatTime } from "@/lib/labels"
 import { cn } from "@/ops/lib/cn"
 import { HOURS_PER_DAY } from "@/ops/lib/turno/hourly"
+import { OPERATOR_REPORT_HREF } from "@/ops/store/dailyReportStore"
 import { SHIFT_TASK_STATUS_LABEL, ShiftTaskStatus } from "@/ops/lib/turno/tasks"
 import type { CloseProgress, ShiftTask, ShiftTaskId } from "@/ops/lib/turno/tasks"
 import { OUTLINE_BUTTON_CLASS, PANEL_CLASS, PANEL_NOTE_CLASS, PANEL_TITLE_CLASS } from "./turnoKit"
@@ -202,7 +203,7 @@ export function CloseProgressPanel({ progress, pumpHoursSaved }: CloseProgressPa
 				</CheckLine>
 			</ul>
 
-			<Link href="/informe-diario" className={cn(OUTLINE_BUTTON_CLASS, "self-start")}>
+			<Link href={OPERATOR_REPORT_HREF} className={cn(OUTLINE_BUTTON_CLASS, "self-start")}>
 				Ver informe del día
 			</Link>
 		</section>

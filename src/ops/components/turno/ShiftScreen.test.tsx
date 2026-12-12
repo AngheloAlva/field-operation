@@ -160,7 +160,7 @@ describe("ShiftScreen", () => {
 		expect(close.getByText("Falta registrar: 16:00")).toBeTruthy()
 		expect(close.getByText("2 movimientos sin término")).toBeTruthy()
 		expect(close.getByRole("link", { name: "Ver informe del día" }).getAttribute("href")).toBe(
-			"/informe-diario"
+			"/informe-diario?rol=operador"
 		)
 	})
 

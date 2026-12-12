@@ -35,6 +35,7 @@ import { AnnunciatorPanel } from "@/ops/components/control-room/AnnunciatorPanel
 
 import { CrudeMovementHero } from "@/ops/components/control-room/CrudeMovementHero"
 import { ShiftScreen } from "@/ops/components/turno/ShiftScreen"
+import { OPERATOR_REPORT_HREF } from "@/ops/store/dailyReportStore"
 import { Tabs } from "@/ops/components/ui/Tabs"
 import { SelectionDock } from "@/ops/components/control-room/SelectionDock"
 import { ConceptHintBadge } from "@/ops/components/shared/ConceptHintBadge"
@@ -137,7 +138,7 @@ function OverviewPanels({ world }: { world: PipelineWorld }) {
 			<div className="flex flex-wrap items-center justify-end gap-3 px-1">
 				<ConceptHintBadge />
 				<Link
-					href="/informe-diario"
+					href={OPERATOR_REPORT_HREF}
 					className="hover:border-primary hover:text-primary focus-visible:outline-primary inline-flex min-h-10 items-center rounded-lg border px-4 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
 				>
 					Ver informe del día

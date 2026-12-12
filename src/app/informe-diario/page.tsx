@@ -27,6 +27,7 @@ import {
 	WorksTable,
 } from "@/ops/components/daily-report/DetailTables"
 import { DocumentView } from "@/ops/components/daily-report/DocumentView"
+import { OperatorClosePanel } from "@/ops/components/daily-report/OperatorClosePanel"
 import { ReportHeader } from "@/ops/components/daily-report/ReportHeader"
 import { StockGrid } from "@/ops/components/daily-report/StockGrid"
 import { SummaryRow } from "@/ops/components/daily-report/SummaryRow"
@@ -36,7 +37,13 @@ import { useWorldData } from "@/ops/hooks/useWorldData"
 import { buildDailyReports, reportForDate, weekTrend } from "@/ops/lib/daily-report/build"
 import { formatPeriod } from "@/ops/lib/daily-report/format"
 import type { ReportCategory } from "@/ops/lib/daily-report/types"
-import { useDailyReportStore, withSessionReview } from "@/ops/store/dailyReportStore"
+import {
+	REPORT_ROLE_PARAM,
+	REPORT_ROLE_PARAM_VALUE,
+	ReportRole,
+	useDailyReportStore,
+	withSessionReview,
+} from "@/ops/store/dailyReportStore"
 import { useMaintenanceStore } from "@/ops/store/maintenanceStore"
 
 const DOCUMENT_VIEW = "documento"
@@ -56,12 +63,22 @@ function InformeDiarioBody() {
 	const searchParams = useSearchParams()
 	const dateParam = searchParams.get("fecha")
 	const documentView = searchParams.get("vista") === DOCUMENT_VIEW
+	const roleParam = searchParams.get(REPORT_ROLE_PARAM)
 
 	const role = useDailyReportStore((s) => s.role)
 	const setRole = useDailyReportStore((s) => s.setRole)
 	const reviews = useDailyReportStore((s) => s.reviews)
 	const markReviewed = useDailyReportStore((s) => s.markReviewed)
 	const statusOverrides = useMaintenanceStore((s) => s.overrides.workOrderStatuses)
+
+	// The view opens according to the role the link names: the operator's
+	// screens link here as operator, everything else keeps the role in use.
+	useEffect(() => {
+		const linked = Object.values(ReportRole).find(
+			(option) => REPORT_ROLE_PARAM_VALUE[option] === roleParam
+		)
+		if (linked) setRole(linked)
+	}, [roleParam, setRole])
 
 	const [category, setCategory] = useState<ReportCategory | null>(null)
 	const [query, setQuery] = useState("")
@@ -164,6 +181,8 @@ function InformeDiarioBody() {
 
 	return (
 		<div className="flex min-w-0 flex-1 flex-col gap-4 p-4">
+			{role === ReportRole.OPERATOR && <OperatorClosePanel />}
+
 			<ReportHeader
 				report={report}
 				dates={dates}

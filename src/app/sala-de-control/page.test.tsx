@@ -114,7 +114,7 @@ describe("ControlRoomPage — Panorama", () => {
 		const overview = screen.getByRole("tabpanel", { name: "Panorama" })
 		expect(
 			within(overview).getByRole("link", { name: "Ver informe del día" }).getAttribute("href")
-		).toBe("/informe-diario")
+		).toBe("/informe-diario?rol=operador")
 	})
 
 	it("opens on Panorama when the link carries a focused entity", () => {

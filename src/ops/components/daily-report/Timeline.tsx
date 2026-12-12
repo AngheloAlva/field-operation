@@ -7,8 +7,8 @@
  */
 
 import { HugeiconsIcon } from "@hugeicons/react"
-import { Search01Icon } from "@hugeicons/core-free-icons"
-import { useMemo } from "react"
+import { ArrowDown01Icon, Search01Icon } from "@hugeicons/core-free-icons"
+import { useMemo, useState } from "react"
 
 import { StatusIcon, StatusKind } from "@/ops/components/shared/StatusIcon"
 import { cn } from "@/ops/lib/cn"
@@ -118,75 +118,107 @@ interface TimelineProps {
 	highlightedId: string | null
 }
 
+/** The one figure worth reading without opening the entry: the volume moved, or its first detail. */
+export function mainDatum(entry: TimelineEntry): string | null {
+	if (entry.netM3 !== undefined) return `${formatNumber(entry.netM3)} m³`
+	return entry.fields[0]?.value ?? null
+}
+
+/**
+ * One entry, collapsed to a line (time, category, title, main figure) with
+ * the detail on opening it. Entries that need attention come open, and so
+ * does the one the reader just jumped to.
+ */
 function EntryRow({ entry, highlighted }: { entry: TimelineEntry; highlighted: boolean }) {
+	const [open, setOpen] = useState(entry.flagged)
 	const instant = entry.durationMin === null
 	const fields = entryFields(entry)
+	const datum = mainDatum(entry)
 	return (
 		<li
 			id={`entrada-${entry.id}`}
 			className={cn(
-				"grid scroll-mt-20 gap-x-4 gap-y-2 px-4 py-3 transition-colors sm:grid-cols-[7.5rem_minmax(0,1fr)]",
+				"scroll-mt-20 transition-colors",
 				highlighted && "bg-primary/5",
 				entry.flagged && "border-l-ops-warning border-l-2"
 			)}
 		>
-			<div className="flex items-baseline gap-2 sm:flex-col sm:gap-0.5">
-				<p className="font-mono text-sm font-semibold tabular-nums">
-					{formatTime(entry.startedAt)}
-					{!instant && (
-						<span className="text-muted-foreground font-normal">
-							{" – "}
-							{entry.endedAt ? formatTime(entry.endedAt) : "en curso"}
-						</span>
-					)}
-				</p>
-				{entry.durationMin !== null && (
-					<p className="text-muted-foreground text-[13px] tabular-nums">
-						{entry.inProgress
-							? `${formatDuration(entry.durationMin)} al cierre`
-							: formatDuration(entry.durationMin)}
-					</p>
-				)}
-			</div>
-
-			<div className="min-w-0">
-				<div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-					<span className="text-muted-foreground rounded-md border px-1.5 py-0.5 text-[13px] font-medium">
+			<details
+				open={open || highlighted}
+				onToggle={(event) => setOpen(event.currentTarget.open)}
+				className="group"
+			>
+				<summary className="hover:bg-muted/50 focus-visible:ring-primary flex min-h-11 cursor-pointer list-none flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2 focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-inset [&::-webkit-details-marker]:hidden">
+					<span className="w-28 shrink-0 font-mono text-sm font-semibold tabular-nums">
+						{formatTime(entry.startedAt)}
+						{!instant && (
+							<span className="text-muted-foreground font-normal">
+								{" – "}
+								{entry.endedAt ? formatTime(entry.endedAt) : "en curso"}
+							</span>
+						)}
+					</span>
+					<span className="text-muted-foreground shrink-0 rounded-md border px-1.5 py-0.5 text-[13px] font-medium">
 						{REPORT_CATEGORY_LABEL[entry.category]}
 					</span>
-					{entry.inProgress && (
-						<span className="bg-primary/10 text-primary rounded-md px-1.5 py-0.5 text-[13px] font-medium">
-							En curso al cierre
-						</span>
-					)}
+					<span className="min-w-0 flex-1 basis-48 text-sm font-medium sm:truncate">
+						{entry.title}
+					</span>
 					{entry.flagged && (
-						<span className="text-ops-warning inline-flex items-center gap-1 text-[13px] font-medium">
-							<StatusIcon status={StatusKind.WARNING} size={12} decorative />
+						<span className="text-ops-warning inline-flex shrink-0 items-center gap-1 text-[13px] font-medium">
+							<StatusIcon status={StatusKind.WARNING} size={14} decorative />
 							Requiere atención
 						</span>
 					)}
+					{datum && (
+						<span className="shrink-0 text-sm font-medium tabular-nums sm:max-w-56 sm:truncate">
+							{datum}
+						</span>
+					)}
+					<HugeiconsIcon
+						icon={ArrowDown01Icon}
+						strokeWidth={1.8}
+						aria-hidden
+						className="text-muted-foreground size-4 shrink-0 transition-transform group-open:rotate-180"
+					/>
+				</summary>
+
+				<div className="px-4 pt-1 pb-3 sm:pl-[8.75rem]">
+					<div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px]">
+						{entry.durationMin !== null && (
+							<span className="text-muted-foreground tabular-nums">
+								{entry.inProgress
+									? `${formatDuration(entry.durationMin)} al cierre`
+									: formatDuration(entry.durationMin)}
+							</span>
+						)}
+						{entry.inProgress && (
+							<span className="bg-primary/10 text-primary rounded-md px-1.5 py-0.5 font-medium">
+								En curso al cierre
+							</span>
+						)}
+						{entry.origin && entry.destination && (
+							<span className="text-muted-foreground">
+								<span className="sr-only">Origen: </span>
+								{entry.origin}
+								<span aria-hidden> → </span>
+								<span className="sr-only">. Destino: </span>
+								{entry.destination}
+							</span>
+						)}
+					</div>
+					{fields.length > 0 && (
+						<dl className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1.5 md:grid-cols-3 xl:grid-cols-4">
+							{fields.map((field) => (
+								<div key={field.label} className="min-w-0">
+									<dt className="text-muted-foreground text-[13px] leading-tight">{field.label}</dt>
+									<dd className="text-[13px] font-medium tabular-nums">{field.value}</dd>
+								</div>
+							))}
+						</dl>
+					)}
 				</div>
-				<p className="mt-1 text-sm font-medium">{entry.title}</p>
-				{entry.origin && entry.destination && (
-					<p className="text-muted-foreground text-xs">
-						<span className="sr-only">Origen: </span>
-						{entry.origin}
-						<span aria-hidden> → </span>
-						<span className="sr-only">. Destino: </span>
-						{entry.destination}
-					</p>
-				)}
-				{fields.length > 0 && (
-					<dl className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1.5 md:grid-cols-3 xl:grid-cols-4">
-						{fields.map((field) => (
-							<div key={field.label} className="min-w-0">
-								<dt className="text-muted-foreground text-[13px] leading-tight">{field.label}</dt>
-								<dd className="text-xs font-medium tabular-nums">{field.value}</dd>
-							</div>
-						))}
-					</dl>
-				)}
-			</div>
+			</details>
 		</li>
 	)
 }

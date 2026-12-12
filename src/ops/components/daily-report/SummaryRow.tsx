@@ -100,11 +100,12 @@ export function SummaryRow({ summary, previous }: SummaryRowProps) {
 						unit="%"
 						tone={diffTone(summary.diffPct)}
 						detail={
-							<>
-								{formatSigned(summary.diffM3)} m³ en el día · mes:{" "}
-								<span className="font-medium">{formatSigned(summary.monthDiffM3, 1)} m³</span> (
-								{formatSigned(summary.monthDiffPct, 2)} %)
-							</>
+							<span
+								className="whitespace-nowrap"
+								title={`Acumulado del mes: ${formatSigned(summary.monthDiffM3, 1)} m³`}
+							>
+								{formatSigned(summary.diffM3)} m³ · mes {formatSigned(summary.monthDiffPct, 2)} %
+							</span>
 						}
 						change={`${formatSigned(summary.diffM3 - previous.diffM3)} m³`}
 					/>
