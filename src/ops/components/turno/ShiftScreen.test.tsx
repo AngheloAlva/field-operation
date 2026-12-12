@@ -55,15 +55,18 @@ describe("ShiftScreen", () => {
 		expect(document.activeElement?.id).toBe(hourlyCellId(HOUR_18, HourlyField.ORIGIN))
 	})
 
-	it("one click on the pump task opens its form in place", async () => {
+	it("one click on the pump task opens its form in a dialog, never in the middle of the page", async () => {
 		const user = userEvent.setup()
 		render(<ShiftScreen />)
 		expect(screen.queryByRole("form", { name: "Horas de bomba" })).toBeNull()
 		await user.click(
 			within(region("Qué toca ahora")).getByRole("button", { name: /Horas de bombas/ })
 		)
-		expect(screen.getByRole("form", { name: "Horas de bomba" })).toBeTruthy()
-		expect(screen.queryByRole("dialog")).toBeNull()
+		const dialog = screen.getByRole("dialog", { name: "Nuevo registro" })
+		expect(within(dialog).getByRole("form", { name: "Horas de bomba" })).toBeTruthy()
+		// The other form entries are one tab away, inside the same dialog
+		expect(within(dialog).getByRole("tab", { name: "Lectura de estanque" })).toBeTruthy()
+		expect(within(dialog).getByRole("tab", { name: "Movimiento" })).toBeTruthy()
 	})
 
 	it("shows the hour left without a row and takes the operator to it", async () => {
@@ -83,6 +86,31 @@ describe("ShiftScreen", () => {
 		expect(
 			within(region("Qué toca ahora")).getByRole("button", { name: /Control horario/ }).textContent
 		).toMatch(/Guardado/)
+	})
+
+	it("keeps every form out of the page: only the hourly sheet and the quick note row take input", () => {
+		render(<ShiftScreen />)
+		const forms = screen.getAllByRole("form").map((form) => form.getAttribute("aria-label"))
+		expect(forms).toEqual(["Agregar novedad"])
+	})
+
+	it("frames every block with the titled card: a header strip above its content", () => {
+		render(<ShiftScreen />)
+		for (const name of [
+			"Qué toca ahora",
+			"Horas atrasadas",
+			"Control horario",
+			"Movimientos en curso",
+			"Novedades del turno",
+			"Avance hacia el cierre",
+			"Registros del turno",
+			"Dotación del turno",
+		]) {
+			const block = region(name)
+			const strip = block.firstElementChild?.firstElementChild
+			expect(strip?.className, name).toContain("border-b")
+			expect(strip?.textContent, name).toContain(name)
+		}
 	})
 
 	it("lists the movements in course with start and elapsed time", () => {
@@ -155,7 +183,7 @@ describe("ShiftScreen", () => {
 	it("shows what is missing to close the 07:00 report and links to it", () => {
 		render(<ShiftScreen />)
 		const close = within(region("Avance hacia el cierre"))
-		expect(close.getByText(/cierra el 1 ago a las/)).toBeTruthy()
+		expect(close.getByText("Cierra el 1 ago a las 07:00")).toBeTruthy()
 		expect(close.getByText("10 de 24")).toBeTruthy()
 		expect(close.getByText("Falta registrar: 16:00")).toBeTruthy()
 		expect(close.getByText("2 movimientos sin término")).toBeTruthy()

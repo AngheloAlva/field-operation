@@ -14,6 +14,8 @@ import { useId, useState } from "react"
 import { useOpsStore } from "@/ops/store/worldStore"
 import { useCaptureStore } from "@/ops/store/captureStore"
 import { cn } from "@/ops/lib/cn"
+import { InstrumentBezel } from "@/ops/components/shared/InstrumentBezel"
+import { TurnoDialog } from "@/ops/components/turno/TurnoDialog"
 import { CaptureSelect } from "./CaptureSelect"
 import {
 	FIELD_LABEL_CLASS,
@@ -77,146 +79,152 @@ export function ShiftRosterBar({ forceDeclare = false }: ShiftRosterBarProps = {
 	}
 
 	// ------------------------------------------------------------------
-	// Declared view — the current crew
+	// Declaration form — on its own when the shift opens, in a dialog to change the crew
 	// ------------------------------------------------------------------
-	if (activeRoster && !editing && !forceDeclare) {
-		return (
-			<section
-				aria-label="Dotación del turno"
-				className="bg-card flex flex-col gap-2 rounded-lg border p-3"
-			>
-				<header className="flex items-center justify-between gap-2">
-					<h3 className={FIELD_LABEL_CLASS}>
-						Dotación del turno
-					</h3>
-					<span className="text-muted-foreground text-[13px]">
-						{workstationLabel(world, activeRoster.workstationId)} · desde{" "}
-						{formatDateTime(activeRoster.startedAt)}
-					</span>
-				</header>
+	const form = (
+		<form onSubmit={handleDeclare} className="flex flex-col gap-3" noValidate>
+			<div className="flex flex-col gap-1">
+				<label htmlFor={workstationFieldId} className={FIELD_LABEL_CLASS}>
+					Estación de trabajo
+				</label>
+				<CaptureSelect
+					id={workstationFieldId}
+					value={effectiveWorkstationId}
+					onValueChange={setWorkstationId}
+					items={world.workstations.map((w) => ({ value: w.id, label: w.label }))}
+				/>
+			</div>
 
-				<ul className="flex flex-wrap gap-1.5">
-					{activeRoster.operatorIds.map((id) => {
-						const op = world.operators.find((o) => o.id === id)
+			<fieldset className="flex flex-col gap-1">
+				<legend className={FIELD_LABEL_CLASS}>Operadores en turno</legend>
+				<ul className="mt-1 flex flex-col gap-1">
+					{world.operators.map((op) => {
+						const checked = effectiveSelection.includes(op.id)
 						return (
-							<li
-								key={id}
-								className="bg-muted/40 text-foreground/75 flex items-center gap-1.5 rounded-md border px-2 py-1 text-[13px]"
-							>
-								<span
-									className="bg-primary/10 text-primary inline-flex h-5 w-5 items-center justify-center text-[13px] font-medium"
-									aria-hidden="true"
+							<li key={op.id}>
+								<label
+									className={cn(
+										"flex min-h-10 cursor-pointer items-center gap-2.5 rounded-md border px-3 py-2 text-[14px] transition-colors",
+										checked
+											? "border-primary/40 bg-primary/5 text-foreground"
+											: "border-border text-muted-foreground hover:text-foreground"
+									)}
 								>
-									{op?.initials ?? "?"}
-								</span>
-								{op?.name ?? id}
+									<input
+										type="checkbox"
+										checked={checked}
+										onChange={() => toggleOperator(op.id)}
+										className="accent-primary h-4 w-4"
+									/>
+									<span className="text-muted-foreground font-mono text-[13px]">{op.initials}</span>
+									{op.name}
+								</label>
 							</li>
 						)
 					})}
 				</ul>
+			</fieldset>
 
-				<div>
+			{error && (
+				<p role="alert" className="text-ops-critical text-[13px] leading-snug">
+					{error}
+				</p>
+			)}
+
+			<div className="flex justify-end gap-2">
+				{editing && (
 					<button
 						type="button"
-						onClick={() => setEditing(true)}
+						onClick={() => {
+							setEditing(false)
+							setError(null)
+						}}
 						className={GHOST_BUTTON_CLASS}
 					>
-						Cambiar dotación
+						Cancelar
 					</button>
-				</div>
+				)}
+				<button type="submit" className={cn(PRIMARY_BUTTON_CLASS, editing && "w-auto")}>
+					Declarar turno
+				</button>
+			</div>
+		</form>
+	)
+
+	// ------------------------------------------------------------------
+	// Declared view — the current crew
+	// ------------------------------------------------------------------
+	if (activeRoster && !forceDeclare) {
+		return (
+			<section aria-label="Dotación del turno" className="min-w-0">
+				<InstrumentBezel
+					label="Dotación del turno"
+					sublabel={`${activeRoster.operatorIds.length} en turno`}
+					actions={
+						<button
+							type="button"
+							onClick={() => setEditing(true)}
+							className="bg-primary/12 text-primary hover:bg-primary/20 focus-visible:ring-primary/40 inline-flex min-h-9 items-center rounded-lg px-3 text-[14px] font-medium whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:outline-none"
+						>
+							Cambiar dotación
+						</button>
+					}
+					className="h-full"
+				>
+					<p className="text-muted-foreground px-4 pt-3 text-[13px]">
+						{workstationLabel(world, activeRoster.workstationId)} · desde{" "}
+						{formatDateTime(activeRoster.startedAt)}
+					</p>
+					<ul className="flex flex-wrap gap-2 p-4 pt-2.5">
+						{activeRoster.operatorIds.map((id) => {
+							const op = world.operators.find((o) => o.id === id)
+							return (
+								<li
+									key={id}
+									className="bg-muted/60 flex items-center gap-2 rounded-full py-1 pr-3 pl-1 text-[14px]"
+								>
+									<span
+										className="bg-primary/15 text-primary inline-flex size-7 items-center justify-center rounded-full font-mono text-[13px] font-medium"
+										aria-hidden="true"
+									>
+										{op?.initials ?? "?"}
+									</span>
+									{op?.name ?? id}
+								</li>
+							)
+						})}
+					</ul>
+				</InstrumentBezel>
+
+				<TurnoDialog
+					open={editing}
+					onClose={() => {
+						setEditing(false)
+						setError(null)
+					}}
+					title="Cambiar dotación"
+					description="Los registros ya guardados conservan la dotación con la que se hicieron."
+				>
+					{form}
+				</TurnoDialog>
 			</section>
 		)
 	}
 
 	// ------------------------------------------------------------------
-	// Declaration form
+	// Opening the shift: the declaration is the only thing on the page
 	// ------------------------------------------------------------------
 	return (
-		<section
-			aria-label="Declarar dotación del turno"
-			className="bg-card flex flex-col gap-3 rounded-lg border p-3"
-		>
-			<header>
-				<h3 className={FIELD_LABEL_CLASS}>
-					Declarar dotación del turno
-				</h3>
-				<p className="text-muted-foreground mt-1 text-[13px] leading-snug">
-					Se declara una vez al abrir el turno. Los registros quedan asociados al turno y a esta
-					dotación.
-				</p>
-			</header>
-
-			<form onSubmit={handleDeclare} className="flex flex-col gap-3" noValidate>
-				<div className="flex flex-col gap-1">
-					<label htmlFor={workstationFieldId} className={FIELD_LABEL_CLASS}>
-						Estación de trabajo
-					</label>
-					<CaptureSelect
-						id={workstationFieldId}
-						value={effectiveWorkstationId}
-						onValueChange={setWorkstationId}
-						items={world.workstations.map((w) => ({ value: w.id, label: w.label }))}
-					/>
-				</div>
-
-				<fieldset className="flex flex-col gap-1">
-					<legend className={FIELD_LABEL_CLASS}>
-						Operadores en turno
-					</legend>
-					<ul className="mt-1 flex flex-col gap-1">
-						{world.operators.map((op) => {
-							const checked = effectiveSelection.includes(op.id)
-							return (
-								<li key={op.id}>
-									<label
-										className={cn(
-											"flex cursor-pointer items-center gap-2.5 border px-3 py-2 text-[14px] transition-colors",
-											checked
-												? "border-foreground/25 bg-muted/40 text-foreground"
-												: "border-border bg-card text-muted-foreground hover:text-foreground/75"
-										)}
-									>
-										<input
-											type="checkbox"
-											checked={checked}
-											onChange={() => toggleOperator(op.id)}
-											className="accent-primary h-4 w-4"
-										/>
-										<span className="text-muted-foreground text-[13px]">
-											{op.initials}
-										</span>
-										{op.name}
-									</label>
-								</li>
-							)
-						})}
-					</ul>
-				</fieldset>
-
-				{error && (
-					<p role="alert" className="text-ops-critical text-[13px] leading-snug">
-						{error}
+		<section aria-label="Declarar dotación del turno">
+			<InstrumentBezel label="Declarar dotación del turno">
+				<div className="flex flex-col gap-3 p-4">
+					<p className="text-muted-foreground text-[13px] leading-snug">
+						Se declara una vez al abrir el turno. Los registros quedan asociados al turno y a esta
+						dotación.
 					</p>
-				)}
-
-				<div className="flex gap-2">
-					{activeRoster && !forceDeclare && (
-						<button
-							type="button"
-							onClick={() => {
-								setEditing(false)
-								setError(null)
-							}}
-							className={GHOST_BUTTON_CLASS}
-						>
-							Cancelar
-						</button>
-					)}
-					<button type="submit" className={PRIMARY_BUTTON_CLASS}>
-						Declarar turno
-					</button>
+					{form}
 				</div>
-			</form>
+			</InstrumentBezel>
 		</section>
 	)
 }

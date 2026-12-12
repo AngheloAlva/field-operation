@@ -135,14 +135,14 @@ export function OperatorClosePanel() {
 							type="button"
 							disabled={!canClose}
 							onClick={() => closeCurrentReport(signer)}
-							className="border-primary bg-primary text-primary-foreground hover:bg-primary/90 focus-visible:ring-primary/40 inline-flex min-h-10 items-center rounded-lg border px-4 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50"
+							className="bg-primary text-primary-foreground hover:bg-primary/85 focus-visible:ring-primary/40 inline-flex min-h-10 items-center rounded-lg px-4 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50"
 						>
 							Cerrar informe
 						</button>
 						{missingCount > 0 && (
 							<Link
 								href="/sala-de-control"
-								className="hover:bg-muted focus-visible:ring-primary/40 inline-flex min-h-10 items-center rounded-lg border px-3 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
+								className="text-primary focus-visible:ring-primary/40 inline-flex min-h-10 items-center rounded-md text-sm font-medium underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:outline-none"
 							>
 								Completar en Turno
 							</Link>

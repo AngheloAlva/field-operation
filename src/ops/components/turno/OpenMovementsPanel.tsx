@@ -2,7 +2,8 @@
 
 /**
  * OpenMovementsPanel — movements in course, each with its start, the time
- * elapsed and a way to register its end without leaving the shift screen.
+ * elapsed and a way to register its end. The end is entered in a dialog, so
+ * the list keeps its shape.
  */
 
 import { useState } from "react"
@@ -15,15 +16,16 @@ import { CommitStatus } from "@/ops/store/captureStore"
 import { useTurnoStore } from "@/ops/store/turnoStore"
 import { useOpsStore } from "@/ops/store/worldStore"
 import { MOVEMENT_TYPE_LABELS, formatM3, nodeName } from "@/ops/components/capture/formKit"
+import { InstrumentBezel } from "@/ops/components/shared/InstrumentBezel"
+import { TurnoDialog } from "./TurnoDialog"
 import {
 	INLINE_INPUT_CLASS,
 	INLINE_LABEL_CLASS,
-	OUTLINE_BUTTON_CLASS,
-	PANEL_CLASS,
 	PANEL_NOTE_CLASS,
-	PANEL_TITLE_CLASS,
+	QUIET_BUTTON_CLASS,
 	SOLID_BUTTON_CLASS,
 	TIME_INPUT_PROPS,
+	TONAL_BUTTON_CLASS,
 	instantFromTime,
 	timeInputValue,
 } from "./turnoKit"
@@ -38,61 +40,78 @@ export function OpenMovementsPanel({ nowIso }: OpenMovementsPanelProps) {
 	const [closingId, setClosingId] = useState<string | null>(null)
 	const [closedNote, setClosedNote] = useState<string | null>(null)
 
-	return (
-		<section aria-labelledby="turno-movimientos" className={PANEL_CLASS}>
-			<h2 id="turno-movimientos" className={PANEL_TITLE_CLASS}>
-				Movimientos en curso
-			</h2>
+	const closing = movements.find((movement) => movement.id === closingId)
+	const describe = (movement: OpenMovement) =>
+		`${MOVEMENT_TYPE_LABELS[movement.type]}: ${nodeName(world, movement.fromNodeId)} → ${nodeName(world, movement.toNodeId)}`
 
-			{movements.length === 0 ? (
-				<p className={PANEL_NOTE_CLASS}>No hay movimientos abiertos.</p>
-			) : (
-				<ul className="flex flex-col gap-2">
-					{movements.map((movement) => (
-						<li key={movement.id} className="flex flex-col gap-2 rounded-lg border p-3">
-							<div>
-								<p className="text-[15px] font-medium">
-									{MOVEMENT_TYPE_LABELS[movement.type]}: {nodeName(world, movement.fromNodeId)} →{" "}
-									{nodeName(world, movement.toNodeId)}
-								</p>
-								<p className={PANEL_NOTE_CLASS}>
-									Inicio{" "}
-									<span className="font-mono tabular-nums">{formatTime(movement.startedAt)}</span> ·{" "}
-									{formatDuration(elapsedMinutes(movement.startedAt, nowIso))} en curso · programado{" "}
-									<span className="font-mono tabular-nums">{formatM3(movement.programmedM3)}</span>
-								</p>
-							</div>
-							{closingId === movement.id ? (
-								<FinishForm
-									movement={movement}
-									nowIso={nowIso}
-									onCancel={() => setClosingId(null)}
-									onFinished={(recordId) => {
-										setClosingId(null)
-										setClosedNote(`Término guardado: registro ${recordId}.`)
-									}}
-								/>
-							) : (
+	return (
+		<section aria-label="Movimientos en curso" className="min-w-0">
+			<InstrumentBezel
+				label="Movimientos en curso"
+				sublabel={movements.length === 0 ? "Ninguno" : `${movements.length} abiertos`}
+				className="h-full"
+			>
+				{movements.length === 0 ? (
+					<p className={`${PANEL_NOTE_CLASS} p-4`}>No hay movimientos abiertos.</p>
+				) : (
+					<ul className="divide-y">
+						{movements.map((movement) => (
+							<li
+								key={movement.id}
+								className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 py-3"
+							>
+								<div className="min-w-0 flex-1 basis-48">
+									<p className="text-[15px] font-medium">{describe(movement)}</p>
+									<p className={PANEL_NOTE_CLASS}>
+										Inicio{" "}
+										<span className="font-mono tabular-nums">{formatTime(movement.startedAt)}</span>{" "}
+										· {formatDuration(elapsedMinutes(movement.startedAt, nowIso))} en curso ·
+										programado{" "}
+										<span className="font-mono whitespace-nowrap tabular-nums">
+											{formatM3(movement.programmedM3)}
+										</span>
+									</p>
+								</div>
 								<button
 									type="button"
 									onClick={() => {
 										setClosingId(movement.id)
 										setClosedNote(null)
 									}}
-									className={`${OUTLINE_BUTTON_CLASS} self-start`}
+									className={TONAL_BUTTON_CLASS}
 								>
 									Registrar término
 								</button>
-							)}
-						</li>
-					))}
-				</ul>
-			)}
+							</li>
+						))}
+					</ul>
+				)}
+				{closedNote && (
+					<p role="status" className="text-ops-ok border-t px-4 py-2.5 text-[13px]">
+						{closedNote}
+					</p>
+				)}
+			</InstrumentBezel>
 
-			{/* Always in the layout, so the confirmation never pushes anything. */}
-			<p role="status" className="text-ops-ok min-h-5 text-[13px]">
-				{closedNote}
-			</p>
+			<TurnoDialog
+				open={closing !== undefined}
+				onClose={() => setClosingId(null)}
+				title="Registrar término"
+				description={closing ? describe(closing) : undefined}
+			>
+				{closing && (
+					<FinishForm
+						key={closing.id}
+						movement={closing}
+						nowIso={nowIso}
+						onCancel={() => setClosingId(null)}
+						onFinished={(recordId) => {
+							setClosingId(null)
+							setClosedNote(`Término guardado: registro ${recordId}.`)
+						}}
+					/>
+				)}
+			</TurnoDialog>
 		</section>
 	)
 }
@@ -140,22 +159,10 @@ function FinishForm({ movement, nowIso, onCancel, onFinished }: FinishFormProps)
 		<form
 			onSubmit={submit}
 			aria-label={`Registrar término de ${MOVEMENT_TYPE_LABELS[movement.type]}`}
-			className="flex flex-col gap-2"
+			className="flex flex-col gap-3"
 			noValidate
 		>
-			<div className="grid grid-cols-2 gap-2">
-				<div className="flex flex-col gap-1">
-					<label htmlFor={timeId} className={INLINE_LABEL_CLASS}>
-						Hora de término
-					</label>
-					<input
-						id={timeId}
-						{...TIME_INPUT_PROPS}
-						value={shownTime}
-						onChange={(event) => setTime(event.target.value)}
-						className={`${INLINE_INPUT_CLASS} font-mono tabular-nums`}
-					/>
-				</div>
+			<div className="grid grid-cols-2 gap-3">
 				<div className="flex flex-col gap-1">
 					<label htmlFor={volumeId} className={INLINE_LABEL_CLASS}>
 						Volumen final (m³)
@@ -174,17 +181,29 @@ function FinishForm({ movement, nowIso, onCancel, onFinished }: FinishFormProps)
 						className={`${INLINE_INPUT_CLASS} text-right font-mono tabular-nums`}
 					/>
 				</div>
+				<div className="flex flex-col gap-1">
+					<label htmlFor={timeId} className={INLINE_LABEL_CLASS}>
+						Hora de término
+					</label>
+					<input
+						id={timeId}
+						{...TIME_INPUT_PROPS}
+						value={shownTime}
+						onChange={(event) => setTime(event.target.value)}
+						className={`${INLINE_INPUT_CLASS} font-mono tabular-nums`}
+					/>
+				</div>
 			</div>
 			{/* Reserved line: the message appears without moving the buttons. */}
 			<p role="alert" className="text-ops-critical min-h-5 text-[13px] leading-snug">
 				{error}
 			</p>
-			<div className="flex gap-2">
+			<div className="flex justify-end gap-2">
+				<button type="button" onClick={onCancel} className={QUIET_BUTTON_CLASS}>
+					Cancelar
+				</button>
 				<button type="submit" className={SOLID_BUTTON_CLASS}>
 					Guardar
-				</button>
-				<button type="button" onClick={onCancel} className={OUTLINE_BUTTON_CLASS}>
-					Cancelar
 				</button>
 			</div>
 		</form>

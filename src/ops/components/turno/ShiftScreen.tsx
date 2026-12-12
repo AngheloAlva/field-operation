@@ -30,10 +30,11 @@ import { useOpsStore } from "@/ops/store/worldStore"
 import { ShiftRosterBar } from "@/ops/components/capture/ShiftRosterBar"
 import { HourlyGrid, focusHourlyRow } from "./HourlyGrid"
 import { OpenMovementsPanel } from "./OpenMovementsPanel"
-import { EntryKind, OtherEntries, ShiftRecords } from "./OtherEntries"
+import { EntryDialog, EntryKind, ShiftRecords } from "./OtherEntries"
 import { CloseProgressPanel, NowPanel, OverduePanel } from "./ShiftPanels"
 import { ShiftNotesPanel } from "./ShiftNotesPanel"
-import { PANEL_NOTE_CLASS, PANEL_TITLE_CLASS } from "./turnoKit"
+import { InstrumentBezel } from "@/ops/components/shared/InstrumentBezel"
+import { PANEL_NOTE_CLASS } from "./turnoKit"
 
 function toLedgerEntry(record: CaptureRecord): LedgerEntry {
 	const enteredAt = record.captureMeta.enteredAt
@@ -69,7 +70,7 @@ export function ShiftScreen() {
 		return (
 			<div className="mx-auto flex w-full max-w-[34rem] flex-col gap-3 py-2">
 				<div>
-					<h2 className={PANEL_TITLE_CLASS}>Abra el turno declarando la dotación</h2>
+					<h2 className="text-[15px] font-semibold">Abra el turno declarando la dotación</h2>
 					<p className={PANEL_NOTE_CLASS}>
 						Se hace una vez por turno. Después aparecen aquí los registros de la hora en curso.
 					</p>
@@ -100,20 +101,10 @@ export function ShiftScreen() {
 			)
 	)
 
-	function openEntry(kind: EntryKind) {
-		setOpenKind(kind)
-		// The form mounts on this render; bring it into view once it is there.
-		requestAnimationFrame(() => {
-			const section = document.getElementById("turno-otros")
-			section?.scrollIntoView?.({ block: "start", behavior: "smooth" })
-			section?.querySelector<HTMLElement>("form input, form [role='combobox']")?.focus()
-		})
-	}
-
 	function openTask(id: ShiftTaskId) {
 		if (id === ShiftTaskId.HOURLY) focusHourlyRow(currentHour)
-		else if (id === ShiftTaskId.TANKS) openEntry(EntryKind.TANK_READING)
-		else openEntry(EntryKind.PUMP_RUN)
+		else if (id === ShiftTaskId.TANKS) setOpenKind(EntryKind.TANK_READING)
+		else setOpenKind(EntryKind.PUMP_RUN)
 	}
 
 	return (
@@ -123,11 +114,10 @@ export function ShiftScreen() {
 				<OverduePanel hours={overdue} onComplete={focusHourlyRow} />
 			</div>
 
-			<section aria-labelledby="turno-control-horario" className="flex flex-col gap-2">
-				<h2 id="turno-control-horario" className={PANEL_TITLE_CLASS}>
-					Control horario
-				</h2>
-				<HourlyGrid />
+			<section aria-label="Control horario" className="min-w-0">
+				<InstrumentBezel label="Control horario" sublabel="Día operacional de 07:00 a 07:00">
+					<HourlyGrid />
+				</InstrumentBezel>
 			</section>
 
 			<div className="grid gap-4 lg:grid-cols-3">
@@ -137,12 +127,11 @@ export function ShiftScreen() {
 			</div>
 
 			<div className="grid gap-4 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-				<div className="flex min-w-0 flex-col gap-4">
-					<OtherEntries openKind={openKind} onOpenKindChange={setOpenKind} tankId={pendingTankId} />
-					<ShiftRecords />
-				</div>
+				<ShiftRecords onNewEntry={() => setOpenKind(EntryKind.TANK_READING)} />
 				<ShiftRosterBar />
 			</div>
+
+			<EntryDialog kind={openKind} onKindChange={setOpenKind} tankId={pendingTankId} />
 		</div>
 	)
 }

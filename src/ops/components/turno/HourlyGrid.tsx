@@ -407,12 +407,12 @@ export function HourlyGrid({ autoFocus = true }: HourlyGridProps) {
 			: null
 
 	return (
-		<div className="flex flex-col gap-2">
+		<div className="flex flex-col">
 			{/* One line of feedback that always takes the same room. */}
 			<div
 				id="hourly-grid-feedback"
 				aria-live="polite"
-				className="flex h-14 items-center overflow-hidden rounded-lg border px-3 text-[13px] leading-snug"
+				className="flex h-14 items-center overflow-hidden border-b px-4 text-[13px] leading-snug"
 			>
 				{correction ? (
 					<div className="flex w-full items-center gap-2">
@@ -462,10 +462,7 @@ export function HourlyGrid({ autoFocus = true }: HourlyGridProps) {
 				)}
 			</div>
 
-			<div
-				ref={scrollRef}
-				className="bg-card relative max-h-[27rem] overflow-auto rounded-xl border"
-			>
+			<div ref={scrollRef} className="relative max-h-[27rem] overflow-auto">
 				<table className="w-full min-w-[60rem] border-separate border-spacing-0 text-[14px]">
 					<caption className="sr-only">
 						Control horario del día operacional, de 07:00 a 07:00

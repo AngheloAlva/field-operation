@@ -6,13 +6,10 @@
  */
 
 import { lineTotalTargets, selectCurrentPeriodTargets } from "./currentTargets"
+import { InstrumentBezel } from "@/ops/components/shared/InstrumentBezel"
 import { useMemo } from "react"
 import { useShallow } from "zustand/react/shallow"
-import {
-	useSimulationStore,
-	useActiveFlows,
-	useSimulatedTime,
-} from "@/ops/store/simulationStore"
+import { useSimulationStore, useActiveFlows, useSimulatedTime } from "@/ops/store/simulationStore"
 import { AlertLevel } from "@/ops/lib/domain"
 import { computeCompliance } from "@/ops/lib/volumetrics/compliance"
 import type { ComplianceBand } from "@/ops/lib/volumetrics/compliance"
@@ -141,10 +138,7 @@ function MasterStatus({ world }: MasterStatusProps) {
 		<div className="flex min-w-0 items-center gap-3">
 			<StatusIcon status={globalStatus} size={18} decorative />
 			<span
-				className={cn(
-					"text-lg leading-tight font-semibold tabular-nums",
-					statusColor
-				)}
+				className={cn("text-lg leading-tight font-semibold tabular-nums", statusColor)}
 				aria-live="polite"
 				aria-label={`Estado global: ${statusLabel}`}
 			>
@@ -281,25 +275,14 @@ function GlobalReadouts({ world }: GlobalReadoutsProps) {
  */
 export function CommandRail({ world }: CommandRailProps) {
 	return (
-		<div className="bg-card rounded-xl border">
-			<div className="px-4 pt-2.5 pb-3 sm:px-5">
-				<div className="mb-1.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
-					<span className="flex items-center gap-2">
-						<span className="text-muted-foreground text-[13px] font-medium tracking-wide uppercase">
-							Estado de la línea
-						</span>
-						<StatusIcon status="FLOW" size={12} decorative />
-					</span>
-					<DataAsOf />
-				</div>
-				<div className="flex flex-wrap items-center justify-between gap-4">
-					{/* Left — master status */}
-					<MasterStatus world={world} />
+		<InstrumentBezel label="Estado de la línea" actions={<DataAsOf />}>
+			<div className="flex flex-wrap items-center justify-between gap-4 px-4 py-3 sm:px-5">
+				{/* Left — master status */}
+				<MasterStatus world={world} />
 
-					{/* Right — global readouts */}
-					<GlobalReadouts world={world} />
-				</div>
+				{/* Right — global readouts */}
+				<GlobalReadouts world={world} />
 			</div>
-		</div>
+		</InstrumentBezel>
 	)
 }

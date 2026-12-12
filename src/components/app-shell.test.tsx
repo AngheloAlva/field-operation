@@ -59,3 +59,18 @@ describe("AppShell with patrol hidden", () => {
 		expect(screen.queryByText(/Rondas contratadas/)).toBeNull()
 	})
 })
+
+describe("AppShell header", () => {
+	it("carries the time, the shift and the theme switch, and no demo notice", () => {
+		window.localStorage.setItem("field-operation:tour-seen", "1")
+		render(
+			<AppShell>
+				<p>contenido</p>
+			</AppShell>
+		)
+		const header = screen.getByRole("banner")
+		expect(header.textContent).toMatch(/Turno/)
+		expect(screen.getByRole("switch", { name: "Modo oscuro" })).toBeTruthy()
+		expect(header.textContent).not.toMatch(/Empresa ficticia|Datos simulados/)
+	})
+})

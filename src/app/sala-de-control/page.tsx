@@ -139,7 +139,7 @@ function OverviewPanels({ world }: { world: PipelineWorld }) {
 				<ConceptHintBadge />
 				<Link
 					href={OPERATOR_REPORT_HREF}
-					className="hover:border-primary hover:text-primary focus-visible:outline-primary inline-flex min-h-10 items-center rounded-lg border px-4 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+					className="bg-primary/12 text-primary hover:bg-primary/20 focus-visible:outline-primary inline-flex min-h-9 items-center rounded-lg px-3 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
 				>
 					Ver informe del día
 				</Link>

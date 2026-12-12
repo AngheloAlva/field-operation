@@ -3,9 +3,8 @@
  * a distance: nothing under 13 px, monospace only for numbers and codes.
  */
 
-export const PANEL_CLASS = "bg-card flex flex-col gap-3 rounded-xl border p-4"
-
-export const PANEL_TITLE_CLASS = "text-[15px] font-semibold"
+/** Body of a panel: the frame and its title strip come from InstrumentBezel. */
+export const PANEL_BODY_CLASS = "flex flex-col gap-3 p-4"
 
 export const PANEL_NOTE_CLASS = "text-muted-foreground text-[13px] leading-snug"
 
@@ -15,11 +14,21 @@ export const INLINE_INPUT_CLASS =
 
 export const INLINE_LABEL_CLASS = "text-foreground/80 text-[13px] font-medium"
 
+/** The one main action of a form or panel: filled, so it never reads as content. */
 export const SOLID_BUTTON_CLASS =
-	"border-primary bg-primary text-primary-foreground hover:bg-primary/90 focus-visible:ring-primary/40 inline-flex min-h-10 items-center justify-center rounded-lg border px-4 text-[14px] font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50"
+	"bg-primary text-primary-foreground hover:bg-primary/85 focus-visible:ring-primary/40 inline-flex min-h-10 items-center justify-center rounded-lg px-4 text-[14px] font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50"
 
-export const OUTLINE_BUTTON_CLASS =
-	"hover:bg-muted focus-visible:ring-primary/40 inline-flex min-h-10 items-center justify-center rounded-lg border px-3 text-[14px] font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
+/** An action on a row: a tinted pill, clearly a button without competing with the main one. */
+export const TONAL_BUTTON_CLASS =
+	"bg-primary/12 text-primary hover:bg-primary/20 focus-visible:ring-primary/40 inline-flex min-h-9 shrink-0 items-center justify-center gap-1.5 rounded-lg px-3 text-[14px] font-medium whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:outline-none"
+
+/** Secondary action inside a dialog (cancel, back). */
+export const QUIET_BUTTON_CLASS =
+	"bg-muted text-foreground hover:bg-muted/70 focus-visible:ring-primary/40 inline-flex min-h-10 items-center justify-center rounded-lg px-4 text-[14px] font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
+
+/** Navigation to another screen: a link that looks like a link. */
+export const LINK_CLASS =
+	"text-primary focus-visible:ring-primary/40 inline-flex min-h-9 items-center gap-1 rounded-md text-[14px] font-medium underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:outline-none"
 
 /**
  * A time field is plain text in hh:mm. The native time input follows the

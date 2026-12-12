@@ -38,11 +38,13 @@ export const FIELD_INPUT_CLASS =
 export const SELECT_TRIGGER_CLASS =
 	"w-full rounded-md border border-input bg-background px-3 py-2.5 text-[16px] text-foreground data-[size=default]:h-11 data-[size=default]:min-h-11 focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/30"
 
+/** The main action of a form: filled, so it reads as a button and not as content. */
 export const PRIMARY_BUTTON_CLASS =
-	"min-h-11 w-full rounded-lg border border-primary bg-primary/10 px-4 py-2.5 text-[15px] font-medium text-primary transition-colors hover:bg-primary hover:text-primary-foreground disabled:cursor-not-allowed disabled:border-border disabled:bg-muted/40 disabled:text-muted-foreground"
+	"min-h-11 w-full rounded-lg bg-primary px-4 py-2.5 text-[15px] font-medium text-primary-foreground transition-colors hover:bg-primary/85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground"
 
+/** Secondary action: a quiet filled pill, never an outline that blends with the content. */
 export const GHOST_BUTTON_CLASS =
-	"min-h-11 rounded-lg border bg-card px-3 py-2 text-[14px] font-medium text-foreground/80 transition-colors hover:bg-muted/60 hover:text-foreground"
+	"min-h-10 rounded-lg bg-muted px-4 py-2 text-[14px] font-medium text-foreground transition-colors hover:bg-muted/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
 
 // ---------------------------------------------------------------------------
 // Spanish labels for domain unions (UI copy)

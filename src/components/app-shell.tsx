@@ -41,17 +41,10 @@ import {
 	SidebarProvider,
 	SidebarTrigger,
 } from "@/components/ui/sidebar"
-import {
-	DEMO_NOTICE,
-	OPERATOR_MONOGRAM,
-	PRODUCT_NAME,
-	STUDIO_CREDIT,
-	STUDIO_URL,
-} from "@/lib/brand"
+import { OPERATOR_MONOGRAM, PRODUCT_NAME, STUDIO_CREDIT, STUDIO_URL } from "@/lib/brand"
 import { OPERATOR } from "@/lib/seed/corridor"
 import { resetDemo } from "@/lib/reset-demo"
 import { isPatrolPath, PATRULLAJE_HABILITADO } from "@/lib/features"
-import { cn } from "@/lib/utils"
 import { TopBarSignals } from "@/ops/components/turno/TopBarSignals"
 
 const ALL_NAV_SECTIONS = [
@@ -109,20 +102,6 @@ function OperatorMark() {
 				/>
 			</svg>
 		</div>
-	)
-}
-
-/** Standard fiction notice, verbatim at every width. */
-function DemoNotice({ className }: { className?: string }) {
-	return (
-		<p
-			className={cn(
-				"border-primary/25 bg-primary/5 text-primary rounded-full border px-2.5 py-1 text-[13px] leading-none font-medium whitespace-nowrap",
-				className
-			)}
-		>
-			{DEMO_NOTICE}
-		</p>
 	)
 }
 
@@ -218,17 +197,12 @@ export function AppShell({ children }: { children: ReactNode }) {
 						<div className="ml-auto flex shrink-0 items-center gap-1 sm:gap-3">
 							{/* Time, shift and save status: always in sight on wide screens… */}
 							<TopBarSignals className="max-xl:hidden" />
-							<DemoNotice className="max-sm:hidden" />
 							<ThemeToggle />
 							<TourButton />
 						</div>
 					</div>
 					{/* …and on their own row where the bar has no room for them. */}
-					<div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 border-t px-3 py-1.5 sm:px-4 xl:hidden">
-						<TopBarSignals className="flex-wrap" />
-						{/* The phone bar has no room for the notice next to the buttons. */}
-						<DemoNotice className="sm:hidden" />
-					</div>
+					<TopBarSignals className="flex-wrap border-t px-3 py-1.5 sm:px-4 xl:hidden" />
 				</header>
 				<div className="flex flex-1 flex-col">{children}</div>
 				<GuidedTour />

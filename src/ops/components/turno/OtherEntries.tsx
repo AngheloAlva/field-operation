@@ -1,14 +1,13 @@
 "use client"
 
 /**
- * OtherEntries — the entry types that stay as forms (tank reading, movement,
- * pump hours), opened in place inside the shift screen, and the records the
- * shift has saved, each with its correction trail.
+ * The entries that stay as forms (tank reading, movement, pump hours) and the
+ * records the shift has saved. Forms open in a dialog over the shift screen;
+ * so does the detail of a record, with its correction trail.
  */
 
 import { useMemo, useState } from "react"
 import { getEffectiveRecords } from "@/ops/lib/capture/ledger"
-import { cn } from "@/ops/lib/cn"
 import { CaptureRecordKind, useCaptureStore } from "@/ops/store/captureStore"
 import { useOpsStore } from "@/ops/store/worldStore"
 import { AmendmentTrail } from "@/ops/components/capture/AmendmentTrail"
@@ -21,7 +20,10 @@ import {
 	describeCaptureValues,
 	formatDateTime,
 } from "@/ops/components/capture/formKit"
-import { OUTLINE_BUTTON_CLASS, PANEL_CLASS, PANEL_NOTE_CLASS, PANEL_TITLE_CLASS } from "./turnoKit"
+import { InstrumentBezel } from "@/ops/components/shared/InstrumentBezel"
+import { Tabs } from "@/ops/components/ui/Tabs"
+import { TurnoDialog } from "./TurnoDialog"
+import { PANEL_NOTE_CLASS, TONAL_BUTTON_CLASS } from "./turnoKit"
 
 export const EntryKind = {
 	TANK_READING: CaptureRecordKind.TANK_READING,
@@ -30,67 +32,52 @@ export const EntryKind = {
 } as const
 export type EntryKind = (typeof EntryKind)[keyof typeof EntryKind]
 
-const ENTRY_LABEL: Record<EntryKind, string> = {
-	TANK_READING: "Lectura de estanque",
-	MOVEMENT: "Movimiento",
-	PUMP_RUN: "Horas de bomba",
-}
-
-const ENTRY_KINDS: readonly EntryKind[] = [
-	EntryKind.TANK_READING,
-	EntryKind.MOVEMENT,
-	EntryKind.PUMP_RUN,
+const ENTRY_TABS = [
+	{ id: EntryKind.TANK_READING, label: "Lectura de estanque" },
+	{ id: EntryKind.MOVEMENT, label: "Movimiento" },
+	{ id: EntryKind.PUMP_RUN, label: "Horas de bomba" },
 ]
 
-export interface OtherEntriesProps {
-	/** Form open right now (null: none). Owned by ShiftScreen so a task can open one. */
-	openKind: EntryKind | null
-	onOpenKindChange: (kind: EntryKind | null) => void
+export interface EntryDialogProps {
+	/** Form shown (null: the dialog is closed). Owned by ShiftScreen so a task can open one. */
+	kind: EntryKind | null
+	onKindChange: (kind: EntryKind | null) => void
 	/** Tank the reading form opens on. */
 	tankId?: string
 }
 
-export function OtherEntries({ openKind, onOpenKindChange, tankId }: OtherEntriesProps) {
+/** One dialog for the three form entries; the tabs switch between them. */
+export function EntryDialog({ kind, onKindChange, tankId }: EntryDialogProps) {
 	return (
-		<section id="turno-otros" aria-labelledby="turno-otros-titulo" className={PANEL_CLASS}>
-			<h2 id="turno-otros-titulo" className={PANEL_TITLE_CLASS}>
-				Otros registros
-			</h2>
-			<div className="flex flex-wrap gap-2" role="group" aria-label="Tipo de registro">
-				{ENTRY_KINDS.map((kind) => (
-					<button
-						key={kind}
-						type="button"
-						aria-expanded={openKind === kind}
-						onClick={() => onOpenKindChange(openKind === kind ? null : kind)}
-						className={cn(
-							OUTLINE_BUTTON_CLASS,
-							openKind === kind && "border-primary bg-primary/10 text-primary"
-						)}
-					>
-						{ENTRY_LABEL[kind]}
-					</button>
-				))}
-			</div>
-
-			{openKind && (
-				<div className="max-w-[40rem] rounded-lg border p-3 sm:p-4">
-					{openKind === EntryKind.TANK_READING && (
+		<TurnoDialog open={kind !== null} onClose={() => onKindChange(null)} title="Nuevo registro">
+			{kind && (
+				<>
+					<Tabs
+						tabs={ENTRY_TABS}
+						activeTab={kind}
+						onTabChange={(id) => onKindChange(id as EntryKind)}
+						ariaLabel="Tipo de registro"
+					/>
+					{kind === EntryKind.TANK_READING && (
 						<TankReadingForm key={`tank-${tankId ?? ""}`} initialTankId={tankId} />
 					)}
-					{openKind === EntryKind.MOVEMENT && <MovementForm />}
-					{openKind === EntryKind.PUMP_RUN && <PumpRunForm />}
-				</div>
+					{kind === EntryKind.MOVEMENT && <MovementForm />}
+					{kind === EntryKind.PUMP_RUN && <PumpRunForm />}
+				</>
 			)}
-		</section>
+		</TurnoDialog>
 	)
 }
 
-/** Records of the session in force, with the trail and the way to correct them. */
-export function ShiftRecords() {
+export interface ShiftRecordsProps {
+	onNewEntry: () => void
+}
+
+/** Records of the session in force; opening one shows its trail and the way to correct it. */
+export function ShiftRecords({ onNewEntry }: ShiftRecordsProps) {
 	const world = useOpsStore((state) => state.world)
 	const records = useCaptureStore((state) => state.records)
-	const [trailRecordId, setTrailRecordId] = useState<string | null>(null)
+	const [detailId, setDetailId] = useState<string | null>(null)
 
 	// The hourly control is corrected on its own sheet, so it stays out of this list.
 	const listed = useMemo(
@@ -102,53 +89,65 @@ export function ShiftRecords() {
 	)
 
 	return (
-		<section aria-labelledby="turno-registros" className={PANEL_CLASS}>
-			<h2 id="turno-registros" className={PANEL_TITLE_CLASS}>
-				Registros del turno
-			</h2>
-			{listed.length === 0 ? (
-				<p className={PANEL_NOTE_CLASS}>
-					Aquí quedan las lecturas, movimientos, horas de bomba y novedades que guarde el turno.
-				</p>
-			) : (
-				<ul className="flex flex-col gap-2">
-					{listed.map((record) => {
-						const expanded = trailRecordId === record.id
-						return (
-							<li key={record.id} className="flex flex-col gap-1.5 rounded-lg border p-3">
-								<div className="flex flex-wrap items-center justify-between gap-2">
-									<span className="text-[14px] font-medium">
+		<section aria-label="Registros del turno" className="min-w-0">
+			<InstrumentBezel
+				label="Registros del turno"
+				sublabel={listed.length === 1 ? "1 guardado" : `${listed.length} guardados`}
+				actions={
+					<button type="button" onClick={onNewEntry} className={TONAL_BUTTON_CLASS}>
+						Nuevo registro
+					</button>
+				}
+				className="h-full"
+			>
+				{listed.length === 0 ? (
+					<p className={`${PANEL_NOTE_CLASS} p-4`}>
+						Aquí quedan las lecturas, movimientos, horas de bomba y novedades que guarde el turno.
+					</p>
+				) : (
+					<ul className="divide-y">
+						{listed.map((record) => (
+							<li
+								key={record.id}
+								className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 py-3"
+							>
+								<div className="min-w-0 flex-1 basis-56">
+									<p className="text-[14px] leading-snug">
+										<span className="font-medium">{CAPTURE_KIND_LABELS[record.kind]}.</span>{" "}
+										{describeCaptureValues(record.kind, record.values, world)}
+									</p>
+									<p className={PANEL_NOTE_CLASS}>
 										<span className="font-mono">{record.id}</span> ·{" "}
-										{CAPTURE_KIND_LABELS[record.kind]}
-									</span>
-									<button
-										type="button"
-										aria-expanded={expanded}
-										onClick={() => setTrailRecordId(expanded ? null : record.id)}
-										className={OUTLINE_BUTTON_CLASS}
-									>
-										{expanded ? "Ocultar detalle" : "Ver o corregir"}
-									</button>
+										<ShiftStamp rosterId={record.captureMeta.rosterId} /> · guardado{" "}
+										{formatDateTime(record.captureMeta.enteredAt)}
+										{record.warnings.length > 0 && (
+											<span className="text-ops-warning ml-2 font-medium">
+												{record.warnings.length}{" "}
+												{record.warnings.length === 1 ? "advertencia" : "advertencias"}
+											</span>
+										)}
+									</p>
 								</div>
-								<p className="text-[14px] leading-snug">
-									{describeCaptureValues(record.kind, record.values, world)}
-								</p>
-								<p className={PANEL_NOTE_CLASS}>
-									<ShiftStamp rosterId={record.captureMeta.rosterId} /> · guardado{" "}
-									{formatDateTime(record.captureMeta.enteredAt)}
-									{record.warnings.length > 0 && (
-										<span className="text-ops-warning ml-2 font-medium">
-											{record.warnings.length}{" "}
-											{record.warnings.length === 1 ? "advertencia" : "advertencias"}
-										</span>
-									)}
-								</p>
-								{expanded && <AmendmentTrail recordId={record.id} />}
+								<button
+									type="button"
+									onClick={() => setDetailId(record.id)}
+									className={TONAL_BUTTON_CLASS}
+								>
+									Ver o corregir
+								</button>
 							</li>
-						)
-					})}
-				</ul>
-			)}
+						))}
+					</ul>
+				)}
+			</InstrumentBezel>
+
+			<TurnoDialog
+				open={detailId !== null}
+				onClose={() => setDetailId(null)}
+				title="Detalle del registro"
+			>
+				{detailId && <AmendmentTrail recordId={detailId} />}
+			</TurnoDialog>
 		</section>
 	)
 }
