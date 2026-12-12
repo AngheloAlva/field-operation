@@ -11,7 +11,6 @@ import userEvent from "@testing-library/user-event"
 import { useCaptureStore, INITIAL_CAPTURE_SLICE } from "@/ops/store/captureStore"
 import { useOpsStore } from "@/ops/store/worldStore"
 import { useSimulationStore, INITIAL_SLICE } from "@/ops/store/simulationStore"
-import { mockPinFor } from "@/ops/lib/capture/identity"
 import {
 	Criticality,
 	EquipmentType,
@@ -23,8 +22,12 @@ import {
 import type { PipelineWorld } from "@/ops/lib/domain"
 
 export const WORKSTATION_ID = "WST-0585"
-export const MARIA = { id: "OPR-0580", name: "María Soto", pin: mockPinFor("OPR-0580") }
-export const JUAN = { id: "OPR-0581", name: "Juan Pérez", pin: mockPinFor("OPR-0581") }
+export const MARIA = { id: "OPR-0580", name: "María Soto" }
+export const JUAN = { id: "OPR-0581", name: "Juan Pérez" }
+
+/** Id and label of the roster declared by declareStandardRoster(). */
+export const STANDARD_ROSTER_ID = "ROS-CAP-0001"
+export const STANDARD_SHIFT_LABEL = "Turno del 12 jun, 15:00 a 23:00 · 2 operadores"
 
 export const T_DECLARE = "2026-06-12T20:00:00.000Z"
 
@@ -132,7 +135,7 @@ export function resetCaptureStores(): void {
 	useSimulationStore.getState().init(world)
 }
 
-/** Declare the standard test roster (María + Juan) and return María's credential. */
+/** Declare the standard test roster (María + Juan). */
 export function declareStandardRoster() {
 	const result = useCaptureStore.getState().declareRoster({
 		workstationId: WORKSTATION_ID,
@@ -140,7 +143,6 @@ export function declareStandardRoster() {
 		startedAt: T_DECLARE,
 	})
 	if (!result.ok) throw new Error(`fixture roster declaration failed: ${result.message}`)
-	return { operatorId: MARIA.id, pin: MARIA.pin }
 }
 
 /**

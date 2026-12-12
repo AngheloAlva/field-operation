@@ -3,8 +3,8 @@
 /**
  * ShiftRosterBar — declare the shift crew (MV-10, PLAN_MEJORAS_VENTA §6.3).
  *
- * Declaring the roster is the foundation of per-action identity: the person
- * selector of every PinPrompt hangs off THIS crew (~5 names, not 20 users).
+ * Every record of the shift is attributed to this crew: no record carries an
+ * individual author, so the roster is declared once and can be changed later.
  * When no roster is declared it shows the declaration form (workstation +
  * operators on duty, all pre-checked as the sensible default); once declared
  * it shows the current crew with the option to re-declare.
@@ -21,7 +21,6 @@ import {
 	MONO_STYLE,
 	PRIMARY_BUTTON_CLASS,
 	formatDateTime,
-	operatorName,
 	workstationLabel,
 } from "./formKit"
 
@@ -104,7 +103,7 @@ export function ShiftRosterBar() {
 								>
 									{op?.initials ?? "?"}
 								</span>
-								{operatorName(world, id)}
+								{op?.name ?? id}
 							</li>
 						)
 					})}
@@ -136,9 +135,9 @@ export function ShiftRosterBar() {
 				<h3 className={FIELD_LABEL_CLASS} style={MONO_STYLE}>
 					Declarar dotación del turno
 				</h3>
-				<p className="text-muted-foreground mt-1 text-[12px] leading-snug">
-					La dotación declarada habilita la identidad por acción: cada confirmación pedirá operador
-					+ PIN sobre esta lista.
+				<p className="text-muted-foreground mt-1 text-[13px] leading-snug">
+					Se declara una vez al abrir el turno. Los registros quedan asociados al turno y a esta
+					dotación.
 				</p>
 			</header>
 

@@ -158,7 +158,7 @@ describe("EquipmentPage hours exhibit", () => {
 						values: { equipmentId: hoursEquipment.id, hoursRun: 8 },
 						warnings: [],
 						captureMeta: {
-							authorId: seedWorld.operators[0].id,
+							rosterId: seedWorld.shiftRosters[0].id,
 							workstationId: seedWorld.workstations[0].id,
 							enteredAt: "2026-06-12T20:30:00.000Z",
 						},
@@ -170,7 +170,9 @@ describe("EquipmentPage hours exhibit", () => {
 		const provenance = screen.getByText(/última captura/i)
 		expect(provenance.textContent).toContain("+8 h")
 		expect(provenance.textContent).toContain("CAP-0001")
-		expect(provenance.textContent).toContain(seedWorld.operators[0].name)
+		// Attributed to the shift and its crew, never to a person
+		expect(provenance.textContent).toContain("Turno del 31 jul, 07:00 a 15:00 · 5 operadores")
+		expect(provenance.textContent).not.toContain(seedWorld.operators[0].name)
 	})
 })
 

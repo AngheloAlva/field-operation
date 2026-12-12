@@ -7,7 +7,12 @@
 import { render, screen, fireEvent, cleanup } from "@testing-library/react"
 import { describe, it, expect, beforeEach, afterEach } from "vitest"
 import { ShiftNoteForm } from "./ShiftNoteForm"
-import { resetCaptureStores, declareStandardRoster, chooseOption, MARIA } from "./captureTestFixtures"
+import {
+	resetCaptureStores,
+	declareStandardRoster,
+	chooseOption,
+	STANDARD_ROSTER_ID,
+} from "./captureTestFixtures"
 import { useOpsStore } from "@/ops/store/worldStore"
 
 afterEach(cleanup)
@@ -17,7 +22,7 @@ function descriptionInput(): HTMLTextAreaElement {
 }
 
 function registerButton(): HTMLButtonElement {
-	return screen.getByRole("button", { name: /registrar con pin/i }) as HTMLButtonElement
+	return screen.getByRole("button", { name: /^guardar$/i }) as HTMLButtonElement
 }
 
 describe("ShiftNoteForm", () => {
@@ -47,12 +52,9 @@ describe("ShiftNoteForm", () => {
 		await chooseOption(/estación asociada/i, "Estación Cabecera Paso Alto")
 		fireEvent.click(registerButton())
 
-		fireEvent.change(screen.getByLabelText("PIN"), { target: { value: MARIA.pin } })
-		fireEvent.click(screen.getByRole("button", { name: "Confirmar" }))
-
 		// Feedback carries the stamp: actor + workstation
 		const status = screen.getByRole("status")
-		expect(status.textContent).toMatch(/registrada por María Soto/)
+		expect(status.textContent).toMatch(/guardada/)
 		expect(status.textContent).toMatch(/SALA-OPS-PC1/)
 
 		// The note reached the in-memory world's shift log, fully stamped
@@ -60,7 +62,7 @@ describe("ShiftNoteForm", () => {
 		expect(entries.length).toBe(1)
 		expect(entries[0].type).toBe("INCIDENT")
 		expect(entries[0].stationId).toBe("STA-1")
-		expect(entries[0].authorId).toBe(MARIA.id)
+		expect(entries[0].rosterId).toBe(STANDARD_ROSTER_ID)
 		expect(entries[0].workstationId).toBe("WST-0585")
 		expect(entries[0].timestamp).toBeTruthy()
 	})

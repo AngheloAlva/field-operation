@@ -59,6 +59,7 @@ export const CaptureIssueCode = {
 	// Ledger / amendment (issued by captureStore, vocabulary owned here)
 	RECORD_NOT_FOUND: "RECORD_NOT_FOUND",
 	RECORD_SUPERSEDED: "RECORD_SUPERSEDED",
+	AMEND_REASON_REQUIRED: "AMEND_REASON_REQUIRED",
 } as const
 export type CaptureIssueCode = (typeof CaptureIssueCode)[keyof typeof CaptureIssueCode]
 

@@ -7,7 +7,7 @@
 import { render, screen, fireEvent, cleanup } from "@testing-library/react"
 import { describe, it, expect, beforeEach, vi, afterEach } from "vitest"
 import { CaptureDrawer } from "./CaptureDrawer"
-import { resetCaptureStores, declareStandardRoster, MARIA } from "./captureTestFixtures"
+import { resetCaptureStores, declareStandardRoster } from "./captureTestFixtures"
 import { useCaptureStore, CommitStatus } from "@/ops/store/captureStore"
 
 afterEach(cleanup)
@@ -75,7 +75,6 @@ describe("CaptureDrawer", () => {
 			.getState()
 			.commitTankReading(
 				{ tankId: "TNK-1", levelM3: 20_000 },
-				{ operatorId: MARIA.id, pin: MARIA.pin },
 				{ enteredAt: "2026-06-12T20:30:00.000Z" }
 			)
 		expect(result.status).toBe(CommitStatus.COMMITTED)

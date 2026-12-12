@@ -13,14 +13,12 @@
  */
 
 import { useId, useState } from "react"
-import type { Operator } from "@/ops/lib/domain"
 import { validateShiftNote, hasBlockingIssue } from "@/ops/lib/capture/validate"
 import type { CaptureIssue, ShiftNoteInput } from "@/ops/lib/capture/validate"
-import type { OperatorCredential } from "@/ops/lib/capture/identity"
 import { useOpsStore } from "@/ops/store/worldStore"
 import { useCaptureStore, CommitStatus, CaptureRecordKind } from "@/ops/store/captureStore"
 import type { CaptureRecord } from "@/ops/store/captureStore"
-import { PinPrompt } from "./PinPrompt"
+import { AmendReasonField } from "./AmendReasonField"
 import { IssueList } from "./IssueList"
 import { CaptureSelect } from "./CaptureSelect"
 import {
@@ -57,7 +55,7 @@ export function ShiftNoteForm({ amendRecordId, onCommitted }: ShiftNoteFormProps
 		() => originalNote?.values.description ?? ""
 	)
 	const [stationId, setStationId] = useState<string>(() => originalNote?.values.stationId ?? "")
-	const [pinOpen, setPinOpen] = useState(false)
+	const [reason, setReason] = useState("")
 	const [feedback, setFeedback] = useState<FeedbackMessage | null>(null)
 	const [commitIssues, setCommitIssues] = useState<CaptureIssue[]>([])
 
@@ -76,7 +74,11 @@ export function ShiftNoteForm({ amendRecordId, onCommitted }: ShiftNoteFormProps
 	const entryIssues: CaptureIssue[] =
 		description.length > 0 || type === "" ? validateShiftNote(input) : []
 	const blocked = hasBlockingIssue(entryIssues)
-	const canConfirm = description.trim().length > 0 && type.trim().length > 0 && !blocked
+	const canConfirm =
+		description.trim().length > 0 &&
+		type.trim().length > 0 &&
+		!blocked &&
+		(!amendRecordId || reason.trim() !== "")
 
 	if (!world) {
 		return (
@@ -94,12 +96,11 @@ export function ShiftNoteForm({ amendRecordId, onCommitted }: ShiftNoteFormProps
 		)
 	}
 
-	function handleResolved(operator: Operator, credential: OperatorCredential) {
-		setPinOpen(false)
+	function save() {
 		const store = useCaptureStore.getState()
 		const result = amendRecordId
-			? store.amendRecord(amendRecordId, input, credential)
-			: store.commitShiftNote(input, credential)
+			? store.amendRecord(amendRecordId, input, reason)
+			: store.commitShiftNote(input)
 
 		switch (result.status) {
 			case CommitStatus.COMMITTED: {
@@ -107,7 +108,7 @@ export function ShiftNoteForm({ amendRecordId, onCommitted }: ShiftNoteFormProps
 				setCommitIssues([])
 				setFeedback({
 					tone: "ok",
-					text: `Novedad ${result.record.id} registrada por ${operator.name} · ${workstationLabel(
+					text: `Novedad ${result.record.id} guardada · ${workstationLabel(
 						world,
 						meta.workstationId
 					)} · ${formatDateTime(meta.enteredAt)}.`,
@@ -133,7 +134,7 @@ export function ShiftNoteForm({ amendRecordId, onCommitted }: ShiftNoteFormProps
 			className="flex flex-col gap-3"
 			onSubmit={(e) => {
 				e.preventDefault()
-				if (canConfirm) setPinOpen(true)
+				if (canConfirm) save()
 			}}
 			noValidate
 		>
@@ -182,6 +183,8 @@ export function ShiftNoteForm({ amendRecordId, onCommitted }: ShiftNoteFormProps
 				/>
 			</div>
 
+			{amendRecordId && <AmendReasonField value={reason} onChange={setReason} />}
+
 			<IssueList issues={[...entryIssues, ...commitIssues]} />
 
 			{feedback && (
@@ -203,16 +206,8 @@ export function ShiftNoteForm({ amendRecordId, onCommitted }: ShiftNoteFormProps
 				className={PRIMARY_BUTTON_CLASS}
 				style={MONO_STYLE}
 			>
-				{amendRecordId ? "Corregir con PIN" : "Registrar con PIN"}
+				{amendRecordId ? "Guardar corrección" : "Guardar"}
 			</button>
-
-			<PinPrompt
-				open={pinOpen}
-				title={amendRecordId ? "Corregir novedad de turno" : "Registrar novedad de turno"}
-				summary={SHIFT_NOTE_TYPE_OPTIONS.find((o) => o.value === type)?.label ?? type}
-				onCancel={() => setPinOpen(false)}
-				onResolved={handleResolved}
-			/>
 		</form>
 	)
 }

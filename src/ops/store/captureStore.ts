@@ -6,11 +6,13 @@
  *     the current shift (declareRoster).
  *   - Commit operator captures (tank reading / movement / shift note):
  *     each commit runs MV-6 validation (blocks reject, warns pass flagged),
- *     resolves identity via MV-7 (workstation + PIN), stamps CaptureMeta
- *     (actor + workstation + timestamp), appends to the ledger, and APPLIES
- *     the effect to the in-memory world.
+ *     attributes the record to the shift in course (workstation + declared
+ *     roster, no individual author), stamps CaptureMeta (roster + workstation
+ *     + timestamp), appends to the ledger, and APPLIES the effect to the
+ *     in-memory world.
  *   - Amend committed records with ledger semantics (MV-8): a correction is
- *     a NEW record superseding the original; the world is re-applied.
+ *     a NEW record superseding the original, it requires a short reason, and
+ *     the world is re-applied.
  *
  * World-propagation design (integration choice, documented):
  *   captureStore owns the write path, so it is the one store allowed to push
@@ -52,8 +54,7 @@ import type {
 	ShiftNoteInput,
 	TankReadingInput,
 } from "@/ops/lib/capture/validate"
-import { resolveActor, ActorRejectionCode } from "@/ops/lib/capture/identity"
-import type { OperatorCredential } from "@/ops/lib/capture/identity"
+import { resolveShift, ShiftRejectionCode } from "@/ops/lib/capture/shift"
 import {
 	amendRecord as ledgerAmend,
 	getAmendmentTrail,
@@ -63,7 +64,7 @@ import {
 import { toGsv, toVolume15C, toVolume60F } from "@/ops/lib/volumetrics/conversions"
 import { useOpsStore } from "./worldStore"
 import { useSimulationStore } from "./simulationStore"
-import { DEMO_TODAY } from "@/lib/seed/random"
+import { demoNowIso } from "@/ops/lib/clock"
 
 // ---------------------------------------------------------------------------
 // Const objects + derived types (ADR-3)
@@ -86,9 +87,9 @@ export const CommitStatus = {
 } as const
 export type CommitStatus = (typeof CommitStatus)[keyof typeof CommitStatus]
 
-/** Why a commit was rejected (identity/session — validation issues use BLOCKED). */
+/** Why a commit was rejected (shift/session — validation issues use BLOCKED). */
 export const CaptureRejectionCode = {
-	...ActorRejectionCode,
+	...ShiftRejectionCode,
 	NO_ACTIVE_SESSION: "NO_ACTIVE_SESSION",
 	WORLD_NOT_LOADED: "WORLD_NOT_LOADED",
 } as const
@@ -102,7 +103,7 @@ interface CaptureRecordBase {
 	id: string
 	/** Non-blocking validation issues accepted at commit time (flagged warns). */
 	warnings: CaptureIssue[]
-	/** Provenance: actor + workstation + timestamp (+ amendment envelope). */
+	/** Provenance: shift roster + workstation + timestamp (+ amendment envelope). */
 	captureMeta: CaptureMeta
 }
 
@@ -136,6 +137,10 @@ export type AmendableValues = Partial<
 // ---------------------------------------------------------------------------
 // Action results
 // ---------------------------------------------------------------------------
+
+/** How the last write went; the top bar shows it ("Guardando…" / "Guardado 18:02"). */
+export const SaveState = { IDLE: "idle", SAVING: "saving", SAVED: "saved" } as const
+export type SaveState = (typeof SaveState)[keyof typeof SaveState]
 
 export type DeclareRosterResult = { ok: true; roster: ShiftRoster } | { ok: false; message: string }
 
@@ -186,31 +191,18 @@ export interface DeclareRosterInput {
 
 interface CaptureActions {
 	declareRoster: (input: DeclareRosterInput) => DeclareRosterResult
-	commitTankReading: (
-		input: TankReadingInput,
-		credential: OperatorCredential,
-		opts?: CommitOptions
-	) => CommitResult
-	commitMovement: (
-		input: MovementInput,
-		credential: OperatorCredential,
-		opts?: CommitOptions
-	) => CommitResult
-	commitShiftNote: (
-		input: ShiftNoteInput,
-		credential: OperatorCredential,
-		opts?: CommitOptions
-	) => CommitResult
-	commitPumpRun: (
-		input: PumpRunInput,
-		credential: OperatorCredential,
-		opts?: CommitOptions
-	) => CommitResult
-	/** Ledger amendment: creates a NEW record superseding recordId (MV-8). */
+	commitTankReading: (input: TankReadingInput, opts?: CommitOptions) => CommitResult
+	commitMovement: (input: MovementInput, opts?: CommitOptions) => CommitResult
+	commitShiftNote: (input: ShiftNoteInput, opts?: CommitOptions) => CommitResult
+	commitPumpRun: (input: PumpRunInput, opts?: CommitOptions) => CommitResult
+	/**
+	 * Ledger amendment: creates a NEW record superseding recordId (MV-8).
+	 * `reason` is mandatory: a correction always says why.
+	 */
 	amendRecord: (
 		recordId: string,
 		newValues: AmendableValues,
-		credential: OperatorCredential,
+		reason: string,
 		opts?: CommitOptions
 	) => CommitResult
 }
@@ -327,20 +319,14 @@ function buildShiftLogEntry(
 		type: input.type,
 		description: input.description,
 		stationId: input.stationId,
-		authorId: captureMeta.authorId,
+		rosterId: captureMeta.rosterId,
 		workstationId: captureMeta.workstationId,
 	}
 }
 
-/**
- * Timestamp stamped on captures made in the demo. The demo has a fixed "today"
- * (DEMO_TODAY), so the visitor never sees a real-clock date: the time of day
- * follows the simulation clock when it is running, otherwise the wall clock.
- */
+/** Timestamp stamped on captures made in the demo: the demo clock, never the real date. */
 export function captureTimestamp(): string {
-	const simulated = useSimulationStore.getState().simulatedTime
-	const source = simulated > 0 ? new Date(simulated) : new Date()
-	return `${DEMO_TODAY}T${source.toISOString().slice(11)}`
+	return demoNowIso()
 }
 
 /** Push the next world + the touched live tank levels to the world stores. */
@@ -365,15 +351,14 @@ function blockedIssue(code: CaptureIssueCode, message: string): CaptureIssue {
 
 export const useCaptureStore = create<CaptureStore>((set, get) => {
 	/**
-	 * Shared commit pipeline: session check → MV-6 validation → MV-7 identity
-	 * → CaptureMeta stamp → ledger append → world application.
+	 * Shared commit pipeline: session check → MV-6 validation → shift
+	 * attribution → CaptureMeta stamp → ledger append → world application.
 	 */
 	function runCommit(
 		kind: CaptureRecordKind,
 		values: TankReadingInput | MovementInput | ShiftNoteInput | PumpRunInput,
-		credential: OperatorCredential,
 		opts: CommitOptions | undefined,
-		supersedes?: { originalId: string }
+		supersedes?: { originalId: string; reason: string }
 	): CommitResult {
 		const world = useOpsStore.getState().world
 		if (!world) {
@@ -455,13 +440,14 @@ export const useCaptureStore = create<CaptureStore>((set, get) => {
 		}
 		const warnings = issues.filter((i) => i.severity === CaptureIssueSeverity.WARN)
 
-		// MV-7 — identity per action (workstation + PIN)
-		const resolution = resolveActor(world, workstationId, credential)
+		// The record belongs to the shift in course: workstation + declared roster.
+		const resolution = resolveShift(world, workstationId)
 		if (!resolution.ok) {
 			return { status: CommitStatus.REJECTED, code: resolution.code, message: resolution.message }
 		}
+		const rosterId = resolution.roster.id
 
-		// CaptureMeta stamp: actor + workstation + timestamp
+		// CaptureMeta stamp: roster + workstation + timestamp
 		const enteredAt = opts?.enteredAt ?? captureTimestamp()
 		const recordId = `CAP-${padSeq(get()._recordSeq)}`
 
@@ -483,9 +469,10 @@ export const useCaptureStore = create<CaptureStore>((set, get) => {
 			record = {
 				...ledgerAmend(original, { values } as Partial<CaptureRecord>, {
 					newRecordId: recordId,
-					authorId: resolution.operator.id,
+					rosterId,
 					workstationId,
 					enteredAt,
+					reason: supersedes.reason,
 				}),
 				warnings,
 			} as CaptureRecord
@@ -495,7 +482,7 @@ export const useCaptureStore = create<CaptureStore>((set, get) => {
 				kind,
 				values,
 				warnings,
-				captureMeta: { authorId: resolution.operator.id, enteredAt, workstationId },
+				captureMeta: { rosterId, enteredAt, workstationId },
 			} as CaptureRecord
 		}
 
@@ -593,7 +580,7 @@ export const useCaptureStore = create<CaptureStore>((set, get) => {
 		...INITIAL_CAPTURE_SLICE,
 
 		// -------------------------------------------------------------------
-		// declareRoster — foundation of per-action identity (§6.3)
+		// declareRoster — the crew every record of the shift is attributed to
 		// -------------------------------------------------------------------
 		declareRoster: (input) => {
 			const world = useOpsStore.getState().world
@@ -625,8 +612,8 @@ export const useCaptureStore = create<CaptureStore>((set, get) => {
 				startedAt: input.startedAt ?? captureTimestamp(),
 			}
 
-			// Publish into the world so identity resolution (MV-7) sees this roster
-			// as the ACTIVE one for the workstation.
+			// Publish into the world so shift attribution sees this roster as the
+			// ACTIVE one for the workstation.
 			useOpsStore.getState().loadWorld({
 				...world,
 				shiftRosters: [...world.shiftRosters, roster],
@@ -644,23 +631,30 @@ export const useCaptureStore = create<CaptureStore>((set, get) => {
 		// -------------------------------------------------------------------
 		// Commits
 		// -------------------------------------------------------------------
-		commitTankReading: (input, credential, opts) =>
-			runCommit(CaptureRecordKind.TANK_READING, input, credential, opts),
+		commitTankReading: (input, opts) => runCommit(CaptureRecordKind.TANK_READING, input, opts),
 
-		commitMovement: (input, credential, opts) =>
-			runCommit(CaptureRecordKind.MOVEMENT, input, credential, opts),
+		commitMovement: (input, opts) => runCommit(CaptureRecordKind.MOVEMENT, input, opts),
 
-		commitShiftNote: (input, credential, opts) =>
-			runCommit(CaptureRecordKind.SHIFT_NOTE, input, credential, opts),
+		commitShiftNote: (input, opts) => runCommit(CaptureRecordKind.SHIFT_NOTE, input, opts),
 
-		commitPumpRun: (input, credential, opts) =>
-			runCommit(CaptureRecordKind.PUMP_RUN, input, credential, opts),
+		commitPumpRun: (input, opts) => runCommit(CaptureRecordKind.PUMP_RUN, input, opts),
 
 		// -------------------------------------------------------------------
 		// amendRecord — ledger semantics (MV-8): never overwrite
 		// -------------------------------------------------------------------
-		amendRecord: (recordId, newValues, credential, opts) => {
+		amendRecord: (recordId, newValues, reason, opts) => {
 			const { records } = get()
+			if (reason.trim().length === 0) {
+				return {
+					status: CommitStatus.BLOCKED,
+					issues: [
+						blockedIssue(
+							CaptureIssueCode.AMEND_REASON_REQUIRED,
+							"Indique el motivo de la corrección."
+						),
+					],
+				}
+			}
 			const original = records.find((r) => r.id === recordId)
 			if (!original) {
 				return {
@@ -702,8 +696,9 @@ export const useCaptureStore = create<CaptureStore>((set, get) => {
 					mergedValues = { ...original.values, ...(newValues as Partial<PumpRunInput>) }
 					break
 			}
-			return runCommit(original.kind, mergedValues, credential, opts, {
+			return runCommit(original.kind, mergedValues, opts, {
 				originalId: recordId,
+				reason: reason.trim(),
 			})
 		},
 	}

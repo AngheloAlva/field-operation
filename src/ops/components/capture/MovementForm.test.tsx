@@ -6,7 +6,12 @@
 import { render, screen, fireEvent, cleanup } from "@testing-library/react"
 import { describe, it, expect, beforeEach, afterEach } from "vitest"
 import { MovementForm } from "./MovementForm"
-import { resetCaptureStores, declareStandardRoster, chooseOption, MARIA } from "./captureTestFixtures"
+import {
+	resetCaptureStores,
+	declareStandardRoster,
+	chooseOption,
+	STANDARD_ROSTER_ID,
+} from "./captureTestFixtures"
 import { useOpsStore } from "@/ops/store/worldStore"
 
 afterEach(cleanup)
@@ -16,7 +21,7 @@ function volumeInput(): HTMLInputElement {
 }
 
 function confirmButton(): HTMLButtonElement {
-	return screen.getByRole("button", { name: /confirmar con pin/i }) as HTMLButtonElement
+	return screen.getByRole("button", { name: /^guardar$/i }) as HTMLButtonElement
 }
 
 describe("MovementForm", () => {
@@ -61,20 +66,17 @@ describe("MovementForm", () => {
 		expect(confirmButton().disabled).toBe(true)
 	})
 
-	it("commits a valid movement after PIN and moves both tank levels live", () => {
+	it("saves a valid movement without any prompt and moves both tank levels live", () => {
 		render(<MovementForm />)
 		fireEvent.change(volumeInput(), { target: { value: "5000" } })
 		expect(confirmButton().disabled).toBe(false)
 		fireEvent.click(confirmButton())
 
-		fireEvent.change(screen.getByLabelText("PIN"), { target: { value: MARIA.pin } })
-		fireEvent.click(screen.getByRole("button", { name: "Confirmar" }))
-
-		expect(screen.getByText(/CAP-0001 confirmado por María Soto/)).toBeTruthy()
+		expect(screen.getByText(/CAP-0001 guardado/)).toBeTruthy()
 
 		const world = useOpsStore.getState().world
 		expect(world?.movements.length).toBe(1)
-		expect(world?.movements[0].captureMeta?.authorId).toBe(MARIA.id)
+		expect(world?.movements[0].captureMeta?.rosterId).toBe(STANDARD_ROSTER_ID)
 		expect(world?.tanks.find((t) => t.id === "TNK-1")?.currentLevelM3).toBe(13_000)
 		expect(world?.tanks.find((t) => t.id === "TNK-2")?.currentLevelM3).toBe(32_500)
 	})

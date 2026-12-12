@@ -5,7 +5,7 @@
  *
  * Ledger-book semantics (MV-8): a correction NEVER overwrites — it creates a
  * new record whose captureMeta points at the superseded one (supersedesId +
- * previousValue + author + timestamp). This component renders that chain
+ * previousValue + reason + shift + timestamp). This component renders that chain
  * oldest → newest and offers "Corregir" on the record in force, which opens
  * the matching capture form in amend mode so the acceptance flow ("correction
  * creates a new record referencing the old one, trace visible") is
@@ -22,13 +22,13 @@ import { TankReadingForm } from "./TankReadingForm"
 import { MovementForm } from "./MovementForm"
 import { ShiftNoteForm } from "./ShiftNoteForm"
 import { PumpRunForm } from "./PumpRunForm"
+import { ShiftStamp } from "./ShiftStamp"
 import {
 	CAPTURE_KIND_LABELS,
 	GHOST_BUTTON_CLASS,
 	MONO_STYLE,
 	describeCaptureValues,
 	formatDateTime,
-	operatorName,
 	workstationLabel,
 } from "./formKit"
 
@@ -109,14 +109,19 @@ export function AmendmentTrail({ recordId }: AmendmentTrailProps) {
 									{previousValues
 										? ` · antes: ${describeCaptureValues(record.kind, previousValues, world)}`
 										: ""}
+									{record.captureMeta.reason ? ` · motivo: ${record.captureMeta.reason}` : ""}
 								</p>
 							)}
 
-							<p className="text-muted-foreground text-[12px]" style={MONO_STYLE}>
-								{operatorName(world, record.captureMeta.authorId)} ·{" "}
+							<p className="text-muted-foreground text-[13px]">
 								{workstationLabel(world, record.captureMeta.workstationId)} ·{" "}
 								{formatDateTime(record.captureMeta.enteredAt)}
 							</p>
+							<ShiftStamp
+								rosterId={record.captureMeta.rosterId}
+								showNames
+								className="text-muted-foreground text-[13px]"
+							/>
 						</li>
 					)
 				})}

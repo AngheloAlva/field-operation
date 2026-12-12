@@ -410,7 +410,7 @@ describe("generateWorld — identity seed (MV-3/MV-4)", () => {
 		const operatorIds = new Set(world.operators.map((o) => o.id))
 		const workstationIds = new Set(world.workstations.map((w) => w.id))
 		for (const entry of world.shiftLogEntries) {
-			expect(operatorIds.has(entry.authorId)).toBe(true)
+			expect(entry.authorId !== undefined && operatorIds.has(entry.authorId)).toBe(true)
 			expect(workstationIds.has(entry.workstationId)).toBe(true)
 		}
 	})

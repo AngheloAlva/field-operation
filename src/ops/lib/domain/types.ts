@@ -377,7 +377,6 @@ export interface Operator {
 	id: string
 	name: string
 	initials: string
-	/* PIN credential is mock/server-side only — never part of the domain model. */
 }
 
 /** A physical workstation with a permanent session (never a login), e.g. "SALA-OPS-PC1". */
@@ -404,7 +403,10 @@ export interface ShiftLogEntry {
 	type: string
 	description: string
 	stationId?: string
-	authorId: string
+	/** Seeded entries name a person; entries captured in the app belong to a shift instead. */
+	authorId?: string
+	/** Roster (shift + crew) that entered the note. */
+	rosterId?: string
 	workstationId: string
 }
 
@@ -414,7 +416,8 @@ export interface ShiftLogEntry {
  * captureMeta points to the superseded one.
  */
 export interface CaptureMeta {
-	authorId: string
+	/** Roster (shift + crew) the record belongs to. Records carry no individual author. */
+	rosterId: string
 	/** ISO 8601 timestamp when the value was entered. */
 	enteredAt: string
 	workstationId: string
@@ -422,6 +425,8 @@ export interface CaptureMeta {
 	supersedesId?: string
 	/** Previous value, kept for the audit trail. */
 	previousValue?: unknown
+	/** Short reason given for the correction (amendments only). */
+	reason?: string
 }
 
 // ============================================================================

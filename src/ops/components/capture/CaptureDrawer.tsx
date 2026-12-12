@@ -7,7 +7,7 @@
  * hero/balance stays visible) hosting the whole Frente B flow:
  *   1. Shift roster declaration (ShiftRosterBar) — the identity foundation.
  *   2. Capture-type selector: tank reading / movement / shift note.
- *   3. The active capture form (validation at entry + PIN on confirm).
+ *   3. The active capture form (validation at entry, saved without a prompt).
  *   4. The shift's capture ledger, with the amendment trail per record.
  *
  * Controlled via `open` / `onClose` props — mounting it somewhere (the
@@ -26,13 +26,13 @@ import { ShiftNoteForm } from "./ShiftNoteForm"
 import { PumpRunForm } from "./PumpRunForm"
 import { BatchReadingForm } from "./BatchReadingForm"
 import { AmendmentTrail } from "./AmendmentTrail"
+import { ShiftStamp } from "./ShiftStamp"
 import {
 	CAPTURE_KIND_LABELS,
 	FIELD_LABEL_CLASS,
 	MONO_STYLE,
 	describeCaptureValues,
 	formatDateTime,
-	operatorName,
 } from "./formKit"
 
 export interface CaptureDrawerProps {
@@ -257,7 +257,7 @@ export function CaptureDrawer({ open, onClose }: CaptureDrawerProps) {
 													</p>
 
 													<p className="text-muted-foreground text-[12px]" style={MONO_STYLE}>
-														{operatorName(world, record.captureMeta.authorId)} ·{" "}
+														<ShiftStamp rosterId={record.captureMeta.rosterId} /> ·{" "}
 														{formatDateTime(record.captureMeta.enteredAt)}
 														{record.warnings.length > 0 && (
 															<span className="text-ops-warning ml-2">

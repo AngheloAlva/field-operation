@@ -7,8 +7,8 @@
  * type the hours it ran during the shift, and the value is validated AT ENTRY
  * (lib/capture/validate): impossible data (non-positive, above 24 h per shift)
  * hard-blocks the confirm button; unusual data (beyond a typical shift,
- * non-operational equipment) warns but passes. A valid commit asks for
- * operator + PIN (PinPrompt) and goes through captureStore, so the equipment's
+ * non-operational equipment) warns but passes. A valid entry is saved
+ * straight through captureStore, so the equipment's
  * accumulated hours — and every BY_HOURS maintenance selector reading them —
  * update live. No double entry: the same hour advances the maintenance plan.
  *
@@ -19,17 +19,16 @@
 import { DEMO_TODAY } from "@/lib/seed/random"
 import { useId, useState } from "react"
 import Link from "next/link"
-import type { Operator, PipelineWorld } from "@/ops/lib/domain"
+import type { PipelineWorld } from "@/ops/lib/domain"
 import { EquipmentType } from "@/ops/lib/domain"
 import { validatePumpRun, hasBlockingIssue } from "@/ops/lib/capture/validate"
 import type { CaptureIssue, PumpRunInput } from "@/ops/lib/capture/validate"
-import type { OperatorCredential } from "@/ops/lib/capture/identity"
 import { deriveEquipmentHoursOutlook } from "@/ops/lib/maintenance/selectors"
 import { MODULE_PATH } from "@/ops/lib/focus/focusUrl"
 import { useOpsStore } from "@/ops/store/worldStore"
 import { useCaptureStore, CommitStatus, CaptureRecordKind } from "@/ops/store/captureStore"
 import type { CaptureRecord } from "@/ops/store/captureStore"
-import { PinPrompt } from "./PinPrompt"
+import { AmendReasonField } from "./AmendReasonField"
 import { IssueList } from "./IssueList"
 import { CaptureSelect } from "./CaptureSelect"
 import {
@@ -80,7 +79,7 @@ export function PumpRunForm({ amendRecordId, onCommitted }: PumpRunFormProps) {
 	const [hours, setHours] = useState<string>(() =>
 		originalRun ? String(originalRun.values.hoursRun) : ""
 	)
-	const [pinOpen, setPinOpen] = useState(false)
+	const [reason, setReason] = useState("")
 	const [feedback, setFeedback] = useState<FeedbackMessage | null>(null)
 	const [commitIssues, setCommitIssues] = useState<CaptureIssue[]>([])
 
@@ -94,7 +93,7 @@ export function PumpRunForm({ amendRecordId, onCommitted }: PumpRunFormProps) {
 	// MV-6 idiom — validation AT ENTRY, cheap enough to run each render.
 	const entryIssues: CaptureIssue[] = world && input ? validatePumpRun(world, input) : []
 	const blocked = hasBlockingIssue(entryIssues)
-	const canConfirm = input !== null && !blocked
+	const canConfirm = input !== null && !blocked && (!amendRecordId || reason.trim() !== "")
 
 	// Hours→maintenance exhibit: accumulated hours + BY_HOURS outlook of the
 	// selected equipment, straight from the maintenance selectors.
@@ -128,13 +127,12 @@ export function PumpRunForm({ amendRecordId, onCommitted }: PumpRunFormProps) {
 
 	const equipment = world.equipment.find((e) => e.id === equipmentId)
 
-	function handleResolved(operator: Operator, credential: OperatorCredential) {
-		setPinOpen(false)
+	function save() {
 		if (!input) return
 		const store = useCaptureStore.getState()
 		const result = amendRecordId
-			? store.amendRecord(amendRecordId, input, credential)
-			: store.commitPumpRun(input, credential)
+			? store.amendRecord(amendRecordId, input, reason)
+			: store.commitPumpRun(input)
 
 		switch (result.status) {
 			case CommitStatus.COMMITTED: {
@@ -142,7 +140,7 @@ export function PumpRunForm({ amendRecordId, onCommitted }: PumpRunFormProps) {
 				setCommitIssues([])
 				setFeedback({
 					tone: "ok",
-					text: `Registro ${result.record.id} confirmado por ${operator.name}${
+					text: `Registro ${result.record.id} guardado${
 						warnCount > 0 ? ` (${warnCount} advertencia${warnCount > 1 ? "s" : ""})` : ""
 					}. Las horas ya avanzan el plan de mantención del equipo.`,
 					equipmentId: input.equipmentId,
@@ -168,7 +166,7 @@ export function PumpRunForm({ amendRecordId, onCommitted }: PumpRunFormProps) {
 			className="flex flex-col gap-3"
 			onSubmit={(e) => {
 				e.preventDefault()
-				if (canConfirm) setPinOpen(true)
+				if (canConfirm) save()
 			}}
 			noValidate
 		>
@@ -232,6 +230,8 @@ export function PumpRunForm({ amendRecordId, onCommitted }: PumpRunFormProps) {
 				/>
 			</div>
 
+			{amendRecordId && <AmendReasonField value={reason} onChange={setReason} />}
+
 			<IssueList issues={[...entryIssues, ...commitIssues]} />
 
 			{feedback && (
@@ -262,20 +262,8 @@ export function PumpRunForm({ amendRecordId, onCommitted }: PumpRunFormProps) {
 				className={PRIMARY_BUTTON_CLASS}
 				style={MONO_STYLE}
 			>
-				{amendRecordId ? "Corregir con PIN" : "Confirmar con PIN"}
+				{amendRecordId ? "Guardar corrección" : "Guardar"}
 			</button>
-
-			<PinPrompt
-				open={pinOpen}
-				title={amendRecordId ? "Corregir horas de bomba" : "Confirmar horas de bomba"}
-				summary={
-					input && equipment
-						? `${equipment.tag} → +${formatHours(input.hoursRun)} de operación`
-						: undefined
-				}
-				onCancel={() => setPinOpen(false)}
-				onResolved={handleResolved}
-			/>
 		</form>
 	)
 }

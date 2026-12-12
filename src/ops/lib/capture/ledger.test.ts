@@ -20,7 +20,7 @@ interface ReadingRecord extends CapturedRecord {
 
 function meta(overrides?: Partial<CaptureMeta>): CaptureMeta {
 	return {
-		authorId: "OPR-0580",
+		rosterId: "ROS-0001",
 		enteredAt: "2026-06-12T10:00:00.000Z",
 		workstationId: "WST-0585",
 		...overrides,
@@ -48,7 +48,8 @@ describe("amendRecord", () => {
 			{ levelM3: 18_450 },
 			{
 				newRecordId: "CAP-0002",
-				authorId: "OPR-0581",
+				rosterId: "ROS-0002",
+				reason: "Error de digitación",
 				workstationId: "WST-0585",
 				enteredAt: "2026-06-12T11:00:00.000Z",
 			}
@@ -61,7 +62,8 @@ describe("amendRecord", () => {
 		expect(amended.tankId).toBe("TNK-1")
 		// Amendment envelope
 		expect(amended.captureMeta?.supersedesId).toBe("CAP-0001")
-		expect(amended.captureMeta?.authorId).toBe("OPR-0581")
+		expect(amended.captureMeta?.rosterId).toBe("ROS-0002")
+		expect(amended.captureMeta?.reason).toBe("Error de digitación")
 		expect(amended.captureMeta?.enteredAt).toBe("2026-06-12T11:00:00.000Z")
 	})
 
@@ -72,7 +74,8 @@ describe("amendRecord", () => {
 			{ levelM3: 18_450 },
 			{
 				newRecordId: "CAP-0002",
-				authorId: "OPR-0581",
+				rosterId: "ROS-0002",
+				reason: "Error de digitación",
 				workstationId: "WST-0585",
 				enteredAt: "2026-06-12T11:00:00.000Z",
 			}
@@ -88,7 +91,8 @@ describe("amendRecord", () => {
 				{ levelM3: 19_000 },
 				{
 					newRecordId: "CAP-0002",
-					authorId: "OPR-0580",
+					rosterId: "ROS-0001",
+					reason: "Error de digitación",
 					workstationId: "WST-0585",
 					enteredAt: "2026-06-12T11:00:00.000Z",
 				}
@@ -118,7 +122,8 @@ function makeChain(): ReadingRecord[] {
 		{ levelM3: 18_450 },
 		{
 			newRecordId: "CAP-0002",
-			authorId: "OPR-0581",
+			rosterId: "ROS-0002",
+			reason: "Error de digitación",
 			workstationId: "WST-0585",
 			enteredAt: "2026-06-12T11:00:00.000Z",
 		}
@@ -128,7 +133,8 @@ function makeChain(): ReadingRecord[] {
 		{ levelM3: 18_500 },
 		{
 			newRecordId: "CAP-0003",
-			authorId: "OPR-0580",
+			rosterId: "ROS-0001",
+			reason: "Error de digitación",
 			workstationId: "WST-0585",
 			enteredAt: "2026-06-12T12:00:00.000Z",
 		}

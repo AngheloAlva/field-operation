@@ -32,7 +32,8 @@ import {
 import { useMaintenanceStore } from "@/ops/store/maintenanceStore"
 import { CaptureRecordKind, useCaptureStore, type PumpRunRecord } from "@/ops/store/captureStore"
 import { getEffectiveRecords } from "@/ops/lib/capture/ledger"
-import { formatDateTime, formatHours, operatorName } from "@/ops/components/capture/formKit"
+import { formatDateTime, formatHours } from "@/ops/components/capture/formKit"
+import { shiftLabelOf } from "@/ops/lib/capture/shift"
 import { CATHODIC_OK, CATHODIC_WARN } from "@/ops/lib/domain"
 import { TankGauge } from "@/ops/components/control-room/TankGauge"
 import { Sparkline } from "@/ops/components/cathodic/Sparkline"
@@ -249,8 +250,8 @@ function EquipmentPageBody() {
 							))}
 							{lastPumpRun && (
 								<p className="text-muted-foreground font-mono text-[11px]">
-									Última captura: +{formatHours(lastPumpRun.values.hoursRun)} por{" "}
-									{operatorName(world, lastPumpRun.captureMeta.authorId)} ·{" "}
+									Última captura: +{formatHours(lastPumpRun.values.hoursRun)} ·{" "}
+									{shiftLabelOf(world, lastPumpRun.captureMeta.rosterId)} ·{" "}
 									{formatDateTime(lastPumpRun.captureMeta.enteredAt)} ({lastPumpRun.id})
 								</p>
 							)}

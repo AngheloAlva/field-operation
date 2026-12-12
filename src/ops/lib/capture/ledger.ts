@@ -23,14 +23,17 @@ export interface CapturedRecord {
 	captureMeta?: CaptureMeta
 }
 
-/** Provenance for one amendment (who / where / when + the new record's id). */
+/** Provenance for one amendment (which shift / where / when / why + the new record's id). */
 export interface AmendmentMeta {
 	/** ID assigned to the NEW (amending) record. */
 	newRecordId: string
-	authorId: string
+	/** Roster (shift + crew) that made the correction. */
+	rosterId: string
 	workstationId: string
 	/** ISO 8601 timestamp when the amendment was entered. */
 	enteredAt: string
+	/** Short reason for the correction. */
+	reason: string
 }
 
 // ============================================================================
@@ -57,11 +60,12 @@ export function amendRecord<T extends CapturedRecord>(
 	}
 
 	const captureMeta: CaptureMeta = {
-		authorId: meta.authorId,
+		rosterId: meta.rosterId,
 		enteredAt: meta.enteredAt,
 		workstationId: meta.workstationId,
 		supersedesId: original.id,
 		previousValue,
+		reason: meta.reason,
 	}
 
 	return {

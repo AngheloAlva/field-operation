@@ -7,18 +7,18 @@
  * the gauged level, and the value is validated AT ENTRY (lib/capture/validate):
  * impossible data (above capacityM3, negative) hard-blocks the confirm button;
  * unusual data (diff beyond tolerance, implausible jump) warns but passes.
- * A valid commit asks for operator + PIN (PinPrompt) and then goes through
- * captureStore, so the hero / balance / descuadre update live.
+ * A valid entry is saved straight through captureStore, attributed to the
+ * shift in course, so the hero / balance / descuadre update live.
  *
  * With `amendRecordId` the same form corrects an existing record with ledger
- * semantics: the commit creates a NEW record superseding the original (MV-8).
+ * semantics: it asks for a short reason and the commit creates a NEW record
+ * superseding the original (MV-8).
  */
 
 import { useId, useState } from "react"
-import type { Operator, PipelineWorld } from "@/ops/lib/domain"
+import type { PipelineWorld } from "@/ops/lib/domain"
 import { validateTankReading, hasBlockingIssue } from "@/ops/lib/capture/validate"
 import type { CaptureIssue, TankReadingInput } from "@/ops/lib/capture/validate"
-import type { OperatorCredential } from "@/ops/lib/capture/identity"
 import {
 	deriveTankReadingPreview,
 	parseDecimalInput,
@@ -28,7 +28,7 @@ import { useOpsStore } from "@/ops/store/worldStore"
 import { useSimulationStore } from "@/ops/store/simulationStore"
 import { useCaptureStore, CommitStatus, CaptureRecordKind } from "@/ops/store/captureStore"
 import type { CaptureRecord } from "@/ops/store/captureStore"
-import { PinPrompt } from "./PinPrompt"
+import { AmendReasonField } from "./AmendReasonField"
 import { IssueList } from "./IssueList"
 import { DerivedPreview } from "./DerivedPreview"
 import { ValueSourceBadge, ValueSourceKind } from "./ValueSourceBadge"
@@ -66,7 +66,7 @@ export function TankReadingForm({ amendRecordId, onCommitted }: TankReadingFormP
 		originalReading ? String(originalReading.values.levelM3) : ""
 	)
 	const [temperature, setTemperature] = useState<string>("")
-	const [pinOpen, setPinOpen] = useState(false)
+	const [reason, setReason] = useState("")
 	const [feedback, setFeedback] = useState<FeedbackMessage | null>(null)
 	const [commitIssues, setCommitIssues] = useState<CaptureIssue[]>([])
 
@@ -94,7 +94,7 @@ export function TankReadingForm({ amendRecordId, onCommitted }: TankReadingFormP
 			: null
 
 	const blocked = hasBlockingIssue(entryIssues)
-	const canConfirm = input !== null && !blocked
+	const canConfirm = input !== null && !blocked && (!amendRecordId || reason.trim() !== "")
 
 	if (!world) {
 		return (
@@ -112,13 +112,12 @@ export function TankReadingForm({ amendRecordId, onCommitted }: TankReadingFormP
 		)
 	}
 
-	function handleResolved(operator: Operator, credential: OperatorCredential) {
-		setPinOpen(false)
+	function save() {
 		if (!input) return
 		const store = useCaptureStore.getState()
 		const result = amendRecordId
-			? store.amendRecord(amendRecordId, input, credential)
-			: store.commitTankReading(input, credential)
+			? store.amendRecord(amendRecordId, input, reason)
+			: store.commitTankReading(input)
 
 		switch (result.status) {
 			case CommitStatus.COMMITTED: {
@@ -126,7 +125,7 @@ export function TankReadingForm({ amendRecordId, onCommitted }: TankReadingFormP
 				setCommitIssues([])
 				setFeedback({
 					tone: "ok",
-					text: `Registro ${result.record.id} confirmado por ${operator.name}${
+					text: `Registro ${result.record.id} guardado${
 						warnCount > 0 ? ` (${warnCount} advertencia${warnCount > 1 ? "s" : ""})` : ""
 					}. El nivel ya se refleja en el diagrama y el balance.`,
 				})
@@ -154,7 +153,7 @@ export function TankReadingForm({ amendRecordId, onCommitted }: TankReadingFormP
 			className="flex flex-col gap-3"
 			onSubmit={(e) => {
 				e.preventDefault()
-				if (canConfirm) setPinOpen(true)
+				if (canConfirm) save()
 			}}
 			noValidate
 		>
@@ -244,6 +243,8 @@ export function TankReadingForm({ amendRecordId, onCommitted }: TankReadingFormP
 				/>
 			)}
 
+			{amendRecordId && <AmendReasonField value={reason} onChange={setReason} />}
+
 			<IssueList issues={[...entryIssues, ...commitIssues]} />
 
 			{feedback && (
@@ -265,16 +266,8 @@ export function TankReadingForm({ amendRecordId, onCommitted }: TankReadingFormP
 				className={PRIMARY_BUTTON_CLASS}
 				style={MONO_STYLE}
 			>
-				{amendRecordId ? "Corregir con PIN" : "Confirmar con PIN"}
+				{amendRecordId ? "Guardar corrección" : "Guardar"}
 			</button>
-
-			<PinPrompt
-				open={pinOpen}
-				title={amendRecordId ? "Corregir lectura de estanque" : "Confirmar lectura de estanque"}
-				summary={input && tank ? `${tank.tag} → nivel ${formatM3(input.levelM3)}` : undefined}
-				onCancel={() => setPinOpen(false)}
-				onResolved={handleResolved}
-			/>
 		</form>
 	)
 }

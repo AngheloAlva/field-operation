@@ -2,14 +2,18 @@
 /**
  * PumpRunForm tests (MV-19) — the pump hour that advances the maintenance plan.
  * Acceptance (§7/§8 Slice 5): validation AT ENTRY (block vs warn with a clear
- * WHY), PIN required on a valid commit, live propagation of accumulated hours
+ * WHY), saved without a prompt, live propagation of accumulated hours
  * to the world, and cross-nav to the affected /equipment/[id].
  */
 
 import { render, screen, fireEvent, cleanup } from "@testing-library/react"
 import { describe, it, expect, beforeEach, afterEach } from "vitest"
 import { PumpRunForm } from "./PumpRunForm"
-import { resetCaptureStores, declareStandardRoster, MARIA } from "./captureTestFixtures"
+import {
+	resetCaptureStores,
+	declareStandardRoster,
+	STANDARD_ROSTER_ID,
+} from "./captureTestFixtures"
 import { useOpsStore } from "@/ops/store/worldStore"
 import { useCaptureStore } from "@/ops/store/captureStore"
 
@@ -20,7 +24,7 @@ function hoursInput(): HTMLInputElement {
 }
 
 function confirmButton(): HTMLButtonElement {
-	return screen.getByRole("button", { name: /confirmar con pin/i }) as HTMLButtonElement
+	return screen.getByRole("button", { name: /^guardar$/i }) as HTMLButtonElement
 }
 
 describe("PumpRunForm", () => {
@@ -57,25 +61,13 @@ describe("PumpRunForm", () => {
 		expect(confirmButton().disabled).toBe(true)
 	})
 
-	it("renders the PIN dialog OUTSIDE the host form (nested <form> navigates in real browsers)", () => {
+	it("saves a valid run without any prompt, accumulates the hours live, and links to the equipment", () => {
 		render(<PumpRunForm />)
 		fireEvent.change(hoursInput(), { target: { value: "8" } })
 		fireEvent.click(confirmButton())
-
-		expect(screen.getByLabelText("PIN")).toBeTruthy()
-		expect(document.querySelector("form form")).toBeNull()
-	})
-
-	it("commits a valid run after PIN, accumulates the hours live, and links to the equipment", () => {
-		render(<PumpRunForm />)
-		fireEvent.change(hoursInput(), { target: { value: "8" } })
-		fireEvent.click(confirmButton())
-
-		fireEvent.change(screen.getByLabelText("PIN"), { target: { value: MARIA.pin } })
-		fireEvent.click(screen.getByRole("button", { name: "Confirmar" }))
 
 		// Success feedback names the record and the actor
-		expect(screen.getByText(/CAP-0001 confirmado por María Soto/)).toBeTruthy()
+		expect(screen.getByText(/CAP-0001 guardado/)).toBeTruthy()
 
 		// Cross-nav: the success state offers the affected equipment detail
 		const link = screen.getByRole("link", { name: /ver equipo/i }) as HTMLAnchorElement
@@ -87,7 +79,7 @@ describe("PumpRunForm", () => {
 
 		// Ledger: the record is stamped with actor + workstation + timestamp
 		const record = useCaptureStore.getState().records[0]
-		expect(record.captureMeta.authorId).toBe(MARIA.id)
+		expect(record.captureMeta.rosterId).toBe(STANDARD_ROSTER_ID)
 		expect(record.captureMeta.workstationId).toBe("WST-0585")
 	})
 

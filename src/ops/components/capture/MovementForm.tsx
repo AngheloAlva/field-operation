@@ -5,7 +5,7 @@
  *
  * Same pattern as TankReadingForm: validation AT ENTRY via
  * lib/capture/validate (overfill / insufficient stock / same node hard-block;
- * high destination level warns), PIN on confirm, commit through captureStore
+ * high destination level warns), saved straight through captureStore
  * so the movement reaches the balance and the tanks move live.
  *
  * With `amendRecordId` the commit supersedes an existing movement record
@@ -13,11 +13,10 @@
  */
 
 import { useId, useState } from "react"
-import type { Operator, PipelineWorld } from "@/ops/lib/domain"
+import type { PipelineWorld } from "@/ops/lib/domain"
 import { MovementType } from "@/ops/lib/domain"
 import { validateMovement, hasBlockingIssue } from "@/ops/lib/capture/validate"
 import type { CaptureIssue, MovementInput } from "@/ops/lib/capture/validate"
-import type { OperatorCredential } from "@/ops/lib/capture/identity"
 import {
 	deriveMovementPreview,
 	parseDecimalInput,
@@ -27,7 +26,7 @@ import { useOpsStore } from "@/ops/store/worldStore"
 import { useSimulationStore } from "@/ops/store/simulationStore"
 import { useCaptureStore, CommitStatus, CaptureRecordKind } from "@/ops/store/captureStore"
 import type { CaptureRecord } from "@/ops/store/captureStore"
-import { PinPrompt } from "./PinPrompt"
+import { AmendReasonField } from "./AmendReasonField"
 import { IssueList } from "./IssueList"
 import { DerivedPreview } from "./DerivedPreview"
 import { ValueSourceBadge, ValueSourceKind } from "./ValueSourceBadge"
@@ -39,7 +38,6 @@ import {
 	MOVEMENT_TYPE_LABELS,
 	PRIMARY_BUTTON_CLASS,
 	formatM3,
-	nodeName,
 } from "./formKit"
 
 export interface MovementFormProps {
@@ -92,7 +90,7 @@ export function MovementForm({ amendRecordId, onCommitted }: MovementFormProps) 
 			? String(originalMovement.values.temperatureF)
 			: ""
 	)
-	const [pinOpen, setPinOpen] = useState(false)
+	const [reason, setReason] = useState("")
 	const [feedback, setFeedback] = useState<FeedbackMessage | null>(null)
 	const [commitIssues, setCommitIssues] = useState<CaptureIssue[]>([])
 
@@ -132,7 +130,7 @@ export function MovementForm({ amendRecordId, onCommitted }: MovementFormProps) 
 			? deriveMovementPreview(world, input, originLiveLevel, destinationLiveLevel)
 			: null
 	const blocked = hasBlockingIssue(entryIssues)
-	const canConfirm = input !== null && !blocked
+	const canConfirm = input !== null && !blocked && (!amendRecordId || reason.trim() !== "")
 
 	if (!world) {
 		return (
@@ -152,13 +150,12 @@ export function MovementForm({ amendRecordId, onCommitted }: MovementFormProps) 
 
 	const nodeItems = buildNodeOptions(world).map((n) => ({ value: n.id, label: n.label }))
 
-	function handleResolved(operator: Operator, credential: OperatorCredential) {
-		setPinOpen(false)
+	function save() {
 		if (!input) return
 		const store = useCaptureStore.getState()
 		const result = amendRecordId
-			? store.amendRecord(amendRecordId, input, credential)
-			: store.commitMovement(input, credential)
+			? store.amendRecord(amendRecordId, input, reason)
+			: store.commitMovement(input)
 
 		switch (result.status) {
 			case CommitStatus.COMMITTED: {
@@ -166,7 +163,7 @@ export function MovementForm({ amendRecordId, onCommitted }: MovementFormProps) 
 				setCommitIssues([])
 				setFeedback({
 					tone: "ok",
-					text: `Registro ${result.record.id} confirmado por ${operator.name}${
+					text: `Registro ${result.record.id} guardado${
 						warnCount > 0 ? ` (${warnCount} advertencia${warnCount > 1 ? "s" : ""})` : ""
 					}. El movimiento ya se refleja en el balance.`,
 				})
@@ -191,7 +188,7 @@ export function MovementForm({ amendRecordId, onCommitted }: MovementFormProps) 
 			className="flex flex-col gap-3"
 			onSubmit={(e) => {
 				e.preventDefault()
-				if (canConfirm) setPinOpen(true)
+				if (canConfirm) save()
 			}}
 			noValidate
 		>
@@ -331,6 +328,8 @@ export function MovementForm({ amendRecordId, onCommitted }: MovementFormProps) 
 				/>
 			)}
 
+			{amendRecordId && <AmendReasonField value={reason} onChange={setReason} />}
+
 			<IssueList issues={[...entryIssues, ...commitIssues]} />
 
 			{feedback && (
@@ -352,20 +351,8 @@ export function MovementForm({ amendRecordId, onCommitted }: MovementFormProps) 
 				className={PRIMARY_BUTTON_CLASS}
 				style={MONO_STYLE}
 			>
-				{amendRecordId ? "Corregir con PIN" : "Confirmar con PIN"}
+				{amendRecordId ? "Guardar corrección" : "Guardar"}
 			</button>
-
-			<PinPrompt
-				open={pinOpen}
-				title={amendRecordId ? "Corregir movimiento" : "Confirmar movimiento"}
-				summary={
-					input
-						? `${MOVEMENT_TYPE_LABELS[input.type]}: ${nodeName(world, input.fromNodeId)} → ${nodeName(world, input.toNodeId)}, ${formatM3(input.volumeM3)}`
-						: undefined
-				}
-				onCancel={() => setPinOpen(false)}
-				onResolved={handleResolved}
-			/>
 		</form>
 	)
 }

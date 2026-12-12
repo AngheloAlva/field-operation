@@ -403,7 +403,7 @@ export function validateWorld(world: PipelineWorld): ValidationResult {
 	}
 
 	for (const entry of world.shiftLogEntries) {
-		if (!operatorIds.has(entry.authorId)) {
+		if (entry.authorId && !operatorIds.has(entry.authorId)) {
 			errors.push(`ShiftLogEntry ${entry.id} references non-existent authorId: ${entry.authorId}`)
 		}
 		if (!workstationIds.has(entry.workstationId)) {

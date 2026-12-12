@@ -1,9 +1,7 @@
 "use client"
 
 import { useId, useState } from "react"
-import type { Operator } from "@/ops/lib/domain"
 import { MovementType } from "@/ops/lib/domain"
-import type { OperatorCredential } from "@/ops/lib/capture/identity"
 import { hasBlockingIssue, validateMovement } from "@/ops/lib/capture/validate"
 import type { CaptureIssue, MovementInput } from "@/ops/lib/capture/validate"
 import {
@@ -19,7 +17,6 @@ import { CommitStatus, useCaptureStore } from "@/ops/store/captureStore"
 import type { CaptureRecord } from "@/ops/store/captureStore"
 import { DerivedPreview } from "./DerivedPreview"
 import { IssueList } from "./IssueList"
-import { PinPrompt } from "./PinPrompt"
 import { ValueSourceBadge, ValueSourceKind } from "./ValueSourceBadge"
 import { CaptureSelect } from "./CaptureSelect"
 import {
@@ -52,7 +49,6 @@ export function BatchReadingForm({ onCommitted }: BatchReadingFormProps) {
 	const [temperature, setTemperature] = useState("")
 	const [apiGravity, setApiGravity] = useState("")
 	const [shipperId, setShipperId] = useState("")
-	const [pinOpen, setPinOpen] = useState(false)
 	const [feedback, setFeedback] = useState<FeedbackMessage | null>(null)
 	const [commitIssues, setCommitIssues] = useState<CaptureIssue[]>([])
 
@@ -127,15 +123,14 @@ export function BatchReadingForm({ onCommitted }: BatchReadingFormProps) {
 		setCommitIssues([])
 	}
 
-	function handleResolved(operator: Operator, credential: OperatorCredential): void {
-		setPinOpen(false)
+	function save(): void {
 		if (!movementInput) return
-		const result = useCaptureStore.getState().commitMovement(movementInput, credential)
+		const result = useCaptureStore.getState().commitMovement(movementInput)
 		if (result.status === CommitStatus.COMMITTED) {
 			setCommitIssues([])
 			setFeedback({
 				tone: "ok",
-				text: `Lote ${result.record.id} confirmado por ${operator.name}. El movimiento y los stocks ya se propagaron.`,
+				text: `Lote ${result.record.id} guardado. El movimiento y los stocks ya se propagaron.`,
 			})
 			setMeterStart("")
 			setMeterEnd("")
@@ -163,7 +158,7 @@ export function BatchReadingForm({ onCommitted }: BatchReadingFormProps) {
 			className="flex flex-col gap-3"
 			onSubmit={(event) => {
 				event.preventDefault()
-				if (canConfirm) setPinOpen(true)
+				if (canConfirm) save()
 			}}
 			noValidate
 		>
@@ -336,19 +331,8 @@ export function BatchReadingForm({ onCommitted }: BatchReadingFormProps) {
 				className={PRIMARY_BUTTON_CLASS}
 				style={MONO_STYLE}
 			>
-				Confirmar lote con PIN
+				Guardar lote
 			</button>
-			<PinPrompt
-				open={pinOpen}
-				title="Confirmar lectura de lote"
-				summary={
-					preview
-						? `${originTank?.tag} → ${destinationTank?.tag} · ${formatM3(preview.volumes.observedM3)} · ${formatBarrels(preview.volumes.barrels)}`
-						: undefined
-				}
-				onCancel={() => setPinOpen(false)}
-				onResolved={handleResolved}
-			/>
 		</form>
 	)
 }

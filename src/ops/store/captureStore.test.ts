@@ -21,7 +21,6 @@ import {
 import { useOpsStore } from "./worldStore"
 import { useSimulationStore, INITIAL_SLICE } from "./simulationStore"
 import { CaptureIssueCode, CaptureIssueSeverity } from "@/ops/lib/capture/validate"
-import { mockPinFor } from "@/ops/lib/capture/identity"
 import { groupBalanceByHour } from "@/ops/lib/volumetrics/balance"
 import { deriveEquipmentHoursOutlook } from "@/ops/lib/maintenance/selectors"
 import { TaskStatus } from "@/ops/lib/maintenance/scheduling"
@@ -164,7 +163,7 @@ function getWorld(): PipelineWorld {
 	return world
 }
 
-/** Declare the standard test roster and return the credential of María (0580). */
+/** Declare the standard test roster (María + Juan): every record belongs to it. */
 function declareStandardRoster() {
 	const result = getStore().declareRoster({
 		workstationId: "WST-0585",
@@ -172,8 +171,11 @@ function declareStandardRoster() {
 		startedAt: T_DECLARE,
 	})
 	expect(result.ok).toBe(true)
-	return { operatorId: "OPR-0580", pin: mockPinFor("OPR-0580") }
 }
+
+/** Id of the roster declared by declareStandardRoster(). */
+const STANDARD_ROSTER_ID = "ROS-CAP-0001"
+const AMEND_REASON = "Error de digitación"
 
 // ---------------------------------------------------------------------------
 // Tests
@@ -234,7 +236,6 @@ describe("captureStore", () => {
 	it("rejects any commit before a roster is declared for the session", () => {
 		const result = getStore().commitTankReading(
 			{ tankId: "TNK-1", levelM3: 18_100 },
-			{ operatorId: "OPR-0580", pin: mockPinFor("OPR-0580") },
 			{ enteredAt: T_COMMIT }
 		)
 		expect(result.status).toBe(CommitStatus.REJECTED)
@@ -244,17 +245,20 @@ describe("captureStore", () => {
 	})
 
 	it("valid tank reading commits: stamps CaptureMeta and applies to world + live simulation", () => {
-		const credential = declareStandardRoster()
-		const result = getStore().commitTankReading({ tankId: "TNK-1", levelM3: 18_100 }, credential, {
-			enteredAt: T_COMMIT,
-		})
+		declareStandardRoster()
+		const result = getStore().commitTankReading(
+			{ tankId: "TNK-1", levelM3: 18_100 },
+			{
+				enteredAt: T_COMMIT,
+			}
+		)
 
 		expect(result.status).toBe(CommitStatus.COMMITTED)
 		if (result.status !== CommitStatus.COMMITTED) return
 
-		// CaptureMeta: actor + workstation + timestamp
+		// CaptureMeta: shift roster + workstation + timestamp
 		expect(result.record.kind).toBe(CaptureRecordKind.TANK_READING)
-		expect(result.record.captureMeta.authorId).toBe("OPR-0580")
+		expect(result.record.captureMeta.rosterId).toBe(STANDARD_ROSTER_ID)
 		expect(result.record.captureMeta.workstationId).toBe("WST-0585")
 		expect(result.record.captureMeta.enteredAt).toBe(T_COMMIT)
 		expect(result.warnings).toEqual([])
@@ -277,11 +281,10 @@ describe("captureStore", () => {
 	})
 
 	it("validates and applies a reading from the live simulation stock, not stale world stock", () => {
-		const credential = declareStandardRoster()
+		declareStandardRoster()
 		useSimulationStore.getState().applyCapturedLevels({ "TNK-1": 24_421 })
 		const result = getStore().commitTankReading(
 			{ tankId: "TNK-1", levelM3: 24_421, temperatureF: 32 },
-			credential,
 			{ enteredAt: T_COMMIT }
 		)
 		expect(result.status).toBe(CommitStatus.COMMITTED)
@@ -291,11 +294,14 @@ describe("captureStore", () => {
 	})
 
 	it("a reading with warnings commits flagged (warns pass through)", () => {
-		const credential = declareStandardRoster()
+		declareStandardRoster()
 		// 18 400 vs 18 000 book = 2.2% > warn tolerance (1%) — unusual but possible
-		const result = getStore().commitTankReading({ tankId: "TNK-1", levelM3: 18_400 }, credential, {
-			enteredAt: T_COMMIT,
-		})
+		const result = getStore().commitTankReading(
+			{ tankId: "TNK-1", levelM3: 18_400 },
+			{
+				enteredAt: T_COMMIT,
+			}
+		)
 		expect(result.status).toBe(CommitStatus.COMMITTED)
 		if (result.status !== CommitStatus.COMMITTED) return
 		expect(result.warnings.length).toBeGreaterThan(0)
@@ -305,10 +311,9 @@ describe("captureStore", () => {
 	})
 
 	it("a blocked reading (impossible data) does NOT apply and appends no record", () => {
-		const credential = declareStandardRoster()
+		declareStandardRoster()
 		const result = getStore().commitTankReading(
 			{ tankId: "TNK-1", levelM3: 31_000 }, // above 30 000 m³ capacity
-			credential,
 			{ enteredAt: T_COMMIT }
 		)
 		expect(result.status).toBe(CommitStatus.BLOCKED)
@@ -320,38 +325,43 @@ describe("captureStore", () => {
 		expect(useSimulationStore.getState().tankLevels["TNK-1"]).toBe(18_000)
 	})
 
-	it("an empty PIN rejects the commit and nothing is applied", () => {
-		// The demo accepts any non-empty PIN; an empty PIN is still rejected.
+	it("a record carries the shift roster and no individual author", () => {
 		declareStandardRoster()
 		const result = getStore().commitTankReading(
 			{ tankId: "TNK-1", levelM3: 18_100 },
-			{ operatorId: "OPR-0580", pin: "" },
 			{ enteredAt: T_COMMIT }
 		)
-		expect(result.status).toBe(CommitStatus.REJECTED)
-		if (result.status === CommitStatus.REJECTED) {
-			expect(result.code).toBe(CaptureRejectionCode.INVALID_PIN)
-		}
-		expect(getStore().records).toHaveLength(0)
-		expect(getWorld().tanks.find((t) => t.id === "TNK-1")?.currentLevelM3).toBe(18_000)
+		expect(result.status).toBe(CommitStatus.COMMITTED)
+		if (result.status !== CommitStatus.COMMITTED) return
+		expect(result.record.captureMeta).toEqual({
+			rosterId: STANDARD_ROSTER_ID,
+			enteredAt: T_COMMIT,
+			workstationId: "WST-0585",
+		})
 	})
 
-	it("an operator outside the DECLARED roster is rejected even if on an older roster", () => {
-		// Declare only María — Juan (OPR-0581) remains on the older seed roster
+	it("a record entered after the crew changes belongs to the new roster; earlier ones keep theirs", () => {
+		declareStandardRoster()
+		const before = getStore().commitTankReading(
+			{ tankId: "TNK-1", levelM3: 18_100 },
+			{ enteredAt: T_COMMIT }
+		)
+		// Crew change during the shift: only María stays.
 		getStore().declareRoster({
 			workstationId: "WST-0585",
 			operatorIds: ["OPR-0580"],
-			startedAt: T_DECLARE,
+			startedAt: T_COMMIT,
 		})
-		const result = getStore().commitTankReading(
-			{ tankId: "TNK-1", levelM3: 18_100 },
-			{ operatorId: "OPR-0581", pin: mockPinFor("OPR-0581") },
-			{ enteredAt: T_COMMIT }
+		const after = getStore().commitTankReading(
+			{ tankId: "TNK-1", levelM3: 18_150 },
+			{ enteredAt: T_AMEND }
 		)
-		expect(result.status).toBe(CommitStatus.REJECTED)
-		if (result.status === CommitStatus.REJECTED) {
-			expect(result.code).toBe(CaptureRejectionCode.OPERATOR_NOT_IN_ROSTER)
+		if (before.status !== CommitStatus.COMMITTED || after.status !== CommitStatus.COMMITTED) {
+			throw new Error("setup failed")
 		}
+		expect(before.record.captureMeta.rosterId).toBe(STANDARD_ROSTER_ID)
+		expect(after.record.captureMeta.rosterId).toBe("ROS-CAP-0002")
+		expect(getStore().records[0].captureMeta.rosterId).toBe(STANDARD_ROSTER_ID)
 	})
 
 	// -------------------------------------------------------------------
@@ -359,7 +369,7 @@ describe("captureStore", () => {
 	// -------------------------------------------------------------------
 
 	it("valid movement commits: appended to world.movements and visible to balance selectors", () => {
-		const credential = declareStandardRoster()
+		declareStandardRoster()
 		const result = getStore().commitMovement(
 			{
 				type: MovementType.TRANSFER,
@@ -369,7 +379,6 @@ describe("captureStore", () => {
 				shipperId: "SHP-1",
 				temperatureF: 60,
 			},
-			credential,
 			{ enteredAt: "2026-06-12T14:30:00.000Z" }
 		)
 
@@ -380,7 +389,7 @@ describe("captureStore", () => {
 		expect(world.movements).toHaveLength(1)
 		const movement = world.movements[0]
 		expect(movement.id).toBe(result.record.id)
-		expect(movement.captureMeta?.authorId).toBe("OPR-0580")
+		expect(movement.captureMeta?.rosterId).toBe(STANDARD_ROSTER_ID)
 		expect(movement.volumeGsvM3).toBeCloseTo(1000, 6)
 
 		// Balance selector sees it: hour 14 bucket carries the volume
@@ -396,7 +405,7 @@ describe("captureStore", () => {
 	})
 
 	it("a tank-to-tank movement adjusts both tank levels", () => {
-		const credential = declareStandardRoster()
+		declareStandardRoster()
 		const result = getStore().commitMovement(
 			{
 				type: MovementType.TRANSFER,
@@ -404,7 +413,6 @@ describe("captureStore", () => {
 				toNodeId: "TNK-2",
 				volumeM3: 2000,
 			},
-			credential,
 			{ enteredAt: T_COMMIT }
 		)
 		expect(result.status).toBe(CommitStatus.COMMITTED)
@@ -416,7 +424,7 @@ describe("captureStore", () => {
 	})
 
 	it("a movement that would overfill the destination tank is blocked and not applied", () => {
-		const credential = declareStandardRoster()
+		declareStandardRoster()
 		const result = getStore().commitMovement(
 			{
 				type: MovementType.TRANSFER,
@@ -424,7 +432,6 @@ describe("captureStore", () => {
 				toNodeId: "TNK-2",
 				volumeM3: 23_000, // 27 500 + 23 000 > 50 000 capacity
 			},
-			credential,
 			{ enteredAt: T_COMMIT }
 		)
 		expect(result.status).toBe(CommitStatus.BLOCKED)
@@ -440,10 +447,9 @@ describe("captureStore", () => {
 	// -------------------------------------------------------------------
 
 	it("valid shift note commits into world.shiftLogEntries with author + workstation", () => {
-		const credential = declareStandardRoster()
+		declareStandardRoster()
 		const result = getStore().commitShiftNote(
 			{ type: "OPERATION", description: "Alineación de múltiple para despacho desde T-101." },
-			credential,
 			{ enteredAt: T_COMMIT }
 		)
 		expect(result.status).toBe(CommitStatus.COMMITTED)
@@ -452,16 +458,16 @@ describe("captureStore", () => {
 		const entries = getWorld().shiftLogEntries
 		expect(entries).toHaveLength(1)
 		expect(entries[0].id).toBe(result.record.id)
-		expect(entries[0].authorId).toBe("OPR-0580")
+		expect(entries[0].rosterId).toBe(STANDARD_ROSTER_ID)
+		expect(entries[0].authorId).toBeUndefined()
 		expect(entries[0].workstationId).toBe("WST-0585")
 		expect(entries[0].timestamp).toBe(T_COMMIT)
 	})
 
 	it("a shift note with an empty description is blocked", () => {
-		const credential = declareStandardRoster()
+		declareStandardRoster()
 		const result = getStore().commitShiftNote(
 			{ type: "OPERATION", description: "  " },
-			credential,
 			{ enteredAt: T_COMMIT }
 		)
 		expect(result.status).toBe(CommitStatus.BLOCKED)
@@ -473,16 +479,19 @@ describe("captureStore", () => {
 	// -------------------------------------------------------------------
 
 	it("valid pump run commits: accumulates hours on the equipment in the world", () => {
-		const credential = declareStandardRoster()
-		const result = getStore().commitPumpRun({ equipmentId: "EQP-1", hoursRun: 8 }, credential, {
-			enteredAt: T_COMMIT,
-		})
+		declareStandardRoster()
+		const result = getStore().commitPumpRun(
+			{ equipmentId: "EQP-1", hoursRun: 8 },
+			{
+				enteredAt: T_COMMIT,
+			}
+		)
 
 		expect(result.status).toBe(CommitStatus.COMMITTED)
 		if (result.status !== CommitStatus.COMMITTED) return
 
 		expect(result.record.kind).toBe(CaptureRecordKind.PUMP_RUN)
-		expect(result.record.captureMeta.authorId).toBe("OPR-0580")
+		expect(result.record.captureMeta.rosterId).toBe(STANDARD_ROSTER_ID)
 		expect(result.record.captureMeta.workstationId).toBe("WST-0585")
 		expect(getStore().records).toHaveLength(1)
 
@@ -491,16 +500,19 @@ describe("captureStore", () => {
 	})
 
 	it("the committed hours advance the maintenance outlook in the same session", () => {
-		const credential = declareStandardRoster()
+		declareStandardRoster()
 
 		// Before: 5 h remaining to the 2000 h threshold → UPCOMING (≤10% of interval)
 		const before = deriveEquipmentHoursOutlook(getWorld(), "EQP-1", "2026-06-12")
 		expect(before?.tasks[0].remainingHours).toBe(5)
 		expect(before?.tasks[0].taskStatus).toBe(TaskStatus.UPCOMING)
 
-		const result = getStore().commitPumpRun({ equipmentId: "EQP-1", hoursRun: 8 }, credential, {
-			enteredAt: T_COMMIT,
-		})
+		const result = getStore().commitPumpRun(
+			{ equipmentId: "EQP-1", hoursRun: 8 },
+			{
+				enteredAt: T_COMMIT,
+			}
+		)
 		expect(result.status).toBe(CommitStatus.COMMITTED)
 
 		// After: −3 h remaining → the plan's task is now OVERDUE — no double entry
@@ -511,10 +523,13 @@ describe("captureStore", () => {
 	})
 
 	it("a blocked pump run (non-positive hours) does NOT apply and appends no record", () => {
-		const credential = declareStandardRoster()
-		const result = getStore().commitPumpRun({ equipmentId: "EQP-1", hoursRun: -4 }, credential, {
-			enteredAt: T_COMMIT,
-		})
+		declareStandardRoster()
+		const result = getStore().commitPumpRun(
+			{ equipmentId: "EQP-1", hoursRun: -4 },
+			{
+				enteredAt: T_COMMIT,
+			}
+		)
 		expect(result.status).toBe(CommitStatus.BLOCKED)
 		if (result.status === CommitStatus.BLOCKED) {
 			expect(result.issues.some((i) => i.code === CaptureIssueCode.NON_POSITIVE_HOURS)).toBe(true)
@@ -524,14 +539,17 @@ describe("captureStore", () => {
 	})
 
 	it("amending a pump run replaces its hour delta instead of stacking it", () => {
-		const credential = declareStandardRoster()
-		const first = getStore().commitPumpRun({ equipmentId: "EQP-1", hoursRun: 8 }, credential, {
-			enteredAt: T_COMMIT,
-		})
+		declareStandardRoster()
+		const first = getStore().commitPumpRun(
+			{ equipmentId: "EQP-1", hoursRun: 8 },
+			{
+				enteredAt: T_COMMIT,
+			}
+		)
 		if (first.status !== CommitStatus.COMMITTED) throw new Error("setup failed")
 		expect(getWorld().equipment.find((e) => e.id === "EQP-1")?.operatingHours).toBe(2003)
 
-		const amended = getStore().amendRecord(first.record.id, { hoursRun: 6 }, credential, {
+		const amended = getStore().amendRecord(first.record.id, { hoursRun: 6 }, AMEND_REASON, {
 			enteredAt: T_AMEND,
 		})
 		expect(amended.status).toBe(CommitStatus.COMMITTED)
@@ -548,16 +566,18 @@ describe("captureStore", () => {
 	// -------------------------------------------------------------------
 
 	it("amendment creates a NEW record with a visible trail and re-applies to the world", () => {
-		const credential = declareStandardRoster()
-		const first = getStore().commitTankReading({ tankId: "TNK-1", levelM3: 18_100 }, credential, {
-			enteredAt: T_COMMIT,
-		})
+		declareStandardRoster()
+		const first = getStore().commitTankReading(
+			{ tankId: "TNK-1", levelM3: 18_100 },
+			{
+				enteredAt: T_COMMIT,
+			}
+		)
 		expect(first.status).toBe(CommitStatus.COMMITTED)
 		if (first.status !== CommitStatus.COMMITTED) return
 		const originalId = first.record.id
 
-		const amendCredential = { operatorId: "OPR-0581", pin: mockPinFor("OPR-0581") }
-		const amended = getStore().amendRecord(originalId, { levelM3: 18_200 }, amendCredential, {
+		const amended = getStore().amendRecord(originalId, { levelM3: 18_200 }, AMEND_REASON, {
 			enteredAt: T_AMEND,
 		})
 		expect(amended.status).toBe(CommitStatus.COMMITTED)
@@ -566,8 +586,12 @@ describe("captureStore", () => {
 		// New record — the original is preserved untouched
 		expect(amended.record.id).not.toBe(originalId)
 		expect(amended.record.captureMeta.supersedesId).toBe(originalId)
-		expect(amended.record.captureMeta.authorId).toBe("OPR-0581")
-		expect(amended.record.captureMeta.previousValue).toBeDefined()
+		// The correction records the shift that made it, why, and the old value
+		expect(amended.record.captureMeta.rosterId).toBe(STANDARD_ROSTER_ID)
+		expect(amended.record.captureMeta.reason).toBe(AMEND_REASON)
+		expect(amended.record.captureMeta.previousValue).toEqual({
+			values: { tankId: "TNK-1", levelM3: 18_100 },
+		})
 		expect(getStore().records).toHaveLength(2)
 		const original = getStore().records.find((r) => r.id === originalId)
 		expect(original?.captureMeta.supersedesId).toBeUndefined()
@@ -586,38 +610,43 @@ describe("captureStore", () => {
 		expect(useSimulationStore.getState().tankLevels["TNK-1"]).toBe(18_200)
 	})
 
-	it("an amendment with an empty PIN is rejected and creates no record", () => {
-		const credential = declareStandardRoster()
-		const first = getStore().commitTankReading({ tankId: "TNK-1", levelM3: 18_100 }, credential, {
-			enteredAt: T_COMMIT,
-		})
+	it("an amendment without a reason is blocked and creates no record", () => {
+		declareStandardRoster()
+		const first = getStore().commitTankReading(
+			{ tankId: "TNK-1", levelM3: 18_100 },
+			{
+				enteredAt: T_COMMIT,
+			}
+		)
 		if (first.status !== CommitStatus.COMMITTED) throw new Error("setup failed")
 
-		const result = getStore().amendRecord(
-			first.record.id,
-			{ levelM3: 18_200 },
-			{ operatorId: "OPR-0580", pin: "" },
-			{ enteredAt: T_AMEND }
-		)
-		expect(result.status).toBe(CommitStatus.REJECTED)
+		const result = getStore().amendRecord(first.record.id, { levelM3: 18_200 }, "   ", {
+			enteredAt: T_AMEND,
+		})
+		expect(result.status).toBe(CommitStatus.BLOCKED)
+		if (result.status === CommitStatus.BLOCKED) {
+			expect(result.issues[0].code).toBe(CaptureIssueCode.AMEND_REASON_REQUIRED)
+		}
 		expect(getStore().records).toHaveLength(1)
 		expect(getWorld().tanks.find((t) => t.id === "TNK-1")?.currentLevelM3).toBe(18_100)
 	})
 
 	it("preserves later stock movements when amending a historical tank reading", () => {
-		const credential = declareStandardRoster()
-		const reading = getStore().commitTankReading({ tankId: "TNK-1", levelM3: 18_000 }, credential, {
-			enteredAt: T_COMMIT,
-		})
+		declareStandardRoster()
+		const reading = getStore().commitTankReading(
+			{ tankId: "TNK-1", levelM3: 18_000 },
+			{
+				enteredAt: T_COMMIT,
+			}
+		)
 		if (reading.status !== CommitStatus.COMMITTED) throw new Error("setup failed")
 		getStore().commitMovement(
 			{ type: MovementType.TRANSFER, fromNodeId: "TNK-1", toNodeId: "STA-2", volumeM3: 100 },
-			credential,
 			{ enteredAt: "2026-06-12T20:45:00.000Z" }
 		)
 		expect(getWorld().tanks.find((tank) => tank.id === "TNK-1")?.currentLevelM3).toBe(17_900)
 
-		const amended = getStore().amendRecord(reading.record.id, { levelM3: 19_000 }, credential, {
+		const amended = getStore().amendRecord(reading.record.id, { levelM3: 19_000 }, AMEND_REASON, {
 			enteredAt: T_AMEND,
 		})
 		expect(amended.status).toBe(CommitStatus.COMMITTED)
@@ -626,9 +655,9 @@ describe("captureStore", () => {
 	})
 
 	it("amending an unknown or already-superseded record is blocked", () => {
-		const credential = declareStandardRoster()
+		declareStandardRoster()
 
-		const unknown = getStore().amendRecord("CAP-0404", { levelM3: 18_200 }, credential, {
+		const unknown = getStore().amendRecord("CAP-0404", { levelM3: 18_200 }, AMEND_REASON, {
 			enteredAt: T_AMEND,
 		})
 		expect(unknown.status).toBe(CommitStatus.BLOCKED)
@@ -636,17 +665,20 @@ describe("captureStore", () => {
 			expect(unknown.issues[0].code).toBe(CaptureIssueCode.RECORD_NOT_FOUND)
 		}
 
-		const first = getStore().commitTankReading({ tankId: "TNK-1", levelM3: 18_100 }, credential, {
-			enteredAt: T_COMMIT,
-		})
+		const first = getStore().commitTankReading(
+			{ tankId: "TNK-1", levelM3: 18_100 },
+			{
+				enteredAt: T_COMMIT,
+			}
+		)
 		if (first.status !== CommitStatus.COMMITTED) throw new Error("setup failed")
-		const second = getStore().amendRecord(first.record.id, { levelM3: 18_150 }, credential, {
+		const second = getStore().amendRecord(first.record.id, { levelM3: 18_150 }, AMEND_REASON, {
 			enteredAt: T_AMEND,
 		})
 		expect(second.status).toBe(CommitStatus.COMMITTED)
 
 		// The original is superseded now — amending it again must be blocked
-		const stale = getStore().amendRecord(first.record.id, { levelM3: 18_300 }, credential, {
+		const stale = getStore().amendRecord(first.record.id, { levelM3: 18_300 }, AMEND_REASON, {
 			enteredAt: T_AMEND,
 		})
 		expect(stale.status).toBe(CommitStatus.BLOCKED)
@@ -656,7 +688,7 @@ describe("captureStore", () => {
 	})
 
 	it("amending a movement replaces it in the world and re-applies tank deltas", () => {
-		const credential = declareStandardRoster()
+		declareStandardRoster()
 		const first = getStore().commitMovement(
 			{
 				type: MovementType.TRANSFER,
@@ -664,12 +696,11 @@ describe("captureStore", () => {
 				toNodeId: "TNK-2",
 				volumeM3: 2000,
 			},
-			credential,
 			{ enteredAt: T_COMMIT }
 		)
 		if (first.status !== CommitStatus.COMMITTED) throw new Error("setup failed")
 
-		const amended = getStore().amendRecord(first.record.id, { volumeM3: 1500 }, credential, {
+		const amended = getStore().amendRecord(first.record.id, { volumeM3: 1500 }, AMEND_REASON, {
 			enteredAt: T_AMEND,
 		})
 		expect(amended.status).toBe(CommitStatus.COMMITTED)
@@ -687,7 +718,7 @@ describe("captureStore", () => {
 	})
 
 	it("amending a movement's endpoint refreshes the abandoned tank's live level", () => {
-		const credential = declareStandardRoster()
+		declareStandardRoster()
 		const first = getStore().commitMovement(
 			{
 				type: MovementType.TRANSFER,
@@ -695,7 +726,6 @@ describe("captureStore", () => {
 				toNodeId: "TNK-2",
 				volumeM3: 2000,
 			},
-			credential,
 			{ enteredAt: T_COMMIT }
 		)
 		if (first.status !== CommitStatus.COMMITTED) throw new Error("setup failed")
@@ -703,7 +733,7 @@ describe("captureStore", () => {
 
 		// Redirect the destination away from TNK-2 — the reverted level must
 		// reach the live simulation, not only the world.
-		const amended = getStore().amendRecord(first.record.id, { toNodeId: "STA-2" }, credential, {
+		const amended = getStore().amendRecord(first.record.id, { toNodeId: "STA-2" }, AMEND_REASON, {
 			enteredAt: T_AMEND,
 		})
 		expect(amended.status).toBe(CommitStatus.COMMITTED)

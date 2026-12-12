@@ -2,13 +2,17 @@
 /**
  * TankReadingForm tests (MV-11) — flagship capture flow.
  * Acceptance (§6.4): validation AT ENTRY (block vs warn with a clear WHY),
- * PIN required on a valid commit, live propagation to the world.
+ * saved without a prompt, live propagation to the world.
  */
 
 import { render, screen, fireEvent, cleanup } from "@testing-library/react"
 import { describe, it, expect, beforeEach, afterEach } from "vitest"
 import { TankReadingForm } from "./TankReadingForm"
-import { resetCaptureStores, declareStandardRoster, MARIA } from "./captureTestFixtures"
+import {
+	resetCaptureStores,
+	declareStandardRoster,
+	STANDARD_ROSTER_ID,
+} from "./captureTestFixtures"
 import { useOpsStore } from "@/ops/store/worldStore"
 import { useCaptureStore } from "@/ops/store/captureStore"
 import { useSimulationStore } from "@/ops/store/simulationStore"
@@ -20,7 +24,7 @@ function levelInput(): HTMLInputElement {
 }
 
 function confirmButton(): HTMLButtonElement {
-	return screen.getByRole("button", { name: /confirmar con pin/i }) as HTMLButtonElement
+	return screen.getByRole("button", { name: /^guardar$/i }) as HTMLButtonElement
 }
 
 describe("TankReadingForm", () => {
@@ -66,44 +70,23 @@ describe("TankReadingForm", () => {
 		expect(confirmButton().disabled).toBe(false)
 	})
 
-	it("renders the PIN dialog OUTSIDE the host form (nested <form> navigates in real browsers)", () => {
-		// Regression (MV-14 browser smoke): a <form> nested inside another <form>
-		// is invalid HTML; in a real browser React never dispatched the inner
-		// form's onSubmit, so confirming the PIN navigated the page and wiped the
-		// whole in-memory session. The PIN dialog must be portaled out.
+	it("saves a valid reading without any prompt and propagates it to the world live", () => {
 		render(<TankReadingForm />)
 		fireEvent.change(levelInput(), { target: { value: "18100" } })
 		fireEvent.click(confirmButton())
 
-		// PIN dialog is open…
-		expect(screen.getByLabelText("PIN")).toBeTruthy()
-		// …and no form is a DOM descendant of another form
-		expect(document.querySelector("form form")).toBeNull()
-	})
+		// Success feedback names the record; nobody is asked to identify
+		expect(screen.getByText(/CAP-0001 guardado/)).toBeTruthy()
 
-	it("commits a valid reading after PIN and propagates it to the world live", () => {
-		render(<TankReadingForm />)
-		fireEvent.change(levelInput(), { target: { value: "18100" } })
-		fireEvent.click(confirmButton())
-
-		// PinPrompt opens; in the demo any non-empty PIN commits
-		fireEvent.change(screen.getByLabelText("PIN"), { target: { value: MARIA.pin } })
-		fireEvent.click(screen.getByRole("button", { name: "Confirmar" }))
-
-		// Success feedback names the record and the actor
-		expect(screen.getByText(/CAP-0001 confirmado por María Soto/)).toBeTruthy()
-
-		// The PIN dialog closed — the portaled form's submit must NOT propagate
-		// to the host form's onSubmit, which would re-open the prompt (MV-14).
-		expect(screen.queryByLabelText("PIN")).toBeNull()
+		expect(screen.queryByRole("dialog")).toBeNull()
 
 		// Live propagation: the in-memory world already carries the new level
 		const tank = useOpsStore.getState().world?.tanks.find((t) => t.id === "TNK-1")
 		expect(tank?.currentLevelM3).toBe(18_100)
 
-		// Ledger: the record is stamped with actor + workstation + timestamp
+		// Ledger: the record is stamped with shift roster + workstation + timestamp
 		const record = useCaptureStore.getState().records[0]
-		expect(record.captureMeta.authorId).toBe(MARIA.id)
+		expect(record.captureMeta.rosterId).toBe(STANDARD_ROSTER_ID)
 		expect(record.captureMeta.workstationId).toBe("WST-0585")
 		expect(record.captureMeta.enteredAt).toBeTruthy()
 	})
@@ -113,7 +96,6 @@ describe("TankReadingForm", () => {
 		render(<TankReadingForm />)
 		fireEvent.change(levelInput(), { target: { value: "18100" } })
 		fireEvent.click(confirmButton())
-		// PinPrompt has no roster to offer
 		expect(screen.getByText(/declare la dotación del turno/i)).toBeTruthy()
 	})
 })

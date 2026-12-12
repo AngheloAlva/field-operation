@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, afterEach } from "vitest"
 import { useCaptureStore, CaptureRecordKind } from "@/ops/store/captureStore"
 import { useOpsStore } from "@/ops/store/worldStore"
 import { BatchReadingForm } from "./BatchReadingForm"
-import { declareStandardRoster, MARIA, resetCaptureStores } from "./captureTestFixtures"
+import { declareStandardRoster, resetCaptureStores } from "./captureTestFixtures"
 
 afterEach(cleanup)
 
@@ -26,9 +26,9 @@ describe("BatchReadingForm", () => {
 		expect(screen.getByText("Cálculo automático del lote")).toBeTruthy()
 		expect(screen.getByText(/GSV a 15 °C/i)).toBeTruthy()
 		expect(screen.getByText(/BRLS/i)).toBeTruthy()
-		expect(
-			screen.getByRole("button", { name: /confirmar lote con pin/i }).hasAttribute("disabled")
-		).toBe(false)
+		expect(screen.getByRole("button", { name: /guardar lote/i }).hasAttribute("disabled")).toBe(
+			false
+		)
 	})
 
 	it("commits through the existing movement ledger and updates both stocks", () => {
@@ -37,9 +37,7 @@ describe("BatchReadingForm", () => {
 		fireEvent.change(screen.getByLabelText(/flujómetro final/i), { target: { value: "121250" } })
 		fireEvent.change(screen.getByLabelText(/temperatura \(°F\)/i), { target: { value: "70" } })
 		fireEvent.change(screen.getByLabelText(/gravedad api/i), { target: { value: "35" } })
-		fireEvent.click(screen.getByRole("button", { name: /confirmar lote con pin/i }))
-		fireEvent.change(screen.getByLabelText("PIN"), { target: { value: MARIA.pin } })
-		fireEvent.click(screen.getByRole("button", { name: "Confirmar" }))
+		fireEvent.click(screen.getByRole("button", { name: /guardar lote/i }))
 
 		const record = useCaptureStore.getState().records[0]
 		expect(record.kind).toBe(CaptureRecordKind.MOVEMENT)

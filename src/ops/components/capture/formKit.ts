@@ -16,6 +16,7 @@ import type {
 	TankReadingInput,
 } from "@/ops/lib/capture/validate"
 import { CaptureRecordKind } from "@/ops/store/captureStore"
+import { formatDay, formatTime } from "@/lib/labels"
 
 // ---------------------------------------------------------------------------
 // Shared style tokens (matches ConversionWidget)
@@ -81,19 +82,10 @@ export function formatHours(value: number): string {
 	return `${value.toLocaleString("es-CL", { maximumFractionDigits: 1 })} h`
 }
 
-/** Compact timestamp for capture stamps — fixed UTC so tests are deterministic. */
+/** Compact local timestamp for capture stamps: "31 jul, 18:02". */
 export function formatDateTime(iso: string): string {
-	const date = new Date(iso)
-	if (Number.isNaN(date.getTime())) return iso
-	const stamp = date.toLocaleString("es-CL", {
-		day: "2-digit",
-		month: "2-digit",
-		hour: "2-digit",
-		minute: "2-digit",
-		hour12: false,
-		timeZone: "UTC",
-	})
-	return `${stamp} UTC`
+	if (Number.isNaN(Date.parse(iso))) return iso
+	return `${formatDay(iso)}, ${formatTime(iso)}`
 }
 
 /** Display name of a node (tank tag or station name), falling back to the id. */
@@ -109,11 +101,6 @@ export function nodeName(world: PipelineWorld | null, nodeId: string): string {
 export function equipmentLabel(world: PipelineWorld | null, equipmentId: string): string {
 	const equipment = world?.equipment.find((e) => e.id === equipmentId)
 	return equipment ? `${equipment.tag} — ${equipment.name}` : equipmentId
-}
-
-/** Display name of an operator, falling back to the id. */
-export function operatorName(world: PipelineWorld | null, operatorId: string): string {
-	return world?.operators.find((o) => o.id === operatorId)?.name ?? operatorId
 }
 
 /** Display label of a workstation, falling back to the id. */

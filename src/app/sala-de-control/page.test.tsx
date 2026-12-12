@@ -34,7 +34,6 @@ import type { PipelineWorld } from "@/ops/lib/domain"
 import { useOpsStore } from "@/ops/store/worldStore"
 import { useSimulationStore, INITIAL_SLICE } from "@/ops/store/simulationStore"
 import { useCaptureStore, INITIAL_CAPTURE_SLICE, CommitStatus } from "@/ops/store/captureStore"
-import { mockPinFor } from "@/ops/lib/capture/identity"
 import ControlRoomPage from "./page"
 
 afterEach(cleanup)
@@ -91,7 +90,7 @@ describe("ControlRoomPage — hero + capture", () => {
 		const timeBefore = useSimulationStore.getState().simulatedTime
 		expect(timeBefore).toBeGreaterThan(0)
 
-		// Operator declares the roster and captures a TK-E201 reading with PIN.
+		// Operator declares the roster and captures a TK-E201 reading.
 		// This republishes the world (new reference) → the page's init effect
 		// re-fires while mounted — the exact seam the page guards.
 		await act(async () => {
@@ -103,10 +102,7 @@ describe("ControlRoomPage — hero + capture", () => {
 
 			const result = useCaptureStore
 				.getState()
-				.commitTankReading(
-					{ tankId: TANK_ID, levelM3: 28_000 },
-					{ operatorId: OPERATOR_ID, pin: mockPinFor(OPERATOR_ID) }
-				)
+				.commitTankReading({ tankId: TANK_ID, levelM3: 28_000 })
 			expect(result.status).toBe(CommitStatus.COMMITTED)
 		})
 
