@@ -24,8 +24,8 @@ import { CUSTODY_MANIFOLD_TAG } from "@/ops/lib/data/canonical"
 import { formatPk } from "@/ops/lib/format"
 import { resolveNodeStatus, NodeStatus } from "@/ops/lib/domain/nodeStatus"
 import { computeCustodyDiff, custodyToleranceBand } from "@/ops/lib/volumetrics/custody"
-import { MODULE_PATH } from "@/ops/lib/focus/focusUrl"
 import { CUSTODY_DIFF_ANCHOR } from "@/ops/components/control-room/CustodyDiffPanel"
+import { OPERATION_REPORT_PATH } from "@/ops/components/reports/reportCatalog"
 import { useSimulationStore, selectTankLevel, useActiveFlows } from "@/ops/store/simulationStore"
 import { useSelectionStore, EntityType } from "@/ops/store/selectionStore"
 import { useCaptureStore } from "@/ops/store/captureStore"
@@ -584,7 +584,7 @@ function CustodyChip({ data, highlightSequence }: CustodyChipProps) {
 
 	// The chip lands on the custody-difference panel (CustodyDiffPanel)
 	// mounted in the control room analytics deck.
-	const href = `${MODULE_PATH.controlRoom}#${CUSTODY_DIFF_ANCHOR}`
+	const href = `${OPERATION_REPORT_PATH}#${CUSTODY_DIFF_ANCHOR}`
 
 	return (
 		<Link

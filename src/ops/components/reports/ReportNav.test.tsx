@@ -29,19 +29,19 @@ describe("ReportNav", () => {
 		)
 		expect(
 			screen
-				.getByRole("link", { name: "Reporte anterior: Detenciones de línea" })
+				.getByRole("link", { name: "Reporte anterior: Balance y custodia del período" })
 				.getAttribute("href")
-		).toBe("/reportes/detenciones")
+		).toBe("/reportes/operacion")
 		expect(
 			screen
 				.getByRole("link", { name: "Reporte siguiente: Presupuesto vs real" })
 				.getAttribute("href")
 		).toBe("/reportes/presupuesto")
-		expect(screen.getByText("1/4")).toBeTruthy()
+		expect(screen.getByText("1/5")).toBeTruthy()
 	})
 
 	it("wraps from the last report to the first", () => {
-		pathname.value = "/reportes/detenciones"
+		pathname.value = "/reportes/operacion"
 		render(<ReportNav />)
 		expect(
 			screen.getByRole("link", { name: "Reporte siguiente: Asignación" }).getAttribute("href")

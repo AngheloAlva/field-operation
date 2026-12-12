@@ -68,7 +68,7 @@ export const OPERATION_TOUR_STEPS: readonly TourStep[] = [
 	PATROL_TOUR_STEPS[0],
 	{
 		title: "Sala de control",
-		body: "El movimiento de crudo en curso, el nivel de cada estanque y el balance del día, tal como los sigue el operador de turno.",
+		body: "La pantalla del turno: qué registro toca en esta hora y el control horario en una grilla que se completa con el teclado y se guarda sola. En Panorama, el movimiento de crudo en curso y el nivel de cada estanque.",
 		href: "/sala-de-control",
 	},
 	{

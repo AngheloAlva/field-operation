@@ -28,12 +28,14 @@ describe("ReportesPage", () => {
 			"/reportes/presupuesto",
 			"/reportes/diferencias",
 			"/reportes/detenciones",
+			"/reportes/operacion",
 		])
 		expect(REPORT_CARDS.map((card) => card.title)).toEqual([
 			"Asignación",
 			"Presupuesto vs real",
 			"Diferencias de custodia",
 			"Detenciones de línea",
+			"Balance y custodia del período",
 		])
 	})
 })

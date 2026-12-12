@@ -142,7 +142,8 @@ describe("custody-difference chip", () => {
 		render(<CrudeSchematicDiagram world={seedWorld} />)
 		const chip = screen.getByRole("link", { name: /diferencia de custodia/i })
 		// MV-15: the chip lands on the CustodyDiffPanel section in the control room.
-		expect(chip.getAttribute("href")).toBe(`/sala-de-control#${CUSTODY_DIFF_ANCHOR}`)
+		// The period analysis moved to Reportes; the chip follows it
+		expect(chip.getAttribute("href")).toBe(`/reportes/operacion#${CUSTODY_DIFF_ANCHOR}`)
 	})
 
 	it("labels the custody chip with the domain warning tolerance band", () => {

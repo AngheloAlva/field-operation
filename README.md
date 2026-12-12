@@ -32,7 +32,7 @@ que aparecen como resultado son **resultado simulado**.
 | Pantalla | Ruta | Qué muestra |
 |---|---|---|
 | Vista de la línea | `/linea` (inicio) | Los 204 km de un vistazo: estaciones, stock, equipos y órdenes de trabajo |
-| Sala de control | `/sala-de-control` | Existencias, flujos y bombas de la línea, con captura de datos del turno |
+| Sala de control | `/sala-de-control` | Pestaña Turno (registros de la hora, grilla del control horario, movimientos y novedades) y pestaña Panorama (existencias, flujos y bombas de la línea) |
 | Mantenimiento | `/mantenimiento` | Planes preventivos, calendario y órdenes de trabajo de los equipos |
 | Protección catódica | `/proteccion-catodica` | Potenciales a lo largo del ducto y puntos de atención para las rondas |
 | Reportes | `/reportes` | Asignación por cargador, presupuesto, diferencias y detenciones |

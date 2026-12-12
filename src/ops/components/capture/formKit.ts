@@ -22,7 +22,7 @@ import type { HourlyControlInput } from "@/ops/lib/turno/hourly"
 import { formatDay, formatTime } from "@/lib/labels"
 
 // ---------------------------------------------------------------------------
-// Shared style tokens (matches ConversionWidget)
+// Shared style tokens
 // ---------------------------------------------------------------------------
 
 /** Monospace stack — applied via style, matching the existing panels. */

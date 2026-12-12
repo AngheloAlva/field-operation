@@ -24,6 +24,9 @@ export const DAILY_REPORT_CARD: ReportCard = {
 	scope: "Diario · 07:00 a 07:00",
 }
 
+/** Where the period analysis lives; the custody chip of the line diagram links to it. */
+export const OPERATION_REPORT_PATH = "/reportes/operacion"
+
 export const REPORT_CARDS: ReportCard[] = [
 	{
 		href: "/reportes/asignacion",
@@ -52,5 +55,12 @@ export const REPORT_CARDS: ReportCard[] = [
 		description:
 			"Eventos de detención del ducto con horas detenidas por mes y desglose por responsable (operador, cargador o compartida).",
 		scope: "Eventos · por mes",
+	},
+	{
+		href: OPERATION_REPORT_PATH,
+		title: "Balance y custodia del período",
+		description:
+			"Balance por hora de entradas, salidas y variación de stock, cumplimiento del programa por cargador y diferencia de custodia entre la recepción y la entrega.",
+		scope: "Período en curso",
 	},
 ]

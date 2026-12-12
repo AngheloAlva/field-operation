@@ -5,7 +5,8 @@
  * Covers:
  *   1. With the crew declared, the page opens on the Turno tab and shows the
  *      registers of the hour in course without opening any panel.
- *   2. Panorama keeps the hero diagram ABOVE the technical per-km schematic.
+ *   2. Panorama keeps one picture of the line plus the annunciator; the period
+ *      analysis and the converter are gone from it.
  *   3. A link that carries ?focus= lands on Panorama.
  *   4. THE SEAM: a capture commit republishes the world through
  *      worldStore.loadWorld, which re-fires the page's init(world) effect.
@@ -80,18 +81,31 @@ describe("ControlRoomPage — Turno", () => {
 })
 
 describe("ControlRoomPage — Panorama", () => {
-	it("renders the hero diagram above the technical per-km schematic", () => {
+	it("keeps one picture of the line (the hero with its Isométrico / Técnico switch) and the annunciator", () => {
 		render(<ControlRoomPage />)
 		openPanorama()
+		const overview = within(screen.getByRole("tabpanel", { name: "Panorama" }))
 
-		const hero = screen.getByRole("region", { name: /diagrama de movimiento de crudo/i })
-		const schematicLabel = screen.getByText("Esquemático técnico por km")
+		expect(overview.getByRole("region", { name: /diagrama de movimiento de crudo/i })).toBeTruthy()
+		expect(overview.getByRole("button", { name: "Isométrico" })).toBeTruthy()
+		expect(overview.getByRole("button", { name: "Técnico" })).toBeTruthy()
+		expect(overview.getByText(/anunciador de estaciones/i)).toBeTruthy()
+		// The per-km schematic repeated the same line: gone
+		expect(overview.queryByText("Esquemático técnico por km")).toBeNull()
+	})
 
-		expect(hero).toBeTruthy()
-		expect(schematicLabel).toBeTruthy()
-		// Hero precedes the demoted schematic in document order
-		const position = hero.compareDocumentPosition(schematicLabel)
-		expect(position & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+	it("leaves the period analysis to Reportes and carries no loose converter", () => {
+		render(<ControlRoomPage />)
+		openPanorama()
+		const overview = within(screen.getByRole("tabpanel", { name: "Panorama" }))
+		for (const label of [
+			"Balance horario",
+			"Cumplimiento por cargador",
+			"Transferencia de custodia",
+			"Conversión",
+		]) {
+			expect(overview.queryByText(label)).toBeNull()
+		}
 	})
 
 	it("links to the daily report of the day", () => {
